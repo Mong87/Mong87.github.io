@@ -1,7 +1,7 @@
 /* js/music.js: native HTML5 audio playback (no AudioContext hijacking) + HTTPS fallback + official Spotify embed */
 (()=>{
   const np=$('.np'),A=$('#maud'),T=CFG.music||[],seek=$('#mseek'),vol=$('#mvol'),q=$('#mq'),note=$('#mnote');
-  const hPlay=$('#hplay'),hSnd=$('#hsound'),hTitle=$('#htitle'),hArt=$('#hartist'),cov=$('#mcover'),lens=$('#mlens'),spBox=$('#spembed');
+  const hPlay=$('#hplay'),hSnd=$('#hsound'),hTitle=$('#htitle'),hArt=$('#hartist'),cov=$('#mcover'),lens=$('#mlens');
   if(!np||!T.length)return;
   let k=0,rep=0,shuf=false,drag=false,triedFallback=false,blobUrl=null;
 
@@ -40,10 +40,6 @@
     if(hTitle)hTitle.textContent=t.title;if(hArt)hArt.textContent=t.artist;
     if(t.cover&&cov&&!cov.src.startsWith('data:')){cov.src=t.cover;cov.alt='Album artwork for '+t.title+' by '+t.artist}
     if(t.cover&&lens&&!lens.src.startsWith('data:'))lens.src=t.cover;
-    if(spBox&&t.spotifyEmbed){
-      spBox.innerHTML=`<iframe src="${t.spotifyEmbed}" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify player: ${t.title} by ${t.artist}"></iframe>`;
-      spBox.hidden=false;
-    }
     $$('li',q).forEach((l,j)=>l.classList.toggle('on',j===k));
     seek.value=0;fill(seek,0,1);$('#mcur').textContent='0:00';$('#mdur').textContent='0:00';note.innerHTML=link(t);
     if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:t.artist});

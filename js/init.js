@@ -9,7 +9,6 @@ $$('[data-cv]').forEach(a=>a.href=CFG.cvUrl);
 if($('#hhandle'))$('#hhandle').textContent='@'+(CFG.handle||CFG.github);
 $('#lead').textContent=CFG.lead;$('#about').textContent=CFG.about;
 if(CFG.aboutTodo){$('#aboutTodo').textContent=CFG.aboutTodo;$('#aboutTodo').hidden=false}
-{const ch=$('.charts img[src*="ghchart.rshah.org"]');if(ch&&CFG.github)ch.src='https://ghchart.rshah.org/E03E2D/'+encodeURIComponent(CFG.github)}
 document.title=CFG.nama+' — Web & Database Engineering';
 
 /* split hero heading into per-character kinetic spans */

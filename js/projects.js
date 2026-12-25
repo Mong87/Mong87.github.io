@@ -219,7 +219,7 @@ const SP='cubic-bezier(.22,1,.36,1)';
   /* ---------- interactive spatial canvas engine (pan, zoom, node drag, 3D tilt) ---------- */
   function attachStage(a){
     const stage=$('.stage',a),world=$('.world',a),zval=$('.zval',a),b3d=$('.b3d',a);
-    const cam={x:0,y:0,z:1,is3d:!reduce,dirty:false};
+    const cam={x:0,y:0,z:1,is3d:false,dirty:false};
     a._cam=cam;
 
     const applyCam=()=>{
@@ -422,7 +422,7 @@ const SP='cubic-bezier(.22,1,.36,1)';
             <div class="scene3d"><div class="tilt"><div class="world"><div class="floor"></div><svg class="wires" aria-hidden="true"></svg><div class="nodes"></div></div></div></div>
             <div class="hud-bl">Drag canvas &middot; Drag nodes &middot; Ctrl+Scroll to zoom</div>
             <div class="hud-br" role="toolbar" aria-label="Canvas controls">
-              <button class="b3d" type="button" aria-pressed="true" title="Toggle 3D perspective">3D</button><i></i>
+              <button class="b3d" type="button" aria-pressed="false" title="Toggle 3D perspective">3D</button><i></i>
               <button class="bzo" type="button" aria-label="Zoom out">&minus;</button><span class="zval">100%</span><button class="bzi" type="button" aria-label="Zoom in">+</button><i></i>
               <button class="bfit" type="button" title="Fit diagram to viewport">Fit</button>
               <button class="brst" type="button" title="Reset layout">Reset</button>
@@ -431,7 +431,7 @@ const SP='cubic-bezier(.22,1,.36,1)';
           <div class="dc" hidden></div><div class="sm" hidden></div><pre class="ddl" hidden></pre>
           <div class="tbk"><div class="nx-cell"><button class="nx" type="button"></button></div></div>
         </div>
-        <div class="lab-meta"><p class="lg"></p><p class="todo">Schema definitions can be edited directly in data/content.js.</p></div>
+        <div class="lab-meta"><p class="lg"></p></div>
       </div></div></div>`:''));
     a.dataset.tags=p.stack.join('|');a._p=p;a._i=i;list.append(a);
     if(!p.s)return;

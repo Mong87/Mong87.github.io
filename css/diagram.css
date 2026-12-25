@@ -1,21 +1,20 @@
-/* css/diagram.css: kanvas spasial 3D interaktif untuk ERD & LRS (pan, zoom, drag node live, mode 3D perspektif, sinyal pulsa mengalir) */
+/* css/diagram.css: razor-sharp architectural ERD & LRS workbench (2D crisp default, optional 3D perspective, pan/zoom/node drag) */
 
 .canvas-lab{
   position:relative;
-  background:var(--lab-bg);
+  background:#0A0A0D;
   color:var(--lab-ink);
-  border:1px solid rgba(241,236,225,.14);
+  border:1px solid rgba(242,240,236,.13);
   border-radius:2px;
   overflow:hidden;
-  box-shadow:0 36px 80px -24px rgba(0,0,0,.78);
 }
 
-/* bilah kontrol atas tipis di dalam kanvas (tanpa segmented pill abu-abu) */
+/* top control strip */
 .lab-top{
   display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;
   padding:12px 20px;
   border-bottom:1px solid var(--lab-line);
-  background:rgba(14,14,17,.9);
+  background:#0E0E12;
 }
 .stgw{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .stgw>span{font:500 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--lab-soft)}
@@ -34,39 +33,37 @@
 .stg button[aria-pressed=true],.vw button[aria-pressed=true]{color:var(--lab-ink);font-weight:500}
 .stg button[aria-pressed=true]::after,.vw button[aria-pressed=true]::after{transform:scaleX(1)}
 
-/* ringkasan konteks tahap */
+/* stage summary strip */
 .lab-nfo{
-  padding:11px 20px;border-bottom:1px solid rgba(241,236,225,.08);
-  background:rgba(10,10,12,.72);
+  padding:11px 20px;border-bottom:1px solid rgba(242,240,236,.08);
+  background:#0B0B0E;
   font-size:.86rem;line-height:1.52;color:var(--lab-soft);
 }
-.lab-nfo b{color:var(--lab-gold);font-weight:600}
+.lab-nfo b{color:var(--lab-ink);font-weight:600}
 
 /* =====================================================================
-   VIEWPORT SPASIAL 3D INTERAKTIF (DRAG PAN, ZOOM, DRAG NODE, 3D TILT)
+   INTERACTIVE ARCHITECTURAL VIEWPORT (PAN, ZOOM, NODE DRAG, OPTIONAL 3D)
    ===================================================================== */
 .stage{
   position:relative;
-  height:clamp(450px,62vh,600px);
+  height:clamp(440px,60vh,580px);
   overflow:hidden;
   touch-action:none;
   user-select:none;
   cursor:grab;
-  background-color:var(--lab-bg);
-  /* matriks titik tak terbatas yang bergerak selaras dengan pan & zoom */
-  background-image:
-    radial-gradient(circle at var(--lx,50%) var(--ly,50%),rgba(229,57,42,.12),transparent 42%),
-    radial-gradient(rgba(241,236,225,.16) 1px,transparent 1px);
-  background-size:100% 100%,var(--gs,28px) var(--gs,28px);
-  background-position:0 0,var(--px,0px) var(--py,0px);
+  background-color:#09090C;
+  /* crisp minimal drafting dot grid — zero neon radial spotlight glow */
+  background-image:radial-gradient(rgba(242,240,236,.13) 1px,transparent 1px);
+  background-size:var(--gs,28px) var(--gs,28px);
+  background-position:var(--px,0px) var(--py,0px);
 }
 .stage.panning{cursor:grabbing}
 .stage[hidden]{display:none}
 
-/* ruang proyeksi 3D */
+/* projection space (flat razor-sharp 2D by default; optional 3D tilt when toggled) */
 .scene3d{
   position:absolute;inset:0;
-  perspective:1550px;
+  perspective:1650px;
   perspective-origin:50% 48%;
   overflow:visible;
 }
@@ -78,7 +75,7 @@
   will-change:transform;
 }
 .stage.panning .tilt,.stage.dragging .tilt{transition:none}
-.stage.is3d .tilt{transform:rotateX(var(--rx,9deg)) rotateY(var(--ry,-4deg))}
+.stage.is3d .tilt{transform:rotateX(var(--rx,8deg)) rotateY(var(--ry,-3deg))}
 
 .world{
   position:absolute;left:0;top:0;
@@ -87,233 +84,221 @@
   will-change:transform;
 }
 
-/* bidang dasar arsitektur di Z = 0px (memberi referensi bayangan 3D) */
+/* subtle drafting frame */
 .floor{
   position:absolute;left:-32px;top:-28px;
   pointer-events:none;
-  border:1px solid rgba(241,236,225,.08);
-  background:
-    linear-gradient(rgba(241,236,225,.03) 1px,transparent 1px) 0 0/48px 48px,
-    linear-gradient(90deg,rgba(241,236,225,.03) 1px,transparent 1px) 0 0/48px 48px;
+  border:1px solid rgba(242,240,236,.06);
   transform:translateZ(0);
 }
-.stage.is3d .floor{
-  border-color:rgba(229,57,42,.2);
-  box-shadow:inset 0 0 80px rgba(229,57,42,.06);
-}
+.stage.is3d .floor{border-color:rgba(242,240,236,.14)}
 
-/* lapisan kabel relasi SVG di Z = 18px */
+/* SVG relation wires */
 svg.wires{
   position:absolute;left:0;top:0;
   overflow:visible;pointer-events:none;
   transform:translateZ(0);
   transition:transform .42s var(--ease);
 }
-.stage.is3d svg.wires{transform:translateZ(18px)}
+.stage.is3d svg.wires{transform:translateZ(16px)}
 
 .ln,.mk{
-  fill:none;stroke:var(--lab-wire);stroke-width:1.4;
+  fill:none;stroke:rgba(242,240,236,.38);stroke-width:1.35;
   stroke-linecap:round;stroke-linejoin:round;
-  transition:opacity .22s,stroke .22s,stroke-width .22s;
+  transition:opacity .2s,stroke .2s,stroke-width .2s;
 }
 .ln.dr,.mk.dr{
   stroke-dasharray:var(--len);stroke-dashoffset:var(--len);
-  animation:wdraw .6s var(--ease) var(--d,.08s) forwards;
+  animation:wdraw .55s var(--ease) var(--d,.06s) forwards;
 }
 @keyframes wdraw{to{stroke-dashoffset:0}}
 
-/* pulsa sinyal data hidup mengalir di sepanjang kabel relasi */
+/* subtle signal trace: hidden at rest, active only when inspecting a hovered node */
 .pulse{
-  fill:none;stroke:var(--lab-acc);stroke-width:2.2;stroke-linecap:round;
-  stroke-dasharray:10 170;
-  opacity:.72;
-  animation:sigflow 3.4s linear infinite;
+  fill:none;stroke:var(--lab-acc);stroke-width:2;stroke-linecap:round;
+  stroke-dasharray:10 160;
+  opacity:0;
+  animation:sigflow 2.6s linear infinite;
   animation-delay:var(--pd,0s);
-  transition:opacity .22s,stroke-width .22s;
+  transition:opacity .2s;
 }
-@keyframes sigflow{from{stroke-dashoffset:180}to{stroke-dashoffset:0}}
+@keyframes sigflow{from{stroke-dashoffset:170}to{stroke-dashoffset:0}}
 
 .lt{
-  font:700 10.5px var(--mono);fill:var(--lab-gold);
-  pointer-events:none;transition:opacity .22s;
+  font:500 10px var(--mono);fill:var(--lab-soft);
+  pointer-events:none;transition:opacity .2s,fill .2s;
 }
-.dm{transition:opacity .22s}
+.dm{transition:opacity .2s}
 .dm polygon{
-  fill:#111115;stroke:rgba(241,236,225,.55);stroke-width:1.25;
-  transition:fill .22s,stroke .22s,stroke-width .22s;
+  fill:#101014;stroke:rgba(242,240,236,.42);stroke-width:1.2;
+  transition:fill .2s,stroke .2s,stroke-width .2s;
 }
 .dm text{
-  font:400 11.5px var(--head);font-style:italic;fill:var(--lab-ink);
+  font:400 11px var(--head);font-style:italic;fill:var(--lab-ink);
   text-anchor:middle;dominant-baseline:middle;
 }
 
-/* lapisan node HTML yang bisa ditarik bebas & melayang di Z = 40px pada mode 3D */
-.nodes{
-  position:absolute;left:0;top:0;
-  transform-style:preserve-3d;
-}
+/* draggable HTML entity / table nodes */
+.nodes{position:absolute;left:0;top:0;transform-style:preserve-3d}
 
-/* ---- NODE ENTITAS CHEN (ERD) ---- */
+/* ---- CHEN ERD ENTITY NODES ---- */
 .en-node{
   position:absolute;left:0;top:0;
   cursor:grab;
   transform:translate3d(var(--x,0px),var(--y,0px),0);
-  transition:opacity .24s,filter .24s;
+  transition:opacity .22s;
   will-change:transform;
 }
 .stage.is3d .en-node{
-  transform:translate3d(var(--x,0px),var(--y,0px),40px);
-  filter:drop-shadow(0 26px 20px rgba(0,0,0,.78));
+  transform:translate3d(var(--x,0px),var(--y,0px),36px);
+  filter:drop-shadow(0 22px 18px rgba(0,0,0,.7));
 }
 .en-node.drag{cursor:grabbing;z-index:20}
 .stage.is3d .en-node.on,.stage.is3d .en-node.drag{
-  transform:translate3d(var(--x,0px),var(--y,0px),64px);
+  transform:translate3d(var(--x,0px),var(--y,0px),56px);
 }
 
-.en-node .at-svg{
-  position:absolute;left:0;top:0;overflow:visible;pointer-events:none;
-}
-.en-node .al{stroke:rgba(241,236,225,.28);stroke-width:1}
-.en-node .at ellipse{fill:#0F0F13;stroke:rgba(241,236,225,.38);stroke-width:1;transition:stroke .2s,fill .2s}
-.en-node .at text{font:400 10.2px var(--body);fill:#D9D2C5;text-anchor:middle;dominant-baseline:middle}
-.en-node .at line{stroke:var(--lab-gold);stroke-width:1.3}
+.en-node .at-svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.en-node .al{stroke:rgba(242,240,236,.22);stroke-width:1}
+.en-node .at ellipse{fill:#0E0E12;stroke:rgba(242,240,236,.28);stroke-width:1;transition:stroke .18s,fill .18s}
+.en-node .at text{font:400 10px var(--body);fill:#CFCAC0;text-anchor:middle;dominant-baseline:middle}
+.en-node .at line{stroke:var(--lab-gold);stroke-width:1.2}
 
-/* kotak entitas berbingkai ganda */
+/* crisp double-ruled architectural entity rectangle */
 .en-box{
   position:absolute;display:flex;align-items:center;justify-content:center;
-  background:var(--lab-node);
-  border:1.5px solid rgba(241,236,225,.75);
+  background:#131318;
+  border:1.25px solid rgba(242,240,236,.68);
   border-radius:2px;
-  box-shadow:inset 0 0 0 3px var(--lab-node),inset 0 0 0 4px rgba(241,236,225,.24),0 10px 26px rgba(0,0,0,.55);
-  transition:border-color .2s,background-color .2s,box-shadow .2s;
+  box-shadow:inset 0 0 0 3px #131318,inset 0 0 0 4px rgba(242,240,236,.18);
+  transition:border-color .18s,background-color .18s;
 }
 .en-box b{
   font:600 13px var(--head);letter-spacing:-.015em;color:var(--lab-ink);
   pointer-events:none;
 }
 .en-box::before,.en-box::after{
-  content:"";position:absolute;top:50%;width:6px;height:6px;border-radius:50%;
-  background:#070709;border:1.4px solid rgba(241,236,225,.5);transform:translateY(-50%);
+  content:"";position:absolute;top:50%;width:5px;height:5px;border-radius:50%;
+  background:#09090C;border:1.2px solid rgba(242,240,236,.45);transform:translateY(-50%);
 }
-.en-box::before{left:-4px}
-.en-box::after{right:-4px}
+.en-box::before{left:-3.5px}
+.en-box::after{right:-3.5px}
 
 .en-node.new .en-box{
-  background:var(--lab-node-hi);border-color:var(--lab-gold);
-  box-shadow:inset 0 0 0 3px var(--lab-node-hi),inset 0 0 0 4px rgba(227,169,82,.35),0 0 28px rgba(227,169,82,.16);
+  background:#171512;border-color:rgba(223,164,76,.78);
+  box-shadow:inset 0 0 0 3px #171512,inset 0 0 0 4px rgba(223,164,76,.22);
 }
-.en-node.new .en-box b{color:var(--lab-gold)}
-.en-node.new .at ellipse{stroke:rgba(227,169,82,.55);fill:#15120E}
+.en-node.new .en-box b{color:#F2D094}
+.en-node.new .at ellipse{stroke:rgba(223,164,76,.42);fill:#14120F}
 
-/* ---- NODE TABEL LRS ---- */
+/* ---- LRS RELATIONAL TABLE NODES ---- */
 .tb{
   position:absolute;left:0;top:0;box-sizing:border-box;
-  background:var(--lab-node);
-  border:1.25px solid rgba(241,236,225,.35);
+  background:#121216;
+  border:1px solid rgba(242,240,236,.24);
   border-radius:2px;
-  box-shadow:0 14px 30px rgba(0,0,0,.62);
+  box-shadow:0 8px 20px rgba(0,0,0,.42);
   color:var(--lab-ink);
   cursor:grab;
   transform:translate3d(var(--x,0px),var(--y,0px),0);
-  transition:border-color .22s,box-shadow .22s,opacity .22s;
+  transition:border-color .2s,opacity .2s;
   will-change:transform;
 }
 .stage.is3d .tb{
-  transform:translate3d(var(--x,0px),var(--y,0px),40px);
-  box-shadow:0 30px 36px rgba(0,0,0,.82);
+  transform:translate3d(var(--x,0px),var(--y,0px),36px);
+  box-shadow:0 26px 32px rgba(0,0,0,.75);
 }
 .tb.drag{cursor:grabbing;z-index:20;border-color:var(--lab-acc)}
 .stage.is3d .tb.on,.stage.is3d .tb.drag{
-  transform:translate3d(var(--x,0px),var(--y,0px),64px);
+  transform:translate3d(var(--x,0px),var(--y,0px),56px);
 }
 .tb b{
   display:flex;align-items:center;justify-content:space-between;
   height:30px;padding:0 11px;box-sizing:border-box;
-  background:rgba(241,236,225,.055);border-bottom:1px solid rgba(241,236,225,.18);
-  font:500 .9rem var(--head);color:var(--lab-ink);
+  background:rgba(242,240,236,.045);border-bottom:1px solid rgba(242,240,236,.14);
+  font:600 .86rem var(--head);letter-spacing:-.015em;color:var(--lab-ink);
 }
-.tb b::after{content:"\22EE\22EE";font-size:10px;letter-spacing:-1px;color:rgba(241,236,225,.25)}
+.tb b::after{content:"\22EE\22EE";font-size:10px;letter-spacing:-1px;color:rgba(242,240,236,.22)}
 .tb span{
   position:relative;display:flex;align-items:center;height:24px;padding:0 11px;box-sizing:border-box;
-  font:400 10.6px var(--mono);color:#DDD6C9;
+  font:400 10.6px var(--mono);color:#D5D0C6;
 }
-.tb span+span{border-top:1px solid rgba(241,236,225,.07)}
+.tb span+span{border-top:1px solid rgba(242,240,236,.065)}
 .tb u{text-decoration:none}
 .tb .pk u{text-decoration:underline;text-decoration-color:var(--lab-gold);text-underline-offset:2px;color:#fff}
 .tb em{font-style:normal;color:var(--lab-soft);font-size:9px;margin-left:auto;padding-left:10px}
-.tb i{font-style:normal;font-weight:700;font-size:9px;letter-spacing:.04em;color:var(--lab-gold);min-width:1.8em;text-align:right;margin-left:6px}
+.tb i{font-style:normal;font-weight:600;font-size:9px;letter-spacing:.04em;color:var(--lab-gold);min-width:1.8em;text-align:right;margin-left:6px}
 .tb .fk i{color:var(--lab-acc)}
-/* soket pin sambungan pada baris PK & FK */
 .tb .pk::after,.tb .fk::before{
-  content:"";position:absolute;top:50%;width:6px;height:6px;border-radius:50%;transform:translateY(-50%);
+  content:"";position:absolute;top:50%;width:5px;height:5px;border-radius:50%;transform:translateY(-50%);
 }
-.tb .pk::after{right:-4px;background:var(--lab-gold);box-shadow:0 0 8px rgba(227,169,82,.6)}
-.tb .fk::before{left:-4px;background:var(--lab-acc);box-shadow:0 0 8px rgba(229,57,42,.6)}
+.tb .pk::after{right:-3px;background:var(--lab-gold)}
+.tb .fk::before{left:-3px;background:var(--lab-acc)}
 
-.tb.new{border-color:var(--lab-gold);background:var(--lab-node-hi)}
-.tb.new b{background:rgba(227,169,82,.12);color:var(--lab-gold);border-bottom-color:rgba(227,169,82,.35)}
+.tb.new{border-color:rgba(223,164,76,.62);background:#151310}
+.tb.new b{background:rgba(223,164,76,.09);color:#F2D094;border-bottom-color:rgba(223,164,76,.24)}
 
-/* sorot interaktif saat hover sebuah entitas atau tabel */
-.stage.hl .en-node:not(.on),.stage.hl .tb:not(.on){opacity:.18}
-.stage.hl .ln:not(.on),.stage.hl .mk:not(.on),.stage.hl .lt:not(.on),.stage.hl .dm:not(.on),.stage.hl .pulse:not(.on){opacity:.08}
-.stage.hl .ln.on,.stage.hl .mk.on{stroke:var(--lab-acc);stroke-width:2.2}
-.stage.hl .pulse.on{stroke:#fff;stroke-width:2.6;opacity:1}
-.stage.hl .en-node.on .en-box{border-color:var(--lab-acc);box-shadow:inset 0 0 0 3px var(--lab-node),inset 0 0 0 4px rgba(229,57,42,.45),0 0 32px rgba(229,57,42,.28)}
-.stage.hl .dm.on polygon{fill:#1F1211;stroke:var(--lab-acc);stroke-width:1.7}
-.stage.hl .tb.on{border-color:var(--lab-acc);box-shadow:0 0 30px rgba(229,57,42,.22)}
+/* hover relation tracing */
+.stage.hl .en-node:not(.on),.stage.hl .tb:not(.on){opacity:.22}
+.stage.hl .ln:not(.on),.stage.hl .mk:not(.on),.stage.hl .lt:not(.on),.stage.hl .dm:not(.on){opacity:.1}
+.stage.hl .ln.on,.stage.hl .mk.on{stroke:var(--lab-acc);stroke-width:1.9}
+.stage.hl .lt.on{fill:var(--lab-ink)}
+.stage.hl .pulse.on{opacity:.85}
+.stage.hl .en-node.on .en-box{border-color:var(--lab-acc);box-shadow:inset 0 0 0 3px #131318,inset 0 0 0 4px rgba(224,62,45,.32)}
+.stage.hl .dm.on polygon{fill:#191111;stroke:var(--lab-acc);stroke-width:1.5}
+.stage.hl .tb.on{border-color:var(--lab-acc)}
 
-/* HUD melayang sudut bawah di atas kanvas spasial */
+/* subtle architectural bottom toolbar */
 .hud-bl{
   position:absolute;left:16px;bottom:14px;z-index:30;pointer-events:none;
-  font-size:.76rem;color:rgba(241,236,225,.5);
-  background:rgba(7,7,9,.78);padding:5px 10px;border:1px solid rgba(241,236,225,.1);
-  backdrop-filter:blur(8px);
+  font-size:.74rem;color:rgba(242,240,236,.46);
+  background:rgba(10,10,13,.84);padding:5px 10px;border:1px solid rgba(242,240,236,.1);
 }
 .hud-br{
   position:absolute;right:16px;bottom:14px;z-index:30;
   display:flex;align-items:center;gap:2px;
-  background:rgba(12,12,15,.88);border:1px solid rgba(241,236,225,.16);
-  padding:3px;backdrop-filter:blur(10px);
+  background:rgba(12,12,15,.92);border:1px solid rgba(242,240,236,.14);
+  padding:3px;
 }
 .hud-br button{
-  padding:5px 9px;border:0;background:none;color:rgba(241,236,225,.76);
-  font:400 .74rem var(--mono);cursor:pointer;transition:background-color .16s,color .16s;
+  padding:5px 9px;border:0;background:none;color:rgba(242,240,236,.72);
+  font:400 .72rem var(--mono);cursor:pointer;transition:background-color .16s,color .16s;
 }
-.hud-br button:hover{background:rgba(241,236,225,.08);color:#fff}
-.hud-br button[aria-pressed=true]{background:var(--lab-acc);color:#fff}
+.hud-br button:hover{background:rgba(242,240,236,.07);color:#fff}
+.hud-br button[aria-pressed=true]{background:rgba(242,240,236,.14);color:#fff}
 .hud-br .zval{padding:0 7px;font:400 .72rem var(--mono);color:var(--lab-soft);min-width:44px;text-align:center}
-.hud-br i{width:1px;height:14px;background:rgba(241,236,225,.14);margin:0 2px}
+.hud-br i{width:1px;height:14px;background:rgba(242,240,236,.12);margin:0 2px}
 
-/* tampilan Data contoh, Kamus data, dan Kode SQL di dalam kanvas gelap */
+/* Sample Data, Data Dictionary, and SQL DDL tabs */
 .dc,.sm{overflow:auto;padding:22px 24px;max-height:520px}
-.dc h4,.sm h4{font:400 1.05rem var(--head);font-style:italic;color:var(--lab-gold);margin:20px 0 8px}
+.dc h4,.sm h4{font:600 .98rem var(--head);letter-spacing:-.015em;color:var(--lab-gold);margin:20px 0 8px}
 .dc h4:first-child,.sm h4:first-child{margin-top:0}
 .dc table,.sm table{border-collapse:collapse;width:100%;min-width:520px;font-size:.84rem}
 .sm table{min-width:420px}
-.dc th,.dc td,.sm th,.sm td{text-align:left;padding:7px 12px;border-bottom:1px solid rgba(241,236,225,.1);white-space:nowrap}
-.dc th,.sm th{color:var(--lab-soft);font:400 .74rem var(--mono);border-bottom-color:rgba(241,236,225,.24)}
+.dc th,.dc td,.sm th,.sm td{text-align:left;padding:7px 12px;border-bottom:1px solid rgba(242,240,236,.09);white-space:nowrap}
+.dc th,.sm th{color:var(--lab-soft);font:400 .74rem var(--mono);border-bottom-color:rgba(242,240,236,.2)}
 .dc td:nth-child(2),.dc td:nth-child(3),.dc td:nth-child(5){font-family:var(--mono);font-size:.76rem}
-.sm td.rp{background:rgba(229,57,42,.18);color:#FFD6D1}
+.sm td.rp{background:rgba(224,62,45,.16);color:#FFD6D1}
 
 .ddl{
   margin:0;padding:24px;font:400 .8rem/1.72 var(--mono);color:var(--lab-ink);
   white-space:pre;overflow:auto;max-height:520px;
 }
-.ddl i{font-style:normal;color:var(--lab-acc);font-weight:700}
+.ddl i{font-style:normal;color:var(--lab-acc);font-weight:500}
 .ddl u{text-decoration:none;color:var(--lab-gold)}
-.ddl b{font-weight:700;color:#fff}
+.ddl b{font-weight:500;color:#fff}
 
-/* blok metadata bawah kanvas + tombol lanjut tahap */
+/* bottom engineering metadata bar */
 .tbk{
-  display:grid;grid-template-columns:1fr 1.6fr 1.15fr 1fr auto;align-items:center;
+  display:grid;grid-template-columns:1fr 1.6fr 1.25fr 1fr auto;align-items:center;
   border-top:1px solid var(--lab-line);
-  background:rgba(12,12,15,.94);
+  background:#0D0D11;
 }
-.tbk span{padding:10px 16px;border-left:1px solid rgba(241,236,225,.09);min-width:0;overflow-wrap:anywhere}
+.tbk span{padding:10px 16px;border-left:1px solid rgba(242,240,236,.08);min-width:0;overflow-wrap:anywhere}
 .tbk span:first-child{border-left:0}
 .tbk small{display:block;font-size:.7rem;color:var(--lab-soft);margin-bottom:2px}
-.tbk b{display:block;font:400 .88rem/1.3 var(--head);color:var(--lab-ink)}
-.tbk .nx-cell{padding:0 16px;border-left:1px solid rgba(241,236,225,.09)}
+.tbk b{display:block;font:500 .86rem/1.3 var(--head);color:var(--lab-ink)}
+.tbk .nx-cell{padding:0 16px;border-left:1px solid rgba(242,240,236,.08)}
 .nx{
   position:relative;padding:6px 0;border:0;background:none;
   color:var(--lab-gold);font:500 .84rem var(--body);cursor:pointer;white-space:nowrap;
@@ -321,16 +306,15 @@ svg.wires{
 }
 .nx:hover{color:var(--lab-acc)}
 
-.lab-meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;margin-top:14px}
-.pj .lg{margin:0;font-size:.82rem;line-height:1.58;color:var(--mute);max-width:76ch}
+.lab-meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;margin-top:12px}
+.pj .lg{margin:0;font-size:.82rem;line-height:1.58;color:var(--mute);max-width:78ch}
 .pj .lg i{font-style:normal;color:var(--acc-2)}
-.lab-meta .todo{margin:0}
 
 @media(max-width:860px){
   .stage{height:430px}
   .hud-bl{display:none}
   .tbk{grid-template-columns:1fr 1fr}
   .tbk span:nth-child(3){border-left:0}
-  .tbk span:nth-child(n+3),.tbk .nx-cell{border-top:1px solid rgba(241,236,225,.1)}
+  .tbk span:nth-child(n+3),.tbk .nx-cell{border-top:1px solid rgba(242,240,236,.1)}
   .tbk .nx-cell{grid-column:1/-1;border-left:0;padding:10px 16px}
 }
