@@ -7,7 +7,9 @@ $$('[data-x]').forEach(a=>{if(CFG.x)a.href=CFG.x;else a.hidden=true});
 $$('[data-th]').forEach(a=>{if(CFG.threads)a.href=CFG.threads;else a.hidden=true});
 $$('[data-cv]').forEach(a=>a.href=CFG.cvUrl);
 if($('#hhandle'))$('#hhandle').textContent='@'+(CFG.handle||CFG.github);
-$('#lead').textContent=CFG.lead;$('#about').textContent=CFG.about;
+$('#lead').textContent=CFG.lead;
+if($('#aboutHeadline')&&CFG.aboutHeadline)$('#aboutHeadline').textContent=CFG.aboutHeadline;
+$('#about').textContent=CFG.about;
 if(CFG.aboutTodo){$('#aboutTodo').textContent=CFG.aboutTodo;$('#aboutTodo').hidden=false}
 document.title=CFG.nama+' — Web & Database Engineering';
 
@@ -15,7 +17,7 @@ document.title=CFG.nama+' — Web & Database Engineering';
 (()=>{
   const h=$('#name');if(!h)return;
   let idx=0;
-  h.innerHTML=CFG.nama.split(/\s+/).map(w=>`<span class="w">${[...w].map(c=>`<span class="ch" style="--i:${idx++}">${c}</span>`).join('')}</span>`).join(' ');
+  h.innerHTML=CFG.nama.split(/\s+/).map(w=>`<span class="w">${[...w].map(c=>`<span class="ch" style="--i:${idx++}">${c}</span>`).join('')}</span>`).join('');
   h.setAttribute('aria-label',CFG.nama);
 })();
 

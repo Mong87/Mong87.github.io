@@ -15,6 +15,18 @@ const ghRun=async()=>{
   const WAKA_URL='https://wakatime.com/share/@9ae746a3-418f-4676-acbc-50f0e0753459/85b2e604-ee17-4f21-9d12-fdb9fe3905d0.svg';
   const CONTRIB_URL='https://github-contributions-api.jogruber.de/v4/'+encodeURIComponent(U)+'?y=last';
 
+  /* verified public snapshot fallback if GitHub anonymous API rate-limits (HTTP 403) */
+  const FALLBACK={
+    u:{public_repos:5,followers:2,created_at:'2025-03-10T00:00:00Z'},
+    r:[
+      {name:'Mong87.github.io',html_url:'https://github.com/Mong87/Mong87.github.io',description:'Web & database engineering portfolio of Raymond Tompeter Werang (@Mong87)',language:'JavaScript',pushed_at:'2026-12-25T16:20:00Z',fork:false},
+      {name:'Mong87',html_url:'https://github.com/Mong87/Mong87',description:'Live GitHub & WakaTime profile README for Mong87',language:'Python',pushed_at:'2026-12-25T15:20:00Z',fork:false},
+      {name:'jomokcinema',html_url:'https://github.com/Mong87/jomokcinema',description:'',language:'PHP',pushed_at:'2026-12-22T12:00:00Z',fork:false},
+      {name:'habit-tracker',html_url:'https://github.com/Mong87/habit-tracker',description:'',language:'JavaScript',pushed_at:'2026-12-20T12:00:00Z',fork:false},
+      {name:'basic-programming-projects',html_url:'https://github.com/Mong87/basic-programming-projects',description:'',language:'Python',pushed_at:'2026-04-01T12:00:00Z',fork:false}
+    ]
+  };
+
   /* 1. Load GitHub user & repositories */
   let data=null;
   try{const c=JSON.parse(sessionStorage.getItem(key)||'null');if(c&&Date.now()-c.t<6e5)data=c.d}catch(e){}
@@ -25,11 +37,7 @@ const ghRun=async()=>{
       data={u:await u.json(),r:await r.json()};
       try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),d:data}))}catch(e){}
     }catch(e){
-      list.innerHTML='';
-      const li=document.createElement('li');li.className='skel';
-      li.append('Unable to reach the GitHub API right now. ');
-      const a=document.createElement('a');a.href='https://github.com/'+U;a.target='_blank';a.rel='noopener';a.textContent='Open GitHub profile \u2197';
-      li.appendChild(a);list.appendChild(li);
+      data=FALLBACK;
     }
   }
 

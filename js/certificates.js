@@ -1,16 +1,16 @@
-/* js/certificates.js: verified credentials list + certificate preview modal with online verification & PDF download */
+/* js/certificates.js: verified credentials list with inline thumbnails + full certificate viewer modal */
 (()=>{
-  const sec=$('#sertifikat'),nav=$('[data-cert-nav]'),box=$('.tracks'),vw=$('#viewer'),C=CFG.certs||[],N=C.length;
+  const sec=$('#sertifikat'),navs=$$('[data-cert-nav]'),box=$('.tracks'),vw=$('#viewer'),C=CFG.certs||[],N=C.length;
   if(!N){
     if(sec)sec.hidden=true;
-    if(nav)nav.hidden=true;
+    navs.forEach(n=>n.hidden=true);
     return;
   }
   let i=0;
   C.forEach((c,k)=>{
     const meta=[c.id?'ID '+c.id:'',c.hrs||''].filter(Boolean).join(' \u00B7 ');
-    const b=mk('button','trk',`<span class="n">${String(k+1).padStart(2,'0')}</span><span class="t"><b>${c.t}</b>${meta?`<span class="cid">${meta}</span>`:''}<small class="om">${c.o}</small></span><span class="o">${c.o}</span><time>${c.d}</time><span class="ar" aria-hidden="true">&rarr;</span>`);
-    b.type='button';b.onclick=()=>go(k,true);box.append(b);
+    const b=mk('button','trk',`<span class="n">${String(k+1).padStart(2,'0')}</span><span class="thumb"><img src="${c.img}" alt="" loading="lazy"></span><span class="t"><b>${c.t}</b>${meta?`<span class="cid">${meta}</span>`:''}<small class="om">${c.o}</small></span><span class="o">${c.o}</span><time>${c.d}</time><span class="ar" aria-hidden="true">&rarr;</span>`);
+    b.type='button';b.dataset.cur='INSPECT';b.onclick=()=>go(k,true);box.append(b);
   });
   $('#count').textContent=N;
   const vVerify=$('#vverify'),vPdf=$('#vpdf');

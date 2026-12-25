@@ -1,9 +1,9 @@
-/* js/projects.js: editorial project index + interactive 3D spatial ERD & LRS workbench.
-   Supports infinite pan, zoom, toggleable 3D perspective, free node dragging with real-time edge routing
-   and animated signal pulses, plus FLIP transitions across normalization stages. */
+/* js/projects.js: Asymmetric editorial Selected Work gallery (magnetic 3D card tilt + specular sheen),
+   interactive 3D Perspective Reel (Justine Soulie tribute), and full-width interactive Schema Lab workbench
+   (Chen ERD, Crow's Foot LRS, Sample Data, Data Dictionary, SQL DDL, drag nodes, pan/zoom, FLIP normalization). */
 const SP='cubic-bezier(.22,1,.36,1)';
 (()=>{
-  const list=$('#plist');
+  const list=$('#plist'),slabTabs=$('#slab-tabs'),slabHost=$('#slab-host');
   $('#skills').append(...Object.entries(CFG.skills).flatMap(([g,a])=>{
     const u=mk('ul','sl');
     a.forEach(s=>{const li=mk('li'),b=mk('button','',s);b.type='button';b.dataset.skill=s;li.append(b);u.append(li)});
@@ -60,7 +60,6 @@ const SP='cubic-bezier(.22,1,.36,1)';
     const z=P[P.length-1];return d+`L${r1(z[0])} ${r1(z[1])}`;
   };
 
-  /* layered topological columns: parent entities left, FK child tables right */
   function columns(T){
     const by={},E=[];T.forEach(t=>by[t.n]=t);
     T.forEach(t=>{t.d=0;t.c.forEach((c,i)=>{if(c.r&&by[c.r]&&by[c.r]!==t)E.push({a:t,i,b:by[c.r],v:c.v})})});
@@ -98,8 +97,7 @@ const SP='cubic-bezier(.22,1,.36,1)';
     const P=place(cols,E,gx,38,t=>t.y+t.ey+EH/2);
     const lg=E.filter(e=>e.a.d-e.b.d>1);lg.forEach((e,k)=>e.lane=k);const oy=lg.length?lg.length*(DH+12)+6:0;
     T.forEach(t=>{t.y+=oy;t.ox=t.x;t.oy=t.y});
-    const W=Math.ceil(P.W),H=Math.ceil(oy+P.mx+8);
-    return{mode:'erd',T,E,cols,P,gx,oy,lg,W,H};
+    return{mode:'erd',T,E,cols,P,gx,oy,lg,W:Math.ceil(P.W),H:Math.ceil(oy+P.mx+8)};
   }
 
   function renderERDNodes(L){
@@ -216,7 +214,7 @@ const SP='cubic-bezier(.22,1,.36,1)';
     return`<g class="edges">${ln}${pls}${mk}</g>`;
   }
 
-  /* ---------- interactive spatial canvas engine (pan, zoom, node drag, 3D tilt) ---------- */
+  /* ---------- interactive spatial canvas engine ---------- */
   function attachStage(a){
     const stage=$('.stage',a),world=$('.world',a),zval=$('.zval',a),b3d=$('.b3d',a);
     const cam={x:0,y:0,z:1,is3d:false,dirty:false};
@@ -252,15 +250,13 @@ const SP='cubic-bezier(.22,1,.36,1)';
     stage.addEventListener('pointermove',e=>{
       const r=stage.getBoundingClientRect();
       const nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height;
-      stage.style.setProperty('--lx',(nx*100).toFixed(1)+'%');
-      stage.style.setProperty('--ly',(ny*100).toFixed(1)+'%');
       if(cam.is3d&&!reduce&&!stage.classList.contains('panning')&&!stage.classList.contains('dragging')){
-        stage.style.setProperty('--rx',(10-(ny-.5)*9).toFixed(2)+'deg');
-        stage.style.setProperty('--ry',((nx-.5)*10-3).toFixed(2)+'deg');
+        stage.style.setProperty('--rx',(9-(ny-.5)*8).toFixed(2)+'deg');
+        stage.style.setProperty('--ry',((nx-.5)*9-3).toFixed(2)+'deg');
       }
     });
     stage.addEventListener('pointerleave',()=>{
-      if(cam.is3d){stage.style.setProperty('--rx','9deg');stage.style.setProperty('--ry','-4deg')}
+      if(cam.is3d){stage.style.setProperty('--rx','8deg');stage.style.setProperty('--ry','-3deg')}
     });
 
     let mode=null,sx=0,sy=0,ox=0,oy=0,dragNode=null,dragT=null;
@@ -326,7 +322,7 @@ const SP='cubic-bezier(.22,1,.36,1)';
     stage.addEventListener('pointerover',e=>{if(mode)return;const nd=e.target.closest('[data-n]');setHL(nd?nd.dataset.n:null)});
     stage.addEventListener('pointerleave',()=>setHL(null));
 
-    const sync3D=()=>{stage.classList.toggle('is3d',cam.is3d);if(b3d)b3d.setAttribute('aria-pressed',cam.is3d);if(!cam.is3d){stage.style.setProperty('--rx','0deg');stage.style.setProperty('--ry','0deg')}else{stage.style.setProperty('--rx','9deg');stage.style.setProperty('--ry','-4deg')}};
+    const sync3D=()=>{stage.classList.toggle('is3d',cam.is3d);if(b3d)b3d.setAttribute('aria-pressed',cam.is3d);if(!cam.is3d){stage.style.setProperty('--rx','0deg');stage.style.setProperty('--ry','0deg')}else{stage.style.setProperty('--rx','8deg');stage.style.setProperty('--ry','-3deg')}};
     sync3D();
     $('.b3d',a).onclick=()=>{cam.is3d=!cam.is3d;sync3D()};
     $('.bzi',a).onclick=()=>zoomBy(1.18);
@@ -343,7 +339,7 @@ const SP='cubic-bezier(.22,1,.36,1)';
 
   const VN={erd:'ERD',lrs:'LRS',data:'Sample Data',kamus:'Data Dictionary',sql:'SQL DDL'};
   const LG={
-    erd:'Chen notation: double-bordered rectangle = entity, oval = attribute (<i>underlined</i> = primary key), diamond = relationship, <i>1</i> &amp; <i>N</i> = cardinality. Drag any entity to inspect live edges.',
+    erd:'Chen notation: double-bordered rectangle = entity, oval = attribute (<i>underlined</i> = primary key), diamond = relationship, <i>1</i> &amp; <i>N</i> = cardinality. Hover or drag any entity to inspect live edges.',
     lrs:'Each block represents a relational table with <i>PK</i> (amber) and <i>FK</i> (vermilion) pin connectors. Crow\'s foot notation maps foreign keys to parent primary keys. Drag tables freely to rearrange.',
     data:'Illustrative sample rows. Red-highlighted cells in the unnormalized stage mark repeating groups that motivate normalization.',
     kamus:'Data dictionary listing field names, SQL data types, sizes, keys, and descriptions per table.',
@@ -384,101 +380,231 @@ const SP='cubic-bezier(.22,1,.36,1)';
         const n=el.dataset.n,t=L.T.find(x=>x.n===n),c=el.dataset.cols.split(',');let o=old[n];
         if(!o){let m=0;for(const k in old){const q=old[k].c.filter(z=>c.includes(z)).length;if(q>m){m=q;o=old[k]}}}
         if(o){
-          const z=a._cam.is3d?40:0;
+          const z=a._cam.is3d?36:0;
           el.animate([{transform:`translate3d(${r1(o.x)}px,${r1(o.y)}px,${z}px) scale(.92)`,opacity:old[n]?1:.2},{transform:`translate3d(${r1(t.x)}px,${r1(t.y)}px,${z}px) scale(1)`,opacity:1}],{duration:520,easing:SP});
         }
       });
     }else if(!reduce){
-      $$('.ln,.mk',svg).forEach((p,k)=>{try{const l=Math.ceil(p.getTotalLength());if(l>0){p.style.setProperty('--len',l);p.style.setProperty('--d',(0.08+k*.035).toFixed(2)+'s');p.classList.add('dr')}}catch(e){}});
+      $$('.ln,.mk',svg).forEach((p,k)=>{try{const l=Math.ceil(p.getTotalLength());if(l>0){p.style.setProperty('--len',l);p.style.setProperty('--d',(0.06+k*.03).toFixed(2)+'s');p.classList.add('dr')}}catch(e){}});
     }
     a._pos={};L.T.forEach(t=>a._pos[t.n]={x:t.x,y:t.y,c:t.c.map(c=>c.n)});a._pv=v;
   }
 
-  /* ---------- build project index ---------- */
-  CFG.projects.forEach((p,i)=>{
-    const tCnt=p.s?parse(p.s[p.s.length-1][1]).length:0;
-    const smeta=p.s?`<span class="sep">/</span><span>${tCnt} ${tCnt===1?'table':'tables'}${p.s.length>1?' &middot; '+p.s.length+' stages':''}</span>`:'';
-    const isPersonal=p.type==='personal'||p.type==='pribadi';
-    const a=mk('article','pj',`<div class="hd">
-      <div class="hd-l">
-        <div class="pmeta"><span class="idx">${String(i+1).padStart(2,'0')}</span><span class="sep">/</span><span>${isPersonal?'Personal':'Coursework'}</span>${smeta}</div>
-        <h3>${p.t}</h3>
-        <p class="d">${p.d}</p>
-      </div>
-      <div class="hd-r">
-        <ul class="stack">${p.stack.map(s=>`<li>${s}</li>`).join('')}</ul>
-        ${p.todo?`<p class="todo">${p.todo}</p>`:''}
-        <div class="links">${p.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}${p.s?`<button class="xp" type="button" aria-expanded="false" aria-controls="dp${i}"><span>ERD &amp; LRS Canvas</span><i>+</i></button>`:''}</div>
-      </div>
-    </div>`
-      +(p.s?`<div class="dp" id="dp${i}"><div><div class="dpi">
-        <div class="canvas-lab">
-          <div class="lab-top">
-            <div class="stgw"><span>Stage</span><div class="stg" role="group" aria-label="Normalization stage"></div></div>
-            <div class="vw" role="group" aria-label="Diagram view"><button type="button" data-v="erd" aria-pressed="true">ERD</button><button type="button" data-v="lrs" aria-pressed="false">LRS</button><button type="button" data-v="data" aria-pressed="false">Sample Data</button><button type="button" data-v="kamus" aria-pressed="false">Data Dictionary</button><button type="button" data-v="sql" aria-pressed="false">SQL DDL</button></div>
-          </div>
-          <p class="lab-nfo"></p>
-          <div class="stage">
-            <div class="scene3d"><div class="tilt"><div class="world"><div class="floor"></div><svg class="wires" aria-hidden="true"></svg><div class="nodes"></div></div></div></div>
-            <div class="hud-bl">Drag canvas &middot; Drag nodes &middot; Ctrl+Scroll to zoom</div>
-            <div class="hud-br" role="toolbar" aria-label="Canvas controls">
-              <button class="b3d" type="button" aria-pressed="false" title="Toggle 3D perspective">3D</button><i></i>
-              <button class="bzo" type="button" aria-label="Zoom out">&minus;</button><span class="zval">100%</span><button class="bzi" type="button" aria-label="Zoom in">+</button><i></i>
-              <button class="bfit" type="button" title="Fit diagram to viewport">Fit</button>
-              <button class="brst" type="button" title="Reset layout">Reset</button>
-            </div>
-          </div>
-          <div class="dc" hidden></div><div class="sm" hidden></div><pre class="ddl" hidden></pre>
-          <div class="tbk"><div class="nx-cell"><button class="nx" type="button"></button></div></div>
+  /* =====================================================================
+     1. DEDICATED FULL-WIDTH SCHEMA LAB WORKBENCH
+     ===================================================================== */
+  const schemaProjects=CFG.projects.map((p,idx)=>({p,idx})).filter(x=>x.p.s&&x.p.s.length);
+  let activeSlab=0,slabEl=null;
+
+  const openSchema=projIdx=>{
+    const found=schemaProjects.findIndex(x=>x.idx===projIdx);
+    if(found<0)return;
+    selectSchema(found);
+    $('#schema').scrollIntoView({behavior:reduce?'auto':'smooth'});
+  };
+
+  function selectSchema(si){
+    activeSlab=si;
+    const {p,idx}=schemaProjects[si];
+    $$('button',slabTabs).forEach((b,k)=>b.setAttribute('aria-pressed',k===si));
+    if(!slabEl)return;
+    slabEl._p=p;slabEl._i=idx;slabEl._pos=null;slabEl._pv=null;
+    const tabs=$('.stg',slabEl),last=p.s.length-1;
+    tabs.innerHTML='';
+    p.s.forEach((s,j)=>{const b=mk('button','',s[0]);b.type='button';b.onclick=()=>paint(slabEl,p,j);tabs.append(b)});
+    $('.stgw',slabEl).hidden=!last;
+    $('.nx',slabEl).onclick=()=>paint(slabEl,p,slabEl._j<last?slabEl._j+1:0);
+    paint(slabEl,p,last);
+  }
+
+  if(slabTabs&&slabHost&&schemaProjects.length){
+    schemaProjects.forEach(({p},si)=>{
+      const tCnt=parse(p.s[p.s.length-1][1]).length;
+      const b=mk('button','',`${p.t}<small>${tCnt} tables</small>`);
+      b.type='button';b.onclick=()=>selectSchema(si);slabTabs.append(b);
+    });
+    slabEl=mk('div','pj',`
+      <div class="canvas-lab">
+        <div class="lab-top">
+          <div class="stgw"><span>Stage</span><div class="stg" role="group" aria-label="Normalization stage"></div></div>
+          <div class="vw" role="group" aria-label="Diagram view"><button type="button" data-v="erd" aria-pressed="true">ERD</button><button type="button" data-v="lrs" aria-pressed="false">LRS</button><button type="button" data-v="data" aria-pressed="false">Sample Data</button><button type="button" data-v="kamus" aria-pressed="false">Data Dictionary</button><button type="button" data-v="sql" aria-pressed="false">SQL DDL</button></div>
         </div>
-        <div class="lab-meta"><p class="lg"></p></div>
-      </div></div></div>`:''));
-    a.dataset.tags=p.stack.join('|');a._p=p;a._i=i;list.append(a);
-    if(!p.s)return;
-    attachStage(a);
-    const tabs=$('.stg',a),last=p.s.length-1;a._v='erd';
-    p.s.forEach((s,j)=>{const b=mk('button','',s[0]);b.type='button';b.onclick=()=>paint(a,p,j);tabs.append(b)});
-    $('.stgw',a).hidden=!last;
-    $('.nx',a).onclick=()=>paint(a,p,a._j<last?a._j+1:0);
-    $('.vw',a).onclick=e=>{const b=e.target.closest('button');if(!b)return;a._v=b.dataset.v;paint(a,p,a._j)};
-    const toggleOpen=force=>{
-      const o=force!==undefined?a.classList.toggle('open',force):a.classList.toggle('open');
-      $('.xp',a).setAttribute('aria-expanded',o);
-      if(o){if(!a._d){a._d=1;paint(a,p,last)}else requestAnimationFrame(()=>a._fitCam())}
+        <p class="lab-nfo"></p>
+        <div class="stage" data-cur="DRAG NODE">
+          <div class="scene3d"><div class="tilt"><div class="world"><div class="floor"></div><svg class="wires" aria-hidden="true"></svg><div class="nodes"></div></div></div></div>
+          <div class="hud-bl">Drag canvas &middot; Drag nodes &middot; Ctrl+Scroll to zoom</div>
+          <div class="hud-br" role="toolbar" aria-label="Canvas controls">
+            <button class="b3d" type="button" aria-pressed="false" title="Toggle 3D perspective">3D</button><i></i>
+            <button class="bzo" type="button" aria-label="Zoom out">&minus;</button><span class="zval">100%</span><button class="bzi" type="button" aria-label="Zoom in">+</button><i></i>
+            <button class="bfit" type="button" title="Fit diagram to viewport">Fit</button>
+            <button class="brst" type="button" title="Reset layout">Reset</button>
+          </div>
+        </div>
+        <div class="dc" hidden></div><div class="sm" hidden></div><pre class="ddl" hidden></pre>
+        <div class="tbk"><div class="nx-cell"><button class="nx" type="button"></button></div></div>
+      </div>
+      <div class="lab-meta"><p class="lg"></p></div>
+    `);
+    slabHost.append(slabEl);
+    slabEl._v='erd';
+    attachStage(slabEl);
+    $('.vw',slabEl).onclick=e=>{const b=e.target.closest('button');if(!b)return;slabEl._v=b.dataset.v;paint(slabEl,slabEl._p,slabEl._j)};
+    selectSchema(0);
+  }
+
+  let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(slabEl&&slabEl._fitCam)slabEl._fitCam()},160)});
+  if(document.fonts)document.fonts.ready.then(()=>{if(slabEl&&slabEl._p){slabEl._pv=null;paint(slabEl,slabEl._p,slabEl._j)}});
+
+  /* =====================================================================
+     2. ASYMMETRIC EDITORIAL PROJECT GALLERY (haoqi.design craft)
+     ===================================================================== */
+  CFG.projects.forEach((p,i)=>{
+    const idxStr=String(i+1).padStart(2,'0');
+    const primaryLink=p.links&&p.links[0]?p.links[0][1]:'';
+    const stageClickIsErd=!!p.s&&(!primaryLink||primaryLink==='https://github.com/Mong87');
+    const curLabel=stageClickIsErd?'ERD ↗':'VIEW ↗';
+    const layClass='lay-'+(p.layout||'half');
+
+    const card=mk('article',`pcard ${layClass}`,`
+      <div class="pstage" data-cur="${curLabel}">
+        <span class="pidx">${idxStr}</span>
+        ${p.tag?`<span class="ptag">${p.tag}</span>`:''}
+        <img src="${p.img}" alt="${p.t} studio showcase" loading="${i<2?'eager':'lazy'}">
+        <i class="psheen" aria-hidden="true"></i>
+      </div>
+      <div class="pbody">
+        <div class="phead">
+          <h3>${p.t}</h3>
+          <time>${p.year||'2026'} &middot; ${p.type==='personal'?'Personal':'Coursework'}</time>
+        </div>
+        <p class="pdesc">${p.d}</p>
+        <div class="pfoot">
+          <ul class="stack">${p.stack.slice(0,4).map(s=>`<li>${s}</li>`).join('')}</ul>
+          <div class="plinks">
+            ${(p.links||[]).map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} &nearr;</a>`).join('')}
+            ${p.s?`<button type="button" class="erd-btn">Inspect ERD &amp; LRS &nearr;</button>`:''}
+          </div>
+        </div>
+      </div>
+    `);
+    card.dataset.tags=p.stack.join('|');
+    list.append(card);
+
+    /* magnetic 3D perspective tilt + specular glare on studio showcase stage */
+    const st=$('.pstage',card);
+    if(!reduce){
+      st.addEventListener('pointermove',e=>{
+        const r=st.getBoundingClientRect();
+        const nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height;
+        st.style.setProperty('--mx',(nx*100).toFixed(1)+'%');
+        st.style.setProperty('--my',(ny*100).toFixed(1)+'%');
+        st.style.transform=`perspective(900px) rotateX(${((.5-ny)*6.5).toFixed(2)}deg) rotateY(${((nx-.5)*7.5).toFixed(2)}deg) translateZ(0)`;
+      });
+      st.addEventListener('pointerleave',()=>{st.style.transform=''});
+    }
+    st.style.cursor='pointer';
+    st.onclick=()=>{
+      if(stageClickIsErd)openSchema(i);
+      else if(primaryLink)window.open(primaryLink,'_blank','noopener');
     };
-    $('.xp',a).onclick=()=>toggleOpen();
-    if(i===0)requestAnimationFrame(()=>toggleOpen(true));
+    const eb=$('.erd-btn',card);
+    if(eb)eb.onclick=()=>openSchema(i);
   });
 
-  let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>$$('.pj.open').forEach(a=>a._fitCam&&a._fitCam()),160)});
-  if(document.fonts)document.fonts.ready.then(()=>$$('.pj.open').forEach(a=>{if(a._p&&a._d){a._pv=null;paint(a,a._p,a._j)}}));
+  /* =====================================================================
+     3. INTERACTIVE 3D PERSPECTIVE REEL (justinesoulie.fr tribute)
+     ===================================================================== */
+  const reelWrap=$('#reelwrap'),reelStage=$('#reelstage'),reelTrack=$('#reeltrack');
+  const vGrid=$('#vgrid'),vReel=$('#vreel');
+  let reelIdx=0;
+  const rCards=[];
 
-  /* ---------- technology filter with FLIP animation ---------- */
-  const chips=$('#chips'),pc=$('#pcount'),pjs=$$('.pj'),cnt={};
+  if(reelTrack){
+    CFG.projects.forEach((p,i)=>{
+      const rc=mk('div','rcard',`<span class="pidx">${String(i+1).padStart(2,'0')}</span>${p.tag?`<span class="ptag">${p.tag}</span>`:''}<img src="${p.img}" alt="${p.t}">`);
+      rc.onclick=()=>{if(reelIdx!==i){reelIdx=i;renderReel()}};
+      reelTrack.append(rc);
+      rCards.push(rc);
+    });
+  }
+
+  function renderReel(){
+    const N=CFG.projects.length;
+    const sw=reelStage?reelStage.clientWidth:1100;
+    const stepX=clamp(sw*0.38,250,455);
+    rCards.forEach((rc,i)=>{
+      let d=i-reelIdx;
+      if(d>N/2)d-=N;
+      if(d<-N/2)d+=N;
+      const ad=Math.abs(d);
+      const tx=d*stepX;
+      const tz=-ad*150;
+      const ry=clamp(-d*28,-38,38);
+      const sc=Math.max(0.72,1-ad*0.16);
+      const op=ad>1?0:(ad===0?1:0.78);
+      rc.style.transform=`translate3d(calc(-50% + ${tx.toFixed(1)}px),-50%,${tz.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
+      rc.style.opacity=op;
+      rc.style.zIndex=String(20-Math.round(ad*5));
+      rc.style.pointerEvents=ad>1?'none':'auto';
+      rc.classList.toggle('active',ad===0);
+    });
+
+    const p=CFG.projects[reelIdx];
+    $('#rcap-t').textContent=p.t;
+    $('#rcap-d').textContent=p.d;
+    $('#ridx').textContent=`${String(reelIdx+1).padStart(2,'0')} / ${String(N).padStart(2,'0')}`;
+    const linksBox=$('#rcap-links');
+    linksBox.innerHTML=(p.links||[]).map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} &nearr;</a>`).join('')
+      +(p.s?`<button type="button" class="erd-btn">Inspect ERD &amp; LRS &nearr;</button>`:'');
+    const eb=$('.erd-btn',linksBox);
+    if(eb)eb.onclick=()=>openSchema(reelIdx);
+  }
+
+  const stepReel=dir=>{reelIdx=(reelIdx+dir+CFG.projects.length)%CFG.projects.length;renderReel()};
+  if($('#rprev'))$('#rprev').onclick=()=>stepReel(-1);
+  if($('#rnext'))$('#rnext').onclick=()=>stepReel(1);
+
+  if(reelStage){
+    let sx=0,dragging=false;
+    reelStage.addEventListener('pointerdown',e=>{dragging=true;sx=e.clientX;reelStage.classList.add('grabbing')});
+    reelStage.addEventListener('pointerup',e=>{
+      if(!dragging)return;dragging=false;reelStage.classList.remove('grabbing');
+      const dx=e.clientX-sx;
+      if(Math.abs(dx)>45)stepReel(dx<0?1:-1);
+    });
+    reelStage.addEventListener('pointercancel',()=>{dragging=false;reelStage.classList.remove('grabbing')});
+    addEventListener('resize',()=>{if(reelWrap&&!reelWrap.hidden)renderReel()});
+  }
+
+  const setView=mode=>{
+    const isReel=mode==='reel';
+    if(vGrid)vGrid.setAttribute('aria-pressed',!isReel);
+    if(vReel)vReel.setAttribute('aria-pressed',isReel);
+    list.hidden=isReel;
+    if(reelWrap){reelWrap.hidden=!isReel;if(isReel)renderReel()}
+  };
+  if(vGrid)vGrid.onclick=()=>setView('grid');
+  if(vReel)vReel.onclick=()=>setView('reel');
+
+  /* =====================================================================
+     4. TECHNOLOGY FILTER CHIPS + CV SKILL CROSS-HIGHLIGHT
+     ===================================================================== */
+  const chips=$('#chips'),pc=$('#pcount'),pjs=$$('.pcard'),cnt={};
   pjs.forEach(a=>a.dataset.tags.split('|').forEach(t=>cnt[t]=(cnt[t]||0)+1));
-  ['All',...Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b)).slice(0,9)].forEach(t=>{
+  ['All',...Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b)).slice(0,8)].forEach(t=>{
     const b=mk('button','',t);b.type='button';b.dataset.t=t;b.append(mk('small','',String(t==='All'?pjs.length:cnt[t])));chips.append(b);
   });
   let firstFilt=true;
   function filt(t){
-    const prev=new Map();
-    if(!firstFilt&&!reduce)pjs.forEach(a=>{if(!a.classList.contains('off'))prev.set(a,a.getBoundingClientRect().top)});
+    if(reelWrap&&!reelWrap.hidden)setView('grid');
     let n=0;
     pjs.forEach(a=>{const ok=t==='All'||a.dataset.tags.split('|').includes(t);a.classList.toggle('off',!ok);n+=ok});
-    if(!firstFilt&&!reduce){
-      pjs.forEach(a=>{
-        if(a.classList.contains('off'))return;
-        const dy=(prev.has(a)?prev.get(a):a.getBoundingClientRect().top+18)-a.getBoundingClientRect().top;
-        if(Math.abs(dy)>1)a.animate([{transform:`translateY(${dy}px)`,opacity:prev.has(a)?1:0},{transform:'translateY(0)',opacity:1}],{duration:380,easing:SP});
-      });
-    }
     firstFilt=false;
     $$('button',chips).forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
     pc.textContent=`${n} of ${pjs.length} projects`;
   }
   chips.onclick=e=>{const b=e.target.closest('button');if(b)filt(b.dataset.t)};filt('All');
 
-  /* CV skill buttons: hover highlights matching projects, click filters */
   $$('.sl button').forEach(b=>{
     const s=b.dataset.skill,hit=on=>pjs.forEach(a=>a.classList.toggle('hit',on&&a.dataset.tags.split('|').includes(s)));
     b.onpointerenter=b.onfocus=()=>hit(true);b.onpointerleave=b.onblur=()=>hit(false);

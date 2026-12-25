@@ -1,76 +1,64 @@
-/* css/tokens.css: modern engineering palette + Scandinavian neo-grotesk typography (Schibsted Grotesk + IBM Plex Mono) */
+/* css/tokens.css: Tactile architectural paper light default (haoqi.design x justinesoulie.fr) + matte obsidian studio dark mode */
 :root{
-  --bg:#08080A;
-  --z0:#08080A;          /* Hero */
-  --z1:#0C0C0F;          /* About */
-  --z2:#0F0F12;          /* Projects & 3D ERD/LRS */
-  --z3:#09090B;          /* SQL Console */
-  --z4:#0D0D10;          /* Experience */
-  --z5:#0A0A0D;          /* Certifications */
-  --z6:#0E0E11;          /* Activity */
-  --z7:#08080A;          /* Contact & footer */
+  /* Light Gallery Paper Default */
+  --bg:#F4F3EF;
+  --surf:#ECEAE4;
+  --card:#FFFFFF;
+  --stage-bg:#070709;
+  --ink:#0B0B0D;
+  --ink-2:#4B4A46;
+  --mute:#7E7C76;
+  --line:rgba(11,11,13,.11);
+  --line-2:rgba(11,11,13,.24);
+  --hud-bg:rgba(244,243,239,.78);
+  --hover:rgba(11,11,13,.04);
 
-  --ink:#F2F0EC;
-  --ink-2:#A3A09A;
-  --mute:#696762;
-  --line:rgba(242,240,236,.11);
-  --line-2:rgba(242,240,236,.24);
-  --card:#131317;
-  --hover:rgba(242,240,236,.045);
-
+  /* Signature engineering accents */
+  --acid:#C8FF00;
+  --acid-ink:#09090B;
   --acc:#E03E2D;
-  --acc-2:#DFA44C;
-  --acc-ink:#08080A;
-  --m2:#191615;
+  --acc-2:#C48528;
+  --m2:#1A1A1E;
 
-  /* 3D spatial ERD/LRS workbench tokens */
-  --lab-bg:#070709;
-  --lab-node:#131317;
-  --lab-node-hi:#1B1714;
+  /* Architectural Schema Workbench (always crisp dark instrument surface) */
+  --lab-bg:#08080B;
+  --lab-node:#121216;
+  --lab-node-hi:#181511;
   --lab-ink:#F2F0EC;
   --lab-soft:#928E86;
-  --lab-line:rgba(242,240,236,.14);
-  --lab-wire:rgba(242,240,236,.42);
+  --lab-line:rgba(242,240,236,.13);
+  --lab-wire:rgba(242,240,236,.40);
   --lab-acc:#E03E2D;
   --lab-gold:#DFA44C;
 
-  --lid:clamp(26px,4.2vw,62px);
-  --lid-sh:rgba(0,0,0,.68);
-
-  /* sharp neo-grotesk + precision monospace */
+  /* Typography */
   --head:"Schibsted Grotesk",system-ui,-apple-system,sans-serif;
   --body:"Schibsted Grotesk",system-ui,-apple-system,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 
-  --wrap:1160px;
+  --wrap:1280px;
+  --hud-t:52px;
+  --hud-b:38px;
   --ease:cubic-bezier(.22,1,.36,1);
-  color-scheme:dark;
+  color-scheme:light;
 }
 
-/* light theme: warm architectural stone */
-[data-theme=light]{
-  --bg:#F2EFEA;
-  --z0:#08080A;
-  --z1:#F2EFEA;
-  --z2:#EAE6DF;
-  --z3:#0A0A0D;
-  --z4:#F2EFEA;
-  --z5:#EAE6DF;
-  --z6:#F2EFEA;
-  --z7:#08080A;
+/* Dark Studio Obsidian Mode */
+[data-theme=dark]{
+  --bg:#09090B;
+  --surf:#111115;
+  --card:#121216;
+  --stage-bg:#040406;
+  --ink:#F3F1EC;
+  --ink-2:#A3A09A;
+  --mute:#6C6A64;
+  --line:rgba(243,241,236,.10);
+  --line-2:rgba(243,241,236,.24);
+  --hud-bg:rgba(9,9,11,.78);
+  --hover:rgba(243,241,236,.045);
 
-  --ink:#121210;
-  --ink-2:#46443F;
-  --mute:#737069;
-  --line:rgba(18,18,16,.12);
-  --line-2:rgba(18,18,16,.26);
-  --card:#F8F6F1;
-  --hover:rgba(18,18,16,.04);
-
-  --acc:#C93022;
-  --acc-2:#9E691B;
-  --acc-ink:#FAF8F4;
-  --m2:#231B19;
-  --lid-sh:rgba(18,18,16,.12);
-  color-scheme:light;
+  --acc:#E03E2D;
+  --acc-2:#DFA44C;
+  --m2:#16161B;
+  color-scheme:dark;
 }

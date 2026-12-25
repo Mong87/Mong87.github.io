@@ -1,5 +1,5 @@
 /* data/content.js: single source of truth for portfolio content.
-   Synced with GitHub @Mong87 repositories, verified Dicoding credentials, and featured track. */
+   Synced with GitHub @Mong87 repositories, verified Dicoding credentials, bespoke studio visuals, and featured track. */
 const CFG = {
   nama: 'Raymond Tompeter Werang',
   handle: 'Mong87',
@@ -10,11 +10,12 @@ const CFG = {
   threads: 'https://www.threads.com/@raymondtompeterwerang',
   cvUrl: '#cv',
 
-  lead: 'I build web applications with PHP, MySQL, JavaScript, and Python — usually starting with a normalized relational schema before writing application code.',
-  about: 'I am Raymond Tompeter Werang (@Mong87), a Computer Science student focused on web engineering, relational database architecture, and practical Python automation. Most projects below started as university coursework — including JOMOKCINEMA and normalized database models — and grew into deployed applications built for everyday use.',
+  lead: 'I architect normalized relational databases and build full-stack web applications with PHP, MySQL, JavaScript, and Python.',
+  aboutHeadline: 'I start with clean relational schemas, then build tactile web software around them.',
+  about: 'I am Raymond Tompeter Werang (@Mong87), a Computer Science student based in Indonesia focused on web engineering, database normalization, and practical Python automation. What began as university coursework — from the 3NF JOMOKCINEMA platform to warehouse inventory models — evolved into deployed production tools crafted for everyday use.',
   aboutTodo: '',
 
-  /* Featured background track — local MP3 preview + HTTPS fallback + official Spotify embed */
+  /* Featured background track — local MP3 preview + HTTPS fallback */
   music: [
     {
       title: 'Star',
@@ -22,17 +23,20 @@ const CFG = {
       src: 'assets/audio/star.mp3',
       fallback: 'https://p.scdn.co/mp3-preview/84eb64bbed41bf76117acc1b5e1edb6fcd865954',
       cover: 'assets/img/star-cover.jpg',
-      spotify: 'https://open.spotify.com/track/1lUIe2kxs1GzJFJj5t0Mp8?si=0e2d0c9fe5214875',
-      spotifyEmbed: 'https://open.spotify.com/embed/track/1lUIe2kxs1GzJFJj5t0Mp8?utm_source=generator&theme=0'
+      spotify: 'https://open.spotify.com/track/1lUIe2kxs1GzJFJj5t0Mp8?si=0e2d0c9fe5214875'
     }
   ],
 
   projects: [
     {
       t: 'JOMOKCINEMA',
+      tag: 'FULL-STACK · 3NF',
+      year: '2026',
       type: 'coursework',
+      layout: 'wide',
+      img: 'assets/img/proj-jomokcinema.jpg',
       stack: ['PHP', 'MySQL', 'JavaScript', 'CSS', 'HTML', 'Firebase'],
-      d: 'Full-stack cinema ticketing platform built with PHP and MySQL alongside a cloud deployment on Google Cloud Run. Includes admin and customer portals, interactive seat selection with 15-minute holds, QRIS/VA/cash payment flows, branch maps, and the 3NF db_jomokcinema schema.',
+      d: 'Full-stack cinema ticketing platform built with PHP and MySQL alongside a cloud deployment on Google Cloud Run. Includes admin and customer portals, interactive seat holds, QRIS/VA/cash payments, and the 3NF db_jomokcinema schema.',
       links: [
         ['Live Demo', 'https://jomokcinema-821070928982.asia-south1.run.app'],
         ['Source Code', 'https://github.com/Mong87/jomokcinema']
@@ -51,7 +55,11 @@ const CFG = {
     },
     {
       t: 'Habit Tracker',
+      tag: 'WEB APP',
+      year: '2026',
       type: 'personal',
+      layout: 'side',
+      img: 'assets/img/proj-habit.jpg',
       stack: ['JavaScript', 'CSS', 'HTML'],
       d: 'Zero-dependency daily habit tracker with no account required. Features six color themes, daily check-ins, stepped targets, and a 12-week contribution heatmap persisted locally in the browser.',
       links: [
@@ -61,9 +69,13 @@ const CFG = {
     },
     {
       t: 'Pharmaceutical Inventory Schema',
+      tag: '3NF SCHEMA',
+      year: '2026',
       type: 'coursework',
+      layout: 'half',
+      img: 'assets/img/proj-inventory.jpg',
       stack: ['MySQL', 'ERD', 'LRS', 'Normalization'],
-      d: 'Relational database design for a pharmaceutical raw-material warehouse spanning six operational flows: supplier procurement, goods receipt, storage, production requisitions, stock issuance, and reporting.',
+      d: 'Relational database architecture for a pharmaceutical raw-material warehouse spanning six operational flows: supplier procurement, goods receipt, storage, production requisitions, stock issuance, and reporting.',
       links: [
         ['GitHub Profile', 'https://github.com/Mong87']
       ],
@@ -75,7 +87,11 @@ const CFG = {
     },
     {
       t: 'Mong87 Profile Telemetry',
+      tag: 'AUTOMATION',
+      year: '2026',
       type: 'personal',
+      layout: 'half',
+      img: 'assets/img/proj-telemetry.jpg',
       stack: ['Python', 'GitHub Actions', 'WakaTime', 'SVG'],
       d: 'Scheduled Python pipeline running on GitHub Actions that aggregates hourly GitHub commit activity and WakaTime coding telemetry, generating custom SVG status cards automatically for the profile README.',
       links: [
@@ -85,18 +101,26 @@ const CFG = {
     },
     {
       t: 'Student Grade Manager CLI',
+      tag: 'PYTHON CLI',
+      year: '2026',
       type: 'coursework',
+      layout: 'tall',
+      img: 'assets/img/proj-gradecli.jpg',
       stack: ['Python', 'Pandas', 'JSON'],
-      d: 'Command-line grade management tool written in Python for Programming Fundamentals. Computes weighted final scores (30% Assignments, 30% Midterm, 40% Final), assigns A–E grades and pass/fail status, and exports structured JSON records.',
+      d: 'Command-line grade management tool written in Python for Programming Fundamentals. Computes weighted final scores (30% Assignments, 30% Midterm, 40% Final), assigns A–E grades, and exports structured JSON records.',
       links: [
         ['Source Code', 'https://github.com/Mong87/basic-programming-projects']
       ]
     },
     {
       t: 'Payroll Slip Schema',
+      tag: 'NORMALIZATION',
+      year: '2026',
       type: 'coursework',
+      layout: 'tall',
+      img: 'assets/img/proj-payroll.jpg',
       stack: ['MySQL', 'phpMyAdmin', 'Normalization'],
-      d: 'Database normalization exercise transforming a single unnormalized payroll document (UNF) into four 3NF relational tables ready for MySQL and phpMyAdmin deployment.',
+      d: 'Database normalization case study transforming a single unnormalized payroll document (UNF) into four 3NF relational tables ready for MySQL and phpMyAdmin deployment.',
       links: [
         ['GitHub Profile', 'https://github.com/Mong87']
       ],
