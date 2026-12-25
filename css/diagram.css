@@ -1,0 +1,336 @@
+/* css/diagram.css: kanvas spasial 3D interaktif untuk ERD & LRS (pan, zoom, drag node live, mode 3D perspektif, sinyal pulsa mengalir) */
+
+.canvas-lab{
+  position:relative;
+  background:var(--lab-bg);
+  color:var(--lab-ink);
+  border:1px solid rgba(241,236,225,.14);
+  border-radius:2px;
+  overflow:hidden;
+  box-shadow:0 36px 80px -24px rgba(0,0,0,.78);
+}
+
+/* bilah kontrol atas tipis di dalam kanvas (tanpa segmented pill abu-abu) */
+.lab-top{
+  display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;
+  padding:12px 20px;
+  border-bottom:1px solid var(--lab-line);
+  background:rgba(14,14,17,.9);
+}
+.stgw{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.stgw>span{font:400 .78rem var(--head);font-style:italic;color:var(--lab-soft)}
+.stg,.vw{display:flex;flex-wrap:wrap;gap:18px;align-items:baseline}
+.stg button,.vw button{
+  position:relative;padding:4px 0 6px;border:0;background:none;
+  color:var(--lab-soft);font:400 .84rem var(--body);cursor:pointer;
+  transition:color .18s;
+}
+.stg button::after,.vw button::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;
+  background:var(--lab-acc);transform:scaleX(0);transform-origin:0 50%;
+  transition:transform .3s var(--ease);
+}
+.stg button:hover,.vw button:hover{color:var(--lab-ink)}
+.stg button[aria-pressed=true],.vw button[aria-pressed=true]{color:var(--lab-ink);font-weight:500}
+.stg button[aria-pressed=true]::after,.vw button[aria-pressed=true]::after{transform:scaleX(1)}
+
+/* ringkasan konteks tahap */
+.lab-nfo{
+  padding:11px 20px;border-bottom:1px solid rgba(241,236,225,.08);
+  background:rgba(10,10,12,.72);
+  font-size:.86rem;line-height:1.52;color:var(--lab-soft);
+}
+.lab-nfo b{color:var(--lab-gold);font-weight:600}
+
+/* =====================================================================
+   VIEWPORT SPASIAL 3D INTERAKTIF (DRAG PAN, ZOOM, DRAG NODE, 3D TILT)
+   ===================================================================== */
+.stage{
+  position:relative;
+  height:clamp(450px,62vh,600px);
+  overflow:hidden;
+  touch-action:none;
+  user-select:none;
+  cursor:grab;
+  background-color:var(--lab-bg);
+  /* matriks titik tak terbatas yang bergerak selaras dengan pan & zoom */
+  background-image:
+    radial-gradient(circle at var(--lx,50%) var(--ly,50%),rgba(229,57,42,.12),transparent 42%),
+    radial-gradient(rgba(241,236,225,.16) 1px,transparent 1px);
+  background-size:100% 100%,var(--gs,28px) var(--gs,28px);
+  background-position:0 0,var(--px,0px) var(--py,0px);
+}
+.stage.panning{cursor:grabbing}
+.stage[hidden]{display:none}
+
+/* ruang proyeksi 3D */
+.scene3d{
+  position:absolute;inset:0;
+  perspective:1550px;
+  perspective-origin:50% 48%;
+  overflow:visible;
+}
+.tilt{
+  position:absolute;inset:0;
+  transform-style:preserve-3d;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .42s var(--ease);
+  will-change:transform;
+}
+.stage.panning .tilt,.stage.dragging .tilt{transition:none}
+.stage.is3d .tilt{transform:rotateX(var(--rx,9deg)) rotateY(var(--ry,-4deg))}
+
+.world{
+  position:absolute;left:0;top:0;
+  transform-origin:0 0;
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+
+/* bidang dasar arsitektur di Z = 0px (memberi referensi bayangan 3D) */
+.floor{
+  position:absolute;left:-32px;top:-28px;
+  pointer-events:none;
+  border:1px solid rgba(241,236,225,.08);
+  background:
+    linear-gradient(rgba(241,236,225,.03) 1px,transparent 1px) 0 0/48px 48px,
+    linear-gradient(90deg,rgba(241,236,225,.03) 1px,transparent 1px) 0 0/48px 48px;
+  transform:translateZ(0);
+}
+.stage.is3d .floor{
+  border-color:rgba(229,57,42,.2);
+  box-shadow:inset 0 0 80px rgba(229,57,42,.06);
+}
+
+/* lapisan kabel relasi SVG di Z = 18px */
+svg.wires{
+  position:absolute;left:0;top:0;
+  overflow:visible;pointer-events:none;
+  transform:translateZ(0);
+  transition:transform .42s var(--ease);
+}
+.stage.is3d svg.wires{transform:translateZ(18px)}
+
+.ln,.mk{
+  fill:none;stroke:var(--lab-wire);stroke-width:1.4;
+  stroke-linecap:round;stroke-linejoin:round;
+  transition:opacity .22s,stroke .22s,stroke-width .22s;
+}
+.ln.dr,.mk.dr{
+  stroke-dasharray:var(--len);stroke-dashoffset:var(--len);
+  animation:wdraw .6s var(--ease) var(--d,.08s) forwards;
+}
+@keyframes wdraw{to{stroke-dashoffset:0}}
+
+/* pulsa sinyal data hidup mengalir di sepanjang kabel relasi */
+.pulse{
+  fill:none;stroke:var(--lab-acc);stroke-width:2.2;stroke-linecap:round;
+  stroke-dasharray:10 170;
+  opacity:.72;
+  animation:sigflow 3.4s linear infinite;
+  animation-delay:var(--pd,0s);
+  transition:opacity .22s,stroke-width .22s;
+}
+@keyframes sigflow{from{stroke-dashoffset:180}to{stroke-dashoffset:0}}
+
+.lt{
+  font:700 10.5px var(--mono);fill:var(--lab-gold);
+  pointer-events:none;transition:opacity .22s;
+}
+.dm{transition:opacity .22s}
+.dm polygon{
+  fill:#111115;stroke:rgba(241,236,225,.55);stroke-width:1.25;
+  transition:fill .22s,stroke .22s,stroke-width .22s;
+}
+.dm text{
+  font:400 11.5px var(--head);font-style:italic;fill:var(--lab-ink);
+  text-anchor:middle;dominant-baseline:middle;
+}
+
+/* lapisan node HTML yang bisa ditarik bebas & melayang di Z = 40px pada mode 3D */
+.nodes{
+  position:absolute;left:0;top:0;
+  transform-style:preserve-3d;
+}
+
+/* ---- NODE ENTITAS CHEN (ERD) ---- */
+.en-node{
+  position:absolute;left:0;top:0;
+  cursor:grab;
+  transform:translate3d(var(--x,0px),var(--y,0px),0);
+  transition:opacity .24s,filter .24s;
+  will-change:transform;
+}
+.stage.is3d .en-node{
+  transform:translate3d(var(--x,0px),var(--y,0px),40px);
+  filter:drop-shadow(0 26px 20px rgba(0,0,0,.78));
+}
+.en-node.drag{cursor:grabbing;z-index:20}
+.stage.is3d .en-node.on,.stage.is3d .en-node.drag{
+  transform:translate3d(var(--x,0px),var(--y,0px),64px);
+}
+
+.en-node .at-svg{
+  position:absolute;left:0;top:0;overflow:visible;pointer-events:none;
+}
+.en-node .al{stroke:rgba(241,236,225,.28);stroke-width:1}
+.en-node .at ellipse{fill:#0F0F13;stroke:rgba(241,236,225,.38);stroke-width:1;transition:stroke .2s,fill .2s}
+.en-node .at text{font:400 10.2px var(--body);fill:#D9D2C5;text-anchor:middle;dominant-baseline:middle}
+.en-node .at line{stroke:var(--lab-gold);stroke-width:1.3}
+
+/* kotak entitas berbingkai ganda */
+.en-box{
+  position:absolute;display:flex;align-items:center;justify-content:center;
+  background:var(--lab-node);
+  border:1.5px solid rgba(241,236,225,.75);
+  border-radius:2px;
+  box-shadow:inset 0 0 0 3px var(--lab-node),inset 0 0 0 4px rgba(241,236,225,.24),0 10px 26px rgba(0,0,0,.55);
+  transition:border-color .2s,background-color .2s,box-shadow .2s;
+}
+.en-box b{
+  font:500 14px var(--head);letter-spacing:-.01em;color:var(--lab-ink);
+  pointer-events:none;
+}
+.en-box::before,.en-box::after{
+  content:"";position:absolute;top:50%;width:6px;height:6px;border-radius:50%;
+  background:#070709;border:1.4px solid rgba(241,236,225,.5);transform:translateY(-50%);
+}
+.en-box::before{left:-4px}
+.en-box::after{right:-4px}
+
+.en-node.new .en-box{
+  background:var(--lab-node-hi);border-color:var(--lab-gold);
+  box-shadow:inset 0 0 0 3px var(--lab-node-hi),inset 0 0 0 4px rgba(227,169,82,.35),0 0 28px rgba(227,169,82,.16);
+}
+.en-node.new .en-box b{color:var(--lab-gold)}
+.en-node.new .at ellipse{stroke:rgba(227,169,82,.55);fill:#15120E}
+
+/* ---- NODE TABEL LRS ---- */
+.tb{
+  position:absolute;left:0;top:0;box-sizing:border-box;
+  background:var(--lab-node);
+  border:1.25px solid rgba(241,236,225,.35);
+  border-radius:2px;
+  box-shadow:0 14px 30px rgba(0,0,0,.62);
+  color:var(--lab-ink);
+  cursor:grab;
+  transform:translate3d(var(--x,0px),var(--y,0px),0);
+  transition:border-color .22s,box-shadow .22s,opacity .22s;
+  will-change:transform;
+}
+.stage.is3d .tb{
+  transform:translate3d(var(--x,0px),var(--y,0px),40px);
+  box-shadow:0 30px 36px rgba(0,0,0,.82);
+}
+.tb.drag{cursor:grabbing;z-index:20;border-color:var(--lab-acc)}
+.stage.is3d .tb.on,.stage.is3d .tb.drag{
+  transform:translate3d(var(--x,0px),var(--y,0px),64px);
+}
+.tb b{
+  display:flex;align-items:center;justify-content:space-between;
+  height:30px;padding:0 11px;box-sizing:border-box;
+  background:rgba(241,236,225,.055);border-bottom:1px solid rgba(241,236,225,.18);
+  font:500 .9rem var(--head);color:var(--lab-ink);
+}
+.tb b::after{content:"\22EE\22EE";font-size:10px;letter-spacing:-1px;color:rgba(241,236,225,.25)}
+.tb span{
+  position:relative;display:flex;align-items:center;height:24px;padding:0 11px;box-sizing:border-box;
+  font:400 10.6px var(--mono);color:#DDD6C9;
+}
+.tb span+span{border-top:1px solid rgba(241,236,225,.07)}
+.tb u{text-decoration:none}
+.tb .pk u{text-decoration:underline;text-decoration-color:var(--lab-gold);text-underline-offset:2px;color:#fff}
+.tb em{font-style:normal;color:var(--lab-soft);font-size:9px;margin-left:auto;padding-left:10px}
+.tb i{font-style:normal;font-weight:700;font-size:9px;letter-spacing:.04em;color:var(--lab-gold);min-width:1.8em;text-align:right;margin-left:6px}
+.tb .fk i{color:var(--lab-acc)}
+/* soket pin sambungan pada baris PK & FK */
+.tb .pk::after,.tb .fk::before{
+  content:"";position:absolute;top:50%;width:6px;height:6px;border-radius:50%;transform:translateY(-50%);
+}
+.tb .pk::after{right:-4px;background:var(--lab-gold);box-shadow:0 0 8px rgba(227,169,82,.6)}
+.tb .fk::before{left:-4px;background:var(--lab-acc);box-shadow:0 0 8px rgba(229,57,42,.6)}
+
+.tb.new{border-color:var(--lab-gold);background:var(--lab-node-hi)}
+.tb.new b{background:rgba(227,169,82,.12);color:var(--lab-gold);border-bottom-color:rgba(227,169,82,.35)}
+
+/* sorot interaktif saat hover sebuah entitas atau tabel */
+.stage.hl .en-node:not(.on),.stage.hl .tb:not(.on){opacity:.18}
+.stage.hl .ln:not(.on),.stage.hl .mk:not(.on),.stage.hl .lt:not(.on),.stage.hl .dm:not(.on),.stage.hl .pulse:not(.on){opacity:.08}
+.stage.hl .ln.on,.stage.hl .mk.on{stroke:var(--lab-acc);stroke-width:2.2}
+.stage.hl .pulse.on{stroke:#fff;stroke-width:2.6;opacity:1}
+.stage.hl .en-node.on .en-box{border-color:var(--lab-acc);box-shadow:inset 0 0 0 3px var(--lab-node),inset 0 0 0 4px rgba(229,57,42,.45),0 0 32px rgba(229,57,42,.28)}
+.stage.hl .dm.on polygon{fill:#1F1211;stroke:var(--lab-acc);stroke-width:1.7}
+.stage.hl .tb.on{border-color:var(--lab-acc);box-shadow:0 0 30px rgba(229,57,42,.22)}
+
+/* HUD melayang sudut bawah di atas kanvas spasial */
+.hud-bl{
+  position:absolute;left:16px;bottom:14px;z-index:30;pointer-events:none;
+  font-size:.76rem;color:rgba(241,236,225,.5);
+  background:rgba(7,7,9,.78);padding:5px 10px;border:1px solid rgba(241,236,225,.1);
+  backdrop-filter:blur(8px);
+}
+.hud-br{
+  position:absolute;right:16px;bottom:14px;z-index:30;
+  display:flex;align-items:center;gap:2px;
+  background:rgba(12,12,15,.88);border:1px solid rgba(241,236,225,.16);
+  padding:3px;backdrop-filter:blur(10px);
+}
+.hud-br button{
+  padding:5px 9px;border:0;background:none;color:rgba(241,236,225,.76);
+  font:400 .74rem var(--mono);cursor:pointer;transition:background-color .16s,color .16s;
+}
+.hud-br button:hover{background:rgba(241,236,225,.08);color:#fff}
+.hud-br button[aria-pressed=true]{background:var(--lab-acc);color:#fff}
+.hud-br .zval{padding:0 7px;font:400 .72rem var(--mono);color:var(--lab-soft);min-width:44px;text-align:center}
+.hud-br i{width:1px;height:14px;background:rgba(241,236,225,.14);margin:0 2px}
+
+/* tampilan Data contoh, Kamus data, dan Kode SQL di dalam kanvas gelap */
+.dc,.sm{overflow:auto;padding:22px 24px;max-height:520px}
+.dc h4,.sm h4{font:400 1.05rem var(--head);font-style:italic;color:var(--lab-gold);margin:20px 0 8px}
+.dc h4:first-child,.sm h4:first-child{margin-top:0}
+.dc table,.sm table{border-collapse:collapse;width:100%;min-width:520px;font-size:.84rem}
+.sm table{min-width:420px}
+.dc th,.dc td,.sm th,.sm td{text-align:left;padding:7px 12px;border-bottom:1px solid rgba(241,236,225,.1);white-space:nowrap}
+.dc th,.sm th{color:var(--lab-soft);font:400 .74rem var(--mono);border-bottom-color:rgba(241,236,225,.24)}
+.dc td:nth-child(2),.dc td:nth-child(3),.dc td:nth-child(5){font-family:var(--mono);font-size:.76rem}
+.sm td.rp{background:rgba(229,57,42,.18);color:#FFD6D1}
+
+.ddl{
+  margin:0;padding:24px;font:400 .8rem/1.72 var(--mono);color:var(--lab-ink);
+  white-space:pre;overflow:auto;max-height:520px;
+}
+.ddl i{font-style:normal;color:var(--lab-acc);font-weight:700}
+.ddl u{text-decoration:none;color:var(--lab-gold)}
+.ddl b{font-weight:700;color:#fff}
+
+/* blok metadata bawah kanvas + tombol lanjut tahap */
+.tbk{
+  display:grid;grid-template-columns:1fr 1.6fr 1.15fr 1fr auto;align-items:center;
+  border-top:1px solid var(--lab-line);
+  background:rgba(12,12,15,.94);
+}
+.tbk span{padding:10px 16px;border-left:1px solid rgba(241,236,225,.09);min-width:0;overflow-wrap:anywhere}
+.tbk span:first-child{border-left:0}
+.tbk small{display:block;font-size:.7rem;color:var(--lab-soft);margin-bottom:2px}
+.tbk b{display:block;font:400 .88rem/1.3 var(--head);color:var(--lab-ink)}
+.tbk .nx-cell{padding:0 16px;border-left:1px solid rgba(241,236,225,.09)}
+.nx{
+  position:relative;padding:6px 0;border:0;background:none;
+  color:var(--lab-gold);font:500 .84rem var(--body);cursor:pointer;white-space:nowrap;
+  transition:color .18s;
+}
+.nx:hover{color:var(--lab-acc)}
+
+.lab-meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;margin-top:14px}
+.pj .lg{margin:0;font-size:.82rem;line-height:1.58;color:var(--mute);max-width:76ch}
+.pj .lg i{font-style:normal;color:var(--acc-2)}
+.lab-meta .todo{margin:0}
+
+@media(max-width:860px){
+  .stage{height:430px}
+  .hud-bl{display:none}
+  .tbk{grid-template-columns:1fr 1fr}
+  .tbk span:nth-child(3){border-left:0}
+  .tbk span:nth-child(n+3),.tbk .nx-cell{border-top:1px solid rgba(241,236,225,.1)}
+  .tbk .nx-cell{grid-column:1/-1;border-left:0;padding:10px 16px}
+}

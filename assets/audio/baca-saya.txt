@@ -1,0 +1,3 @@
+Taruh file lagu (mp3) di folder ini, lalu daftarkan di data/content.js pada bagian music.
+Contoh: {title:"Judul",artist:"Penyanyi",src:"assets/audio/judul.mp3"}
+Pakai lagu yang kamu punya haknya atau yang lisensinya mengizinkan.

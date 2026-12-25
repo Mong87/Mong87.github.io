@@ -1,0 +1,96 @@
+/* css/player.css: sampul album Star (Gakuen) 3D tilt + lensa langit bintang + kontrol pemutar musik garis tipis */
+.np{min-width:0}
+
+/* sampul persegi 1:1 album Spotify dengan 3D tilt & lensa kursor */
+.npcover{
+  position:relative;width:100%;aspect-ratio:1/1;
+  overflow:hidden;border-radius:2px;
+  background:#050505;
+  border:1px solid var(--line);
+  box-shadow:0 32px 72px -22px rgba(0,0,0,.82);
+  --r:0px;--mx:50%;--my:50%;
+  cursor:crosshair;
+  transform-style:preserve-3d;
+  transition:transform .22s var(--ease);
+  will-change:transform;
+}
+.npcover img{position:absolute;display:block;pointer-events:none;user-select:none}
+.npcover .bgp{inset:0;width:100%;height:100%;max-width:none;object-fit:cover;z-index:1;filter:contrast(1.06) brightness(.94)}
+
+/* lapisan lensa optik kaca jernih: memperbesar & mempertajam bintang tanpa filter merah berlebihan */
+.npcover .lens{
+  position:absolute;inset:0;z-index:4;pointer-events:none;
+  -webkit-mask-image:radial-gradient(circle at var(--mx) var(--my),#000 calc(var(--r)*.85),transparent var(--r));
+  mask-image:radial-gradient(circle at var(--mx) var(--my),#000 calc(var(--r)*.85),transparent var(--r));
+}
+.lens .lbg{inset:0;width:100%;height:100%;max-width:none;object-fit:cover;transform:scale(1.12);filter:contrast(1.32) brightness(1.18)}
+.lens i{position:absolute;inset:0}
+.lens .vig{background:radial-gradient(circle at 50% 50%,transparent 42%,rgba(0,0,0,.45))}
+.lens .grain{opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.npcover .ring{
+  position:absolute;inset:0;z-index:5;pointer-events:none;
+  background:radial-gradient(circle at var(--mx) var(--my),transparent calc(var(--r)*.975),rgba(241,236,225,.62) calc(var(--r)*.99),transparent var(--r));
+}
+.cov-hint{
+  position:absolute;left:14px;bottom:12px;z-index:6;pointer-events:none;
+  font:400 .74rem var(--head);font-style:italic;color:rgba(241,236,225,.72);
+  text-shadow:0 2px 10px rgba(0,0,0,.95);transition:opacity .25s;
+}
+.npcover:hover .cov-hint{opacity:0}
+
+/* kontrol musik terbuka langsung di bawah sampul */
+.np-bar{padding-top:16px}
+.npinfo{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 10px}
+.npinfo b{font:400 1.32rem/1.15 var(--head);font-style:italic;color:var(--ink);margin-right:8px}
+.npinfo small{color:var(--mute);font-size:.86rem}
+.np-badge{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:var(--mute)}
+.np:not(.go) .st-on,.np.go .st-off{display:none}
+.np.go .np-badge{color:var(--acc)}
+
+.eq{display:inline-flex;align-items:flex-end;gap:2px;width:10px;height:10px;color:currentColor}
+.eq i{flex:1;height:30%;background:currentColor}
+.eq i:nth-child(2){height:70%}
+.np.go .eq i{animation:eq .8s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.25s}
+.eq i:nth-child(3){animation-delay:-.5s}
+@keyframes eq{0%{height:20%}100%{height:100%}}
+
+.np .rng{-webkit-appearance:none;appearance:none;display:block;width:100%;height:18px;margin:0;background:none;cursor:pointer;--p:0%;--fill:var(--ink)}
+.rng::-webkit-slider-runnable-track{height:2px;background:linear-gradient(to right,var(--fill) var(--p),var(--line-2) var(--p))}
+.rng::-moz-range-track{height:2px;background:var(--line-2)}
+.rng::-moz-range-progress{height:2px;background:var(--fill)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height:9px;margin-top:-3.5px;border-radius:50%;background:var(--ink);border:0;transform:scale(.8);transition:transform .14s,background-color .14s}
+.rng::-moz-range-thumb{width:9px;height:9px;border:0;border-radius:50%;background:var(--ink);transform:scale(.8);transition:transform .14s,background-color .14s}
+.rng:hover,.rng:focus-visible{--fill:var(--acc)}
+.rng:hover::-webkit-slider-thumb{background:var(--acc);transform:scale(1.15)}
+.times{display:flex;justify-content:space-between;font:400 .72rem var(--mono);color:var(--mute)}
+
+.npctl{display:flex;align-items:center;gap:12px;margin-top:10px}
+.npctl button,.vol button{position:relative;display:grid;place-items:center;padding:5px;border:0;background:none;color:var(--ink-2);cursor:pointer;transition:color .16s,transform .14s}
+.npctl button:hover,.vol button:hover{color:var(--ink)}
+.npctl button[aria-pressed=true]{color:var(--acc)}
+.npctl #mrep[data-m="2"]::after{content:"1";position:absolute;font:700 .55rem var(--mono);top:0;right:0}
+.npctl button.pp{width:38px;height:38px;border:1px solid var(--line-2);border-radius:50%;color:var(--ink)}
+.npctl button.pp:hover{border-color:var(--acc);color:var(--acc);transform:scale(1.06)}
+.np:not(.go) .i2,.np.go .i1{display:none}
+
+.vol{display:flex;align-items:center;gap:6px;margin-left:auto;width:104px}
+.vol .rng{flex:1}
+.vol .m::after{content:"";position:absolute;left:4px;right:4px;top:50%;height:1.5px;background:currentColor;transform:rotate(-45deg)}
+
+.sp-embed{margin-top:14px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#121212}
+.sp-embed iframe{display:block;width:100%;height:80px;border:0}
+
+.mq{list-style:none;margin:12px 0 0;padding:8px 0 0;max-height:160px;overflow:auto;border-top:1px solid var(--line)}
+.mq:has(li:only-child){display:none}
+.mq button{display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:center;width:100%;padding:7px 2px;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer}
+.mq button:hover{color:var(--acc)}
+.mq b{font-weight:500;font-size:.9rem}.mq small{display:block;color:var(--mute);font-size:.78rem}
+.mq .n{color:var(--mute);font-size:.76rem}
+.mq .eq{display:none;color:var(--acc)}
+.mq .on .eq{display:inline-flex}.mq .on .n{display:none}.mq .on b{color:var(--acc)}
+
+.npnote{margin:10px 0 0;color:var(--mute);font-size:.8rem;line-height:1.5}
+.npnote:empty{display:none}
+.npnote a{color:var(--acc);text-decoration:underline;text-underline-offset:4px}
+.npnote code{color:var(--ink-2);font-family:var(--mono);font-size:.74rem}

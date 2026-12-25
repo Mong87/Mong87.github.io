@@ -1,0 +1,81 @@
+/* css/tokens.css: palet kanvas gelap eksperimental (hitam karbon murni, tulang gading, merah vermilion, amber hangat) — nol warna biru-navy SaaS */
+:root{
+  --bg:#050505;
+  --z0:#050505;          /* Hero 3D */
+  --z1:#09090B;          /* Tentang */
+  --z2:#0C0C0E;          /* Proyek & kanvas spasial ERD/LRS */
+  --z3:#060607;          /* Tanya database */
+  --z4:#0B0B0D;          /* CV */
+  --z5:#08080A;          /* Sertifikat */
+  --z6:#0C0C0E;          /* Aktivitas */
+  --z7:#050505;          /* Kontak & footer */
+
+  --ink:#F1ECE1;         /* tulang gading hangat */
+  --ink-2:#ADA69A;       /* abu pasir lembut */
+  --mute:#6B665E;        /* keterangan halus */
+  --line:rgba(241,236,225,.12);
+  --line-2:rgba(241,236,225,.26);
+  --card:#121215;
+  --hover:rgba(241,236,225,.05);
+
+  /* aksen ekspresif: vermilion + amber hangat */
+  --acc:#E5392A;
+  --acc-2:#E3A952;
+  --acc-ink:#050505;
+  --m2:#1A1514;          /* lapis tengah tirai menu */
+
+  /* kanvas spasial 3D ERD/LRS (selalu kanvas studio gelap agar kedalaman 3D & sinyal kabel menyala) */
+  --lab-bg:#070709;
+  --lab-node:#131317;
+  --lab-node-hi:#1B1614;
+  --lab-ink:#F1ECE1;
+  --lab-soft:#968F84;
+  --lab-line:rgba(241,236,225,.15);
+  --lab-wire:rgba(241,236,225,.42);
+  --lab-acc:#E5392A;
+  --lab-gold:#E3A952;
+
+  /* lengkung kelopak antar bagian */
+  --lid:clamp(28px,4.6vw,68px);
+  --lid-sh:rgba(0,0,0,.7);
+
+  /* palet bahasa */
+  --c0:#E5392A;--c1:#E3A952;--c2:#F1ECE1;--c3:#8C867C;--c4:#4A4640;
+
+  /* tipografi editorial-eksperimental: Fraunces (serif pahatan + italic) + Archivo (neo-grotesk tajam) + Space Mono (khusus SQL & tipe field) */
+  --head:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Archivo",system-ui,-apple-system,sans-serif;
+  --mono:"Space Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+
+  --wrap:1180px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:dark;
+}
+
+/* mode terang: kertas galeri hangat + tinta karbon + vermilion */
+[data-theme=light]{
+  --bg:#EFEBE3;
+  --z0:#050505;          /* Hero 3D tetap panggung gelap */
+  --z1:#EFEBE3;
+  --z2:#E8E3D9;
+  --z3:#08080A;          /* konsol SQL tetap panggung gelap */
+  --z4:#EFEBE3;
+  --z5:#E7E2D8;
+  --z6:#EFEBE3;
+  --z7:#050505;          /* penutup kontak gelap dramatis */
+
+  --ink:#12110F;
+  --ink-2:#44403A;
+  --mute:#736D64;
+  --line:rgba(18,17,15,.13);
+  --line-2:rgba(18,17,15,.28);
+  --card:#F6F3EC;
+  --hover:rgba(18,17,15,.045);
+
+  --acc:#C82D20;
+  --acc-2:#9E681B;
+  --acc-ink:#FAF7F0;
+  --m2:#231A17;
+  --lid-sh:rgba(18,17,15,.12);
+  color-scheme:light;
+}

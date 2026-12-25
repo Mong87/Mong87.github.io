@@ -1,0 +1,58 @@
+/* css/cv.css: CV terbuka dengan skill teks garis bawah + garis lini masa ember-amber yang terisi saat discroll */
+.cvg{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:72px;align-items:start}
+
+.sk{position:sticky;top:96px}
+.sk h2{margin:0 0 20px}
+.sk h3{
+  font:400 .88rem var(--head);font-style:italic;
+  color:var(--mute);margin:32px 0 10px;
+}
+.sl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
+.sl button{
+  position:relative;font:400 .92rem var(--body);color:var(--ink-2);
+  background:none;border:0;border-bottom:1px solid var(--line);
+  padding:3px 0 4px;cursor:pointer;
+  transition:border-color .18s,color .18s;
+}
+.sl button:hover,.sl button:focus-visible{border-color:var(--acc);color:var(--ink)}
+.skh{
+  display:block;color:var(--mute);font-size:.84rem;line-height:1.58;
+  max-width:34ch;margin-top:26px;
+}
+
+/* garis lini masa hidup: --tp & .lit diatur oleh js/menu.js */
+.tl{
+  position:relative;list-style:none;margin:6px 0 0;
+  padding:0 0 0 34px;border-left:1px solid var(--line);
+}
+.tl::before{
+  content:"";position:absolute;left:-1px;top:0;bottom:0;width:2px;
+  background:linear-gradient(to bottom,var(--acc-2),var(--acc));
+  transform:scaleY(var(--tp,0));transform-origin:0 0;
+}
+.tl li{position:relative;padding:0 0 46px}
+.tl li:last-child{padding-bottom:6px}
+.tl li::before{
+  content:"";position:absolute;left:-40px;top:7px;width:11px;height:11px;border-radius:50%;
+  background:var(--z4);border:1.8px solid var(--line-2);
+  transition:background-color .38s,border-color .38s,box-shadow .38s;
+}
+.tl li.lit::before{
+  border-color:var(--acc);background:var(--acc);
+  box-shadow:0 0 16px rgba(229,57,42,.75);
+}
+.tl time{
+  display:block;font:400 .86rem var(--head);font-style:italic;
+  color:var(--acc-2);margin-bottom:5px;
+}
+.tl h3{
+  font:400 clamp(1.3rem,2.2vw,1.65rem)/1.18 var(--head);letter-spacing:-.025em;
+  color:var(--ink);margin:0 0 8px;
+}
+.tl p:not(.todo){margin:0;color:var(--ink-2);line-height:1.68;max-width:54ch}
+
+@media(max-width:860px){
+  .cvg{grid-template-columns:1fr;gap:44px}
+  .sk{position:static}
+}
+@media(prefers-reduced-motion:reduce){.tl::before{transform:none}}
