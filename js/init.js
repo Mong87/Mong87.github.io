@@ -1,4 +1,4 @@
-/* js/init.js: bind CFG profile data, social links, staggered hero letters, and profile summary */
+/* js/init.js: bind CFG profile data, social links, sculpted 3-line hero heading, and profile summary */
 $$('[data-nama]').forEach(e=>e.textContent=CFG.nama);
 $$('[data-mail]').forEach(a=>{a.href='mailto:'+CFG.email;if(!a.children.length)a.textContent=CFG.email});
 $$('[data-gh]').forEach(a=>a.href='https://github.com/'+CFG.github);
@@ -13,12 +13,16 @@ $('#about').textContent=CFG.about;
 if(CFG.aboutTodo){$('#aboutTodo').textContent=CFG.aboutTodo;$('#aboutTodo').hidden=false}
 document.title=CFG.nama+' — Web & Database Engineering';
 
-/* split hero heading into per-character kinetic spans */
+/* choreographed 3-line architectural Hero headline */
 (()=>{
-  const h=$('#name');if(!h)return;
+  const h=$('#heroTitle');if(!h)return;
+  const lines=[
+    {t:'Web Systems,',em:false},
+    {t:'Built From',em:false},
+    {t:'the Schema Up.',em:true}
+  ];
   let idx=0;
-  h.innerHTML=CFG.nama.split(/\s+/).map(w=>`<span class="w">${[...w].map(c=>`<span class="ch" style="--i:${idx++}">${c}</span>`).join('')}</span>`).join('');
-  h.setAttribute('aria-label',CFG.nama);
+  h.innerHTML=lines.map(l=>`<span class="line${l.em?' line-em':''}">${[...l.t].map(c=>c===' '?' ': `<span class="ch" style="--i:${idx++}">${c}</span>`).join('')}</span>`).join('');
 })();
 
 /* concise profile summary in About section */

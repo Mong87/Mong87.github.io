@@ -1,64 +1,75 @@
-/* css/tokens.css: Tactile architectural paper light default (haoqi.design x justinesoulie.fr) + matte obsidian studio dark mode */
+/* css/tokens.css: Signature Nocturnal Basalt & Warm Limestone Monograph Palette (Vermilion + Brushed Brass) */
 :root{
-  /* Light Gallery Paper Default */
-  --bg:#F4F3EF;
-  --surf:#ECEAE4;
-  --card:#FFFFFF;
-  --stage-bg:#070709;
-  --ink:#0B0B0D;
-  --ink-2:#4B4A46;
-  --mute:#7E7C76;
-  --line:rgba(11,11,13,.11);
-  --line-2:rgba(11,11,13,.24);
-  --hud-bg:rgba(244,243,239,.78);
-  --hover:rgba(11,11,13,.04);
+  --bg:#09090B;
+  --surf:#111115;
+  --card:#131318;
+  --stage-bg:#060608;
+  --ink:#F4F1EA;
+  --ink-2:#A6A29A;
+  --mute:#6F6C65;
+  --line:rgba(244,241,234,.10);
+  --line-2:rgba(244,241,234,.22);
+  --hover:rgba(244,241,234,.045);
 
-  /* Signature engineering accents */
-  --acid:#C8FF00;
-  --acid-ink:#09090B;
-  --acc:#E03E2D;
-  --acc-2:#C48528;
-  --m2:#1A1A1E;
+  /* Signature architectural accents */
+  --acc:#E5422E;
+  --acc-2:#D6A154;
+  --m2:#1A1514;
 
-  /* Architectural Schema Workbench (always crisp dark instrument surface) */
-  --lab-bg:#08080B;
+  /* Interactive Schema Workbench tokens */
+  --lab-bg:#070709;
   --lab-node:#121216;
-  --lab-node-hi:#181511;
-  --lab-ink:#F2F0EC;
+  --lab-node-hi:#191510;
+  --lab-ink:#F4F1EA;
   --lab-soft:#928E86;
-  --lab-line:rgba(242,240,236,.13);
-  --lab-wire:rgba(242,240,236,.40);
-  --lab-acc:#E03E2D;
-  --lab-gold:#DFA44C;
+  --lab-line:rgba(244,241,234,.13);
+  --lab-wire:rgba(244,241,234,.40);
+  --lab-acc:#E5422E;
+  --lab-gold:#D6A154;
 
-  /* Typography */
+  /* Sharp Neo-Grotesk + Precision Mono */
   --head:"Schibsted Grotesk",system-ui,-apple-system,sans-serif;
   --body:"Schibsted Grotesk",system-ui,-apple-system,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 
-  --wrap:1280px;
-  --hud-t:52px;
-  --hud-b:38px;
+  --wrap:1240px;
   --ease:cubic-bezier(.22,1,.36,1);
-  color-scheme:light;
+  color-scheme:dark;
 }
 
-/* Dark Studio Obsidian Mode */
-[data-theme=dark]{
-  --bg:#09090B;
-  --surf:#111115;
-  --card:#121216;
-  --stage-bg:#040406;
-  --ink:#F3F1EC;
-  --ink-2:#A3A09A;
-  --mute:#6C6A64;
-  --line:rgba(243,241,236,.10);
-  --line-2:rgba(243,241,236,.24);
-  --hud-bg:rgba(9,9,11,.78);
-  --hover:rgba(243,241,236,.045);
+/* Warm Museum Limestone contrast chapter (About, Experience, Certifications) */
+.stone-band{
+  --bg:#ECE8DF;
+  --surf:#E3DED3;
+  --card:#F5F2EB;
+  --ink:#111113;
+  --ink-2:#4B4944;
+  --mute:#7A766F;
+  --line:rgba(17,17,19,.11);
+  --line-2:rgba(17,17,19,.24);
+  --hover:rgba(17,17,19,.04);
+  --acc:#C93322;
+  --acc-2:#99661C;
+  background:var(--bg);
+  color:var(--ink);
+}
 
-  --acc:#E03E2D;
-  --acc-2:#DFA44C;
-  --m2:#16161B;
-  color-scheme:dark;
+/* Optional Light Theme toggle: flips outer bands to warm stone while keeping cinema stages crisp */
+[data-theme=light]{
+  --bg:#F2EFE8;
+  --surf:#E8E3D9;
+  --card:#F9F7F2;
+  --ink:#111113;
+  --ink-2:#4B4944;
+  --mute:#78746C;
+  --line:rgba(17,17,19,.11);
+  --line-2:rgba(17,17,19,.24);
+  --hover:rgba(17,17,19,.04);
+  --acc:#C93322;
+  --acc-2:#99661C;
+  color-scheme:light;
+}
+[data-theme=light] .stone-band{
+  --bg:#E6E1D6;
+  --surf:#DDD7CA;
 }

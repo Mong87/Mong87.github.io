@@ -462,22 +462,23 @@ const SP='cubic-bezier(.22,1,.36,1)';
     const idxStr=String(i+1).padStart(2,'0');
     const primaryLink=p.links&&p.links[0]?p.links[0][1]:'';
     const stageClickIsErd=!!p.s&&(!primaryLink||primaryLink==='https://github.com/Mong87');
-    const curLabel=stageClickIsErd?'ERD ↗':'VIEW ↗';
     const layClass='lay-'+(p.layout||'half');
+    const badge=`<span class="pbadge"><b>${idxStr}</b>${p.tag?`<span>${p.tag}</span>`:''}</span>`;
 
     const card=mk('article',`pcard ${layClass}`,`
-      <div class="pstage" data-cur="${curLabel}">
-        <span class="pidx">${idxStr}</span>
-        ${p.tag?`<span class="ptag">${p.tag}</span>`:''}
+      <div class="pstage">
+        ${badge}
         <img src="${p.img}" alt="${p.t} studio showcase" loading="${i<2?'eager':'lazy'}">
         <i class="psheen" aria-hidden="true"></i>
       </div>
       <div class="pbody">
-        <div class="phead">
-          <h3>${p.t}</h3>
-          <time>${p.year||'2026'} &middot; ${p.type==='personal'?'Personal':'Coursework'}</time>
+        <div>
+          <div class="phead">
+            <h3>${p.t}</h3>
+            <time>${p.year||'2026'} &middot; ${p.type==='personal'?'Personal':'Coursework'}</time>
+          </div>
+          <p class="pdesc">${p.d}</p>
         </div>
-        <p class="pdesc">${p.d}</p>
         <div class="pfoot">
           <ul class="stack">${p.stack.slice(0,4).map(s=>`<li>${s}</li>`).join('')}</ul>
           <div class="plinks">
@@ -490,7 +491,7 @@ const SP='cubic-bezier(.22,1,.36,1)';
     card.dataset.tags=p.stack.join('|');
     list.append(card);
 
-    /* magnetic 3D perspective tilt + specular glare on studio showcase stage */
+    /* magnetic 3D perspective tilt + subtle specular sheen on studio showcase stage */
     const st=$('.pstage',card);
     if(!reduce){
       st.addEventListener('pointermove',e=>{
@@ -498,7 +499,7 @@ const SP='cubic-bezier(.22,1,.36,1)';
         const nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height;
         st.style.setProperty('--mx',(nx*100).toFixed(1)+'%');
         st.style.setProperty('--my',(ny*100).toFixed(1)+'%');
-        st.style.transform=`perspective(900px) rotateX(${((.5-ny)*6.5).toFixed(2)}deg) rotateY(${((nx-.5)*7.5).toFixed(2)}deg) translateZ(0)`;
+        st.style.transform=`perspective(960px) rotateX(${((.5-ny)*5.2).toFixed(2)}deg) rotateY(${((nx-.5)*6.2).toFixed(2)}deg) translateZ(0)`;
       });
       st.addEventListener('pointerleave',()=>{st.style.transform=''});
     }
@@ -512,7 +513,7 @@ const SP='cubic-bezier(.22,1,.36,1)';
   });
 
   /* =====================================================================
-     3. INTERACTIVE 3D PERSPECTIVE REEL (justinesoulie.fr tribute)
+     3. INTERACTIVE 3D SHOWCASE PERSPECTIVE CAROUSEL
      ===================================================================== */
   const reelWrap=$('#reelwrap'),reelStage=$('#reelstage'),reelTrack=$('#reeltrack');
   const vGrid=$('#vgrid'),vReel=$('#vreel');
@@ -521,7 +522,7 @@ const SP='cubic-bezier(.22,1,.36,1)';
 
   if(reelTrack){
     CFG.projects.forEach((p,i)=>{
-      const rc=mk('div','rcard',`<span class="pidx">${String(i+1).padStart(2,'0')}</span>${p.tag?`<span class="ptag">${p.tag}</span>`:''}<img src="${p.img}" alt="${p.t}">`);
+      const rc=mk('div','rcard',`<span class="pbadge"><b>${String(i+1).padStart(2,'0')}</b>${p.tag?`<span>${p.tag}</span>`:''}</span><img src="${p.img}" alt="${p.t}">`);
       rc.onclick=()=>{if(reelIdx!==i){reelIdx=i;renderReel()}};
       reelTrack.append(rc);
       rCards.push(rc);

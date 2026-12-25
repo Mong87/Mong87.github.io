@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Portfolio of Raymond Tompeter Werang (@Mong87) -->
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,23 +11,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..700%3B1,400..600&family=IBM+Plex+Mono:wght@400%3B500&display=swap" rel="stylesheet">
-<script>try{var t=localStorage.getItem('theme7');if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js');</script>
+<script>try{var t=localStorage.getItem('theme8');if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-<!-- fast choreographed entrance curtain -->
-<div class="curtain" id="curtain" aria-hidden="true"><div class="curtain-mark"><i></i><span>RAYMOND WERANG &middot; @MONG87</span></div></div>
-
-<!-- persistent 4-rail architectural blueprint guides -->
-<div class="arch-rails" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="prog" aria-hidden="true"><i></i></div>
 
-<!-- custom magnetic cursor (fine pointer devices) -->
-<div class="cur" id="cur" aria-hidden="true"><span class="cur-pill" id="curp"></span></div>
-
-<!-- fixed top instrument HUD -->
+<!-- minimal floating header -->
 <header class="top" id="topbar"><div class="bar">
-  <a class="brand" href="#home"><img src="assets/img/avatar.jpg" alt="" width="20" height="20"><span data-nama></span></a>
+  <a class="brand" href="#home"><img src="assets/img/avatar.jpg" alt="" width="22" height="22"><span data-nama></span></a>
   <nav class="top-nav" aria-label="Primary navigation">
     <a href="#proyek" data-sec="proyek">Work</a>
     <a href="#schema" data-sec="schema">Schema Lab</a>
@@ -37,18 +29,11 @@
     <a href="#kontak" data-sec="kontak">Contact</a>
   </nav>
   <div class="acts">
-    <button class="nav-act" id="hsound" type="button" aria-pressed="false" aria-label="Play or pause background audio"><span class="nav-eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="hsound-txt">Sound</span></button>
-    <button class="nav-act" id="theme" type="button" aria-label="Toggle light or dark theme">Theme [L]</button>
+    <button class="nav-act" id="hsound" type="button" aria-pressed="false" aria-label="Play or pause background audio"><span class="nav-eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="hsound-txt">Audio</span></button>
+    <button class="nav-act" id="theme" type="button" aria-label="Switch theme">Light</button>
     <button class="nav-act menu-btn" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span>Menu</span><span class="bgr" aria-hidden="true"><i></i><i></i></span></button>
   </div>
 </div></header>
-
-<!-- fixed bottom live telemetry rail -->
-<div class="hud-bot" aria-hidden="true"><div class="hud-bot-in">
-  <span class="hb-l" id="hud-clock">GMT+7 ID &middot; --:--:--</span>
-  <span class="hb-c" id="now">01 / OVERVIEW</span>
-  <span class="hb-r" id="hud-xy">0720 X &middot; 0450 Y</span>
-</div></div>
 
 <!-- 3-layer circular iris menu -->
 <div class="menu" id="menu" aria-hidden="true">
@@ -58,9 +43,9 @@
       <a href="#proyek"><span style="--i:0">Selected Work</span></a>
       <a href="#schema"><span style="--i:1">Schema Lab</span></a>
       <a href="#tentang"><span style="--i:2">About</span></a>
-      <a href="#tanya"><span style="--i:3">SQL Console</span></a>
-      <a href="#cv"><span style="--i:4">Experience</span></a>
-      <a href="#sertifikat" data-cert-nav><span style="--i:5">Certifications</span></a>
+      <a href="#cv"><span style="--i:3">Experience</span></a>
+      <a href="#sertifikat" data-cert-nav><span style="--i:4">Certifications</span></a>
+      <a href="#tanya"><span style="--i:5">SQL Console</span></a>
       <a href="#aktivitas"><span style="--i:6">Activity</span></a>
       <a href="#kontak"><span style="--i:7">Contact</span></a>
     </nav>
@@ -69,51 +54,57 @@
 </div>
 
 <main>
-  <!-- 1. HERO: SUNLIT WEBGL2 3D LIQUID-GLASS SCULPTURE + MONUMENTAL BASELINE TYPOGRAPHY -->
-  <section class="hero" id="home" data-cur="ORBIT">
-    <canvas id="hero-gl" aria-hidden="true"></canvas>
+  <!-- 1. STICKY-RECEDE 3-PLANE ARCHITECTURAL MONOLITH HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="assets/img/hero-monolith.jpg" alt="" fetchpriority="high">
+    </div>
     <div class="hero-wrap wrap">
-      <div class="hero-top">
-        <span class="hero-handle"><i id="hhandle">@Mong87</i> &mdash; Indonesia</span>
-        <div class="hero-ctrl">
-          <button class="grav-btn" id="hgrav" type="button" aria-pressed="false">Zero Gravity &middot; Off</button>
-        </div>
+      <div class="hero-eyebrow">
+        <span><b data-nama></b> &nbsp;&middot;&nbsp; <span id="hhandle">@Mong87</span></span>
+        <span>Web &amp; Database Engineering &mdash; Indonesia</span>
       </div>
 
-      <div class="hero-mid">
-        <span class="orbit-hint">Drag 3D sculpture to orbit</span>
+      <div class="hero-main">
+        <h1 id="heroTitle" aria-label="Web Systems, Built From the Schema Up."></h1>
+        <p class="lead" id="lead"></p>
+        <div class="hero-links">
+          <a class="elink" href="#proyek">Selected Work <span>&darr;</span></a>
+          <a class="elink" href="#schema">Schema Lab <span>&nearr;</span></a>
+          <a class="elink" data-gh target="_blank" rel="noopener">GitHub <span>&nearr;</span></a>
+        </div>
       </div>
 
       <div class="hero-foot">
-        <div class="hero-fl">
-          <h1 id="name"></h1>
-          <p class="lead" id="lead"></p>
+        <div class="hero-meta">
+          <a class="scue" href="#proyek">Scroll to enter &darr;</a>
+          <span>6 Projects &middot; 3 Verified Credentials</span>
         </div>
-        <div class="hero-fr">
-          <div class="hero-links">
-            <a class="elink" href="#proyek">Selected Work <span>&darr;</span></a>
-            <a class="elink" href="#schema">Schema Lab <span>&nearr;</span></a>
-            <a class="elink" data-gh target="_blank" rel="noopener">GitHub <span>&nearr;</span></a>
-          </div>
-          <button class="elink htrack" id="hplay" type="button" aria-label="Play or pause track">
-            <span class="ht-s">Play</span><span class="ht-p">Pause</span>
-            <em id="htitle">Star</em>
-            <small id="hartist">Gakuen</small>
-          </button>
-        </div>
+        <button class="hcard" id="hplay" type="button" aria-label="Play or pause Star by Gakuen">
+          <img src="assets/img/star-cover.jpg" alt="" width="44" height="44">
+          <span class="hcard-txt">
+            <small>Soundtrack</small>
+            <b id="htitle">Star</b>
+            <span id="hartist">Gakuen</span>
+          </span>
+          <span class="hcard-btn" aria-hidden="true">
+            <svg class="i1" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="i2" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </span>
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- 2. SELECTED WORK: ASYMMETRIC EDITORIAL GALLERY + 3D PERSPECTIVE REEL -->
-  <section class="s xband" id="proyek">
-    <div class="xmarks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="wrap">
+  <!-- OVERLAPPING FOLIO SHEET -->
+  <div class="folio-sheet">
+    <!-- CHAPTER I: DARK GALLERY — SELECTED WORK + SCHEMA LAB -->
+    <section class="s" id="proyek"><div class="wrap">
       <div class="sh rv">
         <div>
           <span class="kicker">01 &mdash; Selected Work</span>
           <h2>Projects</h2>
-          <p class="sub">Deployed web applications, Python automation pipelines, and normalized 3NF relational database architectures. Switch between the editorial grid and interactive 3D reel.</p>
+          <p class="sub">Deployed web applications, Python automation pipelines, and normalized 3NF database architectures. Switch between the staggered editorial grid and interactive 3D showcase.</p>
         </div>
         <p class="count" id="pcount" aria-live="polite"></p>
       </div>
@@ -121,16 +112,15 @@
       <div class="work-bar rv">
         <div class="chips" id="chips" role="group" aria-label="Filter projects by technology"></div>
         <div class="view-sw" role="group" aria-label="Gallery view mode">
-          <button type="button" id="vgrid" aria-pressed="true">Grid</button>
-          <button type="button" id="vreel" aria-pressed="false">3D Reel</button>
+          <button type="button" id="vgrid" aria-pressed="true">Editorial</button>
+          <button type="button" id="vreel" aria-pressed="false">3D Showcase</button>
         </div>
       </div>
 
       <div class="pgrid" id="plist"></div>
 
-      <!-- Justine Soulie-inspired 3D perspective gallery reel -->
       <div class="reel-wrap" id="reelwrap" hidden>
-        <div class="reel-stage" id="reelstage" data-cur="DRAG 3D">
+        <div class="reel-stage" id="reelstage">
           <div class="reel-track" id="reeltrack"></div>
         </div>
         <div class="reel-cap">
@@ -145,13 +135,9 @@
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </div></section>
 
-  <!-- 3. INTERACTIVE SCHEMA WORKBENCH (FULL-WIDTH ERD / LRS / DATA DICTIONARY / SQL DDL) -->
-  <section class="s xband" id="schema">
-    <div class="xmarks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="wrap">
+    <section class="s" id="schema"><div class="wrap">
       <div class="sh rv">
         <div>
           <span class="kicker">02 &mdash; Relational Architecture</span>
@@ -161,66 +147,85 @@
       </div>
       <div class="slab-tabs" id="slab-tabs" role="group" aria-label="Select database schema"></div>
       <div id="slab-host"></div>
+    </div></section>
+
+    <!-- CHAPTER II: WARM MUSEUM LIMESTONE CONTRAST MONOGRAPH — ABOUT, EXPERIENCE, CERTIFICATIONS -->
+    <div class="stone-band">
+      <section class="s" id="tentang"><div class="wrap ab">
+        <div class="np rv" id="deck">
+          <div class="npcover" tabindex="0">
+            <img class="bgp" id="mcover" src="assets/img/star-cover.jpg" alt="Album artwork for Star by Gakuen" width="640" height="640">
+            <div class="lens" aria-hidden="true">
+              <img class="lbg" id="mlens" src="assets/img/star-cover.jpg" alt="">
+              <i class="vig"></i><i class="grain"></i>
+            </div>
+            <span class="ring" aria-hidden="true"></span>
+          </div>
+
+          <div class="np-bar">
+            <div class="npinfo">
+              <div><b id="mtitle"></b><small id="martist"></small></div>
+              <span class="np-badge"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="st-on">Playing</span><span class="st-off">Paused</span></span>
+            </div>
+            <div class="seek"><input class="rng" id="mseek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek track"><div class="times"><span id="mcur">0:00</span><span id="mdur">0:00</span></div></div>
+            <div class="npctl">
+              <button id="mshuf" type="button" aria-pressed="false" aria-label="Shuffle"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.6 9.2 5.4 4 4 5.4l5.2 5.2 1.4-1.4zM14.5 4l2 2L4 18.6 5.4 20 18 7.5l2 2V4h-5.5zm.3 9.4-1.4 1.4 3.1 3.1-2 2H20v-5.5l-2 2-3.2-3.1z"/></svg></button>
+              <button id="mprev" type="button" aria-label="Previous track"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12l8.5 6V6z"/></svg></button>
+              <button class="pp" id="mplay" type="button" aria-label="Play or pause"><svg class="i1" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="i2" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+              <button id="mnext" type="button" aria-label="Next track"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></button>
+              <button id="mrep" type="button" aria-pressed="false" data-m="0" aria-label="Repeat"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg></button>
+              <div class="vol"><button id="mmute" type="button" aria-label="Mute"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button><input class="rng" id="mvol" type="range" min="0" max="100" value="85" aria-label="Volume"></div>
+            </div>
+            <ul class="mq" id="mq" aria-label="Tracklist"></ul>
+            <p class="npnote" id="mnote"></p>
+            <audio id="maud" preload="auto"></audio>
+          </div>
+        </div>
+
+        <div class="ab-text rv">
+          <span class="kicker">03 &mdash; Profile</span>
+          <div class="gh-id">
+            <img src="assets/img/avatar.jpg" alt="GitHub avatar of Mong87" width="46" height="46">
+            <div><b data-nama></b><small><a data-gh target="_blank" rel="noopener">@Mong87</a> &middot; GitHub</small></div>
+          </div>
+          <p class="ab-lead" id="aboutHeadline"></p>
+          <p id="about"></p>
+          <p class="todo" id="aboutTodo" hidden></p>
+          <dl class="facts" id="specs"></dl>
+        </div>
+      </div></section>
+
+      <section class="s" id="cv"><div class="wrap cvg">
+        <div class="sk rv">
+          <span class="kicker">04 &mdash; Background</span>
+          <h2>Experience</h2>
+          <a class="elink" data-gh target="_blank" rel="noopener">View GitHub Profile <span>&nearr;</span></a>
+          <div id="skills"></div>
+          <small class="skh">Click any technology to filter matching projects.</small>
+        </div>
+        <ol class="tl rv" id="tl"></ol>
+      </div></section>
+
+      <section class="s" id="sertifikat"><div class="wrap">
+        <div class="sh rv">
+          <div>
+            <span class="kicker">05 &mdash; Credentials</span>
+            <h2>Certifications</h2>
+            <p class="sub">Verified technical coursework and credentials. Select any entry to inspect the full certificate, verify online, or download the original PDF.</p>
+          </div>
+          <p class="count"><span id="count"></span> verified</p>
+        </div>
+        <div class="tracks"></div>
+      </div></section>
     </div>
-  </section>
 
-  <!-- 4. ABOUT & TACTILE AUDIO DECK -->
-  <section class="s xband" id="tentang">
-    <div class="xmarks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="wrap ab">
-      <div class="np rv" id="deck">
-        <div class="npcover" tabindex="0" data-cur="LOUPE">
-          <img class="bgp" id="mcover" src="assets/img/star-cover.jpg" alt="Album artwork for Star by Gakuen" width="640" height="640">
-          <div class="lens" aria-hidden="true">
-            <img class="lbg" id="mlens" src="assets/img/star-cover.jpg" alt="">
-            <i class="vig"></i><i class="grain"></i>
-          </div>
-          <span class="ring" aria-hidden="true"></span>
-        </div>
-
-        <div class="np-bar">
-          <div class="npinfo">
-            <div><b id="mtitle"></b><small id="martist"></small></div>
-            <span class="np-badge"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="st-on">Playing</span><span class="st-off">Paused</span></span>
-          </div>
-          <div class="seek"><input class="rng" id="mseek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek track"><div class="times"><span id="mcur">0:00</span><span id="mdur">0:00</span></div></div>
-          <div class="npctl">
-            <button id="mshuf" type="button" aria-pressed="false" aria-label="Shuffle"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.6 9.2 5.4 4 4 5.4l5.2 5.2 1.4-1.4zM14.5 4l2 2L4 18.6 5.4 20 18 7.5l2 2V4h-5.5zm.3 9.4-1.4 1.4 3.1 3.1-2 2H20v-5.5l-2 2-3.2-3.1z"/></svg></button>
-            <button id="mprev" type="button" aria-label="Previous track"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12l8.5 6V6z"/></svg></button>
-            <button class="pp" id="mplay" type="button" aria-label="Play or pause"><svg class="i1" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="i2" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
-            <button id="mnext" type="button" aria-label="Next track"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></button>
-            <button id="mrep" type="button" aria-pressed="false" data-m="0" aria-label="Repeat"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg></button>
-            <div class="vol"><button id="mmute" type="button" aria-label="Mute"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button><input class="rng" id="mvol" type="range" min="0" max="100" value="85" aria-label="Volume"></div>
-          </div>
-          <ul class="mq" id="mq" aria-label="Tracklist"></ul>
-          <p class="npnote" id="mnote"></p>
-          <audio id="maud" preload="auto"></audio>
-        </div>
-      </div>
-
-      <div class="ab-text rv">
-        <span class="kicker">03 &mdash; Profile</span>
-        <div class="gh-id">
-          <img src="assets/img/avatar.jpg" alt="GitHub avatar of Mong87" width="46" height="46">
-          <div><b data-nama></b><small><a data-gh target="_blank" rel="noopener">@Mong87</a> &middot; GitHub</small></div>
-        </div>
-        <p class="ab-lead" id="aboutHeadline"></p>
-        <p id="about"></p>
-        <p class="todo" id="aboutTodo" hidden></p>
-        <dl class="facts" id="specs"></dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. INTERACTIVE SQL CONSOLE -->
-  <section class="s xband" id="tanya">
-    <div class="xmarks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="wrap">
+    <!-- CHAPTER III: DARK INSTRUMENT FINALE — SQL CONSOLE, ACTIVITY, CONTACT -->
+    <section class="s" id="tanya"><div class="wrap">
       <div class="sh rv">
         <div>
-          <span class="kicker">04 &mdash; Live Query Engine</span>
+          <span class="kicker">06 &mdash; Live Query Engine</span>
           <h2>SQL Console</h2>
-          <p class="sub">Every section on this page is backed by an in-memory relational dataset. Run a preset query or type your own statement.</p>
+          <p class="sub">Every section on this page is backed by an in-memory relational dataset. Run a preset query or write your own statement.</p>
         </div>
       </div>
       <div class="sql rv">
@@ -228,44 +233,9 @@
         <div class="sq-out" id="sqo" aria-live="polite"></div>
         <form class="sq-in" id="sqf"><span class="q">mysql&gt;</span><input id="sqi" autocomplete="off" spellcheck="false" aria-label="SQL query" placeholder="SELECT name, type FROM projects"></form>
       </div>
-    </div>
-  </section>
+    </div></section>
 
-  <!-- 6. EXPERIENCE & SKILLS -->
-  <section class="s xband" id="cv">
-    <div class="xmarks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="wrap cvg">
-      <div class="sk rv">
-        <span class="kicker">05 &mdash; Background</span>
-        <h2>Experience</h2>
-        <a class="elink" data-gh target="_blank" rel="noopener">View GitHub Profile <span>&nearr;</span></a>
-        <div id="skills"></div>
-        <small class="skh">Click any technology to filter matching projects.</small>
-      </div>
-      <ol class="tl rv" id="tl"></ol>
-    </div>
-  </section>
-
-  <!-- 7. VERIFIED CERTIFICATIONS -->
-  <section class="s xband" id="sertifikat">
-    <div class="xmarks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="wrap">
-      <div class="sh rv">
-        <div>
-          <span class="kicker">06 &mdash; Credentials</span>
-          <h2>Certifications</h2>
-          <p class="sub">Verified technical coursework and credentials. Select any entry to inspect the full certificate, verify online, or download the original PDF.</p>
-        </div>
-        <p class="count"><span id="count"></span> verified</p>
-      </div>
-      <div class="tracks"></div>
-    </div>
-  </section>
-
-  <!-- 8. ENGINEERING ACTIVITY & BESPOKE TELEMETRY -->
-  <section class="s xband" id="aktivitas">
-    <div class="xmarks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="wrap">
+    <section class="s" id="aktivitas"><div class="wrap">
       <div class="sh rv">
         <div>
           <span class="kicker">07 &mdash; Live Telemetry</span>
@@ -310,22 +280,21 @@
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </div></section>
 
-  <!-- 9. CONTACT -->
-  <section class="s contact-band contact" id="kontak"><div class="wrap rv">
-    <span class="kicker">08 &mdash; Get in Touch</span>
-    <h2>Contact</h2>
-    <p class="sub">Open to web development collaborations, database architecture discussions, and software engineering opportunities.</p>
-    <a class="mail" data-mail data-cur="EMAIL"></a>
-    <div class="cta">
-      <a class="elink" data-gh target="_blank" rel="noopener">GitHub <span>&nearr;</span></a>
-      <a class="elink" data-ig target="_blank" rel="noopener">Instagram <span>&nearr;</span></a>
-      <a class="elink" data-x target="_blank" rel="noopener">X <span>&nearr;</span></a>
-      <a class="elink" data-th target="_blank" rel="noopener">Threads <span>&nearr;</span></a>
-    </div>
-  </div></section>
+    <section class="s contact-band contact" id="kontak"><div class="wrap rv">
+      <span class="kicker">08 &mdash; Get in Touch</span>
+      <h2>Contact</h2>
+      <p class="sub">Open to web development collaborations, database architecture discussions, and software engineering opportunities.</p>
+      <a class="mail" data-mail></a>
+      <div class="cta">
+        <a class="elink" data-gh target="_blank" rel="noopener">GitHub <span>&nearr;</span></a>
+        <a class="elink" data-ig target="_blank" rel="noopener">Instagram <span>&nearr;</span></a>
+        <a class="elink" data-x target="_blank" rel="noopener">X <span>&nearr;</span></a>
+        <a class="elink" data-th target="_blank" rel="noopener">Threads <span>&nearr;</span></a>
+      </div>
+    </div></section>
+  </div>
 </main>
 
 <footer class="foot-band"><div class="wrap foot"><span>&copy; 2026 <span data-nama></span></span><span id="upd">Updated December 2026</span><span id="clock"></span></div></footer>
@@ -351,8 +320,6 @@
 <script src="data/content.js"></script>
 <script src="js/core.js"></script>
 <script src="js/init.js"></script>
-<script src="js/hero-stage.js"></script>
-<script src="js/cursor.js"></script>
 <script src="js/menu.js"></script>
 <script src="js/lens.js"></script>
 <script src="js/music.js"></script>

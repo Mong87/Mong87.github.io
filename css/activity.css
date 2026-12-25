@@ -1,18 +1,18 @@
 /* css/activity.css: bespoke engineering activity ledger + native GitHub heatmap + clean 7-day WakaTime telemetry */
 .gh{
   margin:0;
-  --lv0:rgba(242,240,236,.055);
-  --lv1:rgba(224,62,45,.28);
-  --lv2:rgba(224,62,45,.52);
-  --lv3:rgba(224,62,45,.78);
-  --lv4:#E03E2D;
+  --lv0:rgba(244,241,234,.055);
+  --lv1:rgba(229,66,46,.28);
+  --lv2:rgba(229,66,46,.52);
+  --lv3:rgba(229,66,46,.78);
+  --lv4:#E5422E;
 }
 [data-theme=light] .gh{
-  --lv0:rgba(18,18,16,.075);
-  --lv1:rgba(201,48,34,.22);
-  --lv2:rgba(201,48,34,.46);
-  --lv3:rgba(201,48,34,.72);
-  --lv4:#C93022;
+  --lv0:rgba(17,17,19,.075);
+  --lv1:rgba(201,51,34,.22);
+  --lv2:rgba(201,51,34,.46);
+  --lv3:rgba(201,51,34,.72);
+  --lv4:#C93322;
 }
 
 /* 4-column tabular metric strip */
