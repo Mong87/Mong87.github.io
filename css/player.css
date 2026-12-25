@@ -33,15 +33,15 @@
 }
 .cov-hint{
   position:absolute;left:14px;bottom:12px;z-index:6;pointer-events:none;
-  font:400 .74rem var(--head);font-style:italic;color:rgba(241,236,225,.72);
+  font:500 .74rem var(--body);color:rgba(242,240,236,.74);
   text-shadow:0 2px 10px rgba(0,0,0,.95);transition:opacity .25s;
 }
 .npcover:hover .cov-hint{opacity:0}
 
-/* kontrol musik terbuka langsung di bawah sampul */
+/* open audio controls beneath cover */
 .np-bar{padding-top:16px}
 .npinfo{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 10px}
-.npinfo b{font:400 1.32rem/1.15 var(--head);font-style:italic;color:var(--ink);margin-right:8px}
+.npinfo b{font:600 1.18rem/1.2 var(--head);letter-spacing:-.025em;color:var(--ink);margin-right:8px}
 .npinfo small{color:var(--mute);font-size:.86rem}
 .np-badge{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:var(--mute)}
 .np:not(.go) .st-on,.np.go .st-off{display:none}

@@ -1,81 +1,76 @@
-/* css/tokens.css: palet kanvas gelap eksperimental (hitam karbon murni, tulang gading, merah vermilion, amber hangat) — nol warna biru-navy SaaS */
+/* css/tokens.css: modern engineering palette + Scandinavian neo-grotesk typography (Schibsted Grotesk + IBM Plex Mono) */
 :root{
-  --bg:#050505;
-  --z0:#050505;          /* Hero 3D */
-  --z1:#09090B;          /* Tentang */
-  --z2:#0C0C0E;          /* Proyek & kanvas spasial ERD/LRS */
-  --z3:#060607;          /* Tanya database */
-  --z4:#0B0B0D;          /* CV */
-  --z5:#08080A;          /* Sertifikat */
-  --z6:#0C0C0E;          /* Aktivitas */
-  --z7:#050505;          /* Kontak & footer */
+  --bg:#08080A;
+  --z0:#08080A;          /* Hero */
+  --z1:#0C0C0F;          /* About */
+  --z2:#0F0F12;          /* Projects & 3D ERD/LRS */
+  --z3:#09090B;          /* SQL Console */
+  --z4:#0D0D10;          /* Experience */
+  --z5:#0A0A0D;          /* Certifications */
+  --z6:#0E0E11;          /* Activity */
+  --z7:#08080A;          /* Contact & footer */
 
-  --ink:#F1ECE1;         /* tulang gading hangat */
-  --ink-2:#ADA69A;       /* abu pasir lembut */
-  --mute:#6B665E;        /* keterangan halus */
-  --line:rgba(241,236,225,.12);
-  --line-2:rgba(241,236,225,.26);
-  --card:#121215;
-  --hover:rgba(241,236,225,.05);
+  --ink:#F2F0EC;
+  --ink-2:#A3A09A;
+  --mute:#696762;
+  --line:rgba(242,240,236,.11);
+  --line-2:rgba(242,240,236,.24);
+  --card:#131317;
+  --hover:rgba(242,240,236,.045);
 
-  /* aksen ekspresif: vermilion + amber hangat */
-  --acc:#E5392A;
-  --acc-2:#E3A952;
-  --acc-ink:#050505;
-  --m2:#1A1514;          /* lapis tengah tirai menu */
+  --acc:#E03E2D;
+  --acc-2:#DFA44C;
+  --acc-ink:#08080A;
+  --m2:#191615;
 
-  /* kanvas spasial 3D ERD/LRS (selalu kanvas studio gelap agar kedalaman 3D & sinyal kabel menyala) */
+  /* 3D spatial ERD/LRS workbench tokens */
   --lab-bg:#070709;
   --lab-node:#131317;
-  --lab-node-hi:#1B1614;
-  --lab-ink:#F1ECE1;
-  --lab-soft:#968F84;
-  --lab-line:rgba(241,236,225,.15);
-  --lab-wire:rgba(241,236,225,.42);
-  --lab-acc:#E5392A;
-  --lab-gold:#E3A952;
+  --lab-node-hi:#1B1714;
+  --lab-ink:#F2F0EC;
+  --lab-soft:#928E86;
+  --lab-line:rgba(242,240,236,.14);
+  --lab-wire:rgba(242,240,236,.42);
+  --lab-acc:#E03E2D;
+  --lab-gold:#DFA44C;
 
-  /* lengkung kelopak antar bagian */
-  --lid:clamp(28px,4.6vw,68px);
-  --lid-sh:rgba(0,0,0,.7);
+  --lid:clamp(26px,4.2vw,62px);
+  --lid-sh:rgba(0,0,0,.68);
 
-  /* palet bahasa */
-  --c0:#E5392A;--c1:#E3A952;--c2:#F1ECE1;--c3:#8C867C;--c4:#4A4640;
+  /* sharp neo-grotesk + precision monospace */
+  --head:"Schibsted Grotesk",system-ui,-apple-system,sans-serif;
+  --body:"Schibsted Grotesk",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 
-  /* tipografi editorial-eksperimental: Fraunces (serif pahatan + italic) + Archivo (neo-grotesk tajam) + Space Mono (khusus SQL & tipe field) */
-  --head:"Fraunces",Georgia,"Times New Roman",serif;
-  --body:"Archivo",system-ui,-apple-system,sans-serif;
-  --mono:"Space Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-
-  --wrap:1180px;
+  --wrap:1160px;
   --ease:cubic-bezier(.22,1,.36,1);
   color-scheme:dark;
 }
 
-/* mode terang: kertas galeri hangat + tinta karbon + vermilion */
+/* light theme: warm architectural stone */
 [data-theme=light]{
-  --bg:#EFEBE3;
-  --z0:#050505;          /* Hero 3D tetap panggung gelap */
-  --z1:#EFEBE3;
-  --z2:#E8E3D9;
-  --z3:#08080A;          /* konsol SQL tetap panggung gelap */
-  --z4:#EFEBE3;
-  --z5:#E7E2D8;
-  --z6:#EFEBE3;
-  --z7:#050505;          /* penutup kontak gelap dramatis */
+  --bg:#F2EFEA;
+  --z0:#08080A;
+  --z1:#F2EFEA;
+  --z2:#EAE6DF;
+  --z3:#0A0A0D;
+  --z4:#F2EFEA;
+  --z5:#EAE6DF;
+  --z6:#F2EFEA;
+  --z7:#08080A;
 
-  --ink:#12110F;
-  --ink-2:#44403A;
-  --mute:#736D64;
-  --line:rgba(18,17,15,.13);
-  --line-2:rgba(18,17,15,.28);
-  --card:#F6F3EC;
-  --hover:rgba(18,17,15,.045);
+  --ink:#121210;
+  --ink-2:#46443F;
+  --mute:#737069;
+  --line:rgba(18,18,16,.12);
+  --line-2:rgba(18,18,16,.26);
+  --card:#F8F6F1;
+  --hover:rgba(18,18,16,.04);
 
-  --acc:#C82D20;
-  --acc-2:#9E681B;
-  --acc-ink:#FAF7F0;
-  --m2:#231A17;
-  --lid-sh:rgba(18,17,15,.12);
+  --acc:#C93022;
+  --acc-2:#9E691B;
+  --acc-ink:#FAF8F4;
+  --m2:#231B19;
+  --lid-sh:rgba(18,18,16,.12);
   color-scheme:light;
 }

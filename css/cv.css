@@ -4,7 +4,7 @@
 .sk{position:sticky;top:96px}
 .sk h2{margin:0 0 20px}
 .sk h3{
-  font:400 .88rem var(--head);font-style:italic;
+  font:500 .74rem var(--mono);letter-spacing:.06em;text-transform:uppercase;
   color:var(--mute);margin:32px 0 10px;
 }
 .sl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
@@ -20,7 +20,7 @@
   max-width:34ch;margin-top:26px;
 }
 
-/* garis lini masa hidup: --tp & .lit diatur oleh js/menu.js */
+/* scroll-drawn timeline */
 .tl{
   position:relative;list-style:none;margin:6px 0 0;
   padding:0 0 0 34px;border-left:1px solid var(--line);
@@ -30,7 +30,7 @@
   background:linear-gradient(to bottom,var(--acc-2),var(--acc));
   transform:scaleY(var(--tp,0));transform-origin:0 0;
 }
-.tl li{position:relative;padding:0 0 46px}
+.tl li{position:relative;padding:0 0 44px}
 .tl li:last-child{padding-bottom:6px}
 .tl li::before{
   content:"";position:absolute;left:-40px;top:7px;width:11px;height:11px;border-radius:50%;
@@ -39,14 +39,14 @@
 }
 .tl li.lit::before{
   border-color:var(--acc);background:var(--acc);
-  box-shadow:0 0 16px rgba(229,57,42,.75);
+  box-shadow:0 0 14px rgba(224,62,45,.7);
 }
 .tl time{
-  display:block;font:400 .86rem var(--head);font-style:italic;
-  color:var(--acc-2);margin-bottom:5px;
+  display:block;font:500 .76rem var(--mono);letter-spacing:.03em;
+  color:var(--acc-2);margin-bottom:6px;
 }
 .tl h3{
-  font:400 clamp(1.3rem,2.2vw,1.65rem)/1.18 var(--head);letter-spacing:-.025em;
+  font:600 clamp(1.2rem,2vw,1.5rem)/1.2 var(--head);letter-spacing:-.028em;
   color:var(--ink);margin:0 0 8px;
 }
 .tl p:not(.todo){margin:0;color:var(--ink-2);line-height:1.68;max-width:54ch}

@@ -1,4 +1,4 @@
-/* js/music.js: pemutar audio natif tanpa pembajakan AudioContext (dijamin berbunyi) + fallback HTTPS + embed Spotify resmi */
+/* js/music.js: native HTML5 audio playback (no AudioContext hijacking) + HTTPS fallback + official Spotify embed */
 (()=>{
   const np=$('.np'),A=$('#maud'),T=CFG.music||[],seek=$('#mseek'),vol=$('#mvol'),q=$('#mq'),note=$('#mnote');
   const hPlay=$('#hplay'),hSnd=$('#hsound'),hTitle=$('#htitle'),hArt=$('#hartist'),cov=$('#mcover'),lens=$('#mlens'),spBox=$('#spembed');
@@ -7,9 +7,9 @@
 
   const fmt=s=>isFinite(s)&&s>0?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
   const fill=(el,v,max)=>el.style.setProperty('--p',(max?v/max*100:0)+'%');
-  const link=t=>t.spotify?`<a href="${t.spotify}" target="_blank" rel="noopener">Dengarkan lagu penuh di Spotify \u2197</a>`:'';
+  const link=t=>t.spotify?`<a href="${t.spotify}" target="_blank" rel="noopener">Listen to the full track on Spotify \u2197</a>`:'';
 
-  /* ubah data:audio menjadi Blob URL agar tidak mentok batas URL panjang di preview offline */
+  /* convert data:audio URI to Blob URL to avoid long data-URI limits in offline standalone preview */
   const resolveSrc=src=>{
     if(!src||!src.startsWith('data:audio/'))return src;
     try{
@@ -38,10 +38,10 @@
     A.src=resolveSrc(t.src);
     $('#mtitle').textContent=t.title;$('#martist').textContent=t.artist;
     if(hTitle)hTitle.textContent=t.title;if(hArt)hArt.textContent=t.artist;
-    if(t.cover&&cov&&!cov.src.startsWith('data:')){cov.src=t.cover;cov.alt='Sampul '+t.title+' oleh '+t.artist}
+    if(t.cover&&cov&&!cov.src.startsWith('data:')){cov.src=t.cover;cov.alt='Album artwork for '+t.title+' by '+t.artist}
     if(t.cover&&lens&&!lens.src.startsWith('data:'))lens.src=t.cover;
     if(spBox&&t.spotifyEmbed){
-      spBox.innerHTML=`<iframe src="${t.spotifyEmbed}" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Pemutar Spotify ${t.title} oleh ${t.artist}"></iframe>`;
+      spBox.innerHTML=`<iframe src="${t.spotifyEmbed}" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify player: ${t.title} by ${t.artist}"></iframe>`;
       spBox.hidden=false;
     }
     $$('li',q).forEach((l,j)=>l.classList.toggle('on',j===k));
@@ -50,7 +50,7 @@
     if(play)playNow();
   }
 
-  /* panggil A.play() langsung secara sinkron di dalam klik user agar tidak diblokir kebijakan autoplay browser */
+  /* invoke A.play() synchronously inside user gesture so browser autoplay policies never block it */
   function playNow(){
     const t=T[k];
     A.muted=false;
@@ -63,11 +63,11 @@
           A.src=t.fallback;
           A.play().catch(()=>{
             syncState(false);
-            note.innerHTML='Audio dibatasi di preview ini—putar lewat pemutar Spotify di bawah atau '+link(t);
+            note.innerHTML='Direct audio is restricted in this preview — use the Spotify player below or '+link(t);
           });
         }else{
           syncState(false);
-          note.innerHTML='Audio dibatasi di preview ini—putar lewat pemutar Spotify di bawah atau '+link(t);
+          note.innerHTML='Direct audio is restricted in this preview — use the Spotify player below or '+link(t);
         }
       });
     }
@@ -83,7 +83,7 @@
   A.addEventListener('error',()=>{
     const t=T[k];
     if(!triedFallback&&t.fallback){triedFallback=true;A.src=t.fallback;return}
-    syncState(false);note.innerHTML='Putar lewat pemutar Spotify di bawah atau '+link(t);
+    syncState(false);note.innerHTML='Play using the Spotify widget below or '+link(t);
   });
   seek.addEventListener('input',()=>{drag=true;fill(seek,seek.value,1000);if(A.duration)$('#mcur').textContent=fmt(seek.value/1000*A.duration)});
   seek.addEventListener('change',()=>{if(A.duration)A.currentTime=seek.value/1000*A.duration;drag=false});

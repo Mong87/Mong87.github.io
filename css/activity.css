@@ -1,35 +1,20 @@
-/* css/activity.css: tipografi angka monumental, daftar repositori garis tipis, dan grafik GitHub/WakaTime */
-#live{
-  display:inline-flex;align-items:center;gap:8px;
-  color:var(--ink-2);font:400 .86rem var(--head);font-style:italic;
-}
-#live::before{
-  content:"";width:7px;height:7px;border-radius:50%;background:#E5392A;
-  animation:ping 2s infinite;
-}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(229,57,42,.6)}70%,100%{box-shadow:0 0 0 9px rgba(229,57,42,0)}}
+/* css/activity.css: clean engineering activity ledger — no blinking status dot, no rainbow language bar, no curly serif numbers */
+.gh{margin:0 0 38px}
 
-.gh{margin:0 0 42px}
+/* clean tabular engineering metric strip */
 .stats{
-  display:flex;gap:28px 72px;flex-wrap:wrap;
-  margin:0 0 34px;padding-bottom:28px;border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  margin:0 0 36px;
 }
+.stats>div{padding:22px 22px 22px 0;border-left:1px solid var(--line);padding-left:22px}
+.stats>div:first-child{border-left:0;padding-left:0}
 .stats b{
-  display:block;font:300 clamp(3.4rem,7.2vw,5.8rem)/.92 var(--head);
-  letter-spacing:-.045em;color:var(--ink);font-variant-numeric:tabular-nums;
+  display:block;font:600 clamp(1.65rem,2.6vw,2.3rem)/1.08 var(--head);
+  letter-spacing:-.035em;color:var(--ink);font-variant-numeric:tabular-nums;
 }
-.stats span{
-  display:block;margin-top:8px;font-size:.86rem;color:var(--mute);
-}
-
-.lang{
-  display:flex;height:4px;overflow:hidden;
-  margin:0 0 12px;background:var(--line);
-}
-.lang i{display:block;height:100%;transform-origin:0 50%;animation:grow .9s var(--ease) both}
-@keyframes grow{from{transform:scaleX(0)}}
-.legend{display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--ink-2);font-size:.84rem;margin:0 0 32px}
-.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.stats span{display:block;margin-top:6px;font-size:.82rem;color:var(--mute)}
+.stats .lang-sum b{font-size:clamp(1.05rem,1.45vw,1.25rem);line-height:1.35;font-weight:500;padding-top:6px}
 
 .repos{list-style:none;margin:0;padding:0}
 .repos li{
@@ -38,28 +23,31 @@
 }
 .repos li:last-child{border-bottom:1px solid var(--line)}
 .repos a{text-decoration:none;color:var(--ink)}
-.repos b{font:400 1.24rem var(--head);letter-spacing:-.02em;transition:color .18s}
-.repos a:hover b{color:var(--acc);font-style:italic}
-.repos p{margin:4px 0 0;color:var(--ink-2);font-size:.92rem;line-height:1.58;max-width:60ch}
+.repos b{font:600 1.08rem var(--head);letter-spacing:-.02em;transition:color .16s}
+.repos a:hover b{color:var(--acc)}
+.repos p{margin:4px 0 0;color:var(--ink-2);font-size:.92rem;line-height:1.56;max-width:60ch}
 .rmeta{display:flex;flex-direction:column;align-items:flex-end;gap:3px;white-space:nowrap}
-.repos em{font-style:italic;font-family:var(--head);color:var(--acc-2);font-size:.88rem}
-.repos time{font-size:.8rem;color:var(--mute)}
+.repos em{font-style:normal;font:500 .78rem var(--mono);color:var(--ink-2)}
+.repos time{font-size:.78rem;color:var(--mute)}
 .repos .skel{display:block;color:var(--mute);font-size:.92rem}
 
 .charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
 .panel{
-  background:#F3EFE7;border:1px solid var(--line);border-radius:2px;
+  background:#F4F2ED;border:1px solid var(--line);border-radius:2px;
   padding:20px;display:flex;align-items:center;justify-content:center;
 }
 [data-theme=dark] .panel{
-  background:#121215;border-color:rgba(241,236,225,.12);
+  background:#121216;border-color:rgba(242,240,236,.12);
 }
-[data-theme=dark] .panel-gh img{filter:invert(1) hue-rotate(180deg) contrast(1.08)}
-[data-theme=dark] .panel-wk img{filter:invert(1) hue-rotate(180deg) saturate(1.1)}
+[data-theme=dark] .panel-gh img{filter:invert(1) hue-rotate(180deg) contrast(1.06)}
+[data-theme=dark] .panel-wk img{filter:invert(1) hue-rotate(180deg) saturate(.85)}
 .panel img{display:block;width:100%;height:auto}
 .panel p{margin:0;color:var(--mute);font-size:.88rem}
 
 @media(max-width:860px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats>div:nth-child(3){border-left:0;padding-left:0}
+  .stats>div:nth-child(n+3){border-top:1px solid var(--line)}
   .charts{grid-template-columns:1fr}
 }
 @media(max-width:600px){

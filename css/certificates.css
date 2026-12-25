@@ -1,64 +1,69 @@
-/* css/certificates.css: indeks baris sertifikat tipografis + penampil arsip */
+/* css/certificates.css: clean editorial credentials list + full certificate preview dialog */
 .tracks{display:grid}
 .trk{
   width:100%;display:grid;
-  grid-template-columns:46px minmax(0,1.6fr) minmax(0,1fr) auto 24px;
+  grid-template-columns:44px minmax(0,1.55fr) minmax(0,1.15fr) auto 24px;
   gap:8px 24px;align-items:baseline;
   padding:24px 2px;border:0;border-top:1px solid var(--line);
   background:transparent;color:var(--ink);text-align:left;cursor:pointer;
-  transition:padding-left .28s var(--ease),border-color .2s;
+  transition:padding-left .26s var(--ease),border-color .2s;
 }
 .trk:last-child{border-bottom:1px solid var(--line)}
 .trk:hover,.trk:focus-visible{padding-left:14px;border-top-color:var(--line-2)}
-.trk .n{font:400 .9rem var(--head);font-style:italic;color:var(--acc)}
+.trk .n{font:500 .78rem var(--mono);color:var(--acc)}
 .trk .t{min-width:0}
 .trk b{
-  display:block;font:400 clamp(1.15rem,2vw,1.45rem)/1.22 var(--head);letter-spacing:-.02em;
-  color:var(--ink);transition:color .18s;
+  display:block;font:600 clamp(1.06rem,1.65vw,1.28rem)/1.24 var(--head);letter-spacing:-.025em;
+  color:var(--ink);transition:color .16s;
 }
-.trk:hover b{color:var(--acc);font-style:italic}
+.trk:hover b{color:var(--acc)}
+.trk .cid{display:block;font:400 .74rem var(--mono);color:var(--mute);margin-top:4px}
 .trk .om{display:none;color:var(--mute);font-size:.82rem;margin-top:3px}
-.trk .o{color:var(--ink-2);font-size:.92rem}
-.trk time{font:400 .86rem var(--head);font-style:italic;color:var(--mute);white-space:nowrap}
-.trk .ar{color:var(--mute);text-align:right;transition:transform .26s var(--ease),color .18s}
+.trk .o{color:var(--ink-2);font-size:.9rem}
+.trk time{font:400 .78rem var(--mono);color:var(--mute);white-space:nowrap}
+.trk .ar{color:var(--mute);text-align:right;transition:transform .24s var(--ease),color .16s}
 .trk:hover .ar{color:var(--acc);transform:translateX(5px)}
 
-/* dialog penampil sertifikat */
+/* certificate viewer dialog */
 #viewer{
-  width:min(780px,calc(100vw - 32px));padding:0;
-  border:1px solid rgba(241,236,225,.2);border-radius:2px;
-  background:#09090B;color:#F1ECE1;
+  width:min(860px,calc(100vw - 32px));padding:0;
+  border:1px solid rgba(242,240,236,.18);border-radius:2px;
+  background:#0C0C0F;color:#F2F0EC;
   box-shadow:0 36px 90px rgba(0,0,0,.85);overflow:hidden;
 }
-#viewer::backdrop{background:rgba(5,5,5,.84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#viewer::backdrop{background:rgba(5,5,7,.84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .vx{
   position:absolute;top:12px;right:12px;z-index:2;
-  width:36px;height:36px;border:1px solid rgba(241,236,225,.2);background:rgba(5,5,5,.7);
-  color:#F1ECE1;font-size:1.3rem;line-height:1;cursor:pointer;display:grid;place-items:center;
+  width:36px;height:36px;border:1px solid rgba(242,240,236,.2);background:rgba(8,8,10,.78);
+  color:#F2F0EC;font-size:1.3rem;line-height:1;cursor:pointer;display:grid;place-items:center;
   transition:border-color .16s,color .16s;
 }
-.vx:hover{border-color:#E5392A;color:#E5392A}
+.vx:hover{border-color:#E03E2D;color:#E03E2D}
 .vimg{
-  min-height:280px;max-height:70vh;display:grid;place-items:center;
-  padding:28px;background:#050505;overflow:auto;
+  min-height:280px;max-height:72vh;display:grid;place-items:center;
+  padding:24px;background:#070709;overflow:auto;
 }
-.vimg img{max-height:64vh;width:auto}
-.vimg p{color:#8E887E;font-size:.9rem;text-align:center}
-.vimg code{color:#E3A952;font-family:var(--mono)}
+.vimg img{max-height:66vh;width:auto;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.vimg p{color:#8E8B84;font-size:.9rem;text-align:center}
+.vimg code{color:#DFA44C;font-family:var(--mono)}
 .vcap{
-  display:flex;justify-content:space-between;align-items:center;gap:16px;
-  padding:16px 20px;border-top:1px solid rgba(241,236,225,.12);
+  display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  padding:16px 22px;border-top:1px solid rgba(242,240,236,.12);
 }
-.vcap b{display:block;font:400 1.08rem var(--head);color:#fff}
-.vcap small{display:block;color:#8E887E;font-size:.82rem;margin-top:2px}
+.vcap b{display:block;font:600 1.02rem var(--head);color:#fff}
+.vcap small{display:block;color:#928E86;font-size:.82rem;margin-top:3px}
+.vacts{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.vlinks{display:flex;gap:16px;font-size:.84rem}
+.vlinks a{color:#DFA44C;text-decoration:underline;text-underline-offset:4px}
+.vlinks a:hover{color:#E03E2D}
 .vnav{display:flex;gap:8px}
 .vnav button{
-  width:36px;height:36px;border:1px solid rgba(241,236,225,.2);
-  background:transparent;color:#F1ECE1;cursor:pointer;transition:border-color .16s,color .16s;
+  width:36px;height:36px;border:1px solid rgba(242,240,236,.2);
+  background:transparent;color:#F2F0EC;cursor:pointer;transition:border-color .16s,color .16s;
 }
-.vnav button:hover{border-color:#E5392A;color:#E5392A}
+.vnav button:hover{border-color:#E03E2D;color:#E03E2D}
 
-@media(max-width:720px){
+@media(max-width:760px){
   .trk{grid-template-columns:34px minmax(0,1fr) auto 20px;gap:6px 14px;padding:18px 2px}
   .trk .o{display:none}
   .trk .om{display:block}

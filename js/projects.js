@@ -1,6 +1,6 @@
-/* js/projects.js: indeks proyek editorial + kanvas spasial 3D interaktif untuk ERD & LRS
-   Mendukung pan tak terbatas, zoom, mode perspektif 3D interaktif, tarik-lepas tiap entitas/tabel
-   dengan pembaruan kabel relasi & sinyal pulsa secara real-time, serta animasi FLIP antar tahap normalisasi. */
+/* js/projects.js: editorial project index + interactive 3D spatial ERD & LRS workbench.
+   Supports infinite pan, zoom, toggleable 3D perspective, free node dragging with real-time edge routing
+   and animated signal pulses, plus FLIP transitions across normalization stages. */
 const SP='cubic-bezier(.22,1,.36,1)';
 (()=>{
   const list=$('#plist');
@@ -11,26 +11,26 @@ const SP='cubic-bezier(.22,1,.36,1)';
   }));
   $('#tl').append(...CFG.cv.map(c=>mk('li','',`<time>${c.w}</time><div><h3>${c.t}</h3>${c.todo?`<p class="todo">${c.todo}</p>`:`<p>${c.d}</p>`}</div>`)));
 
-  /* ---------- spesifikasi teks -> struktur tabel ---------- */
+  /* ---------- schema specification -> table metadata ---------- */
   const TY=[
     [/^id(_|$)/,'INT UNSIGNED'],
-    [/tanggal_pesan|tanggal_bayar/,'DATETIME'],
-    [/tanggal|tgl|periode/,'DATE'],
-    [/jam/,'TIME'],
-    [/harga|total|gaji|tunjangan|potongan|nominal|jumlah/,'DECIMAL(12,2)'],
-    [/durasi|kapasitas|stok|nomor/,'SMALLINT'],
+    [/tanggal_pesan|tanggal_bayar|created_at|paid_at/,'DATETIME'],
+    [/tanggal|tgl|periode|period|date/,'DATE'],
+    [/jam|time/,'TIME'],
+    [/harga|price|total|gaji|salary|tunjangan|potongan|nominal|jumlah|amount/,'DECIMAL(12,2)'],
+    [/durasi|duration|kapasitas|capacity|stok|stock|qty|nomor/,'SMALLINT'],
     [/email/,'VARCHAR(120)'],
-    [/no_hp/,'VARCHAR(20)'],
-    [/rating_usia/,'VARCHAR(5)'],
-    [/kode_|status|metode|jenis|satuan|tipe|genre|kota/,'VARCHAR(30)'],
-    [/kursi/,'VARCHAR(8)'],
-    [/poster|kontak/,'VARCHAR(150)']
+    [/no_hp|phone/,'VARCHAR(20)'],
+    [/rating_usia|rating/,'VARCHAR(5)'],
+    [/kode_|code|status|metode|method|jenis|satuan|unit|tipe|type|genre|kota|city/,'VARCHAR(30)'],
+    [/kursi|seat/,'VARCHAR(8)'],
+    [/poster|kontak|contact/,'VARCHAR(150)']
   ];
   const typ=n=>(TY.find(x=>x[0].test(n))||[0,'VARCHAR(100)'])[1];
   const hum=n=>{const s=n.replace(/^id_/,'').replace(/_/g,' ');return s[0].toUpperCase()+s.slice(1)};
   const parse=s=>s.split(';').map(t=>{
     const m=t.trim().match(/^(\w+)\((.*)\)$/);
-    return{n:m[1],c:m[2].split(',').map(c=>{c=c.trim();const pk=c.includes('*'),[x,r]=c.replace('*','').split('>'),[rt,v]=(r||'').split(':');return{n:x,r:rt||'',v:v||'memiliki',pk,t:typ(x)}})};
+    return{n:m[1],c:m[2].split(',').map(c=>{c=c.trim();const pk=c.includes('*'),[x,r]=c.replace('*','').split('>'),[rt,v]=(r||'').split(':');return{n:x,r:rt||'',v:v||'has',pk,t:typ(x)}})};
   });
   const key=t=>t.n+':'+t.c.map(c=>c.n+(c.r||'')).join();
   const ddl=T=>T.map(t=>{
@@ -39,15 +39,15 @@ const SP='cubic-bezier(.22,1,.36,1)';
     t.c.filter(c=>c.r).forEach(c=>{const g=T.find(x=>x.n===c.r),k=g&&g.c.find(x=>x.pk);L.push(`  <i>FOREIGN KEY</i> (${c.n}) <i>REFERENCES</i> ${c.r}(${k?k.n:'id'}) <i>ON DELETE RESTRICT</i>`)});
     return`<i>CREATE TABLE</i> <b>${t.n}</b> (\n${L.join(',\n')}\n) <i>ENGINE</i>=InnoDB;`;
   }).join('\n\n');
-  const dict=T=>T.map(t=>`<h4>${t.n}</h4><table><tr><th>No</th><th>Nama field</th><th>Tipe data</th><th>Ukuran</th><th>Key</th><th>Keterangan</th></tr>${t.c.map((c,i)=>{const m=c.t.match(/^([A-Z ]+?)(?:\((.+)\))?$/);return`<tr><td>${i+1}</td><td>${c.n}</td><td>${m[1]}</td><td>${m[2]||'-'}</td><td>${c.pk?'PK':c.r?'FK':'-'}</td><td>${c.pk?'Kunci utama':c.r?'Mereferensi '+c.r:hum(c.n)}</td></tr>`}).join('')}</table>`).join('');
+  const dict=T=>T.map(t=>`<h4>${t.n}</h4><table><tr><th>No</th><th>Field</th><th>Data Type</th><th>Size</th><th>Key</th><th>Description</th></tr>${t.c.map((c,i)=>{const m=c.t.match(/^([A-Z ]+?)(?:\((.+)\))?$/);return`<tr><td>${i+1}</td><td>${c.n}</td><td>${m[1]}</td><td>${m[2]||'-'}</td><td>${c.pk?'PK':c.r?'FK':'-'}</td><td>${c.pk?'Primary key':c.r?'References '+c.r:hum(c.n)}</td></tr>`}).join('')}</table>`).join('');
   const smp=T=>{
-    const one=T.length===1,sv=(c,i)=>{if(c.pk||c.r)return i;const k=one?[1,1,2][i-1]:i;return c.t==='DATE'?`2026-02-0${k}`:c.t==='TIME'?['13:00','16:30','19:00'][k-1]:/DECIMAL/.test(c.t)?45000+5000*(k-1):c.t==='SMALLINT'?[90,105,120][k-1]:`${hum(c.n)} ${k}`};
+    const one=T.length===1,sv=(c,i)=>{if(c.pk||c.r)return i;const k=one?[1,1,2][i-1]:i;return c.t==='DATE'?`2026-02-0${k}`:c.t==='DATETIME'?`2026-02-0${k} 14:30`:c.t==='TIME'?['13:00','16:30','19:00'][k-1]:/DECIMAL/.test(c.t)?45000+5000*(k-1):c.t==='SMALLINT'?[90,105,120][k-1]:`${hum(c.n)} ${k}`};
     return T.map(t=>`<h4>${t.n}</h4><table><tr>${t.c.map(c=>`<th>${c.pk?`<u>${c.n}</u>`:c.n}</th>`).join('')}</tr>${[1,2,3].map(i=>`<tr>${t.c.map(c=>`<td${one&&!c.pk&&i===2?' class="rp"':''}>${sv(c,i)}</td>`).join('')}</tr>`).join('')}</table>`).join('');
   };
 
-  /* ---------- pengukur teks & pembuat path ---------- */
+  /* ---------- text measurement & orthogonal path rounding ---------- */
   const cx=document.createElement('canvas').getContext('2d'),tw=(s,f)=>{cx.font=f;return cx.measureText(s).width};
-  const F={en:'500 14px "Fraunces", Georgia, serif',at:'400 10.2px "Archivo", sans-serif',rel:'italic 400 11.5px "Fraunces", Georgia, serif',mono:'400 10.6px "Space Mono", monospace',mtype:'400 9px "Space Mono", monospace'};
+  const F={en:'600 13px "Schibsted Grotesk", sans-serif',at:'400 10.2px "Schibsted Grotesk", sans-serif',rel:'italic 400 11.5px "Schibsted Grotesk", sans-serif',mono:'400 10.6px "IBM Plex Mono", monospace',mtype:'400 9px "IBM Plex Mono", monospace'};
   const r1=n=>Math.round(n*10)/10;
   const rnd=P=>{
     P=P.filter((p,i)=>!i||Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1])>.5);
@@ -60,7 +60,7 @@ const SP='cubic-bezier(.22,1,.36,1)';
     const z=P[P.length-1];return d+`L${r1(z[0])} ${r1(z[1])}`;
   };
 
-  /* kolom berlapis: induk di kiri, anak (pemegang FK) di kanan */
+  /* layered topological columns: parent entities left, FK child tables right */
   function columns(T){
     const by={},E=[];T.forEach(t=>by[t.n]=t);
     T.forEach(t=>{t.d=0;t.c.forEach((c,i)=>{if(c.r&&by[c.r]&&by[c.r]!==t)E.push({a:t,i,b:by[c.r],v:c.v})})});
@@ -82,7 +82,7 @@ const SP='cubic-bezier(.22,1,.36,1)';
     return{cw,xs,mx,W:x-gx,R:d=>xs[d]+cw[d],L:d=>xs[d]};
   }
 
-  /* ---------- tata letak & generator ERD (Chen berbingkai ganda sebagai node melayang) ---------- */
+  /* ---------- Chen ERD layout & renderer ---------- */
   const EH=42,OH=24,OG=8,AV=20,DH=44,HH=30,RH=24;
 
   function buildERDLayout(T,isNew){
@@ -115,12 +115,11 @@ const SP='cubic-bezier(.22,1,.36,1)';
     }).join('');
   }
 
-  function renderERDWires(L,dirty,animate){
+  function renderERDWires(L,dirty){
     const{T,E,cols,P,gx,oy,lg}=L;
     T.forEach(t=>{t.ex=t.x+t.exOff;t.cy=t.y+t.ey+EH/2});
     let ln='',pls='',dm='',lt='';
     if(!dirty){
-      /* jalur presisi anti-tabrak untuk posisi rapi */
       T.forEach(t=>{
         const out=E.filter(e=>e.b===t).sort((p,q)=>(p.lane!=null?-1e4+p.lane:p.a.cy)-(q.lane!=null?-1e4+q.lane:q.a.cy));
         const inn=E.filter(e=>e.a===t).sort((p,q)=>(p.lane!=null?-1e4+p.lane:p.b.cy)-(q.lane!=null?-1e4+q.lane:q.b.cy));
@@ -155,7 +154,6 @@ const SP='cubic-bezier(.22,1,.36,1)';
         dm+=`<g class="dm" ${da}><polygon points="${r1(Lx)},${r1(e.dy)} ${r1(e.dx)},${r1(e.dy-DH/2)} ${r1(Rx)},${r1(e.dy)} ${r1(e.dx)},${r1(e.dy+DH/2)}"/><text x="${r1(e.dx)}" y="${r1(e.dy)}">${e.v}</text></g>`;
       });
     }else{
-      /* mode dinamis saat user menarik entitas: kurva kubik real-time */
       E.forEach((e,idx)=>{
         const bcx=e.b.ex+e.b.ew/2,acx=e.a.ex+e.a.ew/2,flip=acx<bcx;
         const x1=flip?e.b.ex:e.b.ex+e.b.ew,y1=e.b.cy;
@@ -172,7 +170,7 @@ const SP='cubic-bezier(.22,1,.36,1)';
     return`<g class="edges">${ln}${pls}${lt}${dm}</g>`;
   }
 
-  /* ---------- tata letak & generator LRS ---------- */
+  /* ---------- LRS layout & renderer ---------- */
   function buildLRSLayout(T,isNew){
     const{E,cols}=columns(T);
     const w=Math.max(216,...T.flatMap(t=>t.c.map(c=>tw(c.n,F.mono)+tw(c.t.replace(' UNSIGNED',''),F.mtype)+68)));
@@ -218,7 +216,7 @@ const SP='cubic-bezier(.22,1,.36,1)';
     return`<g class="edges">${ln}${pls}${mk}</g>`;
   }
 
-  /* ---------- mesin interaksi kanvas spasial (pan, zoom, drag node, 3D tilt) ---------- */
+  /* ---------- interactive spatial canvas engine (pan, zoom, node drag, 3D tilt) ---------- */
   function attachStage(a){
     const stage=$('.stage',a),world=$('.world',a),zval=$('.zval',a),b3d=$('.b3d',a);
     const cam={x:0,y:0,z:1,is3d:!reduce,dirty:false};
@@ -251,7 +249,6 @@ const SP='cubic-bezier(.22,1,.36,1)';
       applyCam();
     };
 
-    /* sorot 3D & lampu kursor */
     stage.addEventListener('pointermove',e=>{
       const r=stage.getBoundingClientRect();
       const nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height;
@@ -266,7 +263,6 @@ const SP='cubic-bezier(.22,1,.36,1)';
       if(cam.is3d){stage.style.setProperty('--rx','9deg');stage.style.setProperty('--ry','-4deg')}
     });
 
-    /* drag node ATAU drag pan kanvas */
     let mode=null,sx=0,sy=0,ox=0,oy=0,dragNode=null,dragT=null;
     stage.addEventListener('pointerdown',e=>{
       if(e.target.closest('.hud-br')||e.button!==0)return;
@@ -293,7 +289,7 @@ const SP='cubic-bezier(.22,1,.36,1)';
         dragNode.style.setProperty('--y',r1(dragT.y)+'px');
         cam.dirty=true;
         const svg=$('svg.wires',a);
-        svg.innerHTML=a._L.mode==='erd'?renderERDWires(a._L,true,false):renderLRSWires(a._L,true);
+        svg.innerHTML=a._L.mode==='erd'?renderERDWires(a._L,true):renderLRSWires(a._L,true);
       }
     });
     const endDrag=()=>{
@@ -304,7 +300,6 @@ const SP='cubic-bezier(.22,1,.36,1)';
     stage.addEventListener('pointerup',endDrag);
     stage.addEventListener('pointercancel',endDrag);
 
-    /* zoom lewat Ctrl/Cmd + Scroll (agar scroll halaman tetap lancar) atau klik ganda */
     stage.addEventListener('wheel',e=>{
       if(!e.ctrlKey&&!e.metaKey)return;
       e.preventDefault();
@@ -316,7 +311,6 @@ const SP='cubic-bezier(.22,1,.36,1)';
       const r=stage.getBoundingClientRect();zoomBy(1.22,e.clientX-r.left,e.clientY-r.top);
     });
 
-    /* sorot relasi saat hover node */
     const setHL=n=>{
       $$('.on',stage).forEach(x=>x.classList.remove('on'));
       stage.classList.toggle('hl',!!n);
@@ -332,7 +326,6 @@ const SP='cubic-bezier(.22,1,.36,1)';
     stage.addEventListener('pointerover',e=>{if(mode)return;const nd=e.target.closest('[data-n]');setHL(nd?nd.dataset.n:null)});
     stage.addEventListener('pointerleave',()=>setHL(null));
 
-    /* tombol HUD */
     const sync3D=()=>{stage.classList.toggle('is3d',cam.is3d);if(b3d)b3d.setAttribute('aria-pressed',cam.is3d);if(!cam.is3d){stage.style.setProperty('--rx','0deg');stage.style.setProperty('--ry','0deg')}else{stage.style.setProperty('--rx','9deg');stage.style.setProperty('--ry','-4deg')}};
     sync3D();
     $('.b3d',a).onclick=()=>{cam.is3d=!cam.is3d;sync3D()};
@@ -343,18 +336,18 @@ const SP='cubic-bezier(.22,1,.36,1)';
       if(!a._L)return;
       a._L.T.forEach(t=>{t.x=t.ox;t.y=t.oy;const nd=$(`[data-n="${t.n}"]`,stage);if(nd){nd.style.setProperty('--x',r1(t.x)+'px');nd.style.setProperty('--y',r1(t.y)+'px')}});
       cam.dirty=false;
-      $('svg.wires',a).innerHTML=a._L.mode==='erd'?renderERDWires(a._L,false,false):renderLRSWires(a._L,false);
+      $('svg.wires',a).innerHTML=a._L.mode==='erd'?renderERDWires(a._L,false):renderLRSWires(a._L,false);
       fitCam();
     };
   }
 
-  const VN={erd:'ERD',lrs:'LRS',data:'Data contoh',kamus:'Kamus data',sql:'Kode SQL'};
+  const VN={erd:'ERD',lrs:'LRS',data:'Sample Data',kamus:'Data Dictionary',sql:'SQL DDL'};
   const LG={
-    erd:'Notasi Chen: bingkai ganda = entitas, oval = atribut (<i>garis bawah</i> = kunci utama), belah ketupat = relasi, <i>1</i> &amp; <i>N</i> = kardinalitas. Tarik entitas mana saja untuk menguji relasinya secara langsung.',
-    lrs:'Tiap blok = satu tabel dengan soket pin <i>PK</i> (emas) dan <i>FK</i> (merah). Garis menghubungkan FK ke PK: dua garis tegak = satu, kaki gagak = banyak. Tarik tabel untuk mengatur posisi bebas.',
-    data:'Isi tabel hanya contoh karangan. Sel berwarna merah di tahap awal menandai data berulang yang menjadi alasan normalisasi.',
-    kamus:'Kamus data: nama field, tipe data, ukuran, kunci, dan keterangan tiap tabel.',
-    sql:'Kode DDL MySQL siap pakai dari struktur tabel tahap ini.'};
+    erd:'Chen notation: double-bordered rectangle = entity, oval = attribute (<i>underlined</i> = primary key), diamond = relationship, <i>1</i> &amp; <i>N</i> = cardinality. Drag any entity to inspect live edges.',
+    lrs:'Each block represents a relational table with <i>PK</i> (amber) and <i>FK</i> (vermilion) pin connectors. Crow\'s foot notation maps foreign keys to parent primary keys. Drag tables freely to rearrange.',
+    data:'Illustrative sample rows. Red-highlighted cells in the unnormalized stage mark repeating groups that motivate normalization.',
+    kamus:'Data dictionary listing field names, SQL data types, sizes, keys, and descriptions per table.',
+    sql:'Ready-to-run MySQL InnoDB DDL statements generated from the current schema stage.'};
 
   function paint(a,p,j){
     const v=a._v,stage=$('.stage',a),T=parse(p.s[j][1]),pv=j?parse(p.s[j-1][1]).map(key):null,g=v==='erd'||v==='lrs',LS=p.s.length-1,old=a._pv===v&&a._pos?a._pos:null;a._j=j;
@@ -365,13 +358,13 @@ const SP='cubic-bezier(.22,1,.36,1)';
     $$('.vw button',a).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
     $$('.stg button',a).forEach((b,k)=>b.setAttribute('aria-pressed',k===j));
     const nx=$('.nx',a),nxc=$('.nx-cell',a);
-    nxc.hidden=!LS;nx.textContent=j<LS?'Lanjut ke '+p.s[j+1][0]+' \u2192':'\u2190 Ulangi dari awal';
+    nxc.hidden=!LS;nx.textContent=j<LS?'Next: '+p.s[j+1][0]+' \u2192':'\u2190 Start over';
     const fk=T.reduce((n,t)=>n+t.c.filter(c=>c.r).length,0);
-    $('.lab-nfo',a).innerHTML=`<b>${T.length}</b> tabel &middot; <b>${fk}</b> relasi${p.s[j][2]?' &mdash; '+p.s[j][2]:''}`;
-    $('.lg',a).innerHTML=LG[v]+(g&&j?' Blok bernuansa <i>emas</i> = tabel yang baru atau berubah di tahap ini.':'');
+    $('.lab-nfo',a).innerHTML=`<b>${T.length}</b> ${T.length===1?'table':'tables'} &middot; <b>${fk}</b> ${fk===1?'relation':'relations'}${p.s[j][2]?' &mdash; '+p.s[j][2]:''}`;
+    $('.lg',a).innerHTML=LG[v]+(g&&j?' Blocks highlighted in <i>amber</i> are newly split or updated in this stage.':'');
     const tbk=$('.tbk',a);
     $$('.tbk-meta',tbk).forEach(e=>e.remove());
-    tbk.insertAdjacentHTML('afterbegin',`<span class="tbk-meta"><small>Gambar</small><b>${VN[v]} &middot; ${a._i+1}.${j+1}</b></span><span class="tbk-meta"><small>Judul</small><b>${p.t}</b></span><span class="tbk-meta"><small>Tahap</small><b>${p.s[j][0]}</b></span><span class="tbk-meta"><small>Dibuat oleh</small><b>${CFG.nama}</b></span>`);
+    tbk.insertAdjacentHTML('afterbegin',`<span class="tbk-meta"><small>View</small><b>${VN[v]} &middot; ${a._i+1}.${j+1}</b></span><span class="tbk-meta"><small>Project</small><b>${p.t}</b></span><span class="tbk-meta"><small>Stage</small><b>${p.s[j][0]}</b></span><span class="tbk-meta"><small>Author</small><b>${CFG.nama}</b></span>`);
     if(!g){a._pv=v;return}
 
     const isNew=t=>!!pv&&!pv.includes(key(t));
@@ -381,12 +374,11 @@ const SP='cubic-bezier(.22,1,.36,1)';
     const floor=$('.floor',a),svg=$('svg.wires',a),nodes=$('.nodes',a);
     floor.style.width=(L.W+64)+'px';floor.style.height=(L.H+56)+'px';
     svg.setAttribute('width',L.W);svg.setAttribute('height',L.H);svg.setAttribute('viewBox',`0 0 ${L.W} ${L.H}`);
-    svg.innerHTML=v==='erd'?renderERDWires(L,false,true):renderLRSWires(L,false);
+    svg.innerHTML=v==='erd'?renderERDWires(L,false):renderLRSWires(L,false);
     nodes.innerHTML=v==='erd'?renderERDNodes(L):renderLRSNodes(L);
-    stage.setAttribute('role','region');stage.setAttribute('aria-label',(v==='erd'?'Kanvas interaktif ERD: ':'Kanvas interaktif LRS: ')+T.map(t=>t.n).join(', '));
+    stage.setAttribute('role','region');stage.setAttribute('aria-label',(v==='erd'?'Interactive ERD canvas: ':'Interactive LRS canvas: ')+T.map(t=>t.n).join(', '));
     a._fitCam();
 
-    /* animasi FLIP saat pindah tahap normalisasi, atau gambar kabel otomatis saat baru dibuka */
     if(old&&!reduce){
       $$('[data-n]',nodes).forEach(el=>{
         const n=el.dataset.n,t=L.T.find(x=>x.n===n),c=el.dataset.cols.split(',');let o=old[n];
@@ -402,43 +394,44 @@ const SP='cubic-bezier(.22,1,.36,1)';
     a._pos={};L.T.forEach(t=>a._pos[t.n]={x:t.x,y:t.y,c:t.c.map(c=>c.n)});a._pv=v;
   }
 
-  /* ---------- bangun daftar proyek ---------- */
+  /* ---------- build project index ---------- */
   CFG.projects.forEach((p,i)=>{
     const tCnt=p.s?parse(p.s[p.s.length-1][1]).length:0;
-    const smeta=p.s?`<span class="sep">/</span><span>${tCnt} tabel${p.s.length>1?' &middot; '+p.s.length+' tahap':''}</span>`:'';
+    const smeta=p.s?`<span class="sep">/</span><span>${tCnt} ${tCnt===1?'table':'tables'}${p.s.length>1?' &middot; '+p.s.length+' stages':''}</span>`:'';
+    const isPersonal=p.type==='personal'||p.type==='pribadi';
     const a=mk('article','pj',`<div class="hd">
       <div class="hd-l">
-        <div class="pmeta"><span class="idx">${String(i+1).padStart(2,'0')}</span><span class="sep">/</span><span>${p.type==='pribadi'?'Proyek pribadi':'Tugas kuliah'}</span>${smeta}</div>
+        <div class="pmeta"><span class="idx">${String(i+1).padStart(2,'0')}</span><span class="sep">/</span><span>${isPersonal?'Personal':'Coursework'}</span>${smeta}</div>
         <h3>${p.t}</h3>
         <p class="d">${p.d}</p>
       </div>
       <div class="hd-r">
         <ul class="stack">${p.stack.map(s=>`<li>${s}</li>`).join('')}</ul>
         ${p.todo?`<p class="todo">${p.todo}</p>`:''}
-        <div class="links">${p.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}${p.s?`<button class="xp" type="button" aria-expanded="false" aria-controls="dp${i}"><span>Kanvas ERD &amp; LRS</span><i>+</i></button>`:''}</div>
+        <div class="links">${p.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}${p.s?`<button class="xp" type="button" aria-expanded="false" aria-controls="dp${i}"><span>ERD &amp; LRS Canvas</span><i>+</i></button>`:''}</div>
       </div>
     </div>`
       +(p.s?`<div class="dp" id="dp${i}"><div><div class="dpi">
         <div class="canvas-lab">
           <div class="lab-top">
-            <div class="stgw"><span>Tahap</span><div class="stg" role="group" aria-label="Tahap normalisasi"></div></div>
-            <div class="vw" role="group" aria-label="Jenis tampilan"><button type="button" data-v="erd" aria-pressed="true">ERD</button><button type="button" data-v="lrs" aria-pressed="false">LRS</button><button type="button" data-v="data" aria-pressed="false">Data contoh</button><button type="button" data-v="kamus" aria-pressed="false">Kamus data</button><button type="button" data-v="sql" aria-pressed="false">Kode SQL</button></div>
+            <div class="stgw"><span>Stage</span><div class="stg" role="group" aria-label="Normalization stage"></div></div>
+            <div class="vw" role="group" aria-label="Diagram view"><button type="button" data-v="erd" aria-pressed="true">ERD</button><button type="button" data-v="lrs" aria-pressed="false">LRS</button><button type="button" data-v="data" aria-pressed="false">Sample Data</button><button type="button" data-v="kamus" aria-pressed="false">Data Dictionary</button><button type="button" data-v="sql" aria-pressed="false">SQL DDL</button></div>
           </div>
           <p class="lab-nfo"></p>
           <div class="stage">
             <div class="scene3d"><div class="tilt"><div class="world"><div class="floor"></div><svg class="wires" aria-hidden="true"></svg><div class="nodes"></div></div></div></div>
-            <div class="hud-bl">Seret kanvas &middot; Tarik tabel &middot; Ctrl+Scroll zoom</div>
-            <div class="hud-br" role="toolbar" aria-label="Kontrol kanvas">
-              <button class="b3d" type="button" aria-pressed="true" title="Aktifkan atau matikan perspektif 3D">3D</button><i></i>
-              <button class="bzo" type="button" aria-label="Perkecil">&minus;</button><span class="zval">100%</span><button class="bzi" type="button" aria-label="Perbesar">+</button><i></i>
-              <button class="bfit" type="button" title="Paskan ke layar">Fit</button>
-              <button class="brst" type="button" title="Kembalikan posisi rapi">Rapikan</button>
+            <div class="hud-bl">Drag canvas &middot; Drag nodes &middot; Ctrl+Scroll to zoom</div>
+            <div class="hud-br" role="toolbar" aria-label="Canvas controls">
+              <button class="b3d" type="button" aria-pressed="true" title="Toggle 3D perspective">3D</button><i></i>
+              <button class="bzo" type="button" aria-label="Zoom out">&minus;</button><span class="zval">100%</span><button class="bzi" type="button" aria-label="Zoom in">+</button><i></i>
+              <button class="bfit" type="button" title="Fit diagram to viewport">Fit</button>
+              <button class="brst" type="button" title="Reset layout">Reset</button>
             </div>
           </div>
           <div class="dc" hidden></div><div class="sm" hidden></div><pre class="ddl" hidden></pre>
           <div class="tbk"><div class="nx-cell"><button class="nx" type="button"></button></div></div>
         </div>
-        <div class="lab-meta"><p class="lg"></p><p class="todo">Spesifikasi skema bisa diperbarui langsung di data/content.js.</p></div>
+        <div class="lab-meta"><p class="lg"></p><p class="todo">Schema definitions can be edited directly in data/content.js.</p></div>
       </div></div></div>`:''));
     a.dataset.tags=p.stack.join('|');a._p=p;a._i=i;list.append(a);
     if(!p.s)return;
@@ -454,25 +447,24 @@ const SP='cubic-bezier(.22,1,.36,1)';
       if(o){if(!a._d){a._d=1;paint(a,p,last)}else requestAnimationFrame(()=>a._fitCam())}
     };
     $('.xp',a).onclick=()=>toggleOpen();
-    /* proyek pertama langsung dibuka agar kanvas 3D ERD interaktif langsung bisa dicoba saat scroll */
     if(i===0)requestAnimationFrame(()=>toggleOpen(true));
   });
 
   let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>$$('.pj.open').forEach(a=>a._fitCam&&a._fitCam()),160)});
   if(document.fonts)document.fonts.ready.then(()=>$$('.pj.open').forEach(a=>{if(a._p&&a._d){a._pv=null;paint(a,a._p,a._j)}}));
 
-  /* ---------- filter teknologi dengan animasi FLIP ---------- */
+  /* ---------- technology filter with FLIP animation ---------- */
   const chips=$('#chips'),pc=$('#pcount'),pjs=$$('.pj'),cnt={};
   pjs.forEach(a=>a.dataset.tags.split('|').forEach(t=>cnt[t]=(cnt[t]||0)+1));
-  ['Semua',...Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b)).slice(0,9)].forEach(t=>{
-    const b=mk('button','',t);b.type='button';b.dataset.t=t;b.append(mk('small','',String(t==='Semua'?pjs.length:cnt[t])));chips.append(b);
+  ['All',...Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b)).slice(0,9)].forEach(t=>{
+    const b=mk('button','',t);b.type='button';b.dataset.t=t;b.append(mk('small','',String(t==='All'?pjs.length:cnt[t])));chips.append(b);
   });
   let firstFilt=true;
   function filt(t){
     const prev=new Map();
     if(!firstFilt&&!reduce)pjs.forEach(a=>{if(!a.classList.contains('off'))prev.set(a,a.getBoundingClientRect().top)});
     let n=0;
-    pjs.forEach(a=>{const ok=t==='Semua'||a.dataset.tags.split('|').includes(t);a.classList.toggle('off',!ok);n+=ok});
+    pjs.forEach(a=>{const ok=t==='All'||a.dataset.tags.split('|').includes(t);a.classList.toggle('off',!ok);n+=ok});
     if(!firstFilt&&!reduce){
       pjs.forEach(a=>{
         if(a.classList.contains('off'))return;
@@ -482,14 +474,14 @@ const SP='cubic-bezier(.22,1,.36,1)';
     }
     firstFilt=false;
     $$('button',chips).forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
-    pc.textContent=`${n} dari ${pjs.length} proyek`;
+    pc.textContent=`${n} of ${pjs.length} projects`;
   }
-  chips.onclick=e=>{const b=e.target.closest('button');if(b)filt(b.dataset.t)};filt('Semua');
+  chips.onclick=e=>{const b=e.target.closest('button');if(b)filt(b.dataset.t)};filt('All');
 
-  /* skill di CV: sorot proyek saat hover, filter saat klik */
+  /* CV skill buttons: hover highlights matching projects, click filters */
   $$('.sl button').forEach(b=>{
     const s=b.dataset.skill,hit=on=>pjs.forEach(a=>a.classList.toggle('hit',on&&a.dataset.tags.split('|').includes(s)));
     b.onpointerenter=b.onfocus=()=>hit(true);b.onpointerleave=b.onblur=()=>hit(false);
-    b.onclick=()=>{hit(false);filt(cnt[s]?s:'Semua');$('#proyek').scrollIntoView({behavior:reduce?'auto':'smooth'})};
+    b.onclick=()=>{hit(false);filt(cnt[s]?s:'All');$('#proyek').scrollIntoView({behavior:reduce?'auto':'smooth'})};
   });
 })();

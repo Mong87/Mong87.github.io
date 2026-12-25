@@ -11,17 +11,17 @@
   color:var(--mute);font:400 .9rem var(--body);cursor:pointer;
   transition:color .18s;
 }
-.chips button small{font:400 .74rem var(--head);font-style:italic;opacity:.75}
+.chips button small{font:400 .72rem var(--mono);opacity:.68}
 .chips button::after{
   content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;
   background:var(--acc);transform:scaleX(0);transform-origin:0 50%;
   transition:transform .34s var(--ease);
 }
 .chips button:hover{color:var(--ink)}
-.chips button[aria-pressed=true]{color:var(--ink);font-weight:500}
+.chips button[aria-pressed=true]{color:var(--ink);font-weight:600}
 .chips button[aria-pressed=true]::after{transform:scaleX(1)}
 
-/* daftar proyek terbuka */
+/* open project rows */
 #plist .pj{
   position:relative;border-top:1px solid var(--line);
   transition:box-shadow .28s var(--ease);
@@ -40,14 +40,14 @@
 }
 .pmeta{
   display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
-  margin:0 0 10px;font-size:.82rem;color:var(--mute);
+  margin:0 0 10px;font-size:.8rem;color:var(--mute);
 }
-.pmeta .idx{font:400 .92rem var(--head);font-style:italic;color:var(--acc)}
+.pmeta .idx{font:500 .78rem var(--mono);color:var(--acc)}
 .pmeta .sep{opacity:.35}
 
 .pj h3{
-  font:300 clamp(1.85rem,3.6vw,3rem)/1.02 var(--head);
-  letter-spacing:-.035em;color:var(--ink);margin:0 0 12px;
+  font:600 clamp(1.65rem,3vw,2.55rem)/1.05 var(--head);
+  letter-spacing:-.038em;color:var(--ink);margin:0 0 12px;
   transition:color .2s;text-wrap:balance;
 }
 .pj.open h3{color:var(--ink)}

@@ -1,4 +1,4 @@
-/* js/init.js: isi teks dari CFG, tautan sosial nyata, pecahan huruf hero, dan ringkasan fakta */
+/* js/init.js: bind CFG profile data, social links, staggered hero letters, and profile summary */
 $$('[data-nama]').forEach(e=>e.textContent=CFG.nama);
 $$('[data-mail]').forEach(a=>{a.href='mailto:'+CFG.email;if(!a.children.length)a.textContent=CFG.email});
 $$('[data-gh]').forEach(a=>a.href='https://github.com/'+CFG.github);
@@ -9,10 +9,10 @@ $$('[data-cv]').forEach(a=>a.href=CFG.cvUrl);
 if($('#hhandle'))$('#hhandle').textContent='@'+(CFG.handle||CFG.github);
 $('#lead').textContent=CFG.lead;$('#about').textContent=CFG.about;
 if(CFG.aboutTodo){$('#aboutTodo').textContent=CFG.aboutTodo;$('#aboutTodo').hidden=false}
-{const ch=$('.charts img[src*="ghchart.rshah.org"]');if(ch&&CFG.github)ch.src='https://ghchart.rshah.org/E5392A/'+encodeURIComponent(CFG.github)}
-document.title=CFG.nama+' (@'+CFG.github+') | Web & Database';
+{const ch=$('.charts img[src*="ghchart.rshah.org"]');if(ch&&CFG.github)ch.src='https://ghchart.rshah.org/E03E2D/'+encodeURIComponent(CFG.github)}
+document.title=CFG.nama+' — Web & Database Engineering';
 
-/* pecah judul hero per huruf untuk animasi pahatan masuk */
+/* split hero heading into per-character kinetic spans */
 (()=>{
   const h=$('#name');if(!h)return;
   let idx=0;
@@ -20,11 +20,11 @@ document.title=CFG.nama+' (@'+CFG.github+') | Web & Database';
   h.setAttribute('aria-label',CFG.nama);
 })();
 
-/* ringkasan fakta singkat di bagian Tentang */
+/* concise profile summary in About section */
 (()=>{
   const specs=$('#specs');
   if(specs){
-    [['Fokus','Web & Database'],['Proyek',CFG.projects.length+' karya'],['GitHub','@'+CFG.github]].forEach(([k,v])=>{
+    [['Focus','Web & Databases'],['Projects',CFG.projects.length+' shipped'],['GitHub','@'+CFG.github]].forEach(([k,v])=>{
       const d=mk('div');d.append(mk('dt','',k),mk('dd','',v));specs.append(d);
     });
   }

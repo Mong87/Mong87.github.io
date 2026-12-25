@@ -1,4 +1,4 @@
-/* js/menu.js: menu tirai 3 lapis melingkar, kelopak lengkung antar bagian, garis progres, garis waktu CV hidup, dan tema */
+/* js/menu.js: 3-layer circular iris menu, curved section lids, scroll progress bar, live CV timeline, and theme toggle */
 (()=>{
   const menu=$('#menu'),bg=$('#burger'),top=$('#topbar');
   const setMenu=o=>{
@@ -35,7 +35,7 @@
   addEventListener('scroll',()=>{q||(q=requestAnimationFrame(upd))},{passive:true});
   addEventListener('DOMContentLoaded',upd);upd();
 
-  const names={home:'Beranda',tentang:'Tentang',proyek:'Proyek',tanya:'Coba SQL',cv:'Riwayat',sertifikat:'Sertifikat',aktivitas:'Aktivitas',kontak:'Kontak'},now=$('#now');
+  const names={home:'Overview',tentang:'About',proyek:'Projects',tanya:'SQL Console',cv:'Experience',sertifikat:'Certifications',aktivitas:'Activity',kontak:'Contact'},now=$('#now');
   let cur='home';
   const so=new IntersectionObserver(es=>es.forEach(e=>{
     if(e.isIntersecting&&e.target.id!==cur){cur=e.target.id;if(now)now.textContent=names[cur]||''}

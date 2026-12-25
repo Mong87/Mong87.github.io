@@ -1,5 +1,5 @@
-/* data/content.js: satu-satunya file yang perlu disunting untuk memperbarui isi portofolio.
-   Disinkronkan dengan profil & repositori GitHub @Mong87 serta lagu Spotify pilihan. */
+/* data/content.js: single source of truth for portfolio content.
+   Synced with GitHub @Mong87 repositories, verified Dicoding credentials, and featured track. */
 const CFG = {
   nama: 'Raymond Tompeter Werang',
   handle: 'Mong87',
@@ -10,11 +10,11 @@ const CFG = {
   threads: 'https://www.threads.com/@raymondtompeterwerang',
   cvUrl: '#cv',
 
-  lead: 'Bikin web pakai PHP, MySQL, JavaScript, sama Python. Biasanya mulai dari ngerancang tabelnya dulu sebelum mulai ngoding.',
-  about: 'Raymond (@Mong87), mahasiswa IT. Sehari-hari ngoprek web, database relasional, sama skrip Python buat hal-hal kecil yang bikin kerjaan lebih cepat. Sebagian besar proyek di sini awalnya tugas kuliah—kayak JOMOKCINEMA sama rancangan database—terus diterusin sendiri biar beneran kepakai.',
+  lead: 'I build web applications with PHP, MySQL, JavaScript, and Python — usually starting with a normalized relational schema before writing application code.',
+  about: 'I am Raymond Tompeter Werang (@Mong87), a Computer Science student focused on web engineering, relational database architecture, and practical Python automation. Most projects below started as university coursework — including JOMOKCINEMA and normalized database models — and grew into deployed applications built for everyday use.',
   aboutTodo: '',
 
-  /* Lagu latar dari Spotify — MP3 lokal + cadangan HTTPS + pemutar resmi Spotify */
+  /* Featured background track — local MP3 preview + HTTPS fallback + official Spotify embed */
   music: [
     {
       title: 'Star',
@@ -30,116 +30,155 @@ const CFG = {
   projects: [
     {
       t: 'JOMOKCINEMA',
-      type: 'kuliah',
+      type: 'coursework',
       stack: ['PHP', 'MySQL', 'JavaScript', 'CSS', 'HTML', 'Firebase'],
-      d: 'Web pemesanan tiket bioskop pakai PHP + MySQL (XAMPP/Laragon) plus versi cloud. Ada panel admin & client, pilih kursi dengan hold 15 menit, pembayaran QRIS/VA/tunai, peta cabang, dan skema 3NF db_jomokcinema.',
+      d: 'Full-stack cinema ticketing platform built with PHP and MySQL alongside a cloud deployment on Google Cloud Run. Includes admin and customer portals, interactive seat selection with 15-minute holds, QRIS/VA/cash payment flows, branch maps, and the 3NF db_jomokcinema schema.',
       links: [
-        ['Demo langsung', 'https://jomokcinema-821070928982.asia-south1.run.app'],
-        ['Kode GitHub', 'https://github.com/Mong87/jomokcinema']
+        ['Live Demo', 'https://jomokcinema-821070928982.asia-south1.run.app'],
+        ['Source Code', 'https://github.com/Mong87/jomokcinema']
       ],
       s: [
-        ['Data awal (UNF)',
+        ['Unnormalized (UNF)',
          'pemesanan(id_pemesanan*, nama_pelanggan, email, judul_film, genre, nama_cabang, nama_studio, tanggal, jam_mulai, harga, kode_tiket, nama_metode, jumlah)',
-         'Masih satu tabel gabungan: data film, cabang, studio, jadwal, pelanggan, dan pembayaran berulang di tiap transaksi.'],
-        ['2NF',
-         'film(id_film*, judul, genre, durasi_menit, rating_usia); cabang(id_cabang*, nama_cabang, kota); studio(id_studio*, id_cabang>cabang:berada di, nama_studio, tipe); jadwal_tayang(id_jadwal*, id_film>film:menayangkan, id_studio>studio:dipakai, tanggal, jam_mulai, harga); pemesanan(id_pemesanan*, id_jadwal>jadwal_tayang:dipesan, nama_pelanggan, email, nama_metode, jumlah, status)',
-         'Data master film, cabang, studio, dan jadwal tayang dipecah supaya nggak ada ketergantungan parsial (2NF).'],
-        ['3NF: db_jomokcinema',
-         'film(id_film*, judul, genre, durasi_menit, rating_usia); cabang(id_cabang*, nama_cabang, kota); studio(id_studio*, id_cabang>cabang:berada di, nama_studio, tipe); jadwal_tayang(id_jadwal*, id_film>film:menayangkan, id_studio>studio:dipakai, tanggal, jam_mulai, harga); pelanggan(id_pelanggan*, nama, email, no_hp); pemesanan(id_pemesanan*, id_pelanggan>pelanggan:membuat, tanggal_pesan, status, kode_bayar); tiket(id_tiket*, id_pemesanan>pemesanan:mencetak, id_jadwal>jadwal_tayang:untuk, kode_tiket); pembayaran(id_pembayaran*, id_pemesanan>pemesanan:melunasi, tanggal_bayar, jumlah, kode_referensi)',
-         'Struktur 3NF inti dari database/jomokcinema.sql: pelanggan, pemesanan, tiket kursi, dan pembayaran terpisah rapi.']
+         'Single flat booking table: movie, branch, auditorium, schedule, customer, and payment details repeat on every transaction.'],
+        ['Second Normal Form (2NF)',
+         'film(id_film*, judul, genre, durasi_menit, rating_usia); cabang(id_cabang*, nama_cabang, kota); studio(id_studio*, id_cabang>cabang:located in, nama_studio, tipe); jadwal_tayang(id_jadwal*, id_film>film:screens, id_studio>studio:uses, tanggal, jam_mulai, harga); pemesanan(id_pemesanan*, id_jadwal>jadwal_tayang:books, nama_pelanggan, email, nama_metode, jumlah, status)',
+         'Master records for movies, branches, studios, and showtimes are separated to eliminate partial dependencies.'],
+        ['Third Normal Form (3NF): db_jomokcinema',
+         'film(id_film*, judul, genre, durasi_menit, rating_usia); cabang(id_cabang*, nama_cabang, kota); studio(id_studio*, id_cabang>cabang:located in, nama_studio, tipe); jadwal_tayang(id_jadwal*, id_film>film:screens, id_studio>studio:uses, tanggal, jam_mulai, harga); pelanggan(id_pelanggan*, nama, email, no_hp); pemesanan(id_pemesanan*, id_pelanggan>pelanggan:places, tanggal_pesan, status, kode_bayar); tiket(id_tiket*, id_pemesanan>pemesanan:issues, id_jadwal>jadwal_tayang:for, kode_tiket); pembayaran(id_pembayaran*, id_pemesanan>pemesanan:settles, tanggal_bayar, jumlah, kode_referensi)',
+         'Core 3NF model from database/jomokcinema.sql: customers, bookings, seat tickets, and payment settlements are cleanly decoupled.']
       ]
     },
     {
       t: 'Habit Tracker',
-      type: 'pribadi',
+      type: 'personal',
       stack: ['JavaScript', 'CSS', 'HTML'],
-      d: 'Web pelacak kebiasaan harian tanpa framework dan tanpa login. Ada 6 tema, check-in harian, target bertahap, sama heatmap 12 minggu yang kesimpan lokal di browser.',
+      d: 'Zero-dependency daily habit tracker with no account required. Features six color themes, daily check-ins, stepped targets, and a 12-week contribution heatmap persisted locally in the browser.',
       links: [
-        ['Demo langsung', 'https://mong87.github.io/habit-tracker/'],
-        ['Kode GitHub', 'https://github.com/Mong87/habit-tracker']
+        ['Live Demo', 'https://mong87.github.io/habit-tracker/'],
+        ['Source Code', 'https://github.com/Mong87/habit-tracker']
       ]
     },
     {
-      t: 'Inventory bahan baku obat',
-      type: 'kuliah',
-      stack: ['MySQL', 'ERD', 'LRS', 'Normalisasi'],
-      d: 'Rancangan database gudang obat dari enam alur: pemesanan ke supplier, penerimaan, penyimpanan, permintaan produksi, pengeluaran stok, sampai laporan.',
+      t: 'Pharmaceutical Inventory Schema',
+      type: 'coursework',
+      stack: ['MySQL', 'ERD', 'LRS', 'Normalization'],
+      d: 'Relational database design for a pharmaceutical raw-material warehouse spanning six operational flows: supplier procurement, goods receipt, storage, production requisitions, stock issuance, and reporting.',
       links: [
-        ['Profil GitHub', 'https://github.com/Mong87']
+        ['GitHub Profile', 'https://github.com/Mong87']
       ],
       s: [
         ['ERD & LRS',
-         'supplier(id_supplier*, nama, kontak); bahan(id_bahan*, nama, satuan, stok); pemesanan(id_pesan*, id_supplier>supplier:memasok, tanggal); penerimaan(id_terima*, id_pesan>pemesanan:diterima, id_bahan>bahan:masuk, jumlah, tanggal); permintaan(id_minta*, id_bahan>bahan:diminta, jumlah, tanggal); pengeluaran(id_keluar*, id_minta>permintaan:dikeluarkan, tanggal)',
-         'Alur barang dari pemesanan ke supplier, penerimaan, permintaan produksi, sampai pengeluaran stok dicatat di tabel terpisah.']
+         'supplier(id_supplier*, name, contact); material(id_material*, name, unit, stock); purchase_order(id_order*, id_supplier>supplier:supplies, order_date); goods_receipt(id_receipt*, id_order>purchase_order:fulfills, id_material>material:receives, qty, receipt_date); requisition(id_req*, id_material>material:requests, qty, req_date); stock_issue(id_issue*, id_req>requisition:dispatches, issue_date)',
+         'Inventory movement from supplier procurement and receiving through production requisitions and stock issuance is tracked in dedicated relational tables.']
       ]
     },
     {
       t: 'Mong87 Profile Telemetry',
-      type: 'pribadi',
+      type: 'personal',
       stack: ['Python', 'GitHub Actions', 'WakaTime', 'SVG'],
-      d: 'Skrip Python di GitHub Actions yang narik data commit GitHub sama WakaTime tiap jam, terus bikin kartu SVG otomatis buat README profil.',
+      d: 'Scheduled Python pipeline running on GitHub Actions that aggregates hourly GitHub commit activity and WakaTime coding telemetry, generating custom SVG status cards automatically for the profile README.',
       links: [
-        ['Profil GitHub', 'https://github.com/Mong87'],
-        ['Kode GitHub', 'https://github.com/Mong87/Mong87']
+        ['GitHub Profile', 'https://github.com/Mong87'],
+        ['Source Code', 'https://github.com/Mong87/Mong87']
       ]
     },
     {
-      t: 'Pengelola nilai mahasiswa',
-      type: 'kuliah',
+      t: 'Student Grade Manager CLI',
+      type: 'coursework',
       stack: ['Python', 'Pandas', 'JSON'],
-      d: 'Program CLI Python buat mata kuliah Dasar Pemrograman. Hitung nilai akhir otomatis (30% Tugas, 30% UTS, 40% UAS), grade A–E, status lulus, dan simpan ke JSON.',
+      d: 'Command-line grade management tool written in Python for Programming Fundamentals. Computes weighted final scores (30% Assignments, 30% Midterm, 40% Final), assigns A–E grades and pass/fail status, and exports structured JSON records.',
       links: [
-        ['Kode GitHub', 'https://github.com/Mong87/basic-programming-projects']
+        ['Source Code', 'https://github.com/Mong87/basic-programming-projects']
       ]
     },
     {
-      t: 'Database slip gaji',
-      type: 'kuliah',
-      stack: ['MySQL', 'phpMyAdmin', 'Normalisasi'],
-      d: 'Normalisasi dokumen slip gaji dari satu tabel mentah (UNF) jadi 4 tabel relasional (3NF) siap import ke MySQL / phpMyAdmin.',
+      t: 'Payroll Slip Schema',
+      type: 'coursework',
+      stack: ['MySQL', 'phpMyAdmin', 'Normalization'],
+      d: 'Database normalization exercise transforming a single unnormalized payroll document (UNF) into four 3NF relational tables ready for MySQL and phpMyAdmin deployment.',
       links: [
-        ['Profil GitHub', 'https://github.com/Mong87']
+        ['GitHub Profile', 'https://github.com/Mong87']
       ],
       s: [
-        ['Data awal (UNF)',
-         'slip(id_slip*, nama_karyawan, jabatan, gaji_pokok, periode, nama_komponen, jenis, nominal)',
-         'Masih satu tabel: tiap baris tunjangan atau potongan ngulang nama karyawan, jabatan, sama gaji pokok.'],
-        ['3NF: ERD akhir',
-         'jabatan(id_jabatan*, nama_jabatan, gaji_pokok); karyawan(id_karyawan*, nama, id_jabatan>jabatan:menjabat); slip_gaji(id_slip*, id_karyawan>karyawan:menerima, periode, total); detail_slip(id_detail*, id_slip>slip_gaji:memuat, komponen, jenis, nominal)',
-         'Data jabatan dan karyawan dipisah, sementara rincian tunjangan & potongan masuk ke tabel detail_slip.']
+        ['Unnormalized (UNF)',
+         'payroll_raw(id_slip*, employee_name, job_title, base_salary, period, component_name, component_type, amount)',
+         'Single flat table: every allowance or deduction row repeats the employee name, job title, and base salary.'],
+        ['Third Normal Form (3NF)',
+         'position(id_position*, title, base_salary); employee(id_employee*, name, id_position>position:holds); payslip(id_slip*, id_employee>employee:receives, period, total); payslip_item(id_item*, id_slip>payslip:contains, component, type, amount)',
+         'Job roles and employee records are isolated, while itemized allowances and deductions live cleanly in payslip_item.']
       ]
     }
   ],
 
   skills: {
-    'Basis data': ['MySQL', 'ERD', 'LRS', 'Normalisasi', 'phpMyAdmin'],
-    'Web': ['PHP', 'JavaScript', 'HTML', 'CSS', 'Firebase'],
-    'Lainnya': ['Python', 'Pandas', 'GitHub Actions', 'WakaTime', 'SVG']
+    'Databases': ['MySQL', 'ERD', 'LRS', 'Normalization', 'phpMyAdmin'],
+    'Web Development': ['PHP', 'JavaScript', 'HTML', 'CSS', 'Firebase'],
+    'Tooling & Automation': ['Python', 'Pandas', 'GitHub Actions', 'WakaTime', 'SVG']
   },
 
   cv: [
     {
-      w: '2025 — sekarang',
-      t: 'Mahasiswa IT (@Mong87)',
-      d: 'Ngoding web, skrip Python, dan merancang struktur database relasional di GitHub.'
+      w: '2025 — Present',
+      t: 'Computer Science Student (@Mong87)',
+      d: 'Developing full-stack web applications, Python automation workflows, and normalized relational database architectures on GitHub.'
     },
     {
-      w: 'Desember 2026',
+      w: 'December 2026',
       t: 'JOMOKCINEMA',
-      d: 'Bikin database 3NF db_jomokcinema (13 tabel & view) sama web pemesanan tiket bioskop PHP/MySQL dan edisi cloud.'
+      d: 'Architected the 3NF db_jomokcinema database (13 tables and views) and built a cinema ticketing platform in PHP/MySQL with a live cloud edition.'
     },
     {
-      w: 'Juni — Desember 2026',
+      w: 'September 2026',
+      t: 'Coding Camp powered by DBS Foundation (Dicoding)',
+      d: 'Earned verified credentials in Web Programming Fundamentals (41 hours) and Introduction to Financial Literacy (6 hours) through Dicoding Indonesia.'
+    },
+    {
+      w: 'June — December 2026',
       t: 'Habit Tracker & Profile Telemetry',
-      d: 'Bikin web pelacak kebiasaan lokal dengan Vanilla JS di GitHub Pages plus otomasi statistik GitHub & WakaTime pakai Python.'
+      d: 'Shipped a framework-free Habit Tracker on GitHub Pages and built an automated Python + GitHub Actions telemetry workflow for GitHub and WakaTime.'
     },
     {
-      w: 'April 2026',
-      t: 'Dasar Pemrograman & Sistem Basis Data',
-      d: 'Bikin aplikasi CLI nilai mahasiswa dengan Python/Pandas serta perancangan normalisasi, ERD, dan LRS untuk inventori dan slip gaji.'
+      w: 'Oct 2025 — Apr 2026',
+      t: 'Database Systems & Python Coursework',
+      d: 'Completed Dicoding Data Science Fundamentals, built a Python/Pandas student grading CLI, and designed 3NF ERD/LRS models for inventory and payroll systems.'
     }
   ],
 
-  /* Tambah {t, o, d, img} kalau nanti mau menampilkan daftar sertifikat */
-  certs: []
+  /* Verified credentials — click any entry to preview certificate, verify online, or download PDF */
+  certs: [
+    {
+      t: 'Web Programming Fundamentals',
+      o: 'Dicoding Indonesia · Google Developers ATP',
+      d: 'Sep 2026',
+      fullDate: '10 Sep 2026 – 10 Sep 2029',
+      id: '53XEMJG10PRN',
+      hrs: '41 hrs',
+      img: 'assets/img/cert-web.jpg',
+      pdf: 'assets/certs/dicoding-web-programming.pdf',
+      url: 'https://www.dicoding.com/certificates/53XEMJG10PRN'
+    },
+    {
+      t: 'Introduction to Financial Literacy',
+      o: 'Dicoding Indonesia · Coding Camp DBS Foundation',
+      d: 'Sep 2026',
+      fullDate: '09 Sep 2026 – 09 Sep 2029',
+      id: 'JLX1KLE3JP72',
+      hrs: '6 hrs',
+      img: 'assets/img/cert-finance.jpg',
+      pdf: 'assets/certs/dicoding-financial-literacy.pdf',
+      url: 'https://www.dicoding.com/certificates/JLX1KLE3JP72'
+    },
+    {
+      t: 'Data Science Fundamentals',
+      o: 'Dicoding Indonesia · Google Developers ATP',
+      d: 'Oct 2025',
+      fullDate: '27 Oct 2025 – 27 Oct 2028',
+      id: '1RXYWGO3MZVM',
+      hrs: '11 hrs',
+      img: 'assets/img/cert-ds.jpg',
+      pdf: 'assets/certs/dicoding-data-science.pdf',
+      url: 'https://www.dicoding.com/certificates/1RXYWGO3MZVM'
+    }
+  ]
 };
