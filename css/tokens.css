@@ -1,98 +1,78 @@
-/* css/tokens.css: Classical Architectural Limestone Bento + Archival Cobalt Ink (default) & Nocturnal Marble Dark Mode */
+/* css/tokens.css: Original Monograph Palette — Warm Ivory Washi (#F4F0E8), Sumi Charcoal Ink (#151412), Archival Vermilion (#C23523) + Sumi Dark Mode */
 :root,
 [data-theme="light"]{
-  /* Outer architectural seam canvas & flat matte limestone bento panels */
-  --seam:#C9C8C2;
-  --panel:#DBDAD5;
-  --panel-2:#E6E5E0;
-  --panel-in:#ECEBE6;
-  --bg:#DBDAD5;
-  --surf:#E4E3DE;
-  --card:#ECEBE6;
+  --bg:#F4F0E8;
+  --surf:#EAE4D8;
+  --mat:#E5DFD2;
+  --card:#FAF8F3;
+  --ink:#151412;
+  --ink-2:#5A564E;
+  --mute:#857F75;
+  --acc:#C23523;
+  --acc-2:#8F5D1C;
 
-  /* Editorial archival fountain-pen cobalt ink palette */
-  --ink:#0A4DA8;
-  --ink-deep:#073A82;
-  --ink-2:#4B7AB8;
-  --ink-body:#1E3F73;
-  --mute:#637794;
-  --acc:#0A4DA8;
-  --acc-2:#2C66B8;
+  --line:rgba(21,20,18,.12);
+  --line-2:rgba(21,20,18,.24);
+  --hover:rgba(21,20,18,.04);
 
-  /* Hairlines & borders */
-  --line:rgba(10,77,168,.16);
-  --line-2:rgba(10,77,168,.30);
-  --frame-line:#C8C6BE;
-  --dash-line:#BCBAB1;
-  --hover:rgba(10,77,168,.06);
+  /* Floating Bottom Architectural Dock */
+  --dock-bg:rgba(250,248,243,.84);
+  --dock-line:rgba(21,20,18,.15);
+  --dock-sh:0 12px 36px -12px rgba(21,20,18,.22),0 1px 3px rgba(21,20,18,.08);
 
-  /* Floating glassmorphic pill controls */
-  --glass-bg:rgba(255,255,255,.36);
-  --glass-bg-2:rgba(255,255,255,.56);
-  --glass-line:rgba(255,255,255,.68);
-  --glass-sh:0 6px 24px rgba(10,30,66,.10);
+  /* Architectural Drafting Paper Schema Lab */
+  --lab-bg:#F8F5EE;
+  --lab-top:#EFECE3;
+  --lab-node:#FFFFFF;
+  --lab-node-hi:#FBF2E6;
+  --lab-ink:#151412;
+  --lab-soft:#756F65;
+  --lab-line:rgba(21,20,18,.13);
+  --lab-wire:rgba(21,20,18,.42);
+  --lab-acc:#C23523;
+  --lab-gold:#966118;
 
-  /* Vellum Architectural Schema Workbench (light archival blueprint) */
-  --lab-bg:#E8E7E2;
-  --lab-top:#DFDED9;
-  --lab-node:#F3F2EE;
-  --lab-node-hi:#E4ECF7;
-  --lab-ink:#093F8C;
-  --lab-soft:#5474A1;
-  --lab-line:rgba(10,77,168,.18);
-  --lab-wire:rgba(10,77,168,.46);
-  --lab-acc:#0A4DA8;
-  --lab-gold:#8C5818;
+  /* Original Typography Pair: Instrument Serif + Plus Jakarta Sans (Indonesian foundry) + JetBrains Mono */
+  --disp:"Instrument Serif",Georgia,serif;
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+  --head:"Instrument Serif",Georgia,serif;
+  --body:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 
-  /* Typography */
-  --serif:"EB Garamond",Georgia,"Times New Roman",serif;
-  --disp:"Cinzel","EB Garamond",Georgia,serif;
-  --head:"EB Garamond",Georgia,serif;
-  --body:"EB Garamond",Georgia,serif;
-  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-
+  --wrap:1260px;
   --ease:cubic-bezier(.22,1,.36,1);
   color-scheme:light;
 }
 
 [data-theme="dark"]{
-  --seam:#292929;
-  --panel:#171717;
-  --panel-2:#1F1F1E;
-  --panel-in:#232322;
-  --bg:#171717;
-  --surf:#1D1D1C;
-  --card:#212120;
+  --bg:#111110;
+  --surf:#181715;
+  --mat:#1D1C19;
+  --card:#1A1917;
+  --ink:#F1EDE4;
+  --ink-2:#A6A196;
+  --mute:#746F66;
+  --acc:#E04B38;
+  --acc-2:#D69E52;
 
-  --ink:#E6E4DD;
-  --ink-deep:#FFFFFF;
-  --ink-2:#A4A29B;
-  --ink-body:#C9C7BF;
-  --mute:#82807A;
-  --acc:#C8C6BE;
-  --acc-2:#9E9C94;
+  --line:rgba(241,237,228,.11);
+  --line-2:rgba(241,237,228,.22);
+  --hover:rgba(241,237,228,.045);
 
-  --line:rgba(230,228,221,.12);
-  --line-2:rgba(230,228,221,.24);
-  --frame-line:#333331;
-  --dash-line:#363633;
-  --hover:rgba(230,228,221,.05);
+  --dock-bg:rgba(24,23,21,.84);
+  --dock-line:rgba(241,237,228,.16);
+  --dock-sh:0 16px 42px -12px rgba(0,0,0,.72),0 1px 3px rgba(0,0,0,.4);
 
-  --glass-bg:rgba(28,28,28,.56);
-  --glass-bg-2:rgba(40,40,40,.72);
-  --glass-line:rgba(255,255,255,.14);
-  --glass-sh:0 10px 30px rgba(0,0,0,.55);
-
-  --lab-bg:#131313;
-  --lab-top:#191918;
-  --lab-node:#1F1F1E;
-  --lab-node-hi:#28241C;
-  --lab-ink:#EAE8E1;
-  --lab-soft:#96948D;
-  --lab-line:rgba(234,232,225,.14);
-  --lab-wire:rgba(234,232,225,.42);
-  --lab-acc:#E6E4DD;
-  --lab-gold:#D6A85C;
+  --lab-bg:#141311;
+  --lab-top:#1A1916;
+  --lab-node:#1F1E1B;
+  --lab-node-hi:#292117;
+  --lab-ink:#F1EDE4;
+  --lab-soft:#979287;
+  --lab-line:rgba(241,237,228,.13);
+  --lab-wire:rgba(241,237,228,.40);
+  --lab-acc:#E04B38;
+  --lab-gold:#D69E52;
 
   color-scheme:dark;
 }

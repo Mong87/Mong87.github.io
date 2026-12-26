@@ -47,7 +47,7 @@ const SP='cubic-bezier(.22,1,.36,1)';
 
   /* ---------- text measurement & orthogonal path rounding ---------- */
   const cx=document.createElement('canvas').getContext('2d'),tw=(s,f)=>{cx.font=f;return cx.measureText(s).width};
-  const F={en:'600 13.5px "EB Garamond", Georgia, serif',at:'400 10px "IBM Plex Mono", monospace',rel:'italic 500 12px "EB Garamond", Georgia, serif',mono:'400 10.6px "IBM Plex Mono", monospace',mtype:'400 9px "IBM Plex Mono", monospace'};
+  const F={en:'600 13px "Plus Jakarta Sans", sans-serif',at:'400 10px "JetBrains Mono", monospace',rel:'italic 500 11.5px "Plus Jakarta Sans", sans-serif',mono:'400 10.5px "JetBrains Mono", monospace',mtype:'400 9px "JetBrains Mono", monospace'};
   const r1=n=>Math.round(n*10)/10;
   const rnd=P=>{
     P=P.filter((p,i)=>!i||Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1])>.5);
@@ -488,24 +488,24 @@ const SP='cubic-bezier(.22,1,.36,1)';
     </g>
   </svg>`;
 
-  /* Compact authentic screen rendered inside each floating tablet thumbnail */
+  /* Compact authentic screen rendered inside each flat matboard plate */
   const buildThumbScreen=p=>{
     const a=p.artifact||'';
     if(a==='jomokcinema'){
       const seats=[0,0,0,2,0,0, 2,2,1,1,0,0, 0,0,0,2,2,0].map(s=>`<i class="${s===1?'on':s===2?'off':''}"></i>`).join('');
-      return`<div class="ptab-scr"><div class="mini-jm"><div class="mini-jm-hd"><b><i></i>JOMOKCINEMA</b><span>Studio 2 · 20:15</span></div><div class="mini-jm-sc"></div><div class="mini-jm-grid">${seats}</div><div class="mini-jm-ft"><span>B3, B4</span><b>Rp 90.000</b></div></div></div>`;
+      return`<div class="pframe"><div class="mini-jm"><div class="mini-jm-hd"><b><i></i>JOMOKCINEMA</b><span>Thamrin Jakarta · Studio 2</span></div><div class="mini-jm-sc"></div><div class="mini-jm-grid">${seats}</div><div class="mini-jm-ft"><span>Selected: B3, B4</span><b>Rp 90.000</b></div></div></div>`;
     }
     if(a==='habit'){
-      return`<div class="ptab-scr is-light"><img src="${p.img}" alt="Live Habit Tracker screenshot" loading="eager"></div>`;
+      return`<div class="pframe is-light"><img src="${p.img}" alt="Live Habit Tracker screenshot" loading="eager"></div>`;
     }
     if(a==='telemetry'){
-      return`<div class="ptab-scr is-svg"><img class="svg-light" src="${p.imgLight}" alt="Mong87 Profile Telemetry light SVG" loading="lazy"><img class="svg-dark" src="${p.imgDark}" alt="Mong87 Profile Telemetry dark SVG" loading="lazy"></div>`;
+      return`<div class="pframe is-svg"><img class="svg-light" src="${p.imgLight}" alt="Mong87 Profile Telemetry light SVG" loading="lazy"><img class="svg-dark" src="${p.imgDark}" alt="Mong87 Profile Telemetry dark SVG" loading="lazy"></div>`;
     }
     if(a==='gradecli'){
-      return`<div class="ptab-scr"><div class="mini-cli"><div class="cmd"><b>$</b> python3 grade_manager.py</div><div class="row hd"><span>Student</span><span>Final</span><span>Status</span></div><div class="row"><span>Maulvi N. Abbas</span><span>95.9 (A)</span><span class="ok">Lulus</span></div><div class="row"><span>satriahayudhin</span><span>85.2 (A)</span><span class="ok">Lulus</span></div></div></div>`;
+      return`<div class="pframe"><div class="mini-cli"><div class="cmd"><b>$</b> python3 grade_manager.py --export data_mahasiswa.json</div><div class="row hd"><span>Student</span><span>Final</span><span>Status</span></div><div class="row"><span>Maulvi Nashir Abbas</span><span>95.9 (A)</span><span class="ok">Lulus</span></div><div class="row"><span>satriahayudhin</span><span>85.2 (A)</span><span class="ok">Lulus</span></div></div></div>`;
     }
-    if(a==='inventory')return`<div class="ptab-scr" style="padding:6px">${invSvg}</div>`;
-    return`<div class="ptab-scr" style="padding:6px">${paySvg}</div>`;
+    if(a==='inventory')return`<div class="pframe" style="padding:10px">${invSvg}</div>`;
+    return`<div class="pframe" style="padding:10px">${paySvg}</div>`;
   };
 
   /* Full interactive artifact mounted inside the Exhibition Modal on click */
@@ -592,9 +592,13 @@ const SP='cubic-bezier(.22,1,.36,1)';
   };
 
   CFG.projects.forEach((p,i)=>{
+    const idx=String(i+1).padStart(2,'0');
     const card=mk('button','pcard',`
-      <div class="pth"><div class="ptab">${buildThumbScreen(p)}</div></div>
-      <div class="pcap"><span>${p.t}</span><time>${p.year||'2026'}</time></div>
+      <div class="pmat">${buildThumbScreen(p)}</div>
+      <div class="pcap">
+        <span class="pcap-l"><span class="pnum">${idx}</span><b>${p.t}</b></span>
+        <span class="ptag">${p.tag||''} &middot; ${p.year||'2026'}</span>
+      </div>
     `);
     card.type='button';
     card.dataset.tags=p.stack.join('|');
@@ -614,7 +618,7 @@ const SP='cubic-bezier(.22,1,.36,1)';
     let n=0;
     pjs.forEach(a=>{const ok=t==='All'||a.dataset.tags.split('|').includes(t);a.classList.toggle('off',!ok);n+=ok});
     $$('button',chips).forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
-    if(pc)pc.textContent=`${n} / ${pjs.length}`;
+    if(pc)pc.textContent=`${n} of ${pjs.length} works`;
   }
   if(chips){chips.onclick=e=>{const b=e.target.closest('button');if(b)filt(b.dataset.t)};filt('All')}
 

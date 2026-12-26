@@ -1,39 +1,42 @@
-/* css/base.css: Full-bleed 4px architectural stone seam canvas, EB Garamond serif with optical ink stroke */
+/* css/base.css: Open Architectural Monograph reset, warm paper grain, clean Swiss-Japanese typography */
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:32px;-webkit-text-size-adjust:100%}
 body{
   margin:0;
-  padding:4px;
-  background:var(--seam);
+  padding:0;
+  background:var(--bg);
   color:var(--ink);
-  font:400 1.0625rem/1.5 var(--serif);
-  -webkit-text-stroke:.22px currentColor;
+  font:400 .96rem/1.64 var(--sans);
   overflow-x:clip;
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
   text-rendering:optimizeLegibility;
-  transition:background-color .3s var(--ease),color .3s var(--ease);
+  transition:background-color .35s var(--ease),color .35s var(--ease);
 }
 
-/* Remove text stroke inside crisp monospace technical tools */
-code,pre,.mono,.sql,.canvas-lab,.cli-term,.jm-app{
-  -webkit-text-stroke:0;
+/* delicate uncoated archival paper texture */
+body::before{
+  content:"";position:fixed;inset:0;z-index:95;pointer-events:none;
+  opacity:.026;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-.prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:95;pointer-events:none}
-.prog i{display:block;height:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
+.prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:92;pointer-events:none}
+.prog i{display:block;height:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0)}
 
-h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:400;line-height:1.25;color:var(--ink)}
+h1,h2{margin:0;font-family:var(--disp);font-weight:400;line-height:.96;letter-spacing:-.02em;color:var(--ink)}
+h3,h4{margin:0;font-family:var(--sans);font-weight:600;line-height:1.2;letter-spacing:-.02em;color:var(--ink)}
 p{margin:0}
 img{max-width:100%;display:block}
-a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em;transition:opacity .18s,color .18s}
-a:hover{opacity:.76}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.24em;transition:color .18s}
+a:hover{color:var(--acc)}
 button{font:inherit;color:inherit}
-:focus-visible{outline:1.5px solid var(--ink);outline-offset:3px}
-::selection{background:var(--ink);color:var(--panel)}
+:focus-visible{outline:1.5px solid var(--acc);outline-offset:3px}
+::selection{background:var(--acc);color:#fff}
 [hidden]{display:none!important}
 
-.todo{font:400 .9rem/1.5 var(--serif);color:var(--mute);margin:8px 0 0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.todo{font-size:.84rem;color:var(--mute);margin-top:8px}
 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}

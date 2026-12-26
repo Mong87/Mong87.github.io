@@ -1,333 +1,289 @@
-/* css/layout.css: Full-bleed 4px-seam Architectural Limestone Bento, Draggable Glassmorphic Pill Nav,
-   Monumental Chiseled Wordmark Hero, Museum Facts Frame, 3D Sculpture Panels, and Editorial Footer */
+/* css/layout.css: Original Architectural Monograph — Top Hairline Folio Strip, Bottom-Center Floating Dock,
+   Asymmetric Poster Hero + 3D Noguchi/Ando Monolith, Kinetic 3NF Strata Divider, Open Monograph Sections & Colophon */
 
 /* =====================================================================
-   FLOATING DRAGGABLE GLASSMORPHIC NAV PILL (TOP-LEFT, ZERO SAAS NAVBAR)
+   TOP HAIRLINE FOLIO BAR (NON-STICKY ARCHITECTURAL BOOK HEADER)
    ===================================================================== */
-.nav-float{
-  position:fixed;top:24px;left:24px;z-index:80;
-  display:flex;flex-direction:column;align-items:flex-start;gap:8px;
-  transform:translate3d(var(--nx,0px),var(--ny,0px),0);
-  will-change:transform;
+.folio-top{
+  border-bottom:1px solid var(--line);
 }
-.nav-pill{
+.folio-bar{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;
+  height:56px;
+  font:500 .72rem var(--mono);letter-spacing:.07em;text-transform:uppercase;
+  color:var(--ink-2);
+}
+.folio-bar .fb-l{justify-self:start;display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink)}
+.folio-bar .fb-l img{width:22px;height:22px;border-radius:50%;object-fit:cover;border:1px solid var(--line-2)}
+.folio-bar .fb-c{justify-self:center;color:var(--mute)}
+.folio-bar .fb-r{justify-self:end;color:var(--ink-2)}
+
+/* =====================================================================
+   BOTTOM-CENTER FLOATING ARCHITECTURAL DOCK (NEVER COVERS HEADINGS)
+   ===================================================================== */
+.dock-wrap{
+  position:fixed;left:50%;bottom:20px;z-index:80;
+  transform:translateX(-50%);
+  max-width:calc(100vw - 24px);
+}
+.dock{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:5px 6px;border-radius:999px;
+  background:var(--dock-bg);
+  border:1px solid var(--dock-line);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  box-shadow:var(--dock-sh);
+}
+.dock-ava{
+  width:32px;height:32px;border-radius:50%;overflow:hidden;flex:none;
+  border:1px solid var(--line-2);
+}
+.dock-ava img{width:100%;height:100%;object-fit:cover}
+.dock-nav{display:flex;align-items:center;gap:2px}
+.dock-nav a{
+  padding:6px 12px;border-radius:999px;text-decoration:none;
+  font:500 .78rem var(--sans);color:var(--ink-2);white-space:nowrap;
+  transition:background-color .18s,color .18s;
+}
+.dock-nav a:hover{color:var(--ink);background:var(--hover)}
+.dock-nav a.on{background:var(--ink);color:var(--bg)}
+.dock-sep{width:1px;height:18px;background:var(--line-2);margin:0 4px;flex:none}
+.dock-btn{
   display:inline-flex;align-items:center;gap:6px;
-  padding:6px;border-radius:10px;
-  background:var(--glass-bg);
-  border:1px solid var(--glass-line);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-  box-shadow:var(--glass-sh);
-  cursor:grab;user-select:none;touch-action:none;
-  transition:transform .2s var(--ease),box-shadow .2s;
+  height:32px;padding:0 11px;border-radius:999px;border:0;
+  background:transparent;color:var(--ink-2);
+  font:500 .76rem var(--sans);cursor:pointer;white-space:nowrap;
+  transition:background-color .18s,color .18s;
 }
-.nav-pill.dragging{cursor:grabbing;transform:scale(1.04)}
-.nav-ava{
-  width:44px;height:44px;border-radius:7px;overflow:hidden;flex:none;
-  display:grid;place-items:center;
-  background:var(--glass-bg-2);border:1px solid var(--glass-line);
-  transition:transform .18s var(--ease);
-}
-.nav-ava:hover{transform:scale(1.04);opacity:1}
-.nav-ava img{width:100%;height:100%;object-fit:cover;pointer-events:none}
-
-.nav-tog{
-  width:44px;height:44px;border-radius:7px;flex:none;
-  border:1px solid var(--glass-line);
-  background:var(--glass-bg-2);color:var(--ink);
-  display:grid;place-items:center;cursor:pointer;
-  transition:background-color .18s,transform .18s;
-}
-.nav-tog:hover{background:var(--panel-in)}
-.nav-eq-bars{position:relative;width:16px;height:8px;display:block}
-.nav-eq-bars i{
-  position:absolute;left:0;width:16px;height:2px;border-radius:1px;background:currentColor;
-  transition:transform .34s var(--ease),top .34s var(--ease);
-}
-.nav-eq-bars i:nth-child(1){top:0}
-.nav-eq-bars i:nth-child(2){top:6px}
-.nav-tog[aria-expanded="true"] .nav-eq-bars i:nth-child(1){top:3px;transform:rotate(45deg)}
-.nav-tog[aria-expanded="true"] .nav-eq-bars i:nth-child(2){top:3px;transform:rotate(-45deg)}
-
-.nav-ticker{
-  padding:3px 10px;border-radius:6px;
-  background:var(--glass-bg);border:1px solid var(--glass-line);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  font:500 .78rem var(--serif);letter-spacing:.16em;text-transform:uppercase;
-  color:var(--ink);pointer-events:none;
-}
-
-/* Floating Glass Dropdown Menu Drawer */
-.nav-drawer{
-  width:236px;padding:8px;border-radius:10px;
-  background:var(--glass-bg-2);
-  border:1px solid var(--glass-line);
-  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
-  box-shadow:var(--glass-sh);
-  display:flex;flex-direction:column;gap:3px;
-  transform-origin:top left;
-  animation:dropIn .22s var(--ease) both;
-}
-@keyframes dropIn{from{opacity:0;transform:translateY(-6px) scale(.97)}}
-.nav-drawer a,
-.nav-drawer button{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  width:100%;padding:8px 11px;border-radius:6px;border:0;
-  background:transparent;color:var(--ink);text-decoration:none;text-align:left;
-  font:500 .95rem/1.2 var(--serif);letter-spacing:.04em;cursor:pointer;
-  transition:background-color .16s;
-}
-.nav-drawer a:hover,
-.nav-drawer button:hover{background:var(--hover);opacity:1}
-.nav-drawer a small,
-.nav-drawer button small{font:400 .78rem var(--serif);color:var(--ink-2)}
-.nav-div{height:1px;background:var(--line);margin:4px 6px}
+.dock-btn:hover{background:var(--hover);color:var(--ink)}
+.dock-btn.go,.dock-btn[aria-pressed="true"]{color:var(--acc)}
+.dock-eq{display:inline-flex;align-items:flex-end;gap:1.5px;width:10px;height:10px}
+.dock-eq i{flex:1;height:35%;background:currentColor;border-radius:1px}
+.dock-eq i:nth-child(2){height:80%}
+.dock-eq i:nth-child(3){height:55%}
+.dock-btn.go .dock-eq i{animation:eq .72s ease-in-out infinite alternate}
+.dock-btn.go .dock-eq i:nth-child(2){animation-delay:-.24s}
+.dock-btn.go .dock-eq i:nth-child(3){animation-delay:-.48s}
 
 /* =====================================================================
-   FLOATING BOTTOM-RIGHT SOUNDTRACK FAB (STAR — GAKUEN)
+   HERO: ASYMMETRIC ARCHITECTURAL POSTER + 3D CERAMIC MONOLITH
    ===================================================================== */
-.fab-audio{
-  position:fixed;right:24px;bottom:24px;z-index:80;
-  display:flex;align-items:center;gap:10px;
-  padding:6px 12px 6px 6px;border-radius:10px;
-  background:var(--glass-bg-2);
-  border:1px solid var(--glass-line);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-  box-shadow:var(--glass-sh);
-  color:var(--ink);cursor:pointer;
-  transition:transform .2s var(--ease),background-color .2s;
+.hero{
+  position:relative;
+  min-height:calc(100svh - 56px);
+  display:flex;align-items:stretch;
+  overflow:clip;
 }
-.fab-audio:hover{transform:translateY(-2px)}
-.fab-art{
-  position:relative;width:40px;height:40px;border-radius:7px;overflow:hidden;flex:none;
-  border:1px solid var(--glass-line);background:#111;
-}
-.fab-art img{width:100%;height:100%;object-fit:cover}
-.fab-meta{text-align:left;line-height:1.15}
-.fab-meta b{display:block;font:600 .9rem var(--serif);color:var(--ink)}
-.fab-meta small{display:block;font:400 .76rem var(--serif);color:var(--ink-2)}
-.fab-eq{display:inline-flex;align-items:flex-end;gap:2px;width:12px;height:12px;margin-left:2px}
-.fab-eq i{flex:1;height:35%;background:currentColor;border-radius:1px}
-.fab-eq i:nth-child(2){height:80%}
-.fab-eq i:nth-child(3){height:55%}
-.fab-audio.go .fab-eq i{animation:eq .72s ease-in-out infinite alternate}
-.fab-audio.go .fab-eq i:nth-child(2){animation-delay:-.24s}
-.fab-audio.go .fab-eq i:nth-child(3){animation-delay:-.48s}
-
-/* =====================================================================
-   FULL-BLEED 4PX-SEAM ARCHITECTURAL BENTO GRID
-   ===================================================================== */
-.bento{
-  display:flex;flex-direction:column;gap:4px;
-  width:100%;
-}
-.b-row{
-  display:grid;gap:4px;width:100%;
-}
-.b-3-7{grid-template-columns:3fr 7fr}
-.b-7-3{grid-template-columns:7fr 3fr;align-items:stretch}
-.b-3-4-3{grid-template-columns:3fr 4fr 3fr}
-.b-4-6{grid-template-columns:4fr 6fr}
-
-.tile{
-  position:relative;min-width:0;
-  background:var(--panel);
-  border-radius:8px;
-  transition:background-color .3s var(--ease);
-}
-.tile-pad{padding:clamp(24px,3vw,42px)}
-.tile-clip{overflow:hidden}
-
-/* Classical Museum Section Heading (EB Garamond uppercase, 0.15em tracking) */
-.sec-h{
-  font:400 clamp(1.15rem,1.6vw,1.5rem)/1.3 var(--serif);
-  letter-spacing:.15em;text-transform:uppercase;
-  color:var(--ink);margin:0;
-}
-.sec-head{
-  display:flex;align-items:baseline;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;
-  margin-bottom:26px;
-}
-.sec-sub{
-  font:400 .98rem/1.5 var(--serif);color:var(--ink-2);
-  margin:8px 0 0;max-width:58ch;
-}
-
-/* =====================================================================
-   ROW 1: HERO MONUMENTAL CHISELED WORDMARK + 3D PLASTER ASTROLABE
-   ===================================================================== */
-.hero-tile{
-  min-height:clamp(500px,70vh,690px);
-  display:grid;place-items:center;
-  padding:clamp(28px,4vh,52px) clamp(14px,2.2vw,34px);
-  overflow:hidden;
-}
-.hero-stage{
-  position:relative;width:100%;height:100%;
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,16vw) minmax(0,1fr);
+.hero-grid{
+  flex:1;
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
   align-items:center;
+  gap:24px 36px;
+  padding-top:clamp(32px,5vh,64px);
+  padding-bottom:clamp(56px,8vh,88px);
 }
-.wm-l{grid-column:1}
-.wm-r{grid-column:3}
-.wordmark{
-  width:100%;height:clamp(210px,46vh,420px);
-  display:block;overflow:visible;
-  pointer-events:none;user-select:none;
-  position:relative;z-index:1;
+.hero-copy{
+  display:flex;flex-direction:column;gap:22px;min-width:0;
+  position:relative;z-index:2;
 }
-.wordmark text{
-  font-family:var(--disp);
-  font-weight:600;
-  fill:var(--ink);
-  stroke:var(--ink);
-  stroke-width:.6px;
-  stroke-linejoin:round;
-  -webkit-text-stroke:0;
+.hanko{
+  display:inline-flex;align-items:center;gap:10px;width:fit-content;
+  font:500 .74rem var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-2);
+}
+.hanko-seal{
+  display:inline-grid;place-items:center;
+  width:20px;height:20px;border-radius:3px;
+  border:1.5px solid var(--acc);color:var(--acc);
+  font:600 .62rem var(--mono);line-height:1;
+}
+.hero h1{
+  font-size:clamp(3.6rem,7.8vw,7.4rem);
+  line-height:.88;letter-spacing:-.03em;
+  color:var(--ink);
+}
+.hero h1 em{
+  font-style:italic;color:var(--acc);
+  padding-right:.04em;
+}
+.hero-lead{
+  font:400 clamp(.98rem,1.25vw,1.1rem)/1.66 var(--sans);
+  color:var(--ink-2);max-width:44ch;text-wrap:pretty;
+}
+.hero-meta{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;padding:18px 0;margin-top:4px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.hero-meta small{display:block;font:500 .68rem var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.hero-meta b{display:block;font:600 .88rem var(--sans);color:var(--ink)}
+
+.hero-acts{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.alink{
+  position:relative;display:inline-flex;align-items:center;gap:7px;
+  padding:4px 0 6px;text-decoration:none;
+  font:600 .88rem var(--sans);color:var(--ink);
+}
+.alink::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line-2)}
+.alink::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--acc);transform:scaleX(0);transform-origin:0 50%;transition:transform .34s var(--ease)}
+.alink:hover{color:var(--acc)}
+.alink:hover::before{transform:scaleX(1)}
+
+/* 3D Ceramic Monolith Stage */
+.hero-art{
+  position:relative;
+  height:clamp(380px,64vh,600px);
+  display:flex;align-items:center;justify-content:center;
 }
 .hero-3d{
-  position:absolute;left:50%;top:50%;z-index:2;
-  transform:translate(-50%,-50%);
-  width:clamp(290px,31vw,460px);
-  height:clamp(290px,31vw,460px);
-  pointer-events:auto;cursor:grab;
+  position:relative;width:100%;height:100%;
+  cursor:grab;
 }
 .hero-3d canvas{display:block;width:100%!important;height:100%!important}
-
-/* Subtle bottom-right scroll/identity whisper inside hero plate */
-.hero-whisper{
-  position:absolute;left:28px;bottom:18px;z-index:3;
-  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
-  font:400 .88rem var(--serif);letter-spacing:.08em;text-transform:uppercase;
-  color:var(--ink-2);
+.hero-art-cap{
+  position:absolute;right:0;bottom:4px;
+  font:400 .68rem var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  color:var(--mute);text-align:right;pointer-events:none;
 }
-.hero-whisper a{text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px}
-.hero-whisper a:hover{color:var(--ink);border-bottom-color:var(--ink);opacity:1}
 
 /* =====================================================================
-   ROW 2: THE FACTS (DOUBLE-BORDERED MUSEUM FRAME) + 3D RELIEF PLATE
+   OPEN ARCHITECTURAL MONOGRAPH SECTIONS (1PX HAIRLINE RHYTHM)
    ===================================================================== */
-.facts-tile{
-  padding:18px;
-  min-height:clamp(420px,56vh,560px);
-  display:flex;
+section.s{
+  padding:clamp(68px,8.5vh,110px) 0;
+  border-top:1px solid var(--line);
 }
-.facts-outer{
-  flex:1;padding:12px;border-radius:6px;
-  background:var(--panel-2);
-  display:flex;
+section.s.tinted{background:var(--surf)}
+
+.sh{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  align-items:end;gap:14px 32px;margin-bottom:clamp(32px,4vh,48px);
 }
-.facts-inner{
-  flex:1;padding:24px 22px;border-radius:4px;
-  border:1px solid var(--frame-line);
-  background:var(--panel-in);
-  display:flex;flex-direction:column;justify-content:space-between;gap:28px;
+.sh-k{
+  display:block;font:500 .72rem var(--mono);letter-spacing:.09em;text-transform:uppercase;
+  color:var(--acc);margin-bottom:10px;
 }
-.facts-inner .sec-h{text-align:center}
-.facts-list{
-  list-style:none;margin:0;padding:0;
-  display:flex;flex-direction:column;gap:14px;
+.sh h2{font-size:clamp(2.6rem,5.2vw,4.5rem);line-height:.94}
+.sh-sub{
+  margin-top:12px;font-size:.95rem;line-height:1.62;color:var(--ink-2);max-width:56ch;
 }
-.facts-list li{
-  display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:baseline;
-  font:500 clamp(.98rem,1.2vw,1.12rem)/1.35 var(--serif);
+.count{font:500 .76rem var(--mono);color:var(--mute);white-space:nowrap}
+
+/* =====================================================================
+   KINETIC 3NF NORMALIZATION STRATA BAND (ORIGINAL 3D ARCHITECTURAL MOMENT)
+   ===================================================================== */
+.strata-band{
+  border-top:1px solid var(--line);
+  background:var(--surf);
+  padding:28px 0;
+}
+.strata-inner{
+  display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);
+  gap:24px 36px;align-items:center;
+}
+.strata-copy small{
+  display:block;font:500 .7rem var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--acc);margin-bottom:6px;
+}
+.strata-copy b{
+  display:block;font:400 1.75rem/1.05 var(--disp);color:var(--ink);margin-bottom:6px;
+}
+.strata-copy p{font-size:.86rem;line-height:1.55;color:var(--ink-2)}
+.strata-3d{height:184px;width:100%;position:relative}
+.strata-3d canvas{display:block;width:100%!important;height:100%!important}
+
+/* =====================================================================
+   ABOUT & SOUNDTRACK + ARCHIVE SPLIT
+   ===================================================================== */
+.ab{
+  display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);
+  gap:36px 68px;align-items:start;
+}
+.ab-lead{
+  font:400 clamp(1.95rem,3.4vw,2.9rem)/1.08 var(--disp);
+  color:var(--ink);margin:0 0 18px;max-width:24ch;
+}
+.ab-body{font-size:.98rem;line-height:1.72;color:var(--ink-2);max-width:58ch}
+.ab-id{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.ab-id img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid var(--line-2)}
+.ab-id b{display:block;font:600 .94rem var(--sans);color:var(--ink)}
+.ab-id small{display:block;font:400 .76rem var(--mono);color:var(--mute)}
+.facts-row{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  margin-top:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.facts-row>div{padding:16px 14px;border-left:1px solid var(--line)}
+.facts-row>div:first-child{border-left:0;padding-left:0}
+.facts-row dt{font:500 .68rem var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--mute);margin-bottom:4px}
+.facts-row dd{margin:0;font:600 .96rem var(--sans);color:var(--ink)}
+
+/* Experience + Credentials balanced 2-column ledger */
+.arch-split{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:44px 64px;align-items:start;
+}
+.arch-col-h{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding-bottom:14px;margin-bottom:20px;border-bottom:1px solid var(--line-2);
+}
+.arch-col-h h3{font:400 2rem/1 var(--disp);color:var(--ink)}
+.arch-col-h span{font:500 .74rem var(--mono);color:var(--mute)}
+
+/* Telemetry Split: SQL Console + Activity */
+.tel-split{
+  display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  gap:40px 52px;align-items:start;
+}
+.tel-split>*,.arch-split>*,.ab>*,.strata-inner>*,.hero-grid>*{min-width:0}
+
+/* =====================================================================
+   COLOPHON / CONTACT FINALE (GENEROUS BOTTOM CLEARANCE FOR DOCK)
+   ===================================================================== */
+.colophon{
+  padding:clamp(76px,10vh,116px) 0 112px;
+  border-top:1px solid var(--line);
+  background:var(--surf);
+}
+.colo-mail{
+  display:inline-block;margin:20px 0 28px;
+  font:400 clamp(2.1rem,5.4vw,4.9rem)/1.02 var(--disp);
   color:var(--ink);
+  text-decoration:underline;text-decoration-color:var(--acc);
+  text-decoration-thickness:1.5px;text-underline-offset:.14em;
+  overflow-wrap:anywhere;
 }
-.facts-list .rn{color:var(--ink-2);letter-spacing:.06em;white-space:nowrap}
-.facts-list .fv{text-align:right;text-wrap:balance}
-
-.relief-tile{
-  min-height:clamp(420px,56vh,560px);
-  position:relative;overflow:hidden;
-  display:grid;place-items:center;
-}
-.relief-3d{position:absolute;inset:0;width:100%;height:100%}
-.relief-3d canvas{display:block;width:100%!important;height:100%!important}
-.relief-cap{
-  position:absolute;left:22px;bottom:16px;z-index:2;pointer-events:none;
-  font:400 .82rem var(--serif);letter-spacing:.12em;text-transform:uppercase;
-  color:var(--ink-2);
+.colo-mail:hover{color:var(--acc)}
+.colo-links{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.colo-foot{
+  display:flex;justify-content:space-between;align-items:center;gap:10px 24px;flex-wrap:wrap;
+  padding-top:18px;border-top:1px solid var(--line);
+  font:400 .76rem var(--mono);color:var(--mute);
 }
 
-/* =====================================================================
-   ROW 3: STICKY 3D IONIC COLUMN RAIL (BESIDE SELECTED PROJECTS)
-   ===================================================================== */
-.col-tile{
-  position:relative;
-  display:flex;flex-direction:column;
-}
-.col-sticky{
-  position:sticky;top:4px;
-  height:calc(100vh - 8px);
-  width:100%;
-  overflow:hidden;
-}
-.col-3d{position:absolute;inset:0;width:100%;height:100%}
-.col-3d canvas{display:block;width:100%!important;height:100%!important}
-
-/* =====================================================================
-   ROW 7: MONUMENTAL CONTACT & FOOTER PLATE
-   ===================================================================== */
-.footer-tile{
-  min-height:330px;
-  padding:clamp(42px,6vh,68px) clamp(24px,4vw,56px) 28px;
-  display:flex;flex-direction:column;justify-content:space-between;gap:36px;
-}
-.foot-main{
-  max-width:760px;margin:0 auto;text-align:center;
-  display:flex;flex-direction:column;align-items:center;gap:14px;
-}
-.foot-mail{
-  display:inline-block;margin:10px 0 12px;
-  font:500 clamp(1.65rem,4.1vw,3.4rem)/1.08 var(--serif);
-  color:var(--ink);
-  text-decoration:underline;text-decoration-color:var(--line-2);
-  text-underline-offset:.16em;overflow-wrap:anywhere;
-}
-.foot-mail:hover{text-decoration-color:var(--ink);opacity:1}
-.foot-links{
-  display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;
-  font:500 .95rem var(--serif);letter-spacing:.1em;text-transform:uppercase;
-  color:var(--ink-2);
-}
-.foot-links a{text-decoration:none}
-.foot-links a:hover{color:var(--ink);opacity:1}
-.foot-meta{
-  display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;
-  padding-top:18px;padding-right:176px;border-top:2px dashed var(--dash-line);
-  font:400 .88rem var(--serif);color:var(--ink-2);letter-spacing:.04em;
-}
-
-/* =====================================================================
-   SCROLL REVEAL (CALM MUSEUM FADE)
-   ===================================================================== */
-.js .rv{opacity:0;transform:translateY(14px);transition:opacity .55s var(--ease),transform .6s var(--ease)}
+/* Calm scroll reveal */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .52s var(--ease),transform .6s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
 
 /* =====================================================================
    RESPONSIVE BREAKPOINTS
    ===================================================================== */
-@media(max-width:1100px){
-  .b-3-7,.b-7-3,.b-3-4-3,.b-4-6{grid-template-columns:1fr}
-  .col-tile{display:none}
-  .facts-tile{min-height:0}
-  .relief-tile{min-height:320px}
+@media(max-width:1020px){
+  .hero-grid{grid-template-columns:1fr;padding-bottom:48px}
+  .hero-art{height:340px;order:-1}
+  .strata-inner,.ab,.arch-split,.tel-split{grid-template-columns:1fr;gap:32px}
+  .ab .np{max-width:360px}
 }
 @media(max-width:720px){
-  .nav-float{top:14px;left:14px}
-  .nav-ava,.nav-tog{width:38px;height:38px}
-  .fab-audio{right:14px;bottom:14px;padding:5px 10px 5px 5px}
-  .fab-art{width:34px;height:34px}
-  .hero-tile{min-height:560px;padding:86px 12px 72px}
-  .hero-stage{
-    grid-template-columns:1fr;
-    grid-template-rows:auto 250px auto;
-    gap:4px;
-  }
-  .wm-l,.wm-r{grid-column:auto}
-  .wordmark{height:clamp(84px,16vw,130px)}
-  .hero-3d{
-    position:relative;left:auto;top:auto;transform:none;
-    width:240px;height:240px;margin:0 auto;
-  }
-  .hero-whisper{left:14px;bottom:12px;font-size:.76rem;gap:10px}
-  .foot-meta{padding-right:0;padding-bottom:44px}
+  .folio-bar{grid-template-columns:1fr auto}
+  .folio-bar .fb-c{display:none}
+  .hero-meta{grid-template-columns:1fr;gap:12px}
+  .sh{grid-template-columns:1fr}
+  .facts-row{grid-template-columns:1fr}
+  .facts-row>div{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .facts-row>div:first-child{border-top:0}
+  .dock-nav a{padding:6px 8px;font-size:.72rem}
+  .dock-nav a[data-hide-sm]{display:none}
+  .dock-btn span.lbl{display:none}
+  .colophon{padding-bottom:96px}
 }
