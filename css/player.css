@@ -1,9 +1,13 @@
-/* css/player.css: Star (Gakuen) sleeve + optical glass loupe + clean monograph audio controls */
-.np{min-width:0;display:flex;flex-direction:column;gap:14px}
+/* css/player.css: Star (Gakuen) sleeve + optical glass loupe + clean Geist monochrome audio deck */
+.np{
+  min-width:0;display:flex;flex-direction:column;gap:14px;
+  padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);
+  box-shadow:var(--sh-sm);
+}
 .npcover{
   position:relative;width:100%;aspect-ratio:1/1;
-  overflow:hidden;border-radius:4px;
-  background:#0D0C0B;border:1px solid var(--line-2);
+  overflow:hidden;border-radius:10px;
+  background:#0D0C0B;border:1px solid var(--line);
   --r:0px;--mx:50%;--my:50%;
   cursor:crosshair;transform-style:preserve-3d;
   transition:transform .22s var(--ease);will-change:transform;
@@ -15,21 +19,21 @@
   -webkit-mask-image:radial-gradient(circle at var(--mx) var(--my),#000 calc(var(--r)*.85),transparent var(--r));
   mask-image:radial-gradient(circle at var(--mx) var(--my),#000 calc(var(--r)*.85),transparent var(--r));
 }
-.lens .lbg{inset:0;width:100%;height:100%;max-width:none;object-fit:cover;transform:scale(1.12);filter:contrast(1.3) brightness(1.18)}
+.lens .lbg{inset:0;width:100%;height:100%;max-width:none;object-fit:cover;transform:scale(1.12);filter:contrast(1.28) brightness(1.15)}
 .lens i{position:absolute;inset:0}
 .lens .vig{background:radial-gradient(circle at 50% 50%,transparent 42%,rgba(0,0,0,.45))}
 .npcover .ring{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(circle at var(--mx) var(--my),transparent calc(var(--r)*.975),rgba(255,255,255,.65) calc(var(--r)*.99),transparent var(--r))}
 
-.np-bar{padding-top:2px}
+.np-bar{padding:2px 2px 0}
 .npinfo{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 8px}
-.npinfo b{font:400 1.45rem/1 var(--disp);color:var(--ink);margin-right:8px}
+.npinfo b{font:600 1.02rem/1.2 var(--sans);letter-spacing:-.02em;color:var(--ink);margin-right:8px}
 .npinfo small{color:var(--mute);font:400 .8rem var(--sans)}
-.np-badge{display:inline-flex;align-items:center;gap:6px;font:500 .72rem var(--mono);color:var(--mute)}
+.np-badge{display:inline-flex;align-items:center;gap:6px;font:500 .7rem var(--mono);color:var(--mute)}
 .np:not(.go) .st-on,.np.go .st-off{display:none}
-.np.go .np-badge{color:var(--acc)}
+.np.go .np-badge{color:var(--ok)}
 
 .eq{display:inline-flex;align-items:flex-end;gap:2px;width:10px;height:10px;color:currentColor}
-.eq i{flex:1;height:30%;background:currentColor}
+.eq i{flex:1;height:30%;background:currentColor;border-radius:1px}
 .eq i:nth-child(2){height:70%}
 .np.go .eq i{animation:eq .8s ease-in-out infinite alternate}
 .eq i:nth-child(2){animation-delay:-.25s}
@@ -40,26 +44,25 @@
 .rng::-webkit-slider-runnable-track{height:2px;background:linear-gradient(to right,var(--fill) var(--p),var(--line-2) var(--p))}
 .rng::-moz-range-track{height:2px;background:var(--line-2)}
 .rng::-moz-range-progress{height:2px;background:var(--fill)}
-.rng::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height:9px;margin-top:-3.5px;border-radius:50%;background:var(--ink);border:0}
-.rng::-moz-range-thumb{width:9px;height:9px;border:0;border-radius:50%;background:var(--ink)}
-.rng:hover,.rng:focus-visible{--fill:var(--acc)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;margin-top:-4px;border-radius:50%;background:var(--ink);border:0}
+.rng::-moz-range-thumb{width:10px;height:10px;border:0;border-radius:50%;background:var(--ink)}
 .times{display:flex;justify-content:space-between;font:400 .7rem var(--mono);color:var(--mute)}
 
-.npctl{display:flex;align-items:center;gap:8px;margin-top:8px}
-.npctl button,.vol button{position:relative;display:grid;place-items:center;padding:4px;border:0;background:none;color:var(--ink-2);cursor:pointer;transition:color .16s}
+.npctl{display:flex;align-items:center;gap:6px;margin-top:8px}
+.npctl button,.vol button{position:relative;display:grid;place-items:center;padding:4px;border:0;background:none;color:var(--ink-2);cursor:pointer;transition:color .16s,background-color .16s,border-color .16s}
 .npctl button:hover,.vol button:hover{color:var(--ink)}
-.npctl button[aria-pressed=true]{color:var(--acc)}
+.npctl button[aria-pressed=true]{color:var(--ink)}
 .npctl #mrep[data-m="2"]::after{content:"1";position:absolute;font:700 .55rem var(--mono);top:0;right:0}
-.npctl button.pp{width:36px;height:36px;border:1px solid var(--line-2);border-radius:50%;color:var(--ink)}
-.npctl button.pp:hover{border-color:var(--acc);color:var(--acc)}
+.npctl button.pp{width:34px;height:34px;border:1px solid var(--line-2);border-radius:50%;color:var(--ink)}
+.npctl button.pp:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .np:not(.go) .i2,.np.go .i1{display:none}
 
-.vol{display:flex;align-items:center;gap:6px;margin-left:auto;width:88px}
+.vol{display:flex;align-items:center;gap:6px;margin-left:auto;width:82px}
 .vol .rng{flex:1}
 .vol .m::after{content:"";position:absolute;left:4px;right:4px;top:50%;height:1.5px;background:currentColor;transform:rotate(-45deg)}
 
 .mq{list-style:none;margin:10px 0 0;padding:8px 0 0;border-top:1px solid var(--line)}
 .mq:has(li:only-child){display:none}
-.npnote{margin:8px 0 0;color:var(--mute);font-size:.78rem;line-height:1.45}
+.npnote{margin:8px 0 0;color:var(--mute);font-size:.76rem;line-height:1.45}
 .npnote:empty{display:none}
-.npnote a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.npnote a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}

@@ -1,78 +1,75 @@
-/* css/tokens.css: Original Monograph Palette — Warm Ivory Washi (#F4F0E8), Sumi Charcoal Ink (#151412), Archival Vermilion (#C23523) + Sumi Dark Mode */
+/* css/tokens.css: Crisp Pure-Monochrome Modern Developer Studio (Light #F9F9F8 default + Carbon Dark #0A0A0A) */
 :root,
 [data-theme="light"]{
-  --bg:#F4F0E8;
-  --surf:#EAE4D8;
-  --mat:#E5DFD2;
-  --card:#FAF8F3;
-  --ink:#151412;
-  --ink-2:#5A564E;
-  --mute:#857F75;
-  --acc:#C23523;
-  --acc-2:#8F5D1C;
+  --bg:#F9F9F8;
+  --surf:#F1F1EE;
+  --card:#FFFFFF;
+  --ink:#0D0D0D;
+  --ink-2:#565653;
+  --mute:#8B8B86;
+  --acc:#0D0D0D;
+  --acc-soft:#2563EB;
+  --acc-warm:#B45309;
+  --ok:#16A34A;
 
-  --line:rgba(21,20,18,.12);
-  --line-2:rgba(21,20,18,.24);
-  --hover:rgba(21,20,18,.04);
+  --line:rgba(13,13,13,.09);
+  --line-2:rgba(13,13,13,.18);
+  --hover:rgba(13,13,13,.04);
+  --top-bg:rgba(249,249,248,.84);
+  --sh-sm:0 1px 2px rgba(0,0,0,.04),0 6px 20px -10px rgba(0,0,0,.09);
+  --sh-md:0 2px 4px rgba(0,0,0,.05),0 18px 42px -18px rgba(0,0,0,.15);
 
-  /* Floating Bottom Architectural Dock */
-  --dock-bg:rgba(250,248,243,.84);
-  --dock-line:rgba(21,20,18,.15);
-  --dock-sh:0 12px 36px -12px rgba(21,20,18,.22),0 1px 3px rgba(21,20,18,.08);
-
-  /* Architectural Drafting Paper Schema Lab */
-  --lab-bg:#F8F5EE;
-  --lab-top:#EFECE3;
+  /* Crisp Clean Schema Lab (Light neutral drafting canvas) */
+  --lab-bg:#FFFFFF;
+  --lab-top:#F5F5F3;
   --lab-node:#FFFFFF;
-  --lab-node-hi:#FBF2E6;
-  --lab-ink:#151412;
-  --lab-soft:#756F65;
-  --lab-line:rgba(21,20,18,.13);
-  --lab-wire:rgba(21,20,18,.42);
-  --lab-acc:#C23523;
-  --lab-gold:#966118;
+  --lab-node-hi:#FEF9EE;
+  --lab-ink:#0D0D0D;
+  --lab-soft:#73736E;
+  --lab-line:rgba(13,13,13,.11);
+  --lab-wire:rgba(13,13,13,.38);
+  --lab-acc:#2563EB;
+  --lab-gold:#B45309;
 
-  /* Original Typography Pair: Instrument Serif + Plus Jakarta Sans (Indonesian foundry) + JetBrains Mono */
-  --disp:"Instrument Serif",Georgia,serif;
-  --sans:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
-  --head:"Instrument Serif",Georgia,serif;
-  --body:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:"Geist",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  --head:"Geist",system-ui,-apple-system,sans-serif;
+  --body:"Geist",system-ui,-apple-system,sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 
-  --wrap:1260px;
+  --wrap:1220px;
   --ease:cubic-bezier(.22,1,.36,1);
   color-scheme:light;
 }
 
 [data-theme="dark"]{
-  --bg:#111110;
-  --surf:#181715;
-  --mat:#1D1C19;
-  --card:#1A1917;
-  --ink:#F1EDE4;
-  --ink-2:#A6A196;
-  --mute:#746F66;
-  --acc:#E04B38;
-  --acc-2:#D69E52;
+  --bg:#0A0A0A;
+  --surf:#121212;
+  --card:#161616;
+  --ink:#F5F5F4;
+  --ink-2:#A1A19B;
+  --mute:#6E6E69;
+  --acc:#F5F5F4;
+  --acc-soft:#60A5FA;
+  --acc-warm:#F59E0B;
+  --ok:#22C55E;
 
-  --line:rgba(241,237,228,.11);
-  --line-2:rgba(241,237,228,.22);
-  --hover:rgba(241,237,228,.045);
+  --line:rgba(245,245,244,.09);
+  --line-2:rgba(245,245,244,.18);
+  --hover:rgba(245,245,244,.05);
+  --top-bg:rgba(10,10,10,.82);
+  --sh-sm:0 1px 2px rgba(0,0,0,.4),0 10px 26px -12px rgba(0,0,0,.6);
+  --sh-md:0 4px 10px rgba(0,0,0,.45),0 24px 52px -18px rgba(0,0,0,.78);
 
-  --dock-bg:rgba(24,23,21,.84);
-  --dock-line:rgba(241,237,228,.16);
-  --dock-sh:0 16px 42px -12px rgba(0,0,0,.72),0 1px 3px rgba(0,0,0,.4);
-
-  --lab-bg:#141311;
-  --lab-top:#1A1916;
-  --lab-node:#1F1E1B;
-  --lab-node-hi:#292117;
-  --lab-ink:#F1EDE4;
-  --lab-soft:#979287;
-  --lab-line:rgba(241,237,228,.13);
-  --lab-wire:rgba(241,237,228,.40);
-  --lab-acc:#E04B38;
-  --lab-gold:#D69E52;
+  --lab-bg:#0E0E0E;
+  --lab-top:#141414;
+  --lab-node:#181818;
+  --lab-node-hi:#221C12;
+  --lab-ink:#F5F5F4;
+  --lab-soft:#8D8D87;
+  --lab-line:rgba(245,245,244,.11);
+  --lab-wire:rgba(245,245,244,.38);
+  --lab-acc:#60A5FA;
+  --lab-gold:#F59E0B;
 
   color-scheme:dark;
 }

@@ -1,5 +1,5 @@
 /* data/content.js: single source of truth for portfolio content.
-   100% authentic assets synced with GitHub @Mong87 repositories, real live app screenshots, verified Dicoding credentials, and featured track. */
+   Synced with GitHub @Mong87 repositories, real live screenshots, verified Dicoding credentials, and featured track. */
 const CFG = {
   nama: 'Raymond Tompeter Werang',
   handle: 'Mong87',
@@ -10,9 +10,9 @@ const CFG = {
   threads: 'https://www.threads.com/@raymondtompeterwerang',
   cvUrl: '#cv',
 
-  lead: 'I architect normalized relational databases and build full-stack web applications with PHP, MySQL, JavaScript, and Python.',
-  aboutHeadline: 'I start with clean relational schemas, then build tactile web software around them.',
-  about: 'I am Raymond Tompeter Werang (@Mong87), a Computer Science student based in Indonesia focused on web engineering, database normalization, and practical Python automation. What began as university coursework — from the 3NF JOMOKCINEMA platform to warehouse inventory models — evolved into deployed production tools crafted for everyday use.',
+  lead: 'CS student and developer in Indonesia. I build web apps in PHP, MySQL, JavaScript, and Python — usually starting from a clean 3NF schema.',
+  aboutHeadline: 'Good software usually starts with tables that make sense.',
+  about: 'I am Raymond Tompeter Werang (@Mong87), a Computer Science student based in Indonesia. Most of my projects sit somewhere between relational database design, full-stack web apps, and small Python scripts — from cinema ticketing in PHP/MySQL to a zero-dependency habit tracker and automated GitHub profile stats.',
   aboutTodo: '',
 
   /* Featured background track — local MP3 preview + HTTPS fallback */
@@ -30,17 +30,16 @@ const CFG = {
   projects: [
     {
       t: 'JOMOKCINEMA',
-      tag: 'FULL-STACK · 3NF',
+      tag: 'Full-Stack · 3NF',
       year: '2026',
       type: 'coursework',
-      layout: 'wide',
       artifact: 'jomokcinema',
       urlLabel: 'jomokcinema-821070928982.asia-south1.run.app',
       stack: ['PHP', 'MySQL', 'JavaScript', 'CSS', 'HTML', 'Firebase'],
-      d: 'Full-stack cinema ticketing platform built with PHP and MySQL alongside a cloud deployment on Google Cloud Run. Includes admin and customer portals, interactive seat holds, QRIS/VA/cash payments, and the 3NF db_jomokcinema schema.',
+      d: 'Cinema ticketing platform built in PHP and MySQL with a cloud version on Google Cloud Run. Supports admin and customer flows, live seat holds, QRIS/VA/cash checkout, and a 3NF db_jomokcinema database.',
       links: [
         ['Live Demo', 'https://jomokcinema-821070928982.asia-south1.run.app'],
-        ['Source Code', 'https://github.com/Mong87/jomokcinema']
+        ['GitHub', 'https://github.com/Mong87/jomokcinema']
       ],
       s: [
         ['Unnormalized (UNF)',
@@ -48,90 +47,85 @@ const CFG = {
          'Single flat booking table: movie, branch, auditorium, schedule, customer, and payment details repeat on every transaction.'],
         ['Second Normal Form (2NF)',
          'film(id_film*, judul, genre, durasi_menit, rating_usia); cabang(id_cabang*, nama_cabang, kota); studio(id_studio*, id_cabang>cabang:located in, nama_studio, tipe); jadwal_tayang(id_jadwal*, id_film>film:screens, id_studio>studio:uses, tanggal, jam_mulai, harga); pemesanan(id_pemesanan*, id_jadwal>jadwal_tayang:books, nama_pelanggan, email, nama_metode, jumlah, status)',
-         'Master records for movies, branches, studios, and showtimes are separated to eliminate partial dependencies.'],
+         'Master records for movies, branches, studios, and showtimes are separated to remove partial dependencies.'],
         ['Third Normal Form (3NF): db_jomokcinema',
          'film(id_film*, judul, genre, durasi_menit, rating_usia); cabang(id_cabang*, nama_cabang, kota); studio(id_studio*, id_cabang>cabang:located in, nama_studio, tipe); jadwal_tayang(id_jadwal*, id_film>film:screens, id_studio>studio:uses, tanggal, jam_mulai, harga); pelanggan(id_pelanggan*, nama, email, no_hp); pemesanan(id_pemesanan*, id_pelanggan>pelanggan:places, tanggal_pesan, status, kode_bayar); tiket(id_tiket*, id_pemesanan>pemesanan:issues, id_jadwal>jadwal_tayang:for, kode_tiket); pembayaran(id_pembayaran*, id_pemesanan>pemesanan:settles, tanggal_bayar, jumlah, kode_referensi)',
-         'Core 3NF model from database/jomokcinema.sql: customers, bookings, seat tickets, and payment settlements are cleanly decoupled.']
+         'Core 3NF model from database/jomokcinema.sql: customers, bookings, seat tickets, and payments live in dedicated tables.']
       ]
     },
     {
       t: 'Habit Tracker',
-      tag: 'WEB APP',
+      tag: 'Web App',
       year: '2026',
       type: 'personal',
-      layout: 'side',
       artifact: 'habit',
       img: 'assets/img/real-habit.jpg',
       urlLabel: 'mong87.github.io/habit-tracker',
       stack: ['JavaScript', 'CSS', 'HTML'],
-      d: 'Zero-dependency daily habit tracker with no account required. Features six color themes, daily check-ins, stepped targets, and a 12-week contribution heatmap persisted locally in the browser.',
+      d: 'Zero-dependency daily habit tracker that runs locally in the browser with no login. Includes six color themes, daily check-ins, streak tracking, and a 12-week heatmap.',
       links: [
         ['Live Demo', 'https://mong87.github.io/habit-tracker/'],
-        ['Source Code', 'https://github.com/Mong87/habit-tracker']
+        ['GitHub', 'https://github.com/Mong87/habit-tracker']
       ]
     },
     {
       t: 'Mong87 Profile Telemetry',
-      tag: 'AUTOMATION',
+      tag: 'Automation',
       year: '2026',
       type: 'personal',
-      layout: 'half',
       artifact: 'telemetry',
       imgLight: 'assets/img/mong87-light.svg',
       imgDark: 'assets/img/mong87-dark.svg',
-      urlLabel: 'github.com/Mong87/Mong87 · ./sync --hourly',
+      urlLabel: 'github.com/Mong87/Mong87',
       stack: ['Python', 'GitHub Actions', 'WakaTime', 'SVG'],
-      d: 'Scheduled Python pipeline running on GitHub Actions that aggregates hourly GitHub commit activity and WakaTime coding telemetry, generating custom light and dark SVG status cards automatically for the profile README.',
+      d: 'Hourly GitHub Actions script in Python that pulls GitHub commit history and WakaTime coding stats, then renders custom light and dark SVG cards for my profile README.',
       links: [
-        ['GitHub Profile', 'https://github.com/Mong87'],
-        ['Source Code', 'https://github.com/Mong87/Mong87']
+        ['Profile', 'https://github.com/Mong87'],
+        ['GitHub', 'https://github.com/Mong87/Mong87']
       ]
     },
     {
       t: 'Student Grade Manager CLI',
-      tag: 'PYTHON CLI',
+      tag: 'Python CLI',
       year: '2026',
       type: 'coursework',
-      layout: 'half',
       artifact: 'gradecli',
-      urlLabel: 'python3 grade_manager.py · data_mahasiswa.json',
+      urlLabel: 'python3 grade_manager.py',
       stack: ['Python', 'Pandas', 'JSON'],
-      d: 'Command-line grade management tool written in Python for Programming Fundamentals. Computes weighted final scores (30% Assignments, 30% Midterm, 40% Final), assigns A–E grades, and exports structured JSON records.',
+      d: 'Command-line student grading tool written in Python. Calculates weighted final scores (30% Assignments, 30% Midterm, 40% Final), assigns A–E letter grades, and exports JSON.',
       links: [
-        ['Source Code', 'https://github.com/Mong87/basic-programming-projects']
+        ['GitHub', 'https://github.com/Mong87/basic-programming-projects']
       ]
     },
     {
       t: 'Pharmaceutical Inventory Schema',
-      tag: '3NF SCHEMA',
+      tag: '3NF Schema',
       year: '2026',
       type: 'coursework',
-      layout: 'half',
       artifact: 'inventory',
-      urlLabel: 'inventory_3nf.sql · 6 tables · 5 foreign keys',
+      urlLabel: 'inventory_3nf.sql',
       stack: ['MySQL', 'ERD', 'LRS', 'Normalization'],
-      d: 'Relational database architecture for a pharmaceutical raw-material warehouse spanning six operational flows: supplier procurement, goods receipt, storage, production requisitions, stock issuance, and reporting.',
+      d: 'Normalized 3NF relational schema for a pharmaceutical raw-material warehouse covering supplier orders, goods receipt, storage stock, production requisitions, and stock dispatch.',
       links: [
-        ['GitHub Profile', 'https://github.com/Mong87']
+        ['GitHub', 'https://github.com/Mong87']
       ],
       s: [
         ['ERD & LRS',
          'supplier(id_supplier*, name, contact); material(id_material*, name, unit, stock); purchase_order(id_order*, id_supplier>supplier:supplies, order_date); goods_receipt(id_receipt*, id_order>purchase_order:fulfills, id_material>material:receives, qty, receipt_date); requisition(id_req*, id_material>material:requests, qty, req_date); stock_issue(id_issue*, id_req>requisition:dispatches, issue_date)',
-         'Inventory movement from supplier procurement and receiving through production requisitions and stock issuance is tracked in dedicated relational tables.']
+         'Tracks raw-material movement from supplier procurement and receiving through production requisitions and stock issuance.']
       ]
     },
     {
       t: 'Payroll Slip Schema',
-      tag: 'NORMALIZATION',
+      tag: 'Normalization',
       year: '2026',
       type: 'coursework',
-      layout: 'half',
       artifact: 'payroll',
-      urlLabel: 'payroll_3nf.sql · UNF → 3NF decomposition',
+      urlLabel: 'payroll_3nf.sql',
       stack: ['MySQL', 'phpMyAdmin', 'Normalization'],
-      d: 'Database normalization case study transforming a single unnormalized payroll document (UNF) into four 3NF relational tables ready for MySQL and phpMyAdmin deployment.',
+      d: 'Normalization study decomposing a flat unnormalized payroll sheet (UNF) into four 3NF InnoDB tables ready for MySQL and phpMyAdmin.',
       links: [
-        ['GitHub Profile', 'https://github.com/Mong87']
+        ['GitHub', 'https://github.com/Mong87']
       ],
       s: [
         ['Unnormalized (UNF)',
@@ -139,46 +133,45 @@ const CFG = {
          'Single flat table: every allowance or deduction row repeats the employee name, job title, and base salary.'],
         ['Third Normal Form (3NF)',
          'position(id_position*, title, base_salary); employee(id_employee*, name, id_position>position:holds); payslip(id_slip*, id_employee>employee:receives, period, total); payslip_item(id_item*, id_slip>payslip:contains, component, type, amount)',
-         'Job roles and employee records are isolated, while itemized allowances and deductions live cleanly in payslip_item.']
+         'Separates job positions, employees, payslip headers, and itemized allowances/deductions cleanly.']
       ]
     }
   ],
 
   skills: {
     'Databases': ['MySQL', 'ERD', 'LRS', 'Normalization', 'phpMyAdmin'],
-    'Web Development': ['PHP', 'JavaScript', 'HTML', 'CSS', 'Firebase'],
-    'Tooling & Automation': ['Python', 'Pandas', 'GitHub Actions', 'WakaTime', 'SVG']
+    'Web': ['PHP', 'JavaScript', 'HTML', 'CSS', 'Firebase'],
+    'Tooling': ['Python', 'Pandas', 'GitHub Actions', 'WakaTime', 'SVG']
   },
 
   cv: [
     {
       w: '2025 — Present',
       t: 'Computer Science Student (@Mong87)',
-      d: 'Developing full-stack web applications, Python automation workflows, and normalized relational database architectures on GitHub.'
+      d: 'Building full-stack web apps, Python automation scripts, and normalized MySQL database projects on GitHub.'
     },
     {
-      w: 'December 2026',
+      w: 'Dec 2026',
       t: 'JOMOKCINEMA',
-      d: 'Architected the 3NF db_jomokcinema database (13 tables and views) and built a cinema ticketing platform in PHP/MySQL with a live cloud edition.'
+      d: 'Designed the 3NF db_jomokcinema database (13 tables and views) and built a cinema ticketing platform in PHP/MySQL with a Cloud Run deployment.'
     },
     {
-      w: 'September 2026',
+      w: 'Sep 2026',
       t: 'Coding Camp powered by DBS Foundation (Dicoding)',
-      d: 'Earned verified credentials in Web Programming Fundamentals (41 hours) and Introduction to Financial Literacy (6 hours) through Dicoding Indonesia.'
+      d: 'Completed verified certifications in Web Programming Fundamentals (41 hrs) and Introduction to Financial Literacy (6 hrs).'
     },
     {
-      w: 'June — December 2026',
+      w: 'Jun — Dec 2026',
       t: 'Habit Tracker & Profile Telemetry',
-      d: 'Shipped a framework-free Habit Tracker on GitHub Pages and built an automated Python + GitHub Actions telemetry workflow for GitHub and WakaTime.'
+      d: 'Shipped a framework-free Habit Tracker on GitHub Pages and automated hourly GitHub + WakaTime SVG status cards in Python.'
     },
     {
       w: 'Oct 2025 — Apr 2026',
       t: 'Database Systems & Python Coursework',
-      d: 'Completed Dicoding Data Science Fundamentals, built a Python/Pandas student grading CLI, and designed 3NF ERD/LRS models for inventory and payroll systems.'
+      d: 'Completed Dicoding Data Science Fundamentals, built a Python/Pandas student grading CLI, and designed 3NF inventory and payroll schemas.'
     }
   ],
 
-  /* Verified credentials — click any entry to preview certificate, verify online, or download PDF */
   certs: [
     {
       t: 'Web Programming Fundamentals',

@@ -1,10 +1,20 @@
-# Portfolio — Raymond Tompeter Werang (@Mong87)
+# Raymond Tompeter Werang (@Mong87)
 
-Zero-build interactive engineering portfolio deployed on GitHub Pages at [mong87.github.io](https://mong87.github.io/).
+Personal developer portfolio hosted on GitHub Pages at **https://mong87.github.io/**.
 
-## Design & Features
+## Highlights
 
-- **Warm Ivory Washi & Sumi Monograph**: Original Swiss-Japanese architectural book layout (`#F4F0E8` warm paper, `#151412` sumi charcoal ink, `#C23523` vermilion accent, and Sumi Dark Mode toggle) pairing `Instrument Serif`, Indonesian `Plus Jakarta Sans`, and `JetBrains Mono` with a non-intrusive bottom-center Floating Architectural Dock.
-- **Original 3D Ceramic Kinetic Sculptures (`js/sculptures.js`)**: Mouse-reactive Hero Cantilevered Ceramic Monolith & Counterweight Balance (inspired by modernist ceramic equilibrium architecture) and a scroll-reactive Kinetic 3NF Normalization Strata sculpture right above Schema Lab.
-- **Archival Matboard Selected Works & Exhibition Modal**: Flat straight-on matboard print plates framing Raymond's real work (*JOMOKCINEMA* interactive seat picker, real *Habit Tracker* screenshot, automated light/dark *Mong87 Profile Telemetry* SVGs, interactive Python *Student Grade Manager CLI* Table/JSON terminal, and 3NF relational blueprints).
-- **Schema Lab, SQL Console, Credentials & Live Activity**: Interactive Chen ERD & Crow's Foot LRS workbench (`js/projects.js`), in-memory SQL console (`js/sql-console.js`), 3 verified Dicoding certificates with PDF downloads (`js/certificates.js`), native SVG GitHub contribution heatmap + 7-day WakaTime telemetry (`js/github.js`), and *Star — Gakuen* audio deck (`js/music.js`, `js/lens.js`).
+- **Clean Monochrome Studio UI** — Built with vanilla HTML, CSS, and JavaScript using `Geist` + `Geist Mono`, supporting Light (`#F9F9F8`) and Carbon Dark (`#0A0A0A`) themes with zero frameworks or build steps.
+- **Kinetic Hero Showcase Reel** — Seamless 60fps horizontal reel featuring real projects (live seat-map miniature, Habit Tracker screenshot, Mong87 telemetry SVGs, Python CLI output, and 3NF relational blueprints).
+- **Interactive Split Live-Preview Showcase** — Select any project on the left to inspect or interact with it directly in the sticky preview window (live JOMOKCINEMA seat selector, live Habit Tracker view, light/dark Mong87 SVG telemetry, Table/JSON CLI toggle, and clickable schema maps).
+- **Schema Lab (ERD & LRS)** — Interactive Chen ERD and Crow's Foot LRS canvas with node dragging, pan/zoom, optional 3D tilt, UNF → 2NF → 3NF transitions, Sample Data, Data Dictionary, and MySQL InnoDB DDL generation.
+- **About, Soundtrack & Verified Certificates** — Audio deck for *Star — Gakuen* with optical cover loupe, experience timeline, clickable stack filters, and verified Dicoding certificate viewer with direct verification links and PDFs.
+- **Live Activity & SQL Console** — Segmented view switching between live GitHub (`@Mong87`) contributions / 7-day WakaTime coding stats and an in-memory `mysql>` console over portfolio data.
+
+## Structure
+
+- `index.html` — Page layout & semantic markup
+- `data/content.js` — Single source of truth for profile, projects, schemas, experience, skills, certificates, and track info
+- `css/` — Modular stylesheets (`tokens.css`, `base.css`, `layout.css`, `projects.css`, `diagram.css`, `console.css`, `cv.css`, `certificates.css`, `activity.css`, `player.css`)
+- `js/` — Vanilla ES modules for interactive project previews, ERD/LRS engine, SQL console, GitHub/WakaTime telemetry, audio player, and certificate viewer
+- `assets/` — Real project screenshots, `@Mong87` SVGs, Dicoding certificate images & PDFs, and local MP3 preview

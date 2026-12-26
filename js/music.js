@@ -62,11 +62,11 @@
           A.src=t.fallback;
           A.play().catch(()=>{
             syncState(false);
-            note.innerHTML='Direct audio is restricted in this preview — use the Spotify player below or '+link(t);
+            note.innerHTML='Direct audio is restricted in this preview &mdash; '+link(t);
           });
         }else{
           syncState(false);
-          note.innerHTML='Direct audio is restricted in this preview — use the Spotify player below or '+link(t);
+          note.innerHTML='Direct audio is restricted in this preview &mdash; '+link(t);
         }
       });
     }
@@ -82,7 +82,7 @@
   A.addEventListener('error',()=>{
     const t=T[k];
     if(!triedFallback&&t.fallback){triedFallback=true;A.src=t.fallback;return}
-    syncState(false);note.innerHTML='Play using the Spotify widget below or '+link(t);
+    syncState(false);note.innerHTML='Audio unavailable here &mdash; '+link(t);
   });
   seek.addEventListener('input',()=>{drag=true;fill(seek,seek.value,1000);if(A.duration)$('#mcur').textContent=fmt(seek.value/1000*A.duration)});
   seek.addEventListener('change',()=>{if(A.duration)A.currentTime=seek.value/1000*A.duration;drag=false});

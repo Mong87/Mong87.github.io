@@ -1,10 +1,11 @@
-/* css/diagram.css: Archival Vellum Cobalt-Ink ERD & LRS Workbench (Light default) + Obsidian Marble (Dark Mode) */
+/* css/diagram.css: Crisp Neutral Schema Lab Workbench (Light default + Carbon Dark Mode) */
 .canvas-lab{
   position:relative;
   background:var(--lab-bg);
   color:var(--lab-ink);
   border:1px solid var(--line-2);
-  border-radius:4px;
+  border-radius:12px;
+  box-shadow:var(--sh-sm);
   overflow:hidden;
 }
 
@@ -76,7 +77,7 @@ svg.wires{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;tr
 
 /* CHEN ERD ENTITY NODES */
 .en-node{position:absolute;left:0;top:0;cursor:grab;transform:translate3d(var(--x,0px),var(--y,0px),0);transition:opacity .22s;will-change:transform}
-.stage.is3d .en-node{transform:translate3d(var(--x,0px),var(--y,0px),36px);filter:drop-shadow(0 18px 16px rgba(10,30,66,.22))}
+.stage.is3d .en-node{transform:translate3d(var(--x,0px),var(--y,0px),36px);filter:drop-shadow(0 18px 16px rgba(0,0,0,.18))}
 .en-node.drag{cursor:grabbing;z-index:20}
 .stage.is3d .en-node.on,.stage.is3d .en-node.drag{transform:translate3d(var(--x,0px),var(--y,0px),56px)}
 
@@ -90,7 +91,7 @@ svg.wires{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;tr
   position:absolute;display:flex;align-items:center;justify-content:center;
   background:var(--lab-node);
   border:1.3px solid var(--lab-ink);
-  border-radius:3px;
+  border-radius:4px;
   box-shadow:inset 0 0 0 3px var(--lab-node),inset 0 0 0 4px var(--lab-line);
   transition:border-color .18s,background-color .18s;
 }
@@ -106,8 +107,8 @@ svg.wires{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;tr
 /* LRS TABLE NODES */
 .tb{
   position:absolute;left:0;top:0;box-sizing:border-box;
-  background:var(--lab-node);border:1px solid var(--lab-wire);border-radius:4px;
-  box-shadow:0 4px 14px rgba(10,30,66,.08);
+  background:var(--lab-node);border:1px solid var(--lab-wire);border-radius:6px;
+  box-shadow:0 4px 14px rgba(0,0,0,.07);
   color:var(--lab-ink);cursor:grab;
   transform:translate3d(var(--x,0px),var(--y,0px),0);
   transition:border-color .2s,opacity .2s;will-change:transform;
@@ -181,7 +182,7 @@ svg.wires{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;tr
 .ddl{margin:0;padding:22px;font:400 .8rem/1.72 var(--mono);color:var(--lab-ink);white-space:pre;overflow:auto;max-height:480px}
 .ddl i{font-style:normal;color:var(--lab-acc);font-weight:600}
 .ddl u{text-decoration:none;color:var(--lab-gold)}
-.ddl b{font-weight:600;color:var(--ink-deep)}
+.ddl b{font-weight:600;color:var(--lab-ink)}
 
 .tbk{
   display:grid;grid-template-columns:1fr 1.6fr 1.25fr 1fr auto;align-items:center;
