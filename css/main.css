@@ -1,7 +1,8 @@
-/* Urutan @import = urutan cascade. Token dulu, lalu dasar, lalu komponen. */
+/* Cascade order: tokens -> base -> layout -> interactive desk -> projects -> workbench -> sections */
 @import url("tokens.css");
 @import url("base.css");
 @import url("layout.css");
+@import url("desk.css");
 @import url("projects.css");
 @import url("diagram.css");
 @import url("console.css");

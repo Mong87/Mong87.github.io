@@ -1,6 +1,6 @@
-/* css/base.css: clean architectural reset, subtle film grain, progress hairline, typography */
+/* css/base.css: crisp paper reset, tactile hairline scroll progress, typography */
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:78px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:82px;-webkit-text-size-adjust:100%}
 body{
   margin:0;
   background:var(--bg);
@@ -10,23 +10,23 @@ body{
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
   text-rendering:optimizeLegibility;
-  transition:background-color .35s var(--ease),color .35s var(--ease);
+  transition:background-color .32s var(--ease),color .32s var(--ease);
 }
 
-/* delicate archival film grain */
+/* ultra-subtle uncoated paper tooth (non-intrusive) */
 body::before{
   content:"";position:fixed;inset:0;z-index:95;pointer-events:none;
-  opacity:.028;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.022;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:90;pointer-events:none}
 .prog i{display:block;height:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0)}
 
-h1,h2,h3,h4{margin:0;font-family:var(--head);font-weight:600;line-height:1.02;letter-spacing:-.035em}
+h1,h2,h3,h4{margin:0;font-family:var(--head);font-weight:600;line-height:1.04;letter-spacing:-.035em}
 p{margin:0}
 img{max-width:100%;display:block}
-a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.26em;transition:color .18s}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.24em;transition:color .18s}
 a:hover{color:var(--acc)}
 button{font:inherit;color:inherit}
 :focus-visible{outline:1.5px solid var(--acc);outline-offset:3px}

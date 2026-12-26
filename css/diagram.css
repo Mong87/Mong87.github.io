@@ -2,10 +2,11 @@
 
 .canvas-lab{
   position:relative;
-  background:#0A0A0D;
+  background:#101217;
   color:var(--lab-ink);
-  border:1px solid rgba(242,240,236,.13);
-  border-radius:2px;
+  border:1px solid var(--line-2);
+  border-radius:12px;
+  box-shadow:var(--sh-card);
   overflow:hidden;
 }
 

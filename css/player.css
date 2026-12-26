@@ -4,10 +4,10 @@
 /* sampul persegi 1:1 album Spotify dengan 3D tilt & lensa kursor */
 .npcover{
   position:relative;width:100%;aspect-ratio:1/1;
-  overflow:hidden;border-radius:0;
-  background:#050505;
-  border:1px solid var(--line);
-  box-shadow:0 28px 60px -24px rgba(0,0,0,.38);
+  overflow:hidden;border-radius:10px;
+  background:#090A0D;
+  border:1px solid var(--line-2);
+  box-shadow:var(--sh-card);
   --r:0px;--mx:50%;--my:50%;
   cursor:crosshair;
   transform-style:preserve-3d;

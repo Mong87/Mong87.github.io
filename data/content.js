@@ -1,5 +1,5 @@
 /* data/content.js: single source of truth for portfolio content.
-   Synced with GitHub @Mong87 repositories, verified Dicoding credentials, bespoke studio visuals, and featured track. */
+   100% authentic assets synced with GitHub @Mong87 repositories, real live app screenshots, verified Dicoding credentials, and featured track. */
 const CFG = {
   nama: 'Raymond Tompeter Werang',
   handle: 'Mong87',
@@ -34,7 +34,8 @@ const CFG = {
       year: '2026',
       type: 'coursework',
       layout: 'wide',
-      img: 'assets/img/proj-jomokcinema.jpg',
+      artifact: 'jomokcinema',
+      urlLabel: 'jomokcinema-821070928982.asia-south1.run.app',
       stack: ['PHP', 'MySQL', 'JavaScript', 'CSS', 'HTML', 'Firebase'],
       d: 'Full-stack cinema ticketing platform built with PHP and MySQL alongside a cloud deployment on Google Cloud Run. Includes admin and customer portals, interactive seat holds, QRIS/VA/cash payments, and the 3NF db_jomokcinema schema.',
       links: [
@@ -59,7 +60,9 @@ const CFG = {
       year: '2026',
       type: 'personal',
       layout: 'side',
-      img: 'assets/img/proj-habit.jpg',
+      artifact: 'habit',
+      img: 'assets/img/real-habit.jpg',
+      urlLabel: 'mong87.github.io/habit-tracker',
       stack: ['JavaScript', 'CSS', 'HTML'],
       d: 'Zero-dependency daily habit tracker with no account required. Features six color themes, daily check-ins, stepped targets, and a 12-week contribution heatmap persisted locally in the browser.',
       links: [
@@ -68,12 +71,44 @@ const CFG = {
       ]
     },
     {
+      t: 'Mong87 Profile Telemetry',
+      tag: 'AUTOMATION',
+      year: '2026',
+      type: 'personal',
+      layout: 'half',
+      artifact: 'telemetry',
+      imgLight: 'assets/img/mong87-light.svg',
+      imgDark: 'assets/img/mong87-dark.svg',
+      urlLabel: 'github.com/Mong87/Mong87 · ./sync --hourly',
+      stack: ['Python', 'GitHub Actions', 'WakaTime', 'SVG'],
+      d: 'Scheduled Python pipeline running on GitHub Actions that aggregates hourly GitHub commit activity and WakaTime coding telemetry, generating custom light and dark SVG status cards automatically for the profile README.',
+      links: [
+        ['GitHub Profile', 'https://github.com/Mong87'],
+        ['Source Code', 'https://github.com/Mong87/Mong87']
+      ]
+    },
+    {
+      t: 'Student Grade Manager CLI',
+      tag: 'PYTHON CLI',
+      year: '2026',
+      type: 'coursework',
+      layout: 'half',
+      artifact: 'gradecli',
+      urlLabel: 'python3 grade_manager.py · data_mahasiswa.json',
+      stack: ['Python', 'Pandas', 'JSON'],
+      d: 'Command-line grade management tool written in Python for Programming Fundamentals. Computes weighted final scores (30% Assignments, 30% Midterm, 40% Final), assigns A–E grades, and exports structured JSON records.',
+      links: [
+        ['Source Code', 'https://github.com/Mong87/basic-programming-projects']
+      ]
+    },
+    {
       t: 'Pharmaceutical Inventory Schema',
       tag: '3NF SCHEMA',
       year: '2026',
       type: 'coursework',
       layout: 'half',
-      img: 'assets/img/proj-inventory.jpg',
+      artifact: 'inventory',
+      urlLabel: 'inventory_3nf.sql · 6 tables · 5 foreign keys',
       stack: ['MySQL', 'ERD', 'LRS', 'Normalization'],
       d: 'Relational database architecture for a pharmaceutical raw-material warehouse spanning six operational flows: supplier procurement, goods receipt, storage, production requisitions, stock issuance, and reporting.',
       links: [
@@ -86,39 +121,13 @@ const CFG = {
       ]
     },
     {
-      t: 'Mong87 Profile Telemetry',
-      tag: 'AUTOMATION',
-      year: '2026',
-      type: 'personal',
-      layout: 'half',
-      img: 'assets/img/proj-telemetry.jpg',
-      stack: ['Python', 'GitHub Actions', 'WakaTime', 'SVG'],
-      d: 'Scheduled Python pipeline running on GitHub Actions that aggregates hourly GitHub commit activity and WakaTime coding telemetry, generating custom SVG status cards automatically for the profile README.',
-      links: [
-        ['GitHub Profile', 'https://github.com/Mong87'],
-        ['Source Code', 'https://github.com/Mong87/Mong87']
-      ]
-    },
-    {
-      t: 'Student Grade Manager CLI',
-      tag: 'PYTHON CLI',
-      year: '2026',
-      type: 'coursework',
-      layout: 'tall',
-      img: 'assets/img/proj-gradecli.jpg',
-      stack: ['Python', 'Pandas', 'JSON'],
-      d: 'Command-line grade management tool written in Python for Programming Fundamentals. Computes weighted final scores (30% Assignments, 30% Midterm, 40% Final), assigns A–E grades, and exports structured JSON records.',
-      links: [
-        ['Source Code', 'https://github.com/Mong87/basic-programming-projects']
-      ]
-    },
-    {
       t: 'Payroll Slip Schema',
       tag: 'NORMALIZATION',
       year: '2026',
       type: 'coursework',
-      layout: 'tall',
-      img: 'assets/img/proj-payroll.jpg',
+      layout: 'half',
+      artifact: 'payroll',
+      urlLabel: 'payroll_3nf.sql · UNF → 3NF decomposition',
       stack: ['MySQL', 'phpMyAdmin', 'Normalization'],
       d: 'Database normalization case study transforming a single unnormalized payroll document (UNF) into four 3NF relational tables ready for MySQL and phpMyAdmin deployment.',
       links: [

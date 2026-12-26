@@ -1,0 +1,257 @@
+/* css/desk.css: Konsep B — Tactile Interactive Desk Hero (100% real draggable physical artifacts, 0% AI renders) */
+.hero-desk{
+  position:relative;
+  padding:96px 0 clamp(48px,6vh,72px);
+  background:var(--bg);
+}
+.desk-grid{
+  display:grid;
+  grid-template-columns:minmax(0,430px) minmax(0,1fr);
+  gap:36px 44px;
+  align-items:center;
+}
+
+/* Left Editorial Intro */
+.desk-intro{
+  display:flex;flex-direction:column;gap:20px;min-width:0;
+}
+.desk-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;
+  font:500 .74rem var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  color:var(--mute);
+}
+.desk-eyebrow b{color:var(--ink);font-weight:500}
+.desk-intro h1{
+  font-family:var(--head);font-weight:600;
+  font-size:clamp(2.45rem,3.85vw,3.55rem);
+  line-height:.98;letter-spacing:-.044em;color:var(--ink);
+}
+.desk-intro h1 .line{display:block;overflow:hidden;padding-bottom:.07em}
+.desk-intro h1 .wd{display:inline-block;white-space:nowrap}
+.desk-intro h1 .line-em{font-style:italic;font-weight:500;color:var(--acc)}
+.ch{
+  display:inline-block;
+  animation:chup .76s cubic-bezier(.16,1,.3,1) both;
+  animation-delay:calc(var(--i)*.012s + .04s);
+}
+@keyframes chup{from{opacity:0;transform:translateY(112%)}}
+
+.lead{
+  font-size:clamp(.96rem,1.15vw,1.06rem);line-height:1.65;
+  color:var(--ink-2);max-width:42ch;text-wrap:pretty;
+}
+.hero-links{display:flex;align-items:baseline;gap:24px;flex-wrap:wrap;margin-top:4px}
+
+.desk-ctrl{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  margin-top:12px;padding-top:16px;border-top:1px solid var(--line);
+  font:400 .74rem var(--mono);color:var(--mute);
+}
+.desk-hint{display:inline-flex;align-items:center;gap:8px}
+.desk-hint i{
+  width:7px;height:7px;border-radius:50%;background:var(--acc-2);display:inline-block;
+}
+.desk-reset{
+  padding:5px 11px;border:1px solid var(--line-2);border-radius:6px;
+  background:var(--card);color:var(--ink-2);
+  font:500 .72rem var(--mono);cursor:pointer;
+  opacity:.58;transition:opacity .2s,border-color .2s,color .2s,background-color .2s;
+}
+.desk-reset:hover{opacity:1;border-color:var(--ink);color:var(--ink)}
+.desk-reset.dirty{opacity:1;border-color:var(--acc);color:var(--acc)}
+
+/* =====================================================================
+   RIGHT INTERACTIVE TACTILE DESK SURFACE
+   ===================================================================== */
+.desk-board{
+  position:relative;
+  min-height:568px;
+  border-radius:16px;
+  background:var(--desk);
+  border:1px solid var(--line-2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 12px rgba(20,20,19,.04);
+  overflow:hidden;
+  touch-action:none;
+  user-select:none;
+}
+[data-theme="dark"] .desk-board{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 2px 18px rgba(0,0,0,.35);
+}
+/* delicate tactile drafting dot matrix (very faint, organic craft paper feel) */
+.desk-board::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(circle,var(--line-2) 1px,transparent 1px);
+  background-size:24px 24px;
+  opacity:.42;
+}
+.desk-board-label{
+  position:absolute;right:18px;bottom:11px;z-index:1;pointer-events:none;
+  font:400 .64rem var(--mono);letter-spacing:.07em;text-transform:uppercase;
+  color:var(--mute);opacity:.72;
+}
+
+/* =====================================================================
+   DRAGGABLE PHYSICAL ARTIFACT CARDS
+   ===================================================================== */
+.dcard{
+  position:absolute;
+  background:var(--card);
+  border:1px solid var(--line-2);
+  border-radius:10px;
+  box-shadow:var(--sh-card);
+  cursor:grab;
+  transform:translate3d(var(--tx,0px),var(--ty,0px),0) rotate(var(--rot,0deg));
+  transition:box-shadow .24s var(--ease),border-color .2s,transform .42s var(--ease);
+  will-change:transform;
+}
+.dcard:hover{
+  border-color:var(--ink-2);
+  box-shadow:var(--sh-lift);
+}
+.dcard.dragging{
+  cursor:grabbing;
+  transition:box-shadow .18s var(--ease),border-color .18s;
+  transform:translate3d(var(--tx,0px),var(--ty,0px),0) rotate(0deg) scale(1.028);
+  box-shadow:var(--sh-lift);
+  border-color:var(--acc);
+}
+
+/* shared crisp card header bar */
+.dcard-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:7px 11px;border-bottom:1px solid var(--line);
+  font:500 .66rem var(--mono);color:var(--mute);letter-spacing:.03em;
+}
+.dcard-dots{display:inline-flex;gap:4px;align-items:center}
+.dcard-dots i{width:6px;height:6px;border-radius:50%;background:var(--line-2);display:block}
+.dcard-act{
+  font:500 .66rem var(--mono);color:var(--ink);text-decoration:none;
+  background:none;border:0;padding:0;cursor:pointer;white-space:nowrap;
+}
+.dcard-act:hover{color:var(--acc)}
+
+/* 1. Habit Tracker Real Live App Snapshot (top-left) */
+.dc-habit{
+  left:20px;top:20px;width:54%;max-width:392px;
+  --rot:-1.35deg;z-index:3;
+}
+.dc-habit-img{
+  display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center;
+  border-bottom-left-radius:9px;border-bottom-right-radius:9px;
+  pointer-events:none;
+}
+
+/* 2. Star — Gakuen Audio Sleeve Card (top-right) */
+.dc-audio{
+  right:20px;top:22px;width:34%;max-width:238px;
+  --rot:1.9deg;z-index:4;overflow:hidden;
+}
+.dc-audio-art{
+  position:relative;aspect-ratio:16/10;overflow:hidden;background:#0D0E12;
+}
+.dc-audio-art img{
+  width:100%;height:100%;object-fit:cover;pointer-events:none;
+  transition:transform .6s var(--ease);
+}
+.dc-audio:hover .dc-audio-art img{transform:scale(1.04)}
+.dc-audio-body{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;
+}
+.dc-audio-meta{min-width:0}
+.dc-audio-meta small{
+  display:block;font:500 .62rem var(--mono);letter-spacing:.07em;text-transform:uppercase;
+  color:var(--acc-2);margin-bottom:2px;
+}
+.dc-audio-meta b{display:block;font:600 .9rem/1.15 var(--head);color:var(--ink)}
+.dc-audio-meta span{display:block;font-size:.74rem;color:var(--ink-2)}
+
+.dc-play{
+  width:36px;height:36px;border-radius:50%;flex:none;
+  border:1px solid var(--line-2);background:var(--surf);
+  display:grid;place-items:center;color:var(--ink);cursor:pointer;
+  transition:background-color .2s,border-color .2s,color .2s,transform .18s;
+}
+.dc-play:hover{border-color:var(--acc);color:var(--acc);transform:scale(1.06)}
+.dc-play.go{background:var(--acc);border-color:var(--acc);color:#fff}
+.dc-play:not(.go) .i2,.dc-play.go .i1{display:none}
+
+/* 3. db_jomokcinema 3NF Blueprint Slip (bottom-left) */
+.dc-schema{
+  left:24px;bottom:34px;width:48%;max-width:346px;
+  --rot:1.15deg;z-index:5;
+  background:#13151B;color:#F3F0E8;border-color:rgba(243,240,232,.16);
+}
+.dc-schema .dcard-bar{border-bottom-color:rgba(243,240,232,.11);color:#9B978E}
+.dc-schema .dcard-act{color:#DFA957}
+.dc-schema .dcard-act:hover{color:#E84B39}
+.dc-schema-body{padding:11px 12px 12px}
+.dc-schema-svg{display:block;width:100%;height:auto}
+.dc-schema-foot{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  margin-top:8px;padding-top:7px;border-top:1px solid rgba(243,240,232,.10);
+  font:400 .66rem var(--mono);color:#9B978E;
+}
+.dc-schema-foot b{color:#F3F0E8;font-weight:500}
+
+/* 4. Verified Dicoding Credential Card (bottom-right) */
+.dc-cert{
+  right:20px;bottom:38px;width:43%;max-width:304px;
+  --rot:-1.4deg;z-index:4;overflow:hidden;
+}
+.dc-cert-body{
+  display:grid;grid-template-columns:82px minmax(0,1fr);gap:11px;align-items:center;
+  padding:11px 12px;
+}
+.dc-cert-thumb{
+  width:82px;aspect-ratio:1.4/1;object-fit:cover;border-radius:4px;
+  border:1px solid var(--line);pointer-events:none;
+}
+.dc-cert-info small{
+  display:block;font:500 .62rem var(--mono);letter-spacing:.05em;text-transform:uppercase;
+  color:var(--ok);margin-bottom:3px;
+}
+.dc-cert-info b{
+  display:block;font:600 .84rem/1.2 var(--head);color:var(--ink);
+}
+.dc-cert-info span{
+  display:block;margin-top:4px;font:400 .68rem var(--mono);color:var(--mute);
+}
+
+/* 5. Floating Studio Profile Stamp (center overlap pill) */
+.dc-stamp{
+  left:50%;top:49%;margin-left:-104px;width:208px;
+  --rot:1.1deg;z-index:6;border-radius:999px;
+}
+.dc-stamp-in{
+  display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;
+}
+.dc-stamp-in img{
+  width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;
+  border:1px solid var(--line-2);pointer-events:none;
+}
+.dc-stamp-in b{display:block;font:600 .78rem/1.15 var(--head);color:var(--ink)}
+.dc-stamp-in small{display:block;font:400 .66rem var(--mono);color:var(--mute);margin-top:2px}
+
+/* Responsive graceful transition: curated desk grid on tablets/mobile */
+@media(max-width:1080px){
+  .desk-grid{grid-template-columns:1fr;gap:32px}
+  .desk-intro{max-width:600px}
+  .desk-board{min-height:520px}
+}
+@media(max-width:700px){
+  .hero-desk{padding:84px 0 42px}
+  .desk-board{
+    min-height:0;padding:16px;
+    display:grid;grid-template-columns:1fr;gap:14px;
+    touch-action:pan-y;
+  }
+  .desk-board-label,.desk-ctrl{display:none}
+  .dcard{
+    position:relative!important;left:auto!important;right:auto!important;
+    top:auto!important;bottom:auto!important;margin:0!important;
+    width:100%!important;max-width:none!important;
+    transform:none!important;cursor:default;
+  }
+  .dc-stamp{border-radius:10px}
+}

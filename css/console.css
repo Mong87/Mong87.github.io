@@ -1,7 +1,10 @@
 /* css/console.css: matte hardware SQL console with vermilion & brushed-brass syntax highlights */
 .sql{
   border:1px solid var(--line-2);
-  background:#0C0C10;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--sh-card);
+  background:#101217;
   font:400 .85rem/1.62 var(--mono);
   color:#ECEAE4;
 }

@@ -22,7 +22,7 @@ document.title=CFG.nama+' — Web & Database Engineering';
     {t:'the Schema Up.',em:true}
   ];
   let idx=0;
-  h.innerHTML=lines.map(l=>`<span class="line${l.em?' line-em':''}">${[...l.t].map(c=>c===' '?' ': `<span class="ch" style="--i:${idx++}">${c}</span>`).join('')}</span>`).join('');
+  h.innerHTML=lines.map(l=>`<span class="line${l.em?' line-em':''}">${l.t.split(' ').map(w=>`<span class="wd">${[...w].map(c=>`<span class="ch" style="--i:${idx++}">${c}</span>`).join('')}</span>`).join(' ')}</span>`).join('');
 })();
 
 /* concise profile summary in About section */

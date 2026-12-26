@@ -1,75 +1,75 @@
-/* css/tokens.css: Signature Nocturnal Basalt & Warm Limestone Monograph Palette (Vermilion + Brushed Brass) */
-:root{
-  --bg:#09090B;
-  --surf:#111115;
-  --card:#131318;
-  --stage-bg:#060608;
-  --ink:#F4F1EA;
-  --ink-2:#A6A29A;
-  --mute:#6F6C65;
-  --line:rgba(244,241,234,.10);
-  --line-2:rgba(244,241,234,.22);
-  --hover:rgba(244,241,234,.045);
+/* css/tokens.css: Warm Light Gallery Paper (default) + Matte Studio Charcoal Dark Mode toggle */
+:root,
+[data-theme="light"]{
+  --bg:#F6F4EE;
+  --desk:#EAE5DA;
+  --surf:#EFECE4;
+  --card:#FFFFFF;
+  --stage-bg:#111317;
+  --ink:#141413;
+  --ink-2:#52504A;
+  --mute:#827E76;
+  --line:rgba(20,20,19,.10);
+  --line-2:rgba(20,20,19,.20);
+  --hover:rgba(20,20,19,.035);
+  --top-bg:rgba(246,244,238,.86);
 
-  /* Signature architectural accents */
-  --acc:#E5422E;
-  --acc-2:#D6A154;
-  --m2:#1A1514;
+  /* Signature studio accents */
+  --acc:#D93B2B;
+  --acc-2:#9E681B;
+  --ok:#1B8A5A;
+  --m2:#201B18;
 
-  /* Interactive Schema Workbench tokens */
-  --lab-bg:#070709;
-  --lab-node:#121216;
-  --lab-node-hi:#191510;
+  /* Crisp layered paper shadows */
+  --sh-sm:0 1px 2px rgba(20,20,19,.05),0 6px 16px -8px rgba(20,20,19,.11);
+  --sh-card:0 1px 2px rgba(20,20,19,.05),0 14px 32px -14px rgba(20,20,19,.16);
+  --sh-lift:0 4px 10px rgba(20,20,19,.08),0 28px 56px -18px rgba(20,20,19,.26);
+
+  /* Specialized dark drafting workbench (Schema Lab) */
+  --lab-bg:#101216;
+  --lab-node:#181B21;
+  --lab-node-hi:#231D15;
   --lab-ink:#F4F1EA;
-  --lab-soft:#928E86;
+  --lab-soft:#97938A;
   --lab-line:rgba(244,241,234,.13);
-  --lab-wire:rgba(244,241,234,.40);
-  --lab-acc:#E5422E;
-  --lab-gold:#D6A154;
+  --lab-wire:rgba(244,241,234,.42);
+  --lab-acc:#E84B39;
+  --lab-gold:#DFA957;
 
-  /* Sharp Neo-Grotesk + Precision Mono */
+  /* Typography */
   --head:"Schibsted Grotesk",system-ui,-apple-system,sans-serif;
   --body:"Schibsted Grotesk",system-ui,-apple-system,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 
   --wrap:1240px;
   --ease:cubic-bezier(.22,1,.36,1);
-  color-scheme:dark;
-}
-
-/* Warm Museum Limestone contrast chapter (About, Experience, Certifications) */
-.stone-band{
-  --bg:#ECE8DF;
-  --surf:#E3DED3;
-  --card:#F5F2EB;
-  --ink:#111113;
-  --ink-2:#4B4944;
-  --mute:#7A766F;
-  --line:rgba(17,17,19,.11);
-  --line-2:rgba(17,17,19,.24);
-  --hover:rgba(17,17,19,.04);
-  --acc:#C93322;
-  --acc-2:#99661C;
-  background:var(--bg);
-  color:var(--ink);
-}
-
-/* Optional Light Theme toggle: flips outer bands to warm stone while keeping cinema stages crisp */
-[data-theme=light]{
-  --bg:#F2EFE8;
-  --surf:#E8E3D9;
-  --card:#F9F7F2;
-  --ink:#111113;
-  --ink-2:#4B4944;
-  --mute:#78746C;
-  --line:rgba(17,17,19,.11);
-  --line-2:rgba(17,17,19,.24);
-  --hover:rgba(17,17,19,.04);
-  --acc:#C93322;
-  --acc-2:#99661C;
   color-scheme:light;
 }
-[data-theme=light] .stone-band{
-  --bg:#E6E1D6;
-  --surf:#DDD7CA;
+
+[data-theme="dark"]{
+  --bg:#0F1013;
+  --desk:#15171C;
+  --surf:#14161B;
+  --card:#1A1D24;
+  --stage-bg:#0B0C0F;
+  --ink:#F3F0E8;
+  --ink-2:#AAA79F;
+  --mute:#78756E;
+  --line:rgba(243,240,232,.10);
+  --line-2:rgba(243,240,232,.20);
+  --hover:rgba(243,240,232,.045);
+  --top-bg:rgba(15,16,19,.84);
+
+  --acc:#E84B39;
+  --acc-2:#DFA957;
+  --ok:#2AB377;
+
+  --sh-sm:0 1px 2px rgba(0,0,0,.32),0 8px 20px -10px rgba(0,0,0,.52);
+  --sh-card:0 2px 4px rgba(0,0,0,.34),0 18px 38px -16px rgba(0,0,0,.64);
+  --sh-lift:0 6px 14px rgba(0,0,0,.44),0 30px 62px -18px rgba(0,0,0,.80);
+
+  --lab-bg:#0B0C0F;
+  --lab-node:#14161C;
+  --lab-node-hi:#211B13;
+  color-scheme:dark;
 }
