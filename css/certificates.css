@@ -1,4 +1,4 @@
-/* css/certificates.css: Verified Dicoding credentials ledger and daylight certificate viewer modal */
+/* css/certificates.css: Verified Dicoding credentials ledger and Paper/Night certificate viewer modal */
 
 .tracks{display:flex;flex-direction:column}
 .trk{
@@ -7,46 +7,40 @@
   gap:14px;align-items:center;
   padding:13px 10px;border:0;border-bottom:1px solid var(--line);
   background:transparent;text-align:left;cursor:pointer;
-  border-radius:6px;
-  transition:background-color .16s;
+  border-radius:6px;transition:background-color .16s;
 }
 .trk:hover{background:var(--bg)}
-.trk .n{font:400 .74rem var(--mono);color:var(--mute)}
+.trk .n{font:500 .74rem var(--mono);color:var(--crimson)}
 .trk .thumb{
   width:66px;aspect-ratio:4/3;border-radius:4px;overflow:hidden;
   border:1px solid var(--line-2);background:var(--surf-2);
 }
 .trk .thumb img{width:100%;height:100%;object-fit:cover}
 .trk .t{min-width:0}
-.trk .t b{
-  display:block;font:600 .94rem/1.25 var(--disp);letter-spacing:-.015em;color:var(--ink);
-}
-.trk .cid{
-  display:block;font:400 .72rem var(--mono);color:var(--mute);margin-top:3px;
-}
+.trk .t b{display:block;font:700 .94rem/1.25 var(--disp);letter-spacing:-.015em;color:var(--ink)}
+.trk .cid{display:block;font:400 .72rem var(--mono);color:var(--mute);margin-top:3px}
 .trk .om{display:block;font:400 .78rem var(--sans);color:var(--ink-2);margin-top:2px}
 .trk .o{display:none}
 .trk time{font:400 .76rem var(--mono);color:var(--mute);white-space:nowrap}
 .trk .ar{color:var(--mute);transition:transform .18s var(--ease),color .18s}
-.trk:hover .ar{transform:translateX(3px);color:var(--ink)}
+.trk:hover .ar{transform:translateX(3px);color:var(--crimson)}
 
-/* Daylight Certificate Viewer Dialog */
 #viewer{
   width:min(860px,calc(100vw - 28px));max-height:calc(100vh - 36px);
   margin:auto;padding:0;overflow:auto;
-  border:1px solid var(--line-2);border-radius:12px;
+  border:1.5px solid var(--line-2);border-radius:12px;
   background:var(--surf);color:var(--ink);
-  box-shadow:0 30px 90px -24px rgba(17,17,16,.34);
+  box-shadow:0 30px 90px -24px rgba(0,0,0,.44);
 }
-#viewer::backdrop{background:rgba(17,17,16,.52);backdrop-filter:blur(4px)}
+#viewer::backdrop{background:rgba(18,17,22,.56);backdrop-filter:blur(5px)}
 .vx{
   position:absolute;top:12px;right:12px;z-index:4;
   width:34px;height:34px;border-radius:7px;
-  border:1px solid var(--line-2);background:rgba(255,255,255,.92);
+  border:1px solid var(--line-2);background:var(--surf);
   font-size:1.25rem;line-height:1;cursor:pointer;color:var(--ink);
   display:grid;place-items:center;
 }
-.vx:hover{background:var(--ink);color:#FFFFFF}
+.vx:hover{background:var(--crimson);border-color:var(--crimson);color:#FCF9F3}
 .vimg{
   padding:22px;background:var(--bg);border-bottom:1px solid var(--line);
   display:grid;place-items:center;min-height:240px;
@@ -65,16 +59,16 @@
 .vlinks{display:flex;gap:12px;flex-wrap:wrap}
 .vlinks a{
   font:500 .78rem var(--mono);color:var(--ink);
-  border-bottom:1px solid var(--line-2);padding-bottom:1px;
+  border-bottom:1.5px solid var(--line-2);padding-bottom:1px;
 }
-.vlinks a:hover{border-bottom-color:var(--ink)}
+.vlinks a:hover{color:var(--crimson);border-bottom-color:var(--crimson)}
 .vnav{display:flex;gap:6px}
 .vnav button{
   width:32px;height:32px;border-radius:6px;
-  border:1px solid var(--line-2);background:var(--bg);
+  border:1px solid var(--line-2);background:var(--bg);color:var(--ink);
   cursor:pointer;display:grid;place-items:center;
 }
-.vnav button:hover{background:var(--ink);border-color:var(--ink);color:#FFFFFF}
+.vnav button:hover{background:var(--crimson);border-color:var(--crimson);color:#FCF9F3}
 
 @media(max-width:640px){
   .trk{grid-template-columns:56px minmax(0,1fr) 18px;gap:11px;padding:12px 4px}

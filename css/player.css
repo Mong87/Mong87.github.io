@@ -1,11 +1,11 @@
-/* css/player.css: Clean daylight Soundtrack deck with subtle vinyl edge & Spotify 2:17 embed bay */
+/* css/player.css: Tactile Soundtrack Deck with crimson-labeled vinyl edge & Spotify 2:17 embed bay */
 
 .np{
-  background:var(--surf);
-  border:1px solid var(--line);
+  background:var(--bg);
+  border:1.5px solid var(--line-2);
   border-radius:var(--rad);
   padding:18px;
-  box-shadow:var(--sh-sm);
+  box-shadow:3px 3px 0 var(--crimson-soft),var(--sh-sm);
   display:flex;flex-direction:column;gap:16px;
   overflow:hidden;
 }
@@ -18,10 +18,10 @@
   position:absolute;top:5%;right:-10%;width:90%;height:90%;
   border-radius:50%;
   background:
-    radial-gradient(circle at center,#FFFFFF 0 11%,#191918 11.5% 13%,#2A2A28 13.5% 28%,#141413 28.5% 100%),
+    radial-gradient(circle at center,#FCF9F3 0 9%,#141311 9.5% 11.5%,var(--crimson) 12% 28%,#18171A 28.5% 100%),
     repeating-radial-gradient(circle at center,rgba(255,255,255,.06) 0 1px,transparent 1px 4px);
-  border:1px solid rgba(17,17,16,.24);
-  box-shadow:0 12px 28px -14px rgba(17,17,16,.38);
+  border:1px solid rgba(20,19,17,.35);
+  box-shadow:0 12px 28px -14px rgba(0,0,0,.48);
   transition:transform .6s var(--ease);
   transform:translateX(-12%);
 }
@@ -34,21 +34,21 @@
 .vinyl-sleeve{
   position:relative;z-index:2;width:86%;height:100%;
   border-radius:8px;overflow:hidden;
-  border:1px solid var(--line-2);background:var(--surf-2);
-  box-shadow:0 14px 30px -18px rgba(17,17,16,.35);
+  border:1.5px solid var(--line-2);background:var(--surf-2);
+  box-shadow:0 14px 30px -18px rgba(0,0,0,.42);
 }
 .vinyl-sleeve img{width:100%;height:100%;object-fit:cover}
 
 .vinyl-play-fab{
   position:absolute;right:10px;bottom:10px;
   width:40px;height:40px;border-radius:50%;
-  border:1px solid rgba(255,255,255,.28);
-  background:rgba(17,17,16,.86);color:#FFFFFF;
+  border:1px solid rgba(255,255,255,.32);
+  background:var(--crimson);color:#FCF9F3;
   display:grid;place-items:center;cursor:pointer;
-  backdrop-filter:blur(6px);
-  transition:transform .2s var(--ease),background-color .18s;
+  box-shadow:0 6px 16px rgba(200,35,44,.38);
+  transition:transform .2s var(--ease),opacity .18s;
 }
-.vinyl-play-fab:hover{transform:scale(1.06);background:#111110}
+.vinyl-play-fab:hover{transform:scale(1.07)}
 .vinyl-play-fab .i2{display:none}
 .np.go .vinyl-play-fab .i1{display:none}
 .np.go .vinyl-play-fab .i2{display:block}
@@ -61,26 +61,25 @@
 .np-head small{display:block;font:400 .8rem var(--sans);color:var(--ink-2)}
 .np-st{
   font:500 .7rem var(--mono);color:var(--mute);
-  padding:3px 8px;border-radius:4px;border:1px solid var(--line);background:var(--bg);
+  padding:3px 8px;border-radius:4px;border:1px solid var(--line);background:var(--surf);
 }
 .np-st .st-on{display:none}
-.np.go .np-st{color:var(--ok);border-color:rgba(21,128,61,.25);background:var(--ok-bg)}
+.np.go .np-st{color:var(--crimson);border-color:var(--crimson-bd);background:var(--crimson-soft)}
 .np.go .np-st .st-on{display:inline}
 .np.go .np-st .st-off{display:none}
 
-/* Tactile minimalist range sliders */
 .rng{
   -webkit-appearance:none;appearance:none;width:100%;height:4px;
   border-radius:99px;outline:none;cursor:pointer;
-  background:linear-gradient(to right,var(--ink) var(--p,0%),var(--surf-3) var(--p,0%));
+  background:linear-gradient(to right,var(--crimson) var(--p,0%),var(--surf-3) var(--p,0%));
 }
 .rng::-webkit-slider-thumb{
   -webkit-appearance:none;width:12px;height:12px;border-radius:50%;
-  background:var(--ink);border:2px solid var(--surf);box-shadow:0 1px 4px rgba(0,0,0,.25);
+  background:var(--crimson);border:2px solid var(--surf);box-shadow:0 1px 4px rgba(0,0,0,.28);
 }
 .rng::-moz-range-thumb{
   width:12px;height:12px;border-radius:50%;
-  background:var(--ink);border:2px solid var(--surf);
+  background:var(--crimson);border:2px solid var(--surf);
 }
 
 .np-times{
@@ -94,12 +93,12 @@
 }
 .np-mode-btn{
   padding:6px 11px;border-radius:6px;
-  border:1px solid var(--line-2);background:var(--bg);
+  border:1px solid var(--line-2);background:var(--surf);
   font:500 .75rem var(--mono);color:var(--ink);cursor:pointer;
   transition:background-color .16s,color .16s,border-color .16s;
 }
 .np-mode-btn:hover,.np-mode-btn[aria-pressed="true"]{
-  background:var(--ink);border-color:var(--ink);color:#FFFFFF;
+  background:var(--crimson);border-color:var(--crimson);color:#FCF9F3;
 }
 
 .vol-row{display:flex;align-items:center;gap:7px;width:106px}
@@ -109,16 +108,12 @@
 }
 .vol-row button.m{opacity:.4}
 
-.spot-bay{
-  border-top:1px solid var(--line);padding-top:12px;
-}
-.spot-frame{
-  width:100%;height:152px;border:0;border-radius:10px;display:block;
-}
+.spot-bay{border-top:1px solid var(--line);padding-top:12px}
+.spot-frame{width:100%;height:152px;border:0;border-radius:10px;display:block}
 
 .npnote{
   margin:0;font-size:.76rem;line-height:1.5;color:var(--mute);
   padding-top:10px;border-top:1px solid var(--line);
 }
-.npnote b{color:var(--ink-2);font-weight:600}
-.npnote a{color:var(--ink);border-bottom:1px solid var(--line-2)}
+.npnote b{color:var(--ink);font-weight:600}
+.npnote a{color:var(--crimson);border-bottom:1px solid var(--crimson-bd)}

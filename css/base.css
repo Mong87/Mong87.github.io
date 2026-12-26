@@ -1,6 +1,6 @@
-/* css/base.css: reset, typography defaults, focus styles, scroll progress & reveal */
+/* css/base.css: reset, archival paper texture, circular theme transition, scroll hairline & reveal */
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
 body{
   margin:0;padding:0;
   background:var(--bg);color:var(--ink);
@@ -8,23 +8,40 @@ body{
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
   overflow-x:clip;
+  transition:background-color .35s var(--ease),color .35s var(--ease);
 }
+
+/* Tactile fine archival paper grain overlay (zero performance hit, pure SVG data pattern) */
+body::before{
+  content:"";position:fixed;inset:0;z-index:90;pointer-events:none;
+  opacity:var(--grain-op);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Circular View Transition ripple when toggling Paper <-> Night */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:theme-ripple .58s var(--ease) both}
+@keyframes theme-ripple{
+  from{clip-path:circle(0px at var(--tx,88%) var(--ty,34px))}
+  to{clip-path:circle(150vmax at var(--tx,88%) var(--ty,34px))}
+}
+
 a{color:inherit;text-decoration:none}
 button,input{font:inherit;color:inherit}
 img{display:block;max-width:100%}
 svg{display:block}
 [hidden]{display:none!important}
-::selection{background:var(--ink);color:var(--surf)}
-:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:3px}
+::selection{background:var(--crimson);color:#FCF9F3}
+:focus-visible{outline:2px solid var(--crimson);outline-offset:2px;border-radius:3px}
 
-/* Reading hairline progress bar */
+/* Reading hairline progress bar in signature crimson */
 .prog{
-  position:fixed;top:0;left:0;right:0;height:2px;z-index:120;
+  position:fixed;top:0;left:0;right:0;height:2.5px;z-index:120;
   pointer-events:none;background:transparent;
 }
 .prog i{
   display:block;height:100%;width:100%;
-  background:var(--ink);transform-origin:0 50%;
+  background:var(--crimson);transform-origin:0 50%;
   transform:scaleX(var(--p,0));
 }
 
@@ -33,7 +50,7 @@ svg{display:block}
   padding:0 clamp(18px,3.4vw,44px);
 }
 
-/* Scroll reveal (failsafe: content stays visible if JS disabled or reduced motion) */
+/* Scroll reveal */
 .js .rv{opacity:0;transform:translateY(16px);transition:opacity .55s var(--ease),transform .65s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
 

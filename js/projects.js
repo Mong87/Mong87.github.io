@@ -1,11 +1,10 @@
-/* js/projects.js: Architectural Real-Asset Projects Gallery, Daylight Project Inspector Modal,
-   Interactive Daylight Schema Lab (Chen ERD, Crow's Foot LRS, Sample Data, Data Dictionary, SQL DDL),
+/* js/projects.js: Archival Real-Asset Projects Gallery, Tearable JOMOKCINEMA Ticket Stub,
+   Theme-Adaptive Blueprint SVGs, Project Inspector Modal, Interactive Blueprint Schema Lab,
    Experience Timeline, and Stack Cross-Filter */
 const SP='cubic-bezier(.19,1,.22,1)';
 (()=>{
   const pgrid=$('#pgrid'),slabTabs=$('#slab-tabs'),slabHost=$('#slab-host');
 
-  /* Render grouped Tools & Stack columns */
   if($('#skills')){
     $('#skills').append(...Object.entries(CFG.skills).map(([g,a])=>{
       const col=mk('div');
@@ -16,7 +15,6 @@ const SP='cubic-bezier(.19,1,.22,1)';
     }));
   }
 
-  /* Render Experience timeline */
   if($('#tl')){
     $('#tl').append(...CFG.cv.map(c=>mk('li','',`<time>${c.w}</time><div><h3>${c.t}</h3><p>${c.d}</p></div>`)));
   }
@@ -312,8 +310,8 @@ const SP='cubic-bezier(.19,1,.22,1)';
 
   const VN={erd:'ERD',lrs:'LRS',data:'Sample Data',kamus:'Data Dictionary',sql:'SQL DDL'};
   const LG={
-    erd:'Chen notation: double-bordered rectangle = entity, oval = attribute (<i>underlined</i> = primary key), diamond = relationship. Hover or drag any entity to trace paths.',
-    lrs:'Relational tables with <i>PK</i> (amber) and <i>FK</i> (blue) connectors using crow\'s foot notation. Drag tables freely to rearrange.',
+    erd:'Chen notation: double-bordered rectangle = entity, oval = attribute (<i>crimson underline</i> = primary key), diamond = relationship. Hover or drag any entity to trace paths.',
+    lrs:'Relational tables with <i>PK</i> (amber) and <i>FK</i> (blueprint blue) connectors using crow\'s foot notation. Drag tables freely to rearrange.',
     data:'Illustrative sample rows. Red-highlighted cells in UNF mark repeating values removed during normalization.',
     kamus:'Data dictionary detailing column names, SQL data types, sizes, keys, and descriptions.',
     sql:'Ready-to-run MySQL InnoDB DDL statements generated from the selected normalization stage.'};
@@ -328,7 +326,7 @@ const SP='cubic-bezier(.19,1,.22,1)';
     nxc.hidden=!LS;nx.textContent=j<LS?'Next: '+p.s[j+1][0]+' \u2192':'\u2190 Start over';
     const fk=T.reduce((n,t)=>n+t.c.filter(c=>c.r).length,0);
     $('.lab-nfo',a).innerHTML=`<b>${T.length}</b> ${T.length===1?'table':'tables'} &middot; <b>${fk}</b> ${fk===1?'relation':'relations'}${p.s[j][2]?' &mdash; '+p.s[j][2]:''}`;
-    $('.lg',a).innerHTML=LG[v]+(g&&j?' Blocks highlighted in <i>amber</i> are newly split or updated in this stage.':'');
+    $('.lg',a).innerHTML=LG[v]+(g&&j?' Blocks highlighted in <i>crimson</i> are newly split or updated in this stage.':'');
     const tbk=$('.tbk',a);$$('.tbk-meta',tbk).forEach(e=>e.remove());
     tbk.insertAdjacentHTML('afterbegin',`<span class="tbk-meta"><small>View</small><b>${VN[v]} &middot; ${a._i+1}.${j+1}</b></span><span class="tbk-meta"><small>Project</small><b>${p.t}</b></span><span class="tbk-meta"><small>Stage</small><b>${p.s[j][0]}</b></span><span class="tbk-meta"><small>Author</small><b>${CFG.nama}</b></span>`);
     if(!g){a._pv=v;return}
@@ -418,39 +416,39 @@ const SP='cubic-bezier(.19,1,.22,1)';
   if(document.fonts)document.fonts.ready.then(()=>{if(slabEl&&slabEl._p){slabEl._pv=null;paint(slabEl,slabEl._p,slabEl._j)}});
 
   /* =====================================================================
-     ARCHITECTURAL PROJECTS GALLERY (100% REAL ASSETS + DAYLIGHT BLUEPRINTS)
+     THEME-ADAPTIVE BLUEPRINT SVGS (PAPER & NIGHT SAFE)
      ===================================================================== */
   const invSvg=`<svg viewBox="0 0 540 215" role="img" aria-label="Pharmaceutical Inventory 3NF relational flow">
-    <defs><marker id="inv-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#111110" stroke-width="1.3"/></marker></defs>
-    <g fill="none" stroke="rgba(17,17,16,.38)" stroke-width="1.25">
+    <defs><marker id="inv-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="var(--draft-mk)" stroke-width="1.3"/></marker></defs>
+    <g fill="none" stroke="var(--draft-wire)" stroke-width="1.25">
       <path d="M148 52 H198" marker-end="url(#inv-arr)"/><path d="M342 52 H392" marker-end="url(#inv-arr)"/>
       <path d="M148 160 H198" marker-end="url(#inv-arr)"/><path d="M342 160 H392" marker-end="url(#inv-arr)"/>
-      <path d="M80 128 V106 H460 V90" stroke="#1D4ED8" stroke-dasharray="3.5 3" marker-end="url(#inv-arr)"/>
+      <path d="M80 128 V106 H460 V90" stroke="var(--blue)" stroke-dasharray="3.5 3" marker-end="url(#inv-arr)"/>
     </g>
     <g font-family="JetBrains Mono, monospace">
-      <g transform="translate(12,20)"><rect width="136" height="64" rx="5" fill="#FFFFFF" stroke="rgba(17,17,16,.22)"/><rect width="136" height="22" rx="5" fill="#111110"/><text x="10" y="14.5" fill="#FFFFFF" font-size="9" font-weight="600">supplier</text><text x="10" y="38" fill="#9A5B13" font-size="8" font-weight="600">PK id_supplier</text><text x="10" y="52" fill="#53524E" font-size="8">name · contact</text></g>
-      <g transform="translate(202,20)"><rect width="140" height="64" rx="5" fill="#FFFFFF" stroke="rgba(17,17,16,.22)"/><rect width="140" height="22" rx="5" fill="#111110"/><text x="10" y="14.5" fill="#FFFFFF" font-size="9" font-weight="600">purchase_order</text><text x="10" y="38" fill="#9A5B13" font-size="8" font-weight="600">PK id_order</text><text x="10" y="52" fill="#1D4ED8" font-size="8">FK id_supplier</text></g>
-      <g transform="translate(394,20)"><rect width="134" height="68" rx="5" fill="#FDF6EB" stroke="#9A5B13"/><rect width="134" height="22" rx="5" fill="#9A5B13"/><text x="10" y="14.5" fill="#FFFFFF" font-size="9" font-weight="600">goods_receipt</text><text x="10" y="38" fill="#9A5B13" font-size="8" font-weight="600">PK id_receipt</text><text x="10" y="50" fill="#1D4ED8" font-size="8">FK id_order · id_mat</text><text x="10" y="62" fill="#53524E" font-size="7.6">qty · receipt_date</text></g>
-      <g transform="translate(12,128)"><rect width="136" height="64" rx="5" fill="#FFFFFF" stroke="rgba(17,17,16,.22)"/><rect width="136" height="22" rx="5" fill="#111110"/><text x="10" y="14.5" fill="#FFFFFF" font-size="9" font-weight="600">material</text><text x="10" y="38" fill="#9A5B13" font-size="8" font-weight="600">PK id_material</text><text x="10" y="52" fill="#53524E" font-size="8">name · unit · stock</text></g>
-      <g transform="translate(202,128)"><rect width="140" height="64" rx="5" fill="#FFFFFF" stroke="rgba(17,17,16,.22)"/><rect width="140" height="22" rx="5" fill="#111110"/><text x="10" y="14.5" fill="#FFFFFF" font-size="9" font-weight="600">requisition</text><text x="10" y="38" fill="#9A5B13" font-size="8" font-weight="600">PK id_req</text><text x="10" y="52" fill="#1D4ED8" font-size="8">FK id_material · qty</text></g>
-      <g transform="translate(394,128)"><rect width="134" height="64" rx="5" fill="#FFFFFF" stroke="rgba(17,17,16,.22)"/><rect width="134" height="22" rx="5" fill="#111110"/><text x="10" y="14.5" fill="#FFFFFF" font-size="9" font-weight="600">stock_issue</text><text x="10" y="38" fill="#9A5B13" font-size="8" font-weight="600">PK id_issue</text><text x="10" y="52" fill="#1D4ED8" font-size="8">FK id_req · date</text></g>
+      <g transform="translate(12,20)"><rect width="136" height="64" rx="5" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="136" height="22" rx="5" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">supplier</text><text x="10" y="38" fill="var(--pk)" font-size="8" font-weight="600">PK id_supplier</text><text x="10" y="52" fill="var(--ink-2)" font-size="8">name · contact</text></g>
+      <g transform="translate(202,20)"><rect width="140" height="64" rx="5" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="140" height="22" rx="5" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">purchase_order</text><text x="10" y="38" fill="var(--pk)" font-size="8" font-weight="600">PK id_order</text><text x="10" y="52" fill="var(--blue)" font-size="8">FK id_supplier</text></g>
+      <g transform="translate(394,20)"><rect width="134" height="68" rx="5" fill="var(--crimson-soft)" stroke="var(--crimson)"/><rect width="134" height="22" rx="5" fill="var(--crimson)"/><text x="10" y="14.5" fill="#FCF9F3" font-size="9" font-weight="600">goods_receipt</text><text x="10" y="38" fill="var(--pk)" font-size="8" font-weight="600">PK id_receipt</text><text x="10" y="50" fill="var(--blue)" font-size="8">FK id_order · id_mat</text><text x="10" y="62" fill="var(--ink-2)" font-size="7.6">qty · receipt_date</text></g>
+      <g transform="translate(12,128)"><rect width="136" height="64" rx="5" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="136" height="22" rx="5" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">material</text><text x="10" y="38" fill="var(--pk)" font-size="8" font-weight="600">PK id_material</text><text x="10" y="52" fill="var(--ink-2)" font-size="8">name · unit · stock</text></g>
+      <g transform="translate(202,128)"><rect width="140" height="64" rx="5" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="140" height="22" rx="5" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">requisition</text><text x="10" y="38" fill="var(--pk)" font-size="8" font-weight="600">PK id_req</text><text x="10" y="52" fill="var(--blue)" font-size="8">FK id_material · qty</text></g>
+      <g transform="translate(394,128)"><rect width="134" height="64" rx="5" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="134" height="22" rx="5" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">stock_issue</text><text x="10" y="38" fill="var(--pk)" font-size="8" font-weight="600">PK id_issue</text><text x="10" y="52" fill="var(--blue)" font-size="8">FK id_req · date</text></g>
     </g>
   </svg>`;
 
   const paySvg=`<svg viewBox="0 0 540 215" role="img" aria-label="Payroll Slip UNF to 3NF normalization">
-    <defs><marker id="pay-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#9A5B13" stroke-width="1.3"/></marker></defs>
+    <defs><marker id="pay-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="var(--crimson)" stroke-width="1.3"/></marker></defs>
     <g font-family="JetBrains Mono, monospace">
-      <g transform="translate(12,30)"><rect width="166" height="154" rx="5" fill="#FEF2F2" stroke="rgba(185,28,28,.45)"/><rect width="166" height="23" rx="5" fill="#B91C1C"/><text x="10" y="15" fill="#FFFFFF" font-size="9" font-weight="600">UNF · payroll_raw</text><text x="10" y="42" fill="#9A5B13" font-size="8" font-weight="600">PK id_slip</text><text x="10" y="58" fill="#B91C1C" font-size="8">× employee_name (dup)</text><text x="10" y="74" fill="#B91C1C" font-size="8">× job_title (dup)</text><text x="10" y="90" fill="#B91C1C" font-size="8">× base_salary (dup)</text><text x="10" y="108" fill="#53524E" font-size="8">period · component</text><text x="10" y="124" fill="#53524E" font-size="8">amount</text></g>
-      <g fill="none" stroke="#9A5B13" stroke-width="1.4" stroke-dasharray="4 3"><path d="M180 107 H222" marker-end="url(#pay-arr)"/></g>
-      <text x="187" y="97" fill="#9A5B13" font-size="8.5" font-weight="600">3NF</text>
-      <g transform="translate(230,20)"><rect width="142" height="78" rx="5" fill="#FFFFFF" stroke="rgba(17,17,16,.22)"/><rect width="142" height="22" rx="5" fill="#111110"/><text x="10" y="14.5" fill="#FFFFFF" font-size="9" font-weight="600">position</text><text x="10" y="39" fill="#9A5B13" font-size="8" font-weight="600">PK id_position</text><text x="10" y="54" fill="#53524E" font-size="8">title · base_salary</text></g>
-      <g transform="translate(386,20)"><rect width="142" height="78" rx="5" fill="#FFFFFF" stroke="rgba(17,17,16,.22)"/><rect width="142" height="22" rx="5" fill="#111110"/><text x="10" y="14.5" fill="#FFFFFF" font-size="9" font-weight="600">employee</text><text x="10" y="39" fill="#9A5B13" font-size="8" font-weight="600">PK id_employee</text><text x="10" y="54" fill="#1D4ED8" font-size="8">FK id_position</text></g>
-      <g transform="translate(230,116)"><rect width="142" height="78" rx="5" fill="#FFFFFF" stroke="rgba(17,17,16,.22)"/><rect width="142" height="22" rx="5" fill="#111110"/><text x="10" y="14.5" fill="#FFFFFF" font-size="9" font-weight="600">payslip</text><text x="10" y="39" fill="#9A5B13" font-size="8" font-weight="600">PK id_slip</text><text x="10" y="54" fill="#1D4ED8" font-size="8">FK id_employee</text></g>
-      <g transform="translate(386,116)"><rect width="142" height="78" rx="5" fill="#FDF6EB" stroke="#9A5B13"/><rect width="142" height="22" rx="5" fill="#9A5B13"/><text x="10" y="14.5" fill="#FFFFFF" font-size="9" font-weight="600">payslip_item</text><text x="10" y="39" fill="#9A5B13" font-size="8" font-weight="600">PK id_item</text><text x="10" y="54" fill="#1D4ED8" font-size="8">FK id_slip · amount</text></g>
+      <g transform="translate(12,30)"><rect width="166" height="154" rx="5" fill="var(--warn-bg)" stroke="var(--warn-bd)"/><rect width="166" height="23" rx="5" fill="var(--crimson)"/><text x="10" y="15" fill="#FCF9F3" font-size="9" font-weight="600">UNF · payroll_raw</text><text x="10" y="42" fill="var(--pk)" font-size="8" font-weight="600">PK id_slip</text><text x="10" y="58" fill="var(--warn)" font-size="8">× employee_name (dup)</text><text x="10" y="74" fill="var(--warn)" font-size="8">× job_title (dup)</text><text x="10" y="90" fill="var(--warn)" font-size="8">× base_salary (dup)</text><text x="10" y="108" fill="var(--ink-2)" font-size="8">period · component</text><text x="10" y="124" fill="var(--ink-2)" font-size="8">amount</text></g>
+      <g fill="none" stroke="var(--crimson)" stroke-width="1.4" stroke-dasharray="4 3"><path d="M180 107 H222" marker-end="url(#pay-arr)"/></g>
+      <text x="187" y="97" fill="var(--crimson)" font-size="8.5" font-weight="700">3NF</text>
+      <g transform="translate(230,20)"><rect width="142" height="78" rx="5" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="142" height="22" rx="5" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">position</text><text x="10" y="39" fill="var(--pk)" font-size="8" font-weight="600">PK id_position</text><text x="10" y="54" fill="var(--ink-2)" font-size="8">title · base_salary</text></g>
+      <g transform="translate(386,20)"><rect width="142" height="78" rx="5" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="142" height="22" rx="5" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">employee</text><text x="10" y="39" fill="var(--pk)" font-size="8" font-weight="600">PK id_employee</text><text x="10" y="54" fill="var(--blue)" font-size="8">FK id_position</text></g>
+      <g transform="translate(230,116)"><rect width="142" height="78" rx="5" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="142" height="22" rx="5" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">payslip</text><text x="10" y="39" fill="var(--pk)" font-size="8" font-weight="600">PK id_slip</text><text x="10" y="54" fill="var(--blue)" font-size="8">FK id_employee</text></g>
+      <g transform="translate(386,116)"><rect width="142" height="78" rx="5" fill="var(--crimson-soft)" stroke="var(--crimson)"/><rect width="142" height="22" rx="5" fill="var(--crimson)"/><text x="10" y="14.5" fill="#FCF9F3" font-size="9" font-weight="600">payslip_item</text><text x="10" y="39" fill="var(--pk)" font-size="8" font-weight="600">PK id_item</text><text x="10" y="54" fill="var(--blue)" font-size="8">FK id_slip · amount</text></g>
     </g>
   </svg>`;
 
-  /* Daylight Project Inspector Modal */
+  /* Project Inspector Modal */
   const pm=$('#pmodal');
   const openModal=idx=>{
     if(!pm)return;
@@ -520,8 +518,9 @@ const SP='cubic-bezier(.19,1,.22,1)';
     }else if(art==='habit'){
       const im=mk('img','pm-img');im.src=p.img;im.alt='Habit Tracker live screenshot';st.append(im);
     }else if(art==='telemetry'){
-      const tabs=mk('div','pm-tabs',`<button type="button" data-m="light" aria-pressed="true">Light SVG Card</button><button type="button" data-m="dark" aria-pressed="false">Dark SVG Card</button>`);
-      const im=mk('img','pm-svg');im.src=p.imgLight;im.alt='Mong87 Profile Telemetry SVG';
+      const isNight=root.dataset.theme==='night';
+      const tabs=mk('div','pm-tabs',`<button type="button" data-m="light" aria-pressed="${!isNight}">Light SVG Card</button><button type="button" data-m="dark" aria-pressed="${isNight}">Dark SVG Card</button>`);
+      const im=mk('img','pm-svg'+(isNight?' dark':''));im.src=isNight?p.imgDark:p.imgLight;im.alt='Mong87 Profile Telemetry SVG';
       tabs.onclick=e=>{
         const b=e.target.closest('button');if(!b)return;
         const dark=b.dataset.m==='dark';
@@ -550,8 +549,9 @@ const SP='cubic-bezier(.19,1,.22,1)';
     pm.onclick=e=>{if(e.target===pm)pm.close()};
   }
 
-  /* Render Architectural Project Cards */
+  /* Render Archival Project Cards */
   const cards=[];
+  const isNightInit=root.dataset.theme==='night';
   CFG.projects.forEach((p,i)=>{
     const idx=String(i+1).padStart(2,'0');
     const isLead=p.artifact==='jomokcinema';
@@ -562,6 +562,23 @@ const SP='cubic-bezier(.19,1,.22,1)';
     const linksHtml=(p.links||[]).map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} &nearr;</a>`).join('')+
       (p.s?`<button type="button" data-open-schema="${i}">3NF Schema &rarr;</button>`:'');
 
+    const ticketHtml=isLead?`
+      <div class="ticket-wrap">
+        <div class="ticket" id="jm-ticket" role="button" tabindex="0" aria-pressed="false" aria-label="Tearable JOMOKCINEMA studio ticket stub. Click to tear.">
+          <div class="tk-main">
+            <div class="tk-brand"><span>JOMOKCINEMA &middot; ADMIT ONE</span><span>#JM-087</span></div>
+            <div class="tk-film">Dune: Part Three</div>
+            <div class="tk-meta">Thamrin Jakarta &middot; Studio 2 &middot; 20:15 WIB</div>
+          </div>
+          <div class="tk-stub">
+            <b>B3, B4</b>
+            <span>Rp 90.000</span>
+            <small>Tear &#9986;</small>
+          </div>
+          <span class="tk-admitted" aria-hidden="true">ADMITTED &middot; 3NF</span>
+        </div>
+      </div>`:'';
+
     const bodyHtml=`
       <div class="pbody">
         <div>
@@ -569,6 +586,7 @@ const SP='cubic-bezier(.19,1,.22,1)';
           <h3 style="margin-top:6px">${p.t}</h3>
           <p style="margin-top:8px">${p.d}</p>
           <ul class="stack">${p.stack.map(s=>`<li>${s}</li>`).join('')}</ul>
+          ${ticketHtml}
         </div>
         <div class="pacts">
           <div class="plinks">${linksHtml}</div>
@@ -600,10 +618,16 @@ const SP='cubic-bezier(.19,1,.22,1)';
           $$('.lead-shot-btn',card).forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
         };
       });
+      const tk=$('#jm-ticket',card);
+      if(tk){
+        const tear=()=>{const on=tk.classList.toggle('torn');tk.setAttribute('aria-pressed',String(on))};
+        tk.onclick=tear;
+        tk.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tear()}};
+      }
     }else if(p.artifact==='habit'){
       card.innerHTML=`<div class="pvis" data-inspect="${i}"><img src="${p.img}" alt="Habit Tracker live app screenshot" loading="lazy"></div>${bodyHtml}`;
     }else if(p.artifact==='telemetry'){
-      card.innerHTML=`<div class="pvis is-svg" data-inspect="${i}"><img src="${p.imgLight}" alt="Mong87 automated telemetry SVG" loading="lazy"></div>${bodyHtml}`;
+      card.innerHTML=`<div class="pvis is-svg" data-inspect="${i}"><img id="proj-tel-img" src="${isNightInit?p.imgDark:p.imgLight}" alt="Mong87 automated telemetry SVG" loading="lazy"></div>${bodyHtml}`;
     }else if(p.artifact==='gradecli'){
       card.innerHTML=`
         <div class="pvis" data-inspect="${i}">

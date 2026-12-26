@@ -1,4 +1,4 @@
-/* css/projects.css: Filter bar, Featured JOMOKCINEMA dual-shot plate, 2-column real-asset grid, and daylight Project Inspector modal */
+/* css/projects.css: Archival Projects grid, Tearable JOMOKCINEMA Ticket Stub, theme-safe blueprints, and Project Inspector modal */
 
 .work-bar{
   display:flex;justify-content:space-between;align-items:center;
@@ -9,19 +9,19 @@
 .chips button{
   display:inline-flex;align-items:center;gap:6px;
   padding:6px 12px;border-radius:6px;
-  border:1px solid var(--line);background:var(--surf);
+  border:1px solid var(--line);background:var(--bg);
   font:500 .8rem var(--sans);color:var(--ink-2);cursor:pointer;
   transition:border-color .16s,color .16s,background-color .16s;
 }
 .chips button small{font:400 .72rem var(--mono);color:var(--mute)}
-.chips button:hover{border-color:var(--line-2);color:var(--ink)}
+.chips button:hover{border-color:var(--crimson-bd);color:var(--ink)}
 .chips button[aria-pressed="true"]{
-  background:var(--ink);border-color:var(--ink);color:var(--surf);
+  background:var(--ink);border-color:var(--ink);color:var(--bg);
 }
-.chips button[aria-pressed="true"] small{color:rgba(255,255,255,.65)}
+.chips button[aria-pressed="true"] small{color:var(--crimson)}
 .wcount{font:400 .76rem var(--mono);color:var(--mute)}
 
-/* Project architectural grid (lead card spans full width) */
+/* Project architectural grid (lead & wide cards span full width for 100% symmetry) */
 .pgrid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -29,29 +29,28 @@
 }
 .pcard{
   position:relative;
-  background:var(--surf);
-  border:1px solid var(--line);
+  background:var(--bg);
+  border:1px solid var(--line-2);
   border-radius:var(--rad);
   padding:14px;
   display:flex;flex-direction:column;gap:14px;
   transition:border-color .22s,box-shadow .28s var(--ease),transform .26s var(--ease);
 }
 .pcard:hover{
-  border-color:var(--line-2);
-  box-shadow:var(--sh-card);
+  border-color:var(--ink);
+  box-shadow:4px 4px 0 var(--crimson-soft),var(--sh-card);
   transform:translateY(-2px);
 }
 .pcard.hit{
-  border-color:var(--ink);
-  box-shadow:0 0 0 1px var(--ink),var(--sh-sm);
+  border-color:var(--crimson);
+  box-shadow:0 0 0 1.5px var(--crimson),var(--sh-sm);
 }
 .pcard.off{display:none}
 
-/* Full-width lead case plate for JOMOKCINEMA & horizontal wide plate for Grade CLI */
 .pcard.lead{
   grid-column:1/-1;
   display:grid;
-  grid-template-columns:minmax(0,1.28fr) minmax(0,.72fr);
+  grid-template-columns:minmax(0,1.24fr) minmax(0,.76fr);
   gap:24px;padding:16px;align-items:stretch;
 }
 .pcard.wide{
@@ -60,15 +59,14 @@
   grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
   gap:24px;padding:16px;align-items:stretch;
 }
-.pcard.wide .pvis{aspect-ratio:auto;min-height:210px}
+.pcard.wide .pvis{aspect-ratio:auto;min-height:212px}
 .pcard.lead .pvis-col{display:flex;flex-direction:column;gap:10px;min-width:0}
 .pcard.lead .pbody,.pcard.wide .pbody{display:flex;flex-direction:column;justify-content:space-between;padding:4px 4px}
 
-/* Dual real screenshot switcher inside JOMOKCINEMA lead card */
 .pvis{
   position:relative;width:100%;aspect-ratio:16/10;
   border-radius:var(--rad-sm);overflow:hidden;
-  border:1px solid var(--line);background:var(--bg);
+  border:1px solid var(--line);background:var(--surf);
   cursor:pointer;
 }
 .pcard.lead .pvis{aspect-ratio:16/9.8}
@@ -77,10 +75,11 @@
   transition:transform .55s var(--ease);
 }
 .pvis:hover img{transform:scale(1.018)}
-.pvis.is-svg{background:var(--surf);padding:14px}
+.pvis.is-svg{background:#FFFFFF;padding:14px}
+:root[data-theme="night"] .pvis.is-svg{background:#0D1117}
 .pvis.is-svg img{object-fit:contain;object-position:center}
-.pvis.is-bp{background:var(--surf);padding:12px;display:flex;align-items:center;justify-content:center}
-.pvis.is-bp svg{width:100%;height:100%;max-height:100%}
+.pvis.is-bp{background:var(--draft-bg);padding:12px;display:flex;align-items:center;justify-content:center}
+.pvis.is-bp svg{width:100%;height:100%;max-height:100%;max-width:100%}
 
 .lead-shots{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
@@ -88,7 +87,7 @@
 .lead-shot-btn{
   display:flex;align-items:center;gap:9px;
   padding:7px 9px;border-radius:6px;
-  border:1px solid var(--line);background:var(--bg);
+  border:1px solid var(--line);background:var(--surf);
   cursor:pointer;text-align:left;
   transition:border-color .16s,background-color .16s;
 }
@@ -96,15 +95,79 @@
   width:52px;aspect-ratio:16/10;border-radius:3px;
   object-fit:cover;object-position:top center;border:1px solid var(--line);flex:none;
 }
-.lead-shot-btn span{font:500 .78rem var(--sans);color:var(--ink-2);line-height:1.25}
+.lead-shot-btn span{font:600 .78rem var(--sans);color:var(--ink-2);line-height:1.25}
 .lead-shot-btn small{display:block;font:400 .68rem var(--mono);color:var(--mute)}
-.lead-shot-btn[aria-pressed="true"]{border-color:var(--ink);background:var(--surf)}
+.lead-shot-btn[aria-pressed="true"]{border-color:var(--crimson);background:var(--surf);box-shadow:2px 2px 0 var(--crimson-soft)}
 .lead-shot-btn[aria-pressed="true"] span{color:var(--ink)}
 
-/* Clean daylight Grade CLI table plate (zero macOS dots!) */
+/* =====================================================================
+   SIGNATURE ARTIFACT #2: TEARABLE JOMOKCINEMA TICKET STUB
+   ===================================================================== */
+.ticket-wrap{
+  margin-top:14px;position:relative;
+}
+.ticket{
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr) 98px;
+  border-radius:8px;cursor:pointer;user-select:none;
+}
+.tk-main{
+  position:relative;padding:10px 13px;
+  background:var(--surf);border:1.5px solid var(--crimson-bd);border-right:0;
+  border-radius:8px 0 0 8px;
+  display:flex;flex-direction:column;gap:3px;
+}
+.tk-brand{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  font:700 .65rem var(--mono);letter-spacing:.08em;color:var(--crimson);text-transform:uppercase;
+}
+.tk-film{font:700 .86rem var(--disp);letter-spacing:-.015em;color:var(--ink)}
+.tk-meta{font:400 .69rem var(--mono);color:var(--mute)}
+
+.tk-stub{
+  position:relative;padding:10px 10px;
+  background:var(--crimson);color:#FCF9F3;
+  border:1.5px solid var(--crimson);border-left:2px dashed rgba(252,249,243,.55);
+  border-radius:0 8px 8px 0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  text-align:center;
+  transform-origin:left bottom;
+  transition:transform .48s var(--ease),opacity .35s;
+}
+.tk-stub b{font:700 .82rem var(--mono);letter-spacing:.03em}
+.tk-stub span{font:400 .62rem var(--mono);opacity:.88}
+.tk-stub small{
+  margin-top:3px;font:600 .58rem var(--mono);text-transform:uppercase;
+  letter-spacing:.06em;padding:1px 5px;border-radius:3px;
+  background:rgba(255,255,255,.18);
+}
+
+/* Real ticket semi-circle punch notches along the perforation */
+.tk-main::before,.tk-main::after{
+  content:"";position:absolute;right:-6px;width:11px;height:11px;border-radius:50%;
+  background:var(--bg);border:1.5px solid var(--crimson-bd);z-index:2;
+}
+.tk-main::before{top:-6px}
+.tk-main::after{bottom:-6px}
+
+.tk-admitted{
+  position:absolute;right:108px;top:50%;transform:translateY(-50%) rotate(-7deg) scale(.85);
+  padding:4px 8px;border:1.5px solid var(--crimson);border-radius:4px;
+  font:700 .64rem var(--mono);letter-spacing:.06em;color:var(--crimson);
+  background:var(--surf);box-shadow:0 2px 8px rgba(200,35,44,.16);
+  opacity:0;pointer-events:none;z-index:3;
+  transition:opacity .28s .08s,transform .36s var(--ease) .08s;
+}
+.ticket.torn .tk-stub{
+  transform:translate(16px,10px) rotate(13deg);opacity:.32;
+}
+.ticket.torn .tk-admitted{
+  opacity:1;transform:translateY(-50%) rotate(-7deg) scale(1);
+}
+
+/* Theme-aware Grade CLI table plate */
 .pvis-cli{
   width:100%;height:100%;padding:16px 18px;
-  background:#FAFAF8;display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+  background:var(--cli-bg);display:flex;flex-direction:column;justify-content:space-between;gap:10px;
   font-family:var(--mono);color:var(--ink);
 }
 .pvis-cli-cmd{
@@ -122,16 +185,15 @@
 .pvis-cli-tbl td{padding:7px 6px;border-bottom:1px solid var(--line);color:var(--ink-2)}
 .pvis-cli-tbl td b{color:var(--ink)}
 .pvis-cli-tbl .pass{color:var(--ok);font-weight:600}
-.pvis-cli-ft{
-  display:flex;justify-content:space-between;font-size:.67rem;color:var(--mute);
-}
+.pvis-cli-ft{display:flex;justify-content:space-between;font-size:.67rem;color:var(--mute)}
 
 /* Card typography & metadata */
 .pbody{display:flex;flex-direction:column;gap:10px;flex:1;padding:0 2px}
 .pmeta-top{
   display:flex;justify-content:space-between;align-items:center;gap:10px;
-  font:400 .72rem var(--mono);color:var(--mute);
+  font:500 .72rem var(--mono);color:var(--crimson);
 }
+.pmeta-top span:last-child{color:var(--mute);font-weight:400}
 .pbody h3{
   margin:0;
   font:700 1.24rem/1.18 var(--disp);letter-spacing:-.025em;color:var(--ink);
@@ -146,7 +208,7 @@
 .stack li{
   font:400 .71rem var(--mono);color:var(--ink-2);
   padding:3px 8px;border-radius:4px;
-  background:var(--bg);border:1px solid var(--line);
+  background:var(--surf);border:1px solid var(--line);
 }
 
 .pacts{
@@ -157,67 +219,64 @@
 .plinks a,.plinks button{
   background:none;border:0;padding:0 0 2px;cursor:pointer;
   font:500 .8rem var(--mono);color:var(--ink);
-  border-bottom:1px solid var(--line-2);
+  border-bottom:1.5px solid var(--line-2);
   transition:border-color .16s,color .16s;
 }
-.plinks a:hover,.plinks button:hover{border-bottom-color:var(--ink)}
+.plinks a:hover,.plinks button:hover{color:var(--crimson);border-bottom-color:var(--crimson)}
 .p-open{
   background:none;border:0;padding:0;cursor:pointer;
   font:500 .78rem var(--sans);color:var(--mute);
   transition:color .16s;
 }
-.p-open:hover{color:var(--ink)}
+.p-open:hover{color:var(--crimson)}
 
 /* =====================================================================
-   DAYLIGHT PROJECT INSPECTOR MODAL (<dialog id="pmodal">)
+   PROJECT INSPECTOR MODAL (<dialog id="pmodal">)
    ===================================================================== */
 #pmodal{
   width:min(940px,calc(100vw - 28px));max-height:calc(100vh - 36px);
   margin:auto;padding:0;overflow:auto;
-  border:1px solid var(--line-2);border-radius:12px;
+  border:1.5px solid var(--line-2);border-radius:12px;
   background:var(--surf);color:var(--ink);
-  box-shadow:0 30px 90px -24px rgba(17,17,16,.32);
+  box-shadow:0 30px 90px -24px rgba(0,0,0,.42);
 }
-#pmodal::backdrop{background:rgba(17,17,16,.48);backdrop-filter:blur(4px)}
+#pmodal::backdrop{background:rgba(18,17,22,.56);backdrop-filter:blur(5px)}
 .pm-hd{
   position:sticky;top:0;z-index:4;
   display:flex;justify-content:space-between;align-items:center;gap:16px;
   padding:16px 20px;background:var(--surf);border-bottom:1px solid var(--line);
 }
 .pm-hd h3{margin:0;font:700 1.2rem var(--disp);letter-spacing:-.02em}
-.pm-hd small{display:block;font:400 .74rem var(--mono);color:var(--mute);margin-top:2px}
+.pm-hd small{display:block;font:400 .74rem var(--mono);color:var(--crimson);margin-top:2px}
 .pm-x{
   width:34px;height:34px;border-radius:7px;
   border:1px solid var(--line-2);background:var(--bg);
   font-size:1.25rem;line-height:1;cursor:pointer;color:var(--ink);
   display:grid;place-items:center;transition:background-color .15s,color .15s;
 }
-.pm-x:hover{background:var(--ink);color:var(--surf)}
+.pm-x:hover{background:var(--crimson);border-color:var(--crimson);color:#FCF9F3}
 
 .pm-stage{
   padding:18px 20px;background:var(--bg);border-bottom:1px solid var(--line);
 }
-.pm-tabs{
-  display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;
-}
+.pm-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .pm-tabs button{
   padding:6px 12px;border-radius:6px;
   border:1px solid var(--line-2);background:var(--surf);
   font:500 .78rem var(--sans);color:var(--ink-2);cursor:pointer;
   transition:background-color .15s,color .15s,border-color .15s;
 }
-.pm-tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surf)}
+.pm-tabs button[aria-pressed="true"]{background:var(--crimson);border-color:var(--crimson);color:#FCF9F3}
 .pm-img{
   width:100%;border-radius:8px;border:1px solid var(--line);
   background:var(--surf);display:block;
 }
 .pm-svg{
   width:100%;border-radius:8px;border:1px solid var(--line);
-  padding:16px;background:var(--surf);display:block;
+  padding:16px;background:var(--draft-bg);display:block;
 }
 .pm-svg.dark{background:#0D1117}
 
-/* Interactive Seat Picker inside JOMOKCINEMA modal */
 .jm-app{
   background:var(--surf);border:1px solid var(--line);border-radius:8px;
   padding:18px;display:flex;flex-direction:column;gap:16px;
@@ -228,10 +287,10 @@
   padding:6px 11px;border-radius:6px;border:1px solid var(--line-2);
   background:var(--bg);font:500 .76rem var(--sans);color:var(--ink-2);cursor:pointer;
 }
-.jm-shows button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surf)}
+.jm-shows button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .jm-screen{
   text-align:center;font:400 .68rem var(--mono);letter-spacing:.12em;
-  color:var(--mute);padding:7px;border-top:2px solid var(--ink);
+  color:var(--mute);padding:7px;border-top:2px solid var(--crimson);
   border-radius:50% 50% 0 0 / 10px 10px 0 0;background:var(--bg);
 }
 .jm-seats{
@@ -244,8 +303,8 @@
   background:var(--surf);font:500 .74rem var(--mono);color:var(--ink);cursor:pointer;
   transition:background-color .14s,border-color .14s,color .14s;
 }
-.jm-seat:hover:not(:disabled){border-color:var(--ink)}
-.jm-seat.sel{background:#B91C1C;border-color:#B91C1C;color:#FFFFFF}
+.jm-seat:hover:not(:disabled){border-color:var(--crimson)}
+.jm-seat.sel{background:var(--crimson);border-color:var(--crimson);color:#FCF9F3}
 .jm-seat:disabled{background:var(--surf-2);border-color:var(--line);color:var(--mute);cursor:not-allowed;text-decoration:line-through}
 .jm-foot{
   display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
@@ -253,17 +312,13 @@
 }
 .jm-price{font:600 .95rem var(--mono);color:var(--ink)}
 
-/* Grade CLI modal view */
-.cli-hd{
-  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
-  margin-bottom:12px;
-}
+.cli-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .cli-sw{display:flex;gap:6px}
 .cli-sw button{
   padding:5px 11px;border-radius:5px;border:1px solid var(--line-2);
   background:var(--surf);font:500 .74rem var(--mono);color:var(--ink-2);cursor:pointer;
 }
-.cli-sw button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surf)}
+.cli-sw button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .cli-tbl{
   width:100%;border-collapse:collapse;background:var(--surf);
   border:1px solid var(--line);border-radius:6px;overflow:hidden;
