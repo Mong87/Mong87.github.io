@@ -1,20 +1,15 @@
-# Raymond Tompeter Werang (@Mong87)
+# Raymond Tompeter Werang (@Mong87) — Hardware Lab Portfolio
 
-Personal developer portfolio hosted on GitHub Pages at **https://mong87.github.io/**.
+Personal engineering portfolio hosted on GitHub Pages at **https://mong87.github.io/**.
 
 ## Highlights
 
-- **Clean Monochrome Studio UI** — Built with vanilla HTML, CSS, and JavaScript using `Geist` + `Geist Mono`, supporting Light (`#F9F9F8`) and Carbon Dark (`#0A0A0A`) themes with zero frameworks or build steps.
-- **Kinetic Hero Showcase Reel** — Seamless 60fps horizontal reel featuring real projects (live seat-map miniature, Habit Tracker screenshot, Mong87 telemetry SVGs, Python CLI output, and 3NF relational blueprints).
-- **Interactive Split Live-Preview Showcase** — Select any project on the left to inspect or interact with it directly in the sticky preview window (live JOMOKCINEMA seat selector, live Habit Tracker view, light/dark Mong87 SVG telemetry, Table/JSON CLI toggle, and clickable schema maps).
-- **Schema Lab (ERD & LRS)** — Interactive Chen ERD and Crow's Foot LRS canvas with node dragging, pan/zoom, optional 3D tilt, UNF → 2NF → 3NF transitions, Sample Data, Data Dictionary, and MySQL InnoDB DDL generation.
-- **About, Soundtrack & Verified Certificates** — Audio deck for *Star — Gakuen* with optical cover loupe, experience timeline, clickable stack filters, and verified Dicoding certificate viewer with direct verification links and PDFs.
-- **Live Activity & SQL Console** — Segmented view switching between live GitHub (`@Mong87`) contributions / 7-day WakaTime coding stats and an in-memory `mysql>` console over portfolio data.
-
-## Structure
-
-- `index.html` — Page layout & semantic markup
-- `data/content.js` — Single source of truth for profile, projects, schemas, experience, skills, certificates, and track info
-- `css/` — Modular stylesheets (`tokens.css`, `base.css`, `layout.css`, `projects.css`, `diagram.css`, `console.css`, `cv.css`, `certificates.css`, `activity.css`, `player.css`)
-- `js/` — Vanilla ES modules for interactive project previews, ERD/LRS engine, SQL console, GitHub/WakaTime telemetry, audio player, and certificate viewer
-- `assets/` — Real project screenshots, `@Mong87` SVGs, Dicoding certificate images & PDFs, and local MP3 preview
+- **Obsidian Hardware Lab UI (with Braun Silver Light Mode)** — Vanilla HTML, CSS, SVG, and JavaScript using `Space Grotesk` + `JetBrains Mono` with zero frameworks or build steps. Features machined 1px structural grids, live pulsing LEDs, live Jakarta `HH:MM:SS WIB` clock, and live pointer coordinate telemetry.
+- **Live Interactive 3NF Hero Schematic** — Real-time vector topology of `db_jomokcinema` right in the Hero with animated Signal Orange data pulses, interactive table hover highlighting, and live SQL `JOIN` trace mode.
+- **Tactile Hardware Project Modules**:
+  - **JOMOKCINEMA Seating Topology Matrix** — Clickable 40-LED seat keycap grid with real-time occupancy LED bar matrix, showtime selector, and checkout total calculator.
+  - **Habit Tracker Time-Series Matrix** — Clickable 70-cell habit matrix with live rotary consistency dial, streak calculator, and 1-click toggle to the real app screenshot.
+  - **TAPE-01 Audio Module (*Star — Gakuen*)** — Teenage-Engineering-style cassette deck with spinning SVG reels, backlit LCD spectrum analyzer, local loop preview, and 1-click switch to the official **Spotify Embed** for full `2:17` playback.
+  - **Mong87 Profile Telemetry, Student Grade Manager CLI (`Table`/`JSON`), Pharmaceutical Inventory 3NF & Payroll Slip Normalization**.
+- **Interactive Schema Lab (ERD & LRS)** — Full Chen ERD and Crow's Foot LRS drafting scope with draggable nodes, pan/zoom, 3D tilt, `UNF → 2NF → 3NF`, Sample Data, Data Dictionary, and InnoDB SQL DDL.
+- **Archive & Live Telemetry** — Engineer dossier with interactive stack filter switches, experience ledger, verified Dicoding certificate viewer, live GitHub/WakaTime stats, and an interactive in-memory `mysql>` console.

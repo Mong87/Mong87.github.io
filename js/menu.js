@@ -1,40 +1,52 @@
-/* js/menu.js: Quiet top bar scroll state, active section tracking, Light/Dark theme toggle,
-   Activity/SQL segmented tab switcher, and click-to-copy email button */
+/* js/menu.js: Hardware instrument bar active section tracking, scroll progress hairline,
+   live cursor X/Y coordinate telemetry, Dark Obsidian / Braun Silver rotary switch,
+   Telemetry/SQL tab switch, and click-to-copy email button */
 (()=>{
-  const top=$('#topbar'),bar=$('.prog i'),thm=$('#theme'),thmTxt=$('#theme-txt');
+  const bar=$('.prog i'),thm=$('#theme'),thmTxt=$('#theme-txt'),xyEl=$('#cur-xy');
   let q=0;
   const upd=()=>{
     q=0;
-    if(top)top.classList.toggle('scrolled',scrollY>12);
     const max=root.scrollHeight-innerHeight;
     if(bar)bar.style.transform=`scaleX(${max>0?clamp(scrollY/max,0,1):0})`;
   };
   addEventListener('scroll',()=>{q||(q=requestAnimationFrame(upd))},{passive:true});
   addEventListener('DOMContentLoaded',upd);upd();
 
-  /* Active link tracking for top navigation */
+  /* Live cursor coordinate readout in Hero instrument telemetry strip */
+  if(xyEl&&!reduce){
+    let xraf=0,lx=0,ly=0;
+    addEventListener('pointermove',e=>{
+      lx=Math.round(e.clientX);ly=Math.round(e.clientY);
+      if(!xraf)xraf=requestAnimationFrame(()=>{
+        xraf=0;
+        xyEl.textContent=`${String(lx).padStart(4,'0')} X ${String(ly).padStart(4,'0')} Y`;
+      });
+    },{passive:true});
+  }
+
+  /* Active section tracking on top instrument nav */
   const secs=['proyek','schema','tentang','aktivitas','kontak'];
   const so=new IntersectionObserver(es=>es.forEach(e=>{
     if(e.isIntersecting){
       const id=e.target.id;
       $$('.top-nav a').forEach(a=>a.classList.toggle('on',a.dataset.sec===id));
     }
-  }),{rootMargin:'-30% 0px -55% 0px'});
+  }),{rootMargin:'-28% 0px -56% 0px'});
   secs.forEach(id=>{const el=$('#'+id);if(el)so.observe(el)});
 
-  /* Light (default) / Carbon Dark toggle */
+  /* Rotary Theme Switch: Obsidian Dark (default) <-> Braun Silver Light */
   const syncTheme=()=>{
-    const isDark=root.dataset.theme==='dark';
-    if(thmTxt)thmTxt.textContent=isDark?'Light':'Dark';
+    const isLight=root.dataset.theme==='light';
+    if(thmTxt)thmTxt.textContent=isLight?'LAB':'OBS';
   };
   syncTheme();
   if(thm)thm.onclick=()=>{
-    const t=root.dataset.theme==='dark'?'light':'dark';
+    const t=root.dataset.theme==='light'?'dark':'light';
     root.dataset.theme=t;syncTheme();
-    try{localStorage.setItem('theme12',t)}catch(e){}
+    try{localStorage.setItem('theme13',t)}catch(e){}
   };
 
-  /* Activity vs SQL Console segmented switcher */
+  /* Telemetry vs SQL Console segmented switch */
   const tabAct=$('#tab-act'),tabSql=$('#tab-sql'),pAct=$('#panel-act'),pSql=$('#panel-sql');
   const setTab=which=>{
     const isSql=which==='sql';
@@ -60,9 +72,9 @@
         ta.value=val;ta.style.cssText='position:fixed;opacity:0';
         document.body.append(ta);ta.select();document.execCommand('copy');ta.remove();
       }
-      cp.classList.add('done');cp.textContent='Copied';
+      cp.classList.add('done');cp.textContent='COPIED \u2713';
       clearTimeout(tm);
-      tm=setTimeout(()=>{cp.classList.remove('done');cp.textContent='Copy'},1800);
+      tm=setTimeout(()=>{cp.classList.remove('done');cp.textContent='COPY EMAIL'},1800);
     };
   }
 })();

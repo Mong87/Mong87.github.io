@@ -1,11 +1,13 @@
-/* css/base.css: Ultra-clean modern Geist baseline, smooth scroll progress hairline */
+/* css/base.css: Precision Hardware Lab baseline, anodized grid background, tactile hardware buttons & scroll hairline */
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:62px;-webkit-text-size-adjust:100%}
 body{
   margin:0;
-  background:var(--bg);
+  background-color:var(--bg);
+  background-image:radial-gradient(var(--grid-dot) 1px,transparent 1px);
+  background-size:24px 24px;
   color:var(--ink);
-  font:400 .95rem/1.62 var(--sans);
+  font:400 .94rem/1.6 var(--sans);
   overflow-x:clip;
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
@@ -13,20 +15,62 @@ body{
   transition:background-color .28s var(--ease),color .28s var(--ease);
 }
 
-.prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:95;pointer-events:none}
-.prog i{display:block;height:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
+.prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:110;pointer-events:none}
+.prog i{display:block;height:100%;background:var(--sig);box-shadow:var(--sig-glow);transform-origin:0 50%;transform:scaleX(0)}
 
-h1,h2,h3,h4{margin:0;font-family:var(--sans);font-weight:500;line-height:1.08;letter-spacing:-.035em;color:var(--ink)}
+h1,h2,h3,h4{margin:0;font-family:var(--head);font-weight:700;line-height:1.04;letter-spacing:-.04em;color:var(--ink)}
 p{margin:0}
 img{max-width:100%;display:block}
-a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em;transition:color .16s,opacity .16s}
-a:hover{opacity:.72}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em;transition:color .16s,border-color .16s,opacity .16s}
+a:hover{color:var(--sig)}
 button{font:inherit;color:inherit}
-:focus-visible{outline:1.5px solid var(--ink);outline-offset:3px}
-::selection{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:1.5px solid var(--sig);outline-offset:2px}
+::selection{background:var(--sig);color:#fff}
 [hidden]{display:none!important}
 
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,3.6vw,40px)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(14px,2.4vw,28px)}
+
+/* Tactile recessed hardware buttons */
+.hw-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 14px;border-radius:3px;
+  border:1px solid var(--line-2);background:var(--panel-2);
+  box-shadow:var(--bevel),0 2px 0 rgba(0,0,0,.35);
+  font:500 .74rem var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap;
+  transition:border-color .16s,background-color .16s,color .16s,transform .12s,box-shadow .16s;
+}
+.hw-btn:hover{border-color:var(--line-3);color:var(--ink);background:var(--panel)}
+.hw-btn:active{transform:translateY(1px);box-shadow:var(--bevel)}
+.hw-btn.primary{
+  background:var(--sig);border-color:var(--sig-hi);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 2px 10px rgba(255,85,32,.32);
+}
+.hw-btn.primary:hover{background:var(--sig-hi);color:#fff;border-color:#FF8B66}
+
+/* Live pulsing status LED */
+.led{
+  display:inline-block;width:6px;height:6px;border-radius:50%;
+  background:var(--ok);box-shadow:0 0 8px rgba(34,197,94,.75);
+  animation:ledPulse 2.4s ease-in-out infinite;flex:none;
+}
+.led.sig{background:var(--sig);box-shadow:0 0 8px rgba(255,85,32,.8)}
+@keyframes ledPulse{0%,100%{opacity:1}50%{opacity:.45}}
+
+/* Tiny machined chassis corner rivets */
+.hw-card{
+  position:relative;
+  background:var(--panel);
+  border:1px solid var(--line-2);
+  border-radius:4px;
+  box-shadow:var(--bevel),var(--sh-sm);
+}
+.hw-card::before,.hw-card::after{
+  content:"";position:absolute;top:7px;width:4px;height:4px;border-radius:50%;
+  background:var(--line-2);pointer-events:none;z-index:2;
+}
+.hw-card::before{left:7px}
+.hw-card::after{right:7px}
 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}

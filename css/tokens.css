@@ -1,75 +1,102 @@
-/* css/tokens.css: Crisp Pure-Monochrome Modern Developer Studio (Light #F9F9F8 default + Carbon Dark #0A0A0A) */
+/* css/tokens.css: MONG87 // Dark Hardware Lab (Default Obsidian Matte + Signal Orange) & Braun Anodized Silver Light Mode */
 :root,
-[data-theme="light"]{
-  --bg:#F9F9F8;
-  --surf:#F1F1EE;
-  --card:#FFFFFF;
-  --ink:#0D0D0D;
-  --ink-2:#565653;
-  --mute:#8B8B86;
-  --acc:#0D0D0D;
-  --acc-soft:#2563EB;
-  --acc-warm:#B45309;
-  --ok:#16A34A;
-
-  --line:rgba(13,13,13,.09);
-  --line-2:rgba(13,13,13,.18);
-  --hover:rgba(13,13,13,.04);
-  --top-bg:rgba(249,249,248,.84);
-  --sh-sm:0 1px 2px rgba(0,0,0,.04),0 6px 20px -10px rgba(0,0,0,.09);
-  --sh-md:0 2px 4px rgba(0,0,0,.05),0 18px 42px -18px rgba(0,0,0,.15);
-
-  /* Crisp Clean Schema Lab (Light neutral drafting canvas) */
-  --lab-bg:#FFFFFF;
-  --lab-top:#F5F5F3;
-  --lab-node:#FFFFFF;
-  --lab-node-hi:#FEF9EE;
-  --lab-ink:#0D0D0D;
-  --lab-soft:#73736E;
-  --lab-line:rgba(13,13,13,.11);
-  --lab-wire:rgba(13,13,13,.38);
-  --lab-acc:#2563EB;
-  --lab-gold:#B45309;
-
-  --sans:"Geist",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
-  --head:"Geist",system-ui,-apple-system,sans-serif;
-  --body:"Geist",system-ui,-apple-system,sans-serif;
-  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-
-  --wrap:1220px;
-  --ease:cubic-bezier(.22,1,.36,1);
-  color-scheme:light;
-}
-
 [data-theme="dark"]{
-  --bg:#0A0A0A;
-  --surf:#121212;
-  --card:#161616;
-  --ink:#F5F5F4;
-  --ink-2:#A1A19B;
-  --mute:#6E6E69;
-  --acc:#F5F5F4;
-  --acc-soft:#60A5FA;
+  --bg:#090A0C;
+  --surf:#0D0F12;
+  --panel:#111317;
+  --panel-2:#16191F;
+  --well:#060709;
+  --card:#111317;
+
+  --ink:#F3F4F6;
+  --ink-2:#9CA3AF;
+  --mute:#5D6472;
+
+  --sig:#FF5520;
+  --sig-hi:#FF7145;
+  --sig-dim:rgba(255,85,32,.16);
+  --sig-glow:0 0 18px rgba(255,85,32,.32);
+  --acc:#FF5520;
+  --acc-soft:#38BDF8;
   --acc-warm:#F59E0B;
   --ok:#22C55E;
 
-  --line:rgba(245,245,244,.09);
-  --line-2:rgba(245,245,244,.18);
-  --hover:rgba(245,245,244,.05);
-  --top-bg:rgba(10,10,10,.82);
-  --sh-sm:0 1px 2px rgba(0,0,0,.4),0 10px 26px -12px rgba(0,0,0,.6);
-  --sh-md:0 4px 10px rgba(0,0,0,.45),0 24px 52px -18px rgba(0,0,0,.78);
+  --line:rgba(255,255,255,.085);
+  --line-2:rgba(255,255,255,.17);
+  --line-3:rgba(255,255,255,.26);
+  --hover:rgba(255,255,255,.04);
+  --bevel:inset 0 1px 0 rgba(255,255,255,.055);
+  --top-bg:rgba(9,10,12,.9);
+  --grid-dot:rgba(255,255,255,.07);
+  --sh-sm:0 2px 6px rgba(0,0,0,.45),0 14px 30px -14px rgba(0,0,0,.72);
+  --sh-md:0 4px 12px rgba(0,0,0,.55),0 26px 56px -18px rgba(0,0,0,.86);
 
-  --lab-bg:#0E0E0E;
-  --lab-top:#141414;
-  --lab-node:#181818;
-  --lab-node-hi:#221C12;
-  --lab-ink:#F5F5F4;
-  --lab-soft:#8D8D87;
-  --lab-line:rgba(245,245,244,.11);
-  --lab-wire:rgba(245,245,244,.38);
-  --lab-acc:#60A5FA;
+  /* Schema Lab Hardware Drafting Scope */
+  --lab-bg:#07080A;
+  --lab-top:#0F1115;
+  --lab-node:#13161C;
+  --lab-node-hi:#21140E;
+  --lab-ink:#F3F4F6;
+  --lab-soft:#7C8392;
+  --lab-line:rgba(255,255,255,.09);
+  --lab-wire:rgba(255,255,255,.32);
+  --lab-acc:#FF5520;
+  --lab-fk:#38BDF8;
   --lab-gold:#F59E0B;
 
+  --sans:"Space Grotesk",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  --head:"Space Grotesk",system-ui,-apple-system,sans-serif;
+  --body:"Space Grotesk",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+
+  --wrap:1340px;
+  --ease:cubic-bezier(.22,1,.36,1);
   color-scheme:dark;
+}
+
+/* Optional Braun / Dieter Rams Anodized Silver Light Lab Mode */
+[data-theme="light"]{
+  --bg:#E8EAE6;
+  --surf:#DFE2DC;
+  --panel:#F3F4F1;
+  --panel-2:#E4E6E1;
+  --well:#111316;
+  --card:#F3F4F1;
+
+  --ink:#111214;
+  --ink-2:#4B5059;
+  --mute:#737985;
+
+  --sig:#E54815;
+  --sig-hi:#FF5A24;
+  --sig-dim:rgba(229,72,21,.12);
+  --sig-glow:0 0 14px rgba(229,72,21,.22);
+  --acc:#E54815;
+  --acc-soft:#0284C7;
+  --acc-warm:#B45309;
+  --ok:#15803D;
+
+  --line:rgba(17,18,20,.12);
+  --line-2:rgba(17,18,20,.24);
+  --line-3:rgba(17,18,20,.36);
+  --hover:rgba(17,18,20,.045);
+  --bevel:inset 0 1px 0 rgba(255,255,255,.75);
+  --top-bg:rgba(232,234,230,.92);
+  --grid-dot:rgba(17,18,20,.09);
+  --sh-sm:0 1px 2px rgba(0,0,0,.06),0 10px 24px -14px rgba(0,0,0,.16);
+  --sh-md:0 2px 6px rgba(0,0,0,.08),0 22px 44px -18px rgba(0,0,0,.22);
+
+  --lab-bg:#F6F7F5;
+  --lab-top:#EAECE8;
+  --lab-node:#FFFFFF;
+  --lab-node-hi:#FFF3EC;
+  --lab-ink:#111214;
+  --lab-soft:#616773;
+  --lab-line:rgba(17,18,20,.11);
+  --lab-wire:rgba(17,18,20,.36);
+  --lab-acc:#E54815;
+  --lab-fk:#0284C7;
+  --lab-gold:#B45309;
+
+  color-scheme:light;
 }

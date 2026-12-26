@@ -1,8 +1,8 @@
-/* js/projects.js: Hero Kinetic Reel, Interactive Split Live-Preview Showcase, and Interactive Schema Lab workbench
-   (Chen ERD, Crow's Foot LRS, Sample Data, Data Dictionary, SQL DDL, drag nodes, pan/zoom, FLIP normalization). */
+/* js/projects.js: Hardware Exhibition Modules (JOMOKCINEMA LED Seating Matrix, Habit Tracker Discrete Matrix + Real UI,
+   Mong87 Telemetry Scope, Python CLI Scope, 3NF Topology Blueprints) + Full Interactive Schema Lab (Chen ERD & Crow's Foot LRS) */
 const SP='cubic-bezier(.22,1,.36,1)';
 (()=>{
-  const list=$('#plist'),slabTabs=$('#slab-tabs'),slabHost=$('#slab-host');
+  const deckRow=$('#hw-deck-row'),modGrid=$('#hw-mod-grid'),slabTabs=$('#slab-tabs'),slabHost=$('#slab-host');
   $('#skills').append(...Object.entries(CFG.skills).flatMap(([g,a])=>{
     const u=mk('ul','sl');
     a.forEach(s=>{const li=mk('li'),b=mk('button','',s);b.type='button';b.dataset.skill=s;li.append(b);u.append(li)});
@@ -46,7 +46,7 @@ const SP='cubic-bezier(.22,1,.36,1)';
 
   /* ---------- text measurement & orthogonal path rounding ---------- */
   const cx=document.createElement('canvas').getContext('2d'),tw=(s,f)=>{cx.font=f;return cx.measureText(s).width};
-  const F={en:'600 13px "Geist", sans-serif',at:'400 10px "Geist Mono", monospace',rel:'italic 500 11.5px "Geist", sans-serif',mono:'400 10.5px "Geist Mono", monospace',mtype:'400 9px "Geist Mono", monospace'};
+  const F={en:'600 13px "Space Grotesk", sans-serif',at:'400 10px "JetBrains Mono", monospace',rel:'italic 500 11.5px "Space Grotesk", sans-serif',mono:'400 10.5px "JetBrains Mono", monospace',mtype:'400 9px "JetBrains Mono", monospace'};
   const r1=n=>Math.round(n*10)/10;
   const rnd=P=>{
     P=P.filter((p,i)=>!i||Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1])>.5);
@@ -338,8 +338,8 @@ const SP='cubic-bezier(.22,1,.36,1)';
 
   const VN={erd:'ERD',lrs:'LRS',data:'Sample Data',kamus:'Data Dictionary',sql:'SQL DDL'};
   const LG={
-    erd:'Chen notation: double-bordered rectangle = entity, oval = attribute (<i>underlined</i> = primary key), diamond = relationship, <i>1</i> &amp; <i>N</i> = cardinality. Hover or drag any entity to inspect live edges.',
-    lrs:'Each block represents a relational table with <i>PK</i> (amber) and <i>FK</i> (blue) pin connectors. Crow\'s foot notation maps foreign keys to parent primary keys. Drag tables freely to rearrange.',
+    erd:'Chen notation: double-bordered rectangle = entity, oval = attribute (<i>underlined</i> = primary key), diamond = relationship, <i>1</i> &amp; <i>N</i> = cardinality. Hover or drag any entity to inspect live signal paths.',
+    lrs:'Each block represents a relational table with <i>PK</i> (amber) and <i>FK</i> (cyan) pin connectors. Crow\'s foot notation maps foreign keys to parent primary keys. Drag tables freely to rearrange.',
     data:'Illustrative sample rows. Red-highlighted cells in the unnormalized stage mark repeating groups that motivate normalization.',
     kamus:'Data dictionary listing field names, SQL data types, sizes, keys, and descriptions per table.',
     sql:'Ready-to-run MySQL InnoDB DDL statements generated from the current schema stage.'};
@@ -356,7 +356,7 @@ const SP='cubic-bezier(.22,1,.36,1)';
     nxc.hidden=!LS;nx.textContent=j<LS?'Next: '+p.s[j+1][0]+' \u2192':'\u2190 Start over';
     const fk=T.reduce((n,t)=>n+t.c.filter(c=>c.r).length,0);
     $('.lab-nfo',a).innerHTML=`<b>${T.length}</b> ${T.length===1?'table':'tables'} &middot; <b>${fk}</b> ${fk===1?'relation':'relations'}${p.s[j][2]?' &mdash; '+p.s[j][2]:''}`;
-    $('.lg',a).innerHTML=LG[v]+(g&&j?' Blocks highlighted in <i>amber</i> are newly split or updated in this stage.':'');
+    $('.lg',a).innerHTML=LG[v]+(g&&j?' Blocks highlighted in <i>signal orange</i> are newly split or updated in this stage.':'');
     const tbk=$('.tbk',a);
     $$('.tbk-meta',tbk).forEach(e=>e.remove());
     tbk.insertAdjacentHTML('afterbegin',`<span class="tbk-meta"><small>View</small><b>${VN[v]} &middot; ${a._i+1}.${j+1}</b></span><span class="tbk-meta"><small>Project</small><b>${p.t}</b></span><span class="tbk-meta"><small>Stage</small><b>${p.s[j][0]}</b></span><span class="tbk-meta"><small>Author</small><b>${CFG.nama}</b></span>`);
@@ -393,7 +393,7 @@ const SP='cubic-bezier(.22,1,.36,1)';
      1. DEDICATED FULL-WIDTH SCHEMA LAB WORKBENCH
      ===================================================================== */
   const schemaProjects=CFG.projects.map((p,idx)=>({p,idx})).filter(x=>x.p.s&&x.p.s.length);
-  let activeSlab=0,slabEl=null;
+  let slabEl=null;
 
   const openSchema=projIdx=>{
     const found=schemaProjects.findIndex(x=>x.idx===projIdx);
@@ -403,7 +403,6 @@ const SP='cubic-bezier(.22,1,.36,1)';
   };
 
   function selectSchema(si){
-    activeSlab=si;
     const {p,idx}=schemaProjects[si];
     $$('button',slabTabs).forEach((b,k)=>b.setAttribute('aria-pressed',k===si));
     if(!slabEl)return;
@@ -419,24 +418,24 @@ const SP='cubic-bezier(.22,1,.36,1)';
   if(slabTabs&&slabHost&&schemaProjects.length){
     schemaProjects.forEach(({p},si)=>{
       const tCnt=parse(p.s[p.s.length-1][1]).length;
-      const b=mk('button','',`${p.t}<small>${tCnt} tables</small>`);
+      const b=mk('button','',`${p.t}<small>${tCnt} TBL</small>`);
       b.type='button';b.onclick=()=>selectSchema(si);slabTabs.append(b);
     });
     slabEl=mk('div','pj',`
       <div class="canvas-lab">
         <div class="lab-top">
-          <div class="stgw"><span>Stage</span><div class="stg" role="group" aria-label="Normalization stage"></div></div>
+          <div class="stgw"><span>STAGE</span><div class="stg" role="group" aria-label="Normalization stage"></div></div>
           <div class="vw" role="group" aria-label="Diagram view"><button type="button" data-v="erd" aria-pressed="true">ERD</button><button type="button" data-v="lrs" aria-pressed="false">LRS</button><button type="button" data-v="data" aria-pressed="false">Sample Data</button><button type="button" data-v="kamus" aria-pressed="false">Data Dictionary</button><button type="button" data-v="sql" aria-pressed="false">SQL DDL</button></div>
         </div>
         <p class="lab-nfo"></p>
-        <div class="stage" data-cur="DRAG NODE">
+        <div class="stage">
           <div class="scene3d"><div class="tilt"><div class="world"><div class="floor"></div><svg class="wires" aria-hidden="true"></svg><div class="nodes"></div></div></div></div>
-          <div class="hud-bl">Drag canvas &middot; Drag nodes &middot; Ctrl+Scroll to zoom</div>
+          <div class="hud-bl">DRAG CANVAS &middot; DRAG TABLES &middot; CTRL+SCROLL TO ZOOM</div>
           <div class="hud-br" role="toolbar" aria-label="Canvas controls">
             <button class="b3d" type="button" aria-pressed="false" title="Toggle 3D perspective">3D</button><i></i>
             <button class="bzo" type="button" aria-label="Zoom out">&minus;</button><span class="zval">100%</span><button class="bzi" type="button" aria-label="Zoom in">+</button><i></i>
-            <button class="bfit" type="button" title="Fit diagram to viewport">Fit</button>
-            <button class="brst" type="button" title="Reset layout">Reset</button>
+            <button class="bfit" type="button" title="Fit diagram to viewport">FIT</button>
+            <button class="brst" type="button" title="Reset layout">RST</button>
           </div>
         </div>
         <div class="dc" hidden></div><div class="sm" hidden></div><pre class="ddl" hidden></pre>
@@ -455,204 +454,304 @@ const SP='cubic-bezier(.22,1,.36,1)';
   if(document.fonts)document.fonts.ready.then(()=>{if(slabEl&&slabEl._p){slabEl._pv=null;paint(slabEl,slabEl._p,slabEl._j)}});
 
   /* =====================================================================
-     2. HERO KINETIC REEL + INTERACTIVE SPLIT LIVE-PREVIEW SHOWCASE
+     2. HARDWARE INSTRUMENT PROJECT MODULES
      ===================================================================== */
   const invSvg=`<svg viewBox="0 0 540 198" role="img" aria-label="Pharmaceutical Inventory 3NF relational flow">
-    <defs><marker id="inv-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#FBBF24" stroke-width="1.3"/></marker></defs>
-    <g fill="none" stroke="rgba(255,255,255,.32)" stroke-width="1.35">
+    <defs><marker id="inv-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#FF5520" stroke-width="1.4"/></marker></defs>
+    <g fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.3">
       <path d="M148 44 H198" marker-end="url(#inv-arr)"/><path d="M342 44 H392" marker-end="url(#inv-arr)"/>
       <path d="M148 152 H198" marker-end="url(#inv-arr)"/><path d="M342 152 H392" marker-end="url(#inv-arr)"/>
-      <path d="M80 120 V98 H460 V82" stroke-dasharray="3 3" marker-end="url(#inv-arr)"/>
+      <path d="M80 120 V98 H460 V82" stroke="#FF5520" stroke-dasharray="3 3" marker-end="url(#inv-arr)"/>
     </g>
-    <g font-family="Geist Mono, monospace">
-      <g transform="translate(12,14)"><rect width="136" height="62" rx="6" fill="#18181B" stroke="rgba(255,255,255,.18)"/><rect width="136" height="22" rx="6" fill="#222227"/><text x="10" y="14.5" fill="#F4F4F5" font-size="9.5" font-weight="600">supplier</text><text x="10" y="37" fill="#FBBF24" font-size="8.2">PK id_supplier</text><text x="10" y="51" fill="#A1A1AA" font-size="8.2">name · contact</text></g>
-      <g transform="translate(202,14)"><rect width="140" height="62" rx="6" fill="#18181B" stroke="rgba(255,255,255,.18)"/><rect width="140" height="22" rx="6" fill="#222227"/><text x="10" y="14.5" fill="#F4F4F5" font-size="9.5" font-weight="600">purchase_order</text><text x="10" y="37" fill="#FBBF24" font-size="8.2">PK id_order</text><text x="10" y="51" fill="#60A5FA" font-size="8.2">FK id_supplier</text></g>
-      <g transform="translate(394,14)"><rect width="134" height="66" rx="6" fill="#1F1B12" stroke="#FBBF24"/><rect width="134" height="22" rx="6" fill="#2B2416"/><text x="10" y="14.5" fill="#F4F4F5" font-size="9.5" font-weight="600">goods_receipt</text><text x="10" y="37" fill="#FBBF24" font-size="8.2">PK id_receipt</text><text x="10" y="50" fill="#60A5FA" font-size="8.2">FK id_order · id_mat</text><text x="10" y="61" fill="#A1A1AA" font-size="7.8">qty · receipt_date</text></g>
-      <g transform="translate(12,120)"><rect width="136" height="62" rx="6" fill="#18181B" stroke="rgba(255,255,255,.18)"/><rect width="136" height="22" rx="6" fill="#222227"/><text x="10" y="14.5" fill="#F4F4F5" font-size="9.5" font-weight="600">material</text><text x="10" y="37" fill="#FBBF24" font-size="8.2">PK id_material</text><text x="10" y="51" fill="#A1A1AA" font-size="8.2">name · unit · stock</text></g>
-      <g transform="translate(202,120)"><rect width="140" height="62" rx="6" fill="#18181B" stroke="rgba(255,255,255,.18)"/><rect width="140" height="22" rx="6" fill="#222227"/><text x="10" y="14.5" fill="#F4F4F5" font-size="9.5" font-weight="600">requisition</text><text x="10" y="37" fill="#FBBF24" font-size="8.2">PK id_req</text><text x="10" y="51" fill="#60A5FA" font-size="8.2">FK id_material · qty</text></g>
-      <g transform="translate(394,120)"><rect width="134" height="62" rx="6" fill="#18181B" stroke="rgba(255,255,255,.18)"/><rect width="134" height="22" rx="6" fill="#222227"/><text x="10" y="14.5" fill="#F4F4F5" font-size="9.5" font-weight="600">stock_issue</text><text x="10" y="37" fill="#FBBF24" font-size="8.2">PK id_issue</text><text x="10" y="51" fill="#60A5FA" font-size="8.2">FK id_req · date</text></g>
+    <g font-family="JetBrains Mono, monospace">
+      <g transform="translate(12,14)"><rect width="136" height="62" rx="3" fill="#13161C" stroke="rgba(255,255,255,.18)"/><rect width="136" height="21" rx="3" fill="#1B1F28"/><text x="9" y="14" fill="#F3F4F6" font-size="9" font-weight="600">supplier</text><text x="9" y="36" fill="#F59E0B" font-size="8">PK id_supplier</text><text x="9" y="50" fill="#9CA3AF" font-size="8">name · contact</text></g>
+      <g transform="translate(202,14)"><rect width="140" height="62" rx="3" fill="#13161C" stroke="rgba(255,255,255,.18)"/><rect width="140" height="21" rx="3" fill="#1B1F28"/><text x="9" y="14" fill="#F3F4F6" font-size="9" font-weight="600">purchase_order</text><text x="9" y="36" fill="#F59E0B" font-size="8">PK id_order</text><text x="9" y="50" fill="#38BDF8" font-size="8">FK id_supplier</text></g>
+      <g transform="translate(394,14)"><rect width="134" height="66" rx="3" fill="#21130E" stroke="#FF5520"/><rect width="134" height="21" rx="3" fill="#2E1810"/><text x="9" y="14" fill="#F3F4F6" font-size="9" font-weight="600">goods_receipt</text><text x="9" y="36" fill="#F59E0B" font-size="8">PK id_receipt</text><text x="9" y="49" fill="#38BDF8" font-size="8">FK id_order · id_mat</text><text x="9" y="60" fill="#9CA3AF" font-size="7.5">qty · receipt_date</text></g>
+      <g transform="translate(12,120)"><rect width="136" height="62" rx="3" fill="#13161C" stroke="rgba(255,255,255,.18)"/><rect width="136" height="21" rx="3" fill="#1B1F28"/><text x="9" y="14" fill="#F3F4F6" font-size="9" font-weight="600">material</text><text x="9" y="36" fill="#F59E0B" font-size="8">PK id_material</text><text x="9" y="50" fill="#9CA3AF" font-size="8">name · unit · stock</text></g>
+      <g transform="translate(202,120)"><rect width="140" height="62" rx="3" fill="#13161C" stroke="rgba(255,255,255,.18)"/><rect width="140" height="21" rx="3" fill="#1B1F28"/><text x="9" y="14" fill="#F3F4F6" font-size="9" font-weight="600">requisition</text><text x="9" y="36" fill="#F59E0B" font-size="8">PK id_req</text><text x="9" y="50" fill="#38BDF8" font-size="8">FK id_material · qty</text></g>
+      <g transform="translate(394,120)"><rect width="134" height="62" rx="3" fill="#13161C" stroke="rgba(255,255,255,.18)"/><rect width="134" height="21" rx="3" fill="#1B1F28"/><text x="9" y="14" fill="#F3F4F6" font-size="9" font-weight="600">stock_issue</text><text x="9" y="36" fill="#F59E0B" font-size="8">PK id_issue</text><text x="9" y="50" fill="#38BDF8" font-size="8">FK id_req · date</text></g>
     </g>
   </svg>`;
 
   const paySvg=`<svg viewBox="0 0 540 198" role="img" aria-label="Payroll Slip UNF to 3NF normalization">
-    <defs><marker id="pay-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#F87171" stroke-width="1.3"/></marker></defs>
-    <g font-family="Geist Mono, monospace">
-      <g transform="translate(12,26)"><rect width="166" height="146" rx="6" fill="#1B1314" stroke="rgba(248,113,113,.5)"/><rect width="166" height="24" rx="6" fill="#28181A"/><text x="10" y="15.5" fill="#FCA5A5" font-size="9.5" font-weight="600">UNF · payroll_raw</text><text x="10" y="42" fill="#FBBF24" font-size="8.2">PK id_slip</text><text x="10" y="58" fill="#F87171" font-size="8.2">× employee_name (dup)</text><text x="10" y="74" fill="#F87171" font-size="8.2">× job_title (dup)</text><text x="10" y="90" fill="#F87171" font-size="8.2">× base_salary (dup)</text><text x="10" y="106" fill="#A1A1AA" font-size="8.2">period · component</text><text x="10" y="122" fill="#A1A1AA" font-size="8.2">amount</text></g>
-      <g fill="none" stroke="#F87171" stroke-width="1.4" stroke-dasharray="4 3"><path d="M180 98 H222" marker-end="url(#pay-arr)"/></g>
-      <text x="184" y="88" fill="#FBBF24" font-size="8" font-weight="600">3NF</text>
-      <g transform="translate(230,14)"><rect width="142" height="76" rx="6" fill="#18181B" stroke="rgba(255,255,255,.18)"/><rect width="142" height="22" rx="6" fill="#222227"/><text x="10" y="14.5" fill="#F4F4F5" font-size="9.2" font-weight="600">position</text><text x="10" y="38" fill="#FBBF24" font-size="8.2">PK id_position</text><text x="10" y="53" fill="#A1A1AA" font-size="8.2">title · base_salary</text></g>
-      <g transform="translate(386,14)"><rect width="142" height="76" rx="6" fill="#18181B" stroke="rgba(255,255,255,.18)"/><rect width="142" height="22" rx="6" fill="#222227"/><text x="10" y="14.5" fill="#F4F4F5" font-size="9.2" font-weight="600">employee</text><text x="10" y="38" fill="#FBBF24" font-size="8.2">PK id_employee</text><text x="10" y="53" fill="#60A5FA" font-size="8.2">FK id_position</text></g>
-      <g transform="translate(230,108)"><rect width="142" height="76" rx="6" fill="#18181B" stroke="rgba(255,255,255,.18)"/><rect width="142" height="22" rx="6" fill="#222227"/><text x="10" y="14.5" fill="#F4F4F5" font-size="9.2" font-weight="600">payslip</text><text x="10" y="38" fill="#FBBF24" font-size="8.2">PK id_slip</text><text x="10" y="53" fill="#60A5FA" font-size="8.2">FK id_employee</text></g>
-      <g transform="translate(386,108)"><rect width="142" height="76" rx="6" fill="#1F1B12" stroke="#FBBF24"/><rect width="142" height="22" rx="6" fill="#2B2416"/><text x="10" y="14.5" fill="#F4F4F5" font-size="9.2" font-weight="600">payslip_item</text><text x="10" y="38" fill="#FBBF24" font-size="8.2">PK id_item</text><text x="10" y="53" fill="#60A5FA" font-size="8.2">FK id_slip · amount</text></g>
+    <defs><marker id="pay-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#FF5520" stroke-width="1.4"/></marker></defs>
+    <g font-family="JetBrains Mono, monospace">
+      <g transform="translate(12,26)"><rect width="166" height="146" rx="3" fill="#1D1210" stroke="rgba(255,85,32,.55)"/><rect width="166" height="22" rx="3" fill="#2B1712"/><text x="9" y="14.5" fill="#FF855A" font-size="9" font-weight="600">UNF · payroll_raw</text><text x="9" y="40" fill="#F59E0B" font-size="8">PK id_slip</text><text x="9" y="56" fill="#FF7145" font-size="8">× employee_name (dup)</text><text x="9" y="72" fill="#FF7145" font-size="8">× job_title (dup)</text><text x="9" y="88" fill="#FF7145" font-size="8">× base_salary (dup)</text><text x="9" y="104" fill="#9CA3AF" font-size="8">period · component</text><text x="9" y="120" fill="#9CA3AF" font-size="8">amount</text></g>
+      <g fill="none" stroke="#FF5520" stroke-width="1.4" stroke-dasharray="4 3"><path d="M180 98 H222" marker-end="url(#pay-arr)"/></g>
+      <text x="186" y="88" fill="#FF7145" font-size="8" font-weight="600">3NF</text>
+      <g transform="translate(230,14)"><rect width="142" height="76" rx="3" fill="#13161C" stroke="rgba(255,255,255,.18)"/><rect width="142" height="21" rx="3" fill="#1B1F28"/><text x="9" y="14" fill="#F3F4F6" font-size="9" font-weight="600">position</text><text x="9" y="37" fill="#F59E0B" font-size="8">PK id_position</text><text x="9" y="52" fill="#9CA3AF" font-size="8">title · base_salary</text></g>
+      <g transform="translate(386,14)"><rect width="142" height="76" rx="3" fill="#13161C" stroke="rgba(255,255,255,.18)"/><rect width="142" height="21" rx="3" fill="#1B1F28"/><text x="9" y="14" fill="#F3F4F6" font-size="9" font-weight="600">employee</text><text x="9" y="37" fill="#F59E0B" font-size="8">PK id_employee</text><text x="9" y="52" fill="#38BDF8" font-size="8">FK id_position</text></g>
+      <g transform="translate(230,108)"><rect width="142" height="76" rx="3" fill="#13161C" stroke="rgba(255,255,255,.18)"/><rect width="142" height="21" rx="3" fill="#1B1F28"/><text x="9" y="14" fill="#F3F4F6" font-size="9" font-weight="600">payslip</text><text x="9" y="37" fill="#F59E0B" font-size="8">PK id_slip</text><text x="9" y="52" fill="#38BDF8" font-size="8">FK id_employee</text></g>
+      <g transform="translate(386,108)"><rect width="142" height="76" rx="3" fill="#21130E" stroke="#FF5520"/><rect width="142" height="21" rx="3" fill="#2E1810"/><text x="9" y="14" fill="#F3F4F6" font-size="9" font-weight="600">payslip_item</text><text x="9" y="37" fill="#F59E0B" font-size="8">PK id_item</text><text x="9" y="52" fill="#38BDF8" font-size="8">FK id_slip · amount</text></g>
     </g>
   </svg>`;
 
-  /* Compact miniature visual for the gliding Hero Showcase Reel */
-  const buildReelVis=p=>{
-    const a=p.artifact||'';
-    if(a==='jomokcinema'){
-      const seats=[0,0,0,2,0,0, 2,2,1,1,0,0, 0,0,0,2,2,0].map(s=>`<i class="${s===1?'on':s===2?'off':''}"></i>`).join('');
-      return`<div class="reel-vis"><div class="mini-jm"><div class="mini-jm-hd"><b><i></i>JOMOKCINEMA</b><span>Studio 2 · 20:15</span></div><div class="mini-jm-sc"></div><div class="mini-jm-grid">${seats}</div><div class="mini-jm-ft"><span>B3, B4</span><b>Rp 90.000</b></div></div></div>`;
-    }
-    if(a==='habit')return`<div class="reel-vis is-light"><img src="${p.img}" alt="Habit Tracker live app" loading="eager"></div>`;
-    if(a==='telemetry')return`<div class="reel-vis is-svg"><img class="svg-light" src="${p.imgLight}" alt="Mong87 Telemetry SVG"><img class="svg-dark" src="${p.imgDark}" alt="Mong87 Telemetry dark SVG"></div>`;
-    if(a==='gradecli')return`<div class="reel-vis"><div class="mini-cli"><div class="cmd"><b>$</b> python3 grade_manager.py</div><div class="row hd"><span>Student</span><span>Final</span><span>Status</span></div><div class="row"><span>Maulvi N. Abbas</span><span>95.9 (A)</span><span class="ok">Lulus</span></div><div class="row"><span>satriahayudhin</span><span>85.2 (A)</span><span class="ok">Lulus</span></div></div></div>`;
-    if(a==='inventory')return`<div class="reel-vis" style="padding:6px">${invSvg}</div>`;
-    return`<div class="reel-vis" style="padding:6px">${paySvg}</div>`;
-  };
+  const mods=[];
 
-  /* Render Live Interactive Stage inside right sticky pane */
-  const stageHost=$('#pstage-host');
-  let activeProj=0;
-  const rows=[];
-
-  const renderLiveStage=(idx)=>{
-    if(!stageHost)return;
-    const p=CFG.projects[idx];if(!p)return;
-    activeProj=idx;
-    rows.forEach((r,k)=>{
-      r.classList.toggle('active',k===idx);
-      r.setAttribute('aria-selected',String(k===idx));
-    });
-
-    stageHost.innerHTML='';
-    const win=mk('div','pwin');
-    const art=p.artifact||'';
-    const isDarkBar=art==='jomokcinema'||art==='gradecli'||art==='inventory'||art==='payroll';
-    const bar=mk('div','pwin-bar'+(isDarkBar?' is-dark':''),`<div class="pwin-l"><span class="pwin-dots"><i></i><i></i><i></i></span><span class="pwin-url">${p.urlLabel||p.t}</span></div>`);
-    const body=mk('div','pwin-body');
-
-    if(art==='jomokcinema'){
-      const shows=[
-        {title:'Avengers: Doomsday',time:'12:30',studio:'Studio 1 · Reguler',price:40000,taken:['A2','A3','B5','C1']},
-        {title:'Dune: Part Three',time:'20:15',studio:'Studio 2 · Reguler',price:45000,taken:['A4','B1','B2','C4','C5']},
-        {title:'3726 MDPL',time:'16:30',studio:'Studio 3 · Premiere',price:55000,taken:['A1','A6','B6','C2']}
-      ];
-      const app=mk('div','jm-app',`
-        <div class="jm-top"><span class="jm-brand"><i></i>JOMOKCINEMA</span><span class="jm-branch" data-jm-branch></span></div>
-        <div class="jm-shows" role="group" aria-label="Select showtime"></div>
-        <div class="jm-screen">SCREEN &mdash; CLICK SEATS TO HOLD</div>
-        <div class="jm-seats" role="group" aria-label="Cinema seat map"></div>
-        <div class="jm-foot"><span>Selected: <b data-jm-sel></b></span><span>Total: <span class="jm-price" data-jm-tot></span></span></div>
-      `);
-      let cur=1;const picked=new Set(['B3','B4']);
-      const showsEl=$('.jm-shows',app),seatsEl=$('.jm-seats',app),selEl=$('[data-jm-sel]',app),totEl=$('[data-jm-tot]',app),brEl=$('[data-jm-branch]',app);
-      const fmtRp=n=>'Rp '+n.toLocaleString('id-ID');
-      const sync=()=>{const l=[...picked].sort();selEl.textContent=l.length?l.join(', '):'None';totEl.textContent=fmtRp(l.length*shows[cur].price)};
-      const draw=()=>{
-        const s=shows[cur];brEl.textContent='Thamrin Jakarta \u00B7 '+s.studio;seatsEl.innerHTML='';
-        ['A','B','C'].forEach(row=>{
-          seatsEl.append(mk('span','jm-rowlbl',row));
-          for(let c=1;c<=6;c++){
-            const id=row+c,tk=s.taken.includes(id),b=mk('button','jm-seat'+(picked.has(id)&&!tk?' sel':''),id);
-            b.type='button';
-            if(tk){b.disabled=true}else{
-              b.onclick=()=>{if(picked.has(id))picked.delete(id);else picked.add(id);b.classList.toggle('sel',picked.has(id));sync()};
-            }
-            seatsEl.append(b);
-          }
-        });sync();
-      };
-      shows.forEach((s,k)=>{
-        const b=mk('button','',`${s.title} · ${s.time}`);b.type='button';b.setAttribute('aria-pressed',k===cur);
-        b.onclick=()=>{cur=k;picked.clear();['B3','B4'].forEach(x=>{if(!s.taken.includes(x))picked.add(x)});$$('button',showsEl).forEach((x,j)=>x.setAttribute('aria-pressed',j===cur));draw()};
-        showsEl.append(b);
-      });
-      draw();body.append(app);
-    }else if(art==='habit'){
-      const img=mk('img','stage-img');img.src=p.img;img.alt='Live screenshot of Habit Tracker';
-      img.onclick=()=>window.open(p.links[0][1],'_blank','noopener');
-      body.append(img);
-    }else if(art==='telemetry'){
-      const w=mk('div','stage-svg',`<img class="svg-light" src="${p.imgLight}" alt="Mong87 Telemetry Light SVG"><img class="svg-dark" src="${p.imgDark}" alt="Mong87 Telemetry Dark SVG">`);
-      body.append(w);
-    }else if(art==='gradecli'){
-      const term=mk('div','cli-term');
-      const tHTML=`<div class="cli-cmd"><b>$</b> <span>python3 grade_manager.py --export data_mahasiswa.json</span></div><table class="cli-tbl"><thead><tr><th>Student</th><th>NIM</th><th>Tgs</th><th>UTS</th><th>UAS</th><th>Final</th><th>Grade</th><th>Status</th></tr></thead><tbody><tr><td>Maulvi Nashir Abbas</td><td>15250618</td><td>90</td><td>99</td><td>98</td><td><b>95.9</b></td><td>A</td><td class="cli-pass">Lulus</td></tr><tr><td>satriahayudhin</td><td>17250331</td><td>90</td><td>90</td><td>78</td><td><b>85.2</b></td><td>A</td><td class="cli-pass">Lulus</td></tr></tbody></table><div class="cli-meta">Weights: 30% Tugas + 30% UTS + 40% UAS &middot; Saved 2 records &rarr; data_mahasiswa.json</div>`;
-      const jHTML=`<div class="cli-cmd"><b>$</b> <span>cat data_mahasiswa.json</span></div><pre class="cli-json">[\n  {\n    <span class="jk">"Nama"</span>: <span class="js">"Maulvi Nashir Abbas"</span>, <span class="jk">"NIM"</span>: <span class="js">"15250618"</span>,\n    <span class="jk">"Tugas"</span>: <span class="jn">90.0</span>, <span class="jk">"UTS"</span>: <span class="jn">99.0</span>, <span class="jk">"UAS"</span>: <span class="jn">98.0</span>,\n    <span class="jk">"Akhir"</span>: <span class="jn">95.9</span>, <span class="jk">"Huruf"</span>: <span class="js">"A"</span>, <span class="jk">"Status"</span>: <span class="js">"Lulus"</span>\n  },\n  {\n    <span class="jk">"Nama"</span>: <span class="js">"satriahayudhin"</span>, <span class="jk">"NIM"</span>: <span class="js">"17250331"</span>,\n    <span class="jk">"Akhir"</span>: <span class="jn">85.2</span>, <span class="jk">"Huruf"</span>: <span class="js">"A"</span>, <span class="jk">"Status"</span>: <span class="js">"Lulus"</span>\n  }\n]</pre>`;
-      term.innerHTML=tHTML;
-      const tog=mk('div','cli-toggle',`<button type="button" data-m="tbl" aria-pressed="true">Table</button><button type="button" data-m="json" aria-pressed="false">JSON</button>`);
-      tog.onclick=e=>{const b=e.target.closest('button');if(!b)return;term.innerHTML=b.dataset.m==='json'?jHTML:tHTML;$$('button',tog).forEach(x=>x.setAttribute('aria-pressed',x===b))};
-      bar.append(tog);body.append(term);
-    }else if(art==='inventory'){
-      const bp=mk('div','bp-wrap',`${invSvg}<div class="bp-cap"><span>6 tables &middot; 5 foreign keys</span><b>Open in Schema Lab &nearr;</b></div>`);
-      bp.onclick=()=>openSchema(idx);body.append(bp);
-    }else{
-      const bp=mk('div','bp-wrap',`${paySvg}<div class="bp-cap"><span>1 flat sheet &rarr; 4 normalized tables</span><b>Open in Schema Lab &nearr;</b></div>`);
-      bp.onclick=()=>openSchema(idx);body.append(bp);
-    }
-    win.append(bar,body);
-    stageHost.append(win);
-  };
-
-  /* Populate Left Project Index */
-  CFG.projects.forEach((p,i)=>{
-    const idx=String(i+1).padStart(2,'0');
-    const row=mk('div','prow',`
-      <div class="prow-top">
-        <span class="prow-l"><span class="prow-n">${idx}</span><h3>${p.t}</h3></span>
-        <span class="prow-tag">${p.tag||''}</span>
-      </div>
-      <div class="prow-ext">
-        <p class="prow-desc">${p.d}</p>
-        <ul class="stack">${p.stack.map(s=>`<li>${s}</li>`).join('')}</ul>
-        <div class="plinks">
-          ${(p.links||[]).map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} &nearr;</a>`).join('')}
-          ${p.s?`<button type="button" class="erd-btn">Inspect ERD &amp; LRS &nearr;</button>`:''}
-        </div>
+  const makeFoot=(p,i)=>{
+    const ft=mk('div','hmod-ft',`
+      <ul class="stack">${p.stack.map(s=>`<li>${s}</li>`).join('')}</ul>
+      <div class="plinks">
+        ${(p.links||[]).map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} &nearr;</a>`).join('')}
+        ${p.s?`<button type="button" class="erd-btn">ERD/LRS &nearr;</button>`:''}
       </div>
     `);
-    row.setAttribute('role','option');
-    row.setAttribute('tabindex','0');
-    row.dataset.tags=p.stack.join('|');
-    row.onclick=e=>{
-      if(e.target.closest('a,button'))return;
-      if(activeProj!==i)renderLiveStage(i);
-    };
-    row.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();renderLiveStage(i)}};
-    const eb=$('.erd-btn',row);
-    if(eb)eb.onclick=e=>{e.stopPropagation();openSchema(i)};
-    list.append(row);
-    rows.push(row);
-  });
-  renderLiveStage(0);
+    const eb=$('.erd-btn',ft);
+    if(eb)eb.onclick=()=>openSchema(i);
+    return ft;
+  };
 
-  /* Populate Hero 60fps Infinite Kinetic Reel (2x duplicate for seamless loop) */
-  const reelHost=$('#hero-reel');
-  if(reelHost){
-    [0,1].forEach(pass=>{
-      CFG.projects.forEach((p,i)=>{
-        const it=mk('button','reel-item',`${buildReelVis(p)}<div class="reel-meta"><b>${p.t}</b><span>${p.tag||''}</span></div>`);
-        it.type='button';
-        if(pass===1)it.setAttribute('aria-hidden','true'),it.tabIndex=-1;
-        it.onclick=()=>{
-          renderLiveStage(i);
-          $('#proyek').scrollIntoView({behavior:reduce?'auto':'smooth'});
+  /* Build Module 01: JOMOKCINEMA Seating Topology Matrix */
+  const buildJomok=(p,i)=>{
+    const card=mk('article','hmod rv');
+    card.dataset.tags=p.stack.join('|');
+    const shows=[
+      {title:'DOOMSDAY',time:'12:30',studio:'STUDIO 1',price:40000,taken:['A2','A3','A6','B5','C1','C7','D2','D3','E4']},
+      {title:'DUNE III',time:'20:15',studio:'STUDIO 2',price:45000,taken:['A4','A5','B1','B2','B7','C4','C5','D6','E2','E3','E6']},
+      {title:'3726 MDPL',time:'16:30',studio:'PREMIERE',price:55000,taken:['A1','A8','B6','C2','C3','D5','D8','E1']}
+    ];
+    card.innerHTML=`
+      <div class="hmod-hd">
+        <div class="hmod-id"><h3>${p.t}</h3><small>PROJECT 01 // SEATING TOPOLOGY MATRIX</small></div>
+        <div class="hmod-ctrl"><div class="jm-shows" role="group" aria-label="Select showtime"></div></div>
+      </div>
+      <div class="hmod-body">
+        <div class="jm-split">
+          <div class="jm-bay">
+            <div class="jm-screen" data-jm-br>SCREEN &mdash; STUDIO 2</div>
+            <div class="jm-seats" role="group" aria-label="Interactive cinema seat map"></div>
+          </div>
+          <div class="jm-tel">
+            <div>
+              <div class="jm-kpi-lbl"><span>OCCUPANCY</span><b data-jm-occ>0%</b></div>
+              <div class="led-matrix" data-jm-leds>${'<i></i>'.repeat(40)}</div>
+            </div>
+            <div class="jm-readout">
+              <span>HOLDING SEATS</span>
+              <b data-jm-sel>B3, B4</b>
+            </div>
+            <div class="jm-readout">
+              <span>CHECKOUT_TOTAL</span>
+              <b class="price" data-jm-tot>Rp 90.000</b>
+            </div>
+            <div class="jm-spark">
+              <svg viewBox="0 0 140 34" aria-hidden="true">
+                <path d="M2 28 L22 24 L42 26 L62 18 L82 21 L102 11 L122 14 L138 6" fill="none" stroke="#FF5520" stroke-width="1.5"/>
+                <circle cx="138" cy="6" r="2.6" fill="#FF5520"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <p class="hmod-desc">${p.d}</p>
+      </div>
+    `;
+    let cur=1;const picked=new Set(['B3','B4','C6']);
+    const showsEl=$('.jm-shows',card),seatsEl=$('.jm-seats',card),selEl=$('[data-jm-sel]',card),totEl=$('[data-jm-tot]',card),occEl=$('[data-jm-occ]',card),brEl=$('[data-jm-br]',card),leds=$$('[data-jm-leds] i',card);
+    const fmtRp=n=>'Rp '+n.toLocaleString('id-ID');
+    const sync=()=>{
+      const s=shows[cur],l=[...picked].sort();
+      selEl.textContent=l.length?l.join(', '):'NONE';
+      totEl.textContent=fmtRp(l.length*s.price);
+      const used=s.taken.length+l.length,pct=(used/40*100);
+      occEl.textContent=pct.toFixed(1)+'%';
+      const litN=Math.round(pct/100*leds.length);
+      leds.forEach((el,k)=>el.classList.toggle('lit',k<litN));
+    };
+    const draw=()=>{
+      const s=shows[cur];brEl.textContent=`THAMRIN JKT // ${s.studio} · ${s.time}`;seatsEl.innerHTML='';
+      ['A','B','C','D','E'].forEach(row=>{
+        seatsEl.append(mk('span','jm-rowlbl',row));
+        for(let c=1;c<=8;c++){
+          const id=row+c,tk=s.taken.includes(id),b=mk('button','jm-seat'+(picked.has(id)&&!tk?' sel':''),id);
+          b.type='button';
+          if(tk){b.disabled=true}else{
+            b.onclick=()=>{if(picked.has(id))picked.delete(id);else picked.add(id);b.classList.toggle('sel',picked.has(id));sync()};
+          }
+          seatsEl.append(b);
+        }
+      });sync();
+    };
+    shows.forEach((s,k)=>{
+      const b=mk('button','',`${s.title} ${s.time}`);b.type='button';b.setAttribute('aria-pressed',k===cur);
+      b.onclick=()=>{cur=k;picked.clear();['B3','B4','C6'].forEach(x=>{if(!s.taken.includes(x))picked.add(x)});$$('button',showsEl).forEach((x,j)=>x.setAttribute('aria-pressed',j===cur));draw()};
+      showsEl.append(b);
+    });
+    draw();
+    card.append(makeFoot(p,i));
+    return card;
+  };
+
+  /* Build Module 02: Habit Tracker Discrete Time-Series Matrix + Real UI Toggle */
+  const buildHabit=(p,i)=>{
+    const card=mk('article','hmod rv');
+    card.dataset.tags=p.stack.join('|');
+    const seed=[
+      [2,3,1,0,2,3,2,1,3,3],
+      [1,2,3,2,1,2,3,3,2,3],
+      [0,1,2,3,3,2,1,2,3,2],
+      [2,2,0,1,2,3,3,2,1,3],
+      [3,1,2,2,0,1,2,3,3,2],
+      [1,3,2,1,2,2,3,1,2,3],
+      [2,1,3,2,3,1,2,2,3,3]
+    ];
+    const days=['MON','TUE','WED','THU','FRI','SAT','SUN'];
+    card.innerHTML=`
+      <div class="hmod-hd">
+        <div class="hmod-id"><h3>${p.t}</h3><small>PROJECT 02 // DISCRETE TIME-SERIES MATRIX</small></div>
+        <div class="hmod-ctrl"><div class="sw-pair" data-hb-sw><button type="button" data-m="mat" aria-pressed="true">MATRIX</button><button type="button" data-m="img" aria-pressed="false">REAL UI</button></div></div>
+      </div>
+      <div class="hmod-body">
+        <div class="hb-split" data-hb-mat>
+          <div class="hb-bay">
+            <div class="hb-days"><span></span>${Array.from({length:10},(_,k)=>`<span>W${k+1}</span>`).join('')}</div>
+            <div class="hb-grid" role="group" aria-label="Interactive habit log matrix"></div>
+          </div>
+          <div class="hb-side">
+            <div class="hb-dial-row">
+              <div class="hb-dial"><span class="hb-needle" data-hb-ndl></span></div>
+              <div class="hb-stat-txt">
+                <small>CONSISTENCY</small>
+                <b data-hb-pct>75%</b>
+                <em data-hb-str>STREAK 8D</em>
+              </div>
+            </div>
+            <div class="hb-sliders">
+              <div class="hb-sl"><span>TODAY</span><div class="hb-sl-trk"><i data-hb-b1 style="width:75%"></i></div><b data-hb-v1>3/4</b></div>
+              <div class="hb-sl"><span>30D</span><div class="hb-sl-trk"><i data-hb-b2 style="width:78%"></i></div><b data-hb-v2>78%</b></div>
+              <div class="hb-sl"><span>PEAK</span><div class="hb-sl-trk"><i data-hb-b3 style="width:86%"></i></div><b data-hb-v3>14D</b></div>
+            </div>
+            <div class="hb-bars" data-hb-bars></div>
+          </div>
+        </div>
+        <div class="hb-real" data-hb-real hidden><img src="${p.img}" alt="Live screenshot of Habit Tracker"></div>
+        <p class="hmod-desc">${p.d}</p>
+      </div>
+    `;
+    const grid=$('.hb-grid',card),ndl=$('[data-hb-ndl]',card),pctEl=$('[data-hb-pct]',card),strEl=$('[data-hb-str]',card),barsEl=$('[data-hb-bars]',card);
+    const b2=$('[data-hb-b2]',card),v2=$('[data-hb-v2]',card);
+    const syncHb=()=>{
+      let active=0,total=70;
+      const colSums=Array(10).fill(0);
+      seed.forEach(r=>r.forEach((v,ci)=>{if(v>0){active++;colSums[ci]+=v}}));
+      const pct=Math.round(active/total*100);
+      pctEl.textContent=pct+'%';
+      b2.style.width=pct+'%';v2.textContent=pct+'%';
+      ndl.style.setProperty('--deg',(-125+(pct/100)*250).toFixed(1)+'deg');
+      let st=0;for(let c=9;c>=0;c--){if(colSums[c]>=8)st++;else break}
+      strEl.textContent=`STREAK ${Math.max(4,st+3)}D`;
+      barsEl.innerHTML=colSums.map((s,idx)=>{
+        const h=Math.max(16,Math.round(s/21*100));
+        return`<i class="${idx>=8?'hi':''}" style="height:${h}%"></i>`;
+      }).join('');
+    };
+    seed.forEach((row,ri)=>{
+      grid.append(mk('span','hb-dlbl',days[ri]));
+      row.forEach((lv,ci)=>{
+        const btn=mk('button','hb-cell'+(lv?' lv'+lv:''));
+        btn.type='button';btn.setAttribute('aria-label',`${days[ri]} week ${ci+1}`);
+        btn.onclick=()=>{
+          seed[ri][ci]=(seed[ri][ci]+1)%4;
+          btn.className='hb-cell'+(seed[ri][ci]?' lv'+seed[ri][ci]:'');
+          syncHb();
         };
-        reelHost.append(it);
+        grid.append(btn);
       });
     });
-  }
+    syncHb();
+    const sw=$('[data-hb-sw]',card),mPane=$('[data-hb-mat]',card),rPane=$('[data-hb-real]',card);
+    sw.onclick=e=>{
+      const b=e.target.closest('button');if(!b)return;
+      const isImg=b.dataset.m==='img';
+      mPane.hidden=isImg;rPane.hidden=!isImg;
+      $$('button',sw).forEach(x=>x.setAttribute('aria-pressed',x===b));
+    };
+    rPane.onclick=()=>window.open(p.links[0][1],'_blank','noopener');
+    card.append(makeFoot(p,i));
+    return card;
+  };
+
+  /* Build Row 2 Modules (Projects 03 - 06) */
+  const buildStdModule=(p,i)=>{
+    const num=String(i+1).padStart(2,'0');
+    const card=mk('article','hmod rv');
+    card.dataset.tags=p.stack.join('|');
+    const art=p.artifact||'';
+
+    let ctrl='',inner='';
+    if(art==='telemetry'){
+      inner=`<div class="scope-svg"><img class="svg-dark" src="${p.imgDark}" alt="Mong87 Dark Telemetry SVG"><img class="svg-light" src="${p.imgLight}" alt="Mong87 Light Telemetry SVG"></div>`;
+    }else if(art==='gradecli'){
+      ctrl=`<div class="sw-pair" data-cli-sw><button type="button" data-m="tbl" aria-pressed="true">TABLE</button><button type="button" data-m="json" aria-pressed="false">JSON</button></div>`;
+      inner=`<div class="cli-term" data-cli-out></div>`;
+    }else if(art==='inventory'){
+      inner=`<div class="bp-wrap" data-bp-open>${invSvg}<div class="bp-cap"><span>6 NORMALIZED TABLES &middot; 5 FOREIGN KEYS</span><b>OPEN SCHEMA LAB &nearr;</b></div></div>`;
+    }else{
+      inner=`<div class="bp-wrap" data-bp-open>${paySvg}<div class="bp-cap"><span>1 FLAT SHEET &rarr; 4 INNODB TABLES</span><b>OPEN SCHEMA LAB &nearr;</b></div></div>`;
+    }
+
+    card.innerHTML=`
+      <div class="hmod-hd">
+        <div class="hmod-id"><h3>${p.t}</h3><small>PROJECT ${num} // ${(p.tag||'MODULE').toUpperCase()}</small></div>
+        <div class="hmod-ctrl">${ctrl}</div>
+      </div>
+      <div class="hmod-body">
+        ${inner}
+        <p class="hmod-desc">${p.d}</p>
+      </div>
+    `;
+
+    if(art==='gradecli'){
+      const term=$('[data-cli-out]',card),sw=$('[data-cli-sw]',card);
+      const tHTML=`<div class="cli-cmd"><b>$</b> <span>python3 grade_manager.py --export data_mahasiswa.json</span></div><table class="cli-tbl"><thead><tr><th>Student</th><th>NIM</th><th>Tgs</th><th>UTS</th><th>UAS</th><th>Final</th><th>Grd</th><th>Status</th></tr></thead><tbody><tr><td>Maulvi Nashir Abbas</td><td>15250618</td><td>90</td><td>99</td><td>98</td><td><b>95.9</b></td><td>A</td><td class="cli-pass">LULUS</td></tr><tr><td>satriahayudhin</td><td>17250331</td><td>90</td><td>90</td><td>78</td><td><b>85.2</b></td><td>A</td><td class="cli-pass">LULUS</td></tr></tbody></table><div class="cli-meta">WEIGHTS: 30% TUGAS + 30% UTS + 40% UAS &middot; SAVED 2 RECORDS</div>`;
+      const jHTML=`<div class="cli-cmd"><b>$</b> <span>cat data_mahasiswa.json</span></div><pre class="cli-json">[\n  {\n    <span class="jk">"Nama"</span>: <span class="js">"Maulvi Nashir Abbas"</span>, <span class="jk">"NIM"</span>: <span class="js">"15250618"</span>,\n    <span class="jk">"Tugas"</span>: <span class="jn">90.0</span>, <span class="jk">"UTS"</span>: <span class="jn">99.0</span>, <span class="jk">"UAS"</span>: <span class="jn">98.0</span>,\n    <span class="jk">"Akhir"</span>: <span class="jn">95.9</span>, <span class="jk">"Huruf"</span>: <span class="js">"A"</span>, <span class="jk">"Status"</span>: <span class="js">"Lulus"</span>\n  },\n  {\n    <span class="jk">"Nama"</span>: <span class="js">"satriahayudhin"</span>, <span class="jk">"NIM"</span>: <span class="js">"17250331"</span>,\n    <span class="jk">"Akhir"</span>: <span class="jn">85.2</span>, <span class="jk">"Huruf"</span>: <span class="js">"A"</span>, <span class="jk">"Status"</span>: <span class="js">"Lulus"</span>\n  }\n]</pre>`;
+      term.innerHTML=tHTML;
+      sw.onclick=e=>{
+        const b=e.target.closest('button');if(!b)return;
+        term.innerHTML=b.dataset.m==='json'?jHTML:tHTML;
+        $$('button',sw).forEach(x=>x.setAttribute('aria-pressed',x===b));
+      };
+    }
+    const bp=$('[data-bp-open]',card);
+    if(bp)bp.onclick=()=>openSchema(i);
+    card.append(makeFoot(p,i));
+    return card;
+  };
+
+  /* Mount Projects into Row 1 (before existing Cassette bay) and Row 2 */
+  const cassetteBay=$('.np-bay',deckRow);
+  CFG.projects.forEach((p,i)=>{
+    let card;
+    if(p.artifact==='jomokcinema'){
+      card=buildJomok(p,i);
+      if(cassetteBay)deckRow.insertBefore(card,cassetteBay);else deckRow.append(card);
+    }else if(p.artifact==='habit'){
+      card=buildHabit(p,i);
+      if(cassetteBay)deckRow.insertBefore(card,cassetteBay);else deckRow.append(card);
+    }else{
+      card=buildStdModule(p,i);
+      modGrid.append(card);
+    }
+    mods.push(card);
+  });
 
   /* =====================================================================
-     3. TECHNOLOGY FILTER CHIPS + CV SKILL CROSS-HIGHLIGHT
+     3. TECHNOLOGY FILTER SWITCHES + STACK CROSS-HIGHLIGHT
      ===================================================================== */
   const chips=$('#chips'),pc=$('#pcount'),cnt={};
-  rows.forEach(a=>a.dataset.tags.split('|').forEach(t=>cnt[t]=(cnt[t]||0)+1));
+  mods.forEach(a=>a.dataset.tags.split('|').forEach(t=>cnt[t]=(cnt[t]||0)+1));
   ['All',...Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b)).slice(0,7)].forEach(t=>{
-    const b=mk('button','',t);b.type='button';b.dataset.t=t;b.append(mk('small','',String(t==='All'?rows.length:cnt[t])));chips.append(b);
+    const b=mk('button','',t);b.type='button';b.dataset.t=t;b.append(mk('small','',`[${t==='All'?mods.length:cnt[t]}]`));chips.append(b);
   });
   function filt(t){
-    let n=0,firstOk=-1;
-    rows.forEach((a,i)=>{const ok=t==='All'||a.dataset.tags.split('|').includes(t);a.classList.toggle('off',!ok);if(ok){n++;if(firstOk<0)firstOk=i}});
+    let n=0;
+    mods.forEach(a=>{const ok=t==='All'||a.dataset.tags.split('|').includes(t);a.classList.toggle('off',!ok);if(ok)n++});
     $$('button',chips).forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
-    if(pc)pc.textContent=`${n} / ${rows.length}`;
-    if(firstOk>=0&&rows[activeProj].classList.contains('off'))renderLiveStage(firstOk);
+    if(pc)pc.textContent=`ACTIVE MODULES: ${String(n).padStart(2,'0')} / ${String(mods.length).padStart(2,'0')}`;
   }
   if(chips){chips.onclick=e=>{const b=e.target.closest('button');if(b)filt(b.dataset.t)};filt('All')}
 
   $$('.sl button').forEach(b=>{
-    const s=b.dataset.skill,hit=on=>rows.forEach(a=>a.classList.toggle('hit',on&&a.dataset.tags.split('|').includes(s)));
+    const s=b.dataset.skill,hit=on=>mods.forEach(a=>a.classList.toggle('hit',on&&a.dataset.tags.split('|').includes(s)));
     b.onpointerenter=b.onfocus=()=>hit(true);b.onpointerleave=b.onblur=()=>hit(false);
     b.onclick=()=>{hit(false);filt(cnt[s]?s:'All');$('#proyek').scrollIntoView({behavior:reduce?'auto':'smooth'})};
   });
