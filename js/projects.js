@@ -575,6 +575,7 @@ const SP='cubic-bezier(.19,1,.22,1)';
     }
     if(!pm.open)pm.showModal();
   };
+  window.openProjectModal=openModal;
   if(pm){
     $('#pm-x').onclick=()=>pm.close();
     pm.onclick=e=>{if(e.target===pm)pm.close()};

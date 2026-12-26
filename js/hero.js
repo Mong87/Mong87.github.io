@@ -1,5 +1,6 @@
-/* js/hero.js: Circular Midnight/Light switcher + Telemetry SVG sync, 3D card-shuffle Hero deck,
-   adaptive frosted header over Warm Ivory #about, mobile drawer, scroll hairline, Activity/SQL toggle, and email copy */
+/* js/hero.js: Aizen Kyoka Suigetsu Shatter-Glass Reality Switcher, multi-plane Hero parallax,
+   Hero mirror-shard quick inspector, adaptive frosted header, silky rAF smooth scroll,
+   mobile drawer, Activity/SQL toggle, and click-to-copy email */
 (()=>{
   const telProj=(CFG.projects||[]).find(p=>p.artifact==='telemetry')||{};
   const telLight=telProj.imgLight||'assets/img/mong87-light.svg';
@@ -15,7 +16,7 @@
   };
 
   /* 1. Muken Abyss (Default) <-> Kyoka Suigetsu Moonlit Mirror Switcher with Shatter-Glass FX */
-  const tBtn=$('#theme-btn'),kSeal=$('#kyoka-seal');
+  const tBtn=$('#theme-btn'),kSeal=$('#kyoka-seal'),hShatter=$('#hero-shatter');
   const syncThemeAssets=()=>{
     const isLight=root.dataset.theme==='light';
     if(tBtn)tBtn.setAttribute('aria-pressed',String(isLight));
@@ -40,70 +41,40 @@
       applyTheme(next);
     }
   };
-  if(tBtn)tBtn.onclick=()=>shatterSwitch(tBtn);
-  if(kSeal)kSeal.onclick=()=>shatterSwitch(kSeal);
+  [tBtn,kSeal,hShatter].forEach(el=>{if(el)el.onclick=()=>shatterSwitch(el)});
   syncThemeAssets();
   queueMicrotask(syncThemeAssets);
 
-  /* 2. 3D Perspective Card-Shuffle Hero Deck (physical deal-out sweep + hover tilt + gentle auto-cycle) */
-  const fan=$('#hero-fan'),fanCap=$('#fan-cap'),fanDots=$$('#fan-dots i');
-  if(fan){
-    const shots=$$('.fan-shot',fan);
-    const labels=['01 / 03 \u2014 JOMOKCINEMA','02 / 03 \u2014 Studio Seat Picker','03 / 03 \u2014 Habit Tracker'];
-    let topIdx=0,dealing=false,hovering=false,autoId=0;
-
-    const commitSlots=()=>{
-      topIdx=(topIdx+1)%shots.length;
-      shots.forEach((el,i)=>{
-        const slot=(i-topIdx+shots.length)%shots.length;
-        el.dataset.slot=String(slot);
-      });
-      if(fanCap)fanCap.textContent=labels[topIdx];
-      fanDots.forEach((d,i)=>d.classList.toggle('on',i===topIdx));
-    };
-
-    const startAuto=()=>{
-      clearInterval(autoId);
-      if(reduce)return;
-      autoId=setInterval(()=>{
-        if(!hovering&&!document.hidden&&scrollY<innerHeight*.75)cycle(false);
-      },7500);
-    };
-
-    const cycle=(manual=true)=>{
-      if(dealing||!shots.length)return;
-      if(manual)startAuto();
-      if(reduce){commitSlots();return}
-      const front=shots[topIdx];
-      dealing=true;
-      front.classList.add('dealing');
-      setTimeout(()=>{
-        commitSlots();
-        front.classList.remove('dealing');
-        setTimeout(()=>{dealing=false},220);
-      },240);
-    };
-
-    fan.addEventListener('click',()=>cycle(true));
-    fan.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cycle(true)}});
-
-    if(!reduce){
-      fan.addEventListener('pointerenter',()=>{hovering=true});
-      fan.addEventListener('pointermove',e=>{
-        const r=fan.getBoundingClientRect();
-        const nx=(e.clientX-r.left)/r.width-.5;
-        const ny=(e.clientY-r.top)/r.height-.5;
-        fan.style.setProperty('--frx',(-ny*10).toFixed(2)+'deg');
-        fan.style.setProperty('--fry',(nx*13).toFixed(2)+'deg');
-      });
-      fan.addEventListener('pointerleave',()=>{
-        hovering=false;
-        fan.style.setProperty('--frx','0deg');
-        fan.style.setProperty('--fry','0deg');
-      });
-      startAuto();
-    }
+  /* 2. Multi-Plane 3D Parallax across Aizen Bankai Hero Key Visual & Rotating Kido Seal */
+  const heroSec=$('.hero'),heroBg=$('#hero-bg'),kidoSeal=$('#kido-seal');
+  if(heroSec&&!reduce){
+    heroSec.addEventListener('pointermove',e=>{
+      const r=heroSec.getBoundingClientRect();
+      const nx=(e.clientX-r.left)/Math.max(1,r.width)-.5;
+      const ny=(e.clientY-r.top)/Math.max(1,r.height)-.5;
+      if(heroBg){
+        heroBg.style.setProperty('--bpx',(-nx*22).toFixed(1)+'px');
+        heroBg.style.setProperty('--bpy',(-ny*16).toFixed(1)+'px');
+      }
+      if(kidoSeal){
+        kidoSeal.style.setProperty('--spx',(nx*34).toFixed(1)+'px');
+        kidoSeal.style.setProperty('--spy',(ny*24).toFixed(1)+'px');
+      }
+    },{passive:true});
+    heroSec.addEventListener('pointerleave',()=>{
+      if(heroBg){heroBg.style.setProperty('--bpx','0px');heroBg.style.setProperty('--bpy','0px')}
+      if(kidoSeal){kidoSeal.style.setProperty('--spx','0px');kidoSeal.style.setProperty('--spy','0px')}
+    });
   }
+
+  /* Quick-inspect bindings for Hero Mirror-Shard project strip */
+  $$('[data-hero-inspect]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(window.openProjectModal){
+        window.openProjectModal(+btn.dataset.heroInspect,btn.dataset.heroMode||undefined);
+      }
+    });
+  });
 
   /* 3. Mobile navigation drawer */
   const mbtn=$('#mbtn'),mdrawer=$('#mdrawer');
@@ -140,7 +111,7 @@
   addEventListener('resize',syncHeaderSurface);
   onScroll();
 
-  /* Silky cancelable smooth scroll for all in-page nav links (never stalls on long scrolls or repeat clicks) */
+  /* Silky cancelable smooth scroll for all in-page nav links */
   let scrollRaf=0;
   const stopSmooth=()=>{if(scrollRaf){cancelAnimationFrame(scrollRaf);scrollRaf=0}};
   addEventListener('wheel',stopSmooth,{passive:true});

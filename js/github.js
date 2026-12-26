@@ -8,10 +8,21 @@ const ghRun=async()=>{
     if(!url||!els.length)return;
     const src=url+(url.includes('?')?'&':'?')+'s=160';
     const probe=new Image();
+    probe.crossOrigin='anonymous';
     probe.onload=()=>{
       els.forEach(im=>{im.src=src});
       const fav=$('link[rel="icon"]');
-      if(fav&&/^https?:/.test(location.protocol))fav.href=src;
+      if(fav&&/^https?:/.test(location.protocol)){
+        try{
+          const cv=document.createElement('canvas');
+          cv.width=64;cv.height=64;
+          const c=cv.getContext('2d');
+          c.beginPath();c.arc(32,32,32,0,Math.PI*2);c.fillStyle='#A855F7';c.fill();
+          c.save();c.beginPath();c.arc(32,32,30,0,Math.PI*2);c.clip();
+          c.drawImage(probe,2,2,60,60);c.restore();
+          fav.href=cv.toDataURL('image/png');
+        }catch(e){}
+      }
     };
     probe.src=src;
   };

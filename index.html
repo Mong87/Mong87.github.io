@@ -21,12 +21,12 @@ try{if(localStorage.getItem('mong87_aizen_mode')==='light')document.documentElem
 <div class="cur" id="cur" aria-hidden="true"><span></span></div>
 <canvas id="shatter-fx" aria-hidden="true"></canvas>
 
-<!-- MINIMAL FLOATING TOP BAR -->
+<!-- ADAPTIVE BLEACH TYBW FLOATING TOP BAR -->
 <div class="top-wrap">
   <div class="wrap">
     <header class="top">
       <a class="id" href="#top">
-        <img src="assets/img/avatar.jpg" data-avatar alt="@Mong87" width="30" height="30">
+        <img src="assets/img/avatar.jpg" data-avatar alt="@Mong87" width="32" height="32">
         <span>Raymond <span class="mid-name">Tompeter </span>Werang</span>
       </a>
 
@@ -44,9 +44,9 @@ try{if(localStorage.getItem('mong87_aizen_mode')==='light')document.documentElem
           <span id="htitle">Star<span class="s-art"> &mdash; Gakuen</span></span>
         </button>
 
-        <button class="theme-btn" id="theme-btn" type="button" title="Shatter illusion (Muken Abyss / Moonlit Mirror)" aria-label="Shatter illusion to switch between Muken Dark and Moonlit Mirror Light theme">
-          <svg class="ic-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 21 12 12 22 3 12"/><line x1="12" y1="2" x2="12" y2="22"/><line x1="7.5" y1="7" x2="16.5" y2="17"/></svg>
-          <svg class="ic-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 21 12 12 22 3 12"/><circle cx="12" cy="12" r="3"/></svg>
+        <button class="theme-btn" id="theme-btn" type="button" title="Kudakero, Kyōka Suigetsu — switch Muken Dark / Moonlit Mirror Light" aria-label="Shatter illusion to switch between Muken Dark and Moonlit Mirror Light theme">
+          <svg class="ic-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/><polygon points="12 6 17 12 12 18 7 12"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+          <svg class="ic-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/><line x1="12" y1="2" x2="12" y2="22"/><line x1="3" y1="7" x2="21" y2="17"/></svg>
         </button>
 
         <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="mdrawer" aria-label="Toggle navigation menu">
@@ -58,19 +58,57 @@ try{if(localStorage.getItem('mong87_aizen_mode')==='light')document.documentElem
 
   <div class="mdrawer" id="mdrawer" hidden>
     <nav aria-label="Mobile navigation">
-      <a href="#work">Work<span>06</span></a>
-      <a href="#schema">Schema Lab<span>ERD / LRS</span></a>
-      <a href="#about">About<span>Bio &amp; Certs</span></a>
-      <a href="#activity">Activity<span>GitHub &amp; SQL</span></a>
-      <a href="#contact">Contact<span>Email</span></a>
+      <a href="#work">Work<span>壱 &middot; 06</span></a>
+      <a href="#schema">Schema Lab<span>弐 &middot; ERD / LRS</span></a>
+      <a href="#about">About<span>参 &middot; Bio &amp; Certs</span></a>
+      <a href="#activity">Activity<span>肆 &middot; GitHub &amp; SQL</span></a>
+      <a href="#contact">Contact<span>伍 &middot; 黒棺</span></a>
     </nav>
   </div>
 </div>
 
 <main>
-  <!-- AIZEN MUKEN ABYSS × KYOKA SUIGETSU HERO -->
+  <!-- AIZEN UNSEEN BANKAI × KYOKA SUIGETSU × KUROHITSUGI HERO -->
   <section class="hero" id="top">
-    <canvas class="atmo-canvas" aria-hidden="true"></canvas>
+    <div class="bankai-bg" id="hero-bg" aria-hidden="true">
+      <img src="assets/img/aizen-hero.jpg" alt="" decoding="async">
+    </div>
+
+    <!-- Rotating Multi-Ring Bleach Kido / Hogyoku / Kyoka Suigetsu Arcane Seal -->
+    <div class="kido-seal-bg" id="kido-seal" aria-hidden="true">
+      <svg viewBox="0 0 460 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <path id="kido-ring-txt" d="M230,230 m-192,0 a192,192 0 1,1 384,0 a192,192 0 1,1 -384,0"/>
+          <radialGradient id="hogyoku-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#E9C46A" stop-opacity=".95"/>
+            <stop offset="42%" stop-color="#C084FC" stop-opacity=".55"/>
+            <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <g class="kido-cw">
+          <circle cx="230" cy="230" r="212" stroke="rgba(216,180,254,.30)" stroke-width="1"/>
+          <circle cx="230" cy="230" r="176" stroke="rgba(233,196,106,.26)" stroke-width=".9" stroke-dasharray="3 6"/>
+          <text fill="rgba(233,224,255,.52)" font-family="Shippori Mincho, serif" font-size="13.5" letter-spacing="8.5">
+            <textPath href="#kido-ring-txt">鏡花水月 ・ 完全催眠 ・ 破道九十 黒棺 ・ 無間 ・ 崩玉 ・ 砕けろ ・ </textPath>
+          </text>
+        </g>
+        <g class="kido-ccw">
+          <!-- Hexagonal Kyoka Suigetsu Tsuba geometry -->
+          <polygon points="230,74 365,152 365,308 230,386 95,308 95,152" stroke="rgba(192,132,252,.42)" stroke-width="1.15"/>
+          <polygon points="230,96 346,163 346,297 230,364 114,297 114,163" stroke="rgba(233,196,106,.30)" stroke-width=".85"/>
+          <!-- Counter-rotated Star of Kurohitsugi -->
+          <polygon points="230,74 346,297 114,297" stroke="rgba(216,180,254,.24)" stroke-width=".9"/>
+          <polygon points="230,386 114,163 346,163" stroke="rgba(216,180,254,.24)" stroke-width=".9"/>
+          <circle cx="230" cy="230" r="106" stroke="rgba(192,132,252,.36)" stroke-width="1" stroke-dasharray="14 6 2 6"/>
+        </g>
+        <g class="kido-core">
+          <circle cx="230" cy="230" r="46" fill="url(#hogyoku-glow)"/>
+          <polygon points="230,192 254,230 230,268 206,230" stroke="rgba(243,240,250,.78)" stroke-width="1.2" fill="rgba(168,85,247,.16)"/>
+          <circle cx="230" cy="230" r="9" fill="#F3F0FA" opacity=".88"/>
+        </g>
+      </svg>
+    </div>
+
     <canvas class="motes-canvas" aria-hidden="true"></canvas>
     <button class="kanji-seal" id="kyoka-seal" type="button" title="Kudakero, Kyōka Suigetsu — click to shatter illusion" aria-label="Kyoka Suigetsu seal — switch reality" data-cur="砕けろ">鏡花水月</button>
 
@@ -80,41 +118,64 @@ try{if(localStorage.getItem('mong87_aizen_mode')==='light')document.documentElem
         <span><span class="jp-mark" aria-hidden="true">鏡花水月</span><span id="top-clock">Jakarta &middot; WIB</span></span>
       </div>
 
-      <h1>
-        <span class="ln-mask"><span class="ln-in">Raymond Werang</span></span>
-        <span class="ln-mask"><span class="ln-in">Web apps <span class="amp">&amp;</span></span></span>
-        <span class="ln-mask"><span class="ln-in">relational databases.</span></span>
-      </h1>
+      <div class="hero-stage">
+        <div class="hero-copy">
+          <div class="bankai-kicker" aria-hidden="true">
+            <span class="bk-jp">破道九十 &middot; 黒棺</span>
+            <i></i>
+            <span>KYŌKA SUIGETSU &middot; @MONG87</span>
+          </div>
 
-      <div class="hero-bottom">
-        <div class="hero-bio">
-          <p>CS student building PHP/MySQL platforms, local-first JavaScript tools, and clean 3NF database models under @Mong87.</p>
+          <h1>
+            <span class="ln-mask"><span class="ln-in">Raymond Werang</span></span>
+            <span class="ln-mask"><span class="ln-in">Web apps <span class="amp">&amp;</span></span></span>
+            <span class="ln-mask"><span class="ln-in">relational databases.</span></span>
+          </h1>
+
+          <p class="hero-lead">CS student building PHP/MySQL platforms, local-first JavaScript tools, and clean 3NF database models under @Mong87.</p>
+
           <div class="hero-actions">
-            <a class="btn-ink" href="#work" data-cur="Scroll">Explore work &darr;</a>
+            <a class="btn-bankai" href="#work">Explore work &darr;</a>
+            <button class="btn-shatter" id="hero-shatter" type="button">
+              <span class="sh-gem" aria-hidden="true"></span>
+              <span>Shatter &middot; 砕けろ</span>
+            </button>
             <a class="lnk-line" href="#schema" data-cur="Open">Schema Lab &rarr;</a>
             <a class="lnk-line" data-gh target="_blank" rel="noopener" data-cur="GitHub ↗">GitHub &nearr;</a>
           </div>
-        </div>
 
-        <!-- Tactile fanned stack of Raymond's real screenshots (click to cycle front print!) -->
-        <div class="fan-wrap">
-          <div class="fan" id="hero-fan" role="button" tabindex="0" aria-label="Cycle featured project screenshots" data-cur="Next shot">
-            <div class="fan-shot" data-slot="0"><img src="assets/img/real-jomok-home.jpg" alt="JOMOKCINEMA homepage"></div>
-            <div class="fan-shot" data-slot="1"><img src="assets/img/real-jomok-seats.jpg" alt="JOMOKCINEMA seat picker"></div>
-            <div class="fan-shot" data-slot="2"><img src="assets/img/real-habit.jpg" alt="Habit Tracker live app"></div>
-            <span class="fan-cap"><span class="fan-dots" id="fan-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span id="fan-cap">01 / 03 &mdash; JOMOKCINEMA</span></span>
+          <!-- Compact Chamfered Mirror-Shard Project Strip (keeps right-hand Aizen Bankai art 100% unobstructed!) -->
+          <div class="hero-strip" aria-label="Featured works quick inspect">
+            <button class="hshot" type="button" data-hero-inspect="0" data-cur="Inspect">
+              <img src="assets/img/real-jomok-home.jpg" alt="JOMOKCINEMA homepage">
+              <span><b>01</b> JOMOKCINEMA</span>
+            </button>
+            <button class="hshot" type="button" data-hero-inspect="0" data-hero-mode="seats" data-cur="Seat UI">
+              <img src="assets/img/real-jomok-seats.jpg" alt="JOMOKCINEMA seat picker">
+              <span><b>02</b> Seat Picker</span>
+            </button>
+            <button class="hshot" type="button" data-hero-inspect="1" data-cur="Inspect">
+              <img src="assets/img/real-habit.jpg" alt="Habit Tracker live app">
+              <span><b>03</b> Habit Tracker</span>
+            </button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- UNBOXED EDITORIAL WORK SPREADS & HOVER-PREVIEW ARCHIVE -->
+  <!-- HEXAGONAL KYOKA SUIGETSU TSUBA DIVIDER -->
+  <div class="tsuba-div" aria-hidden="true"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/><polygon points="12 7 16.5 12 12 17 7.5 12"/></svg></span></div>
+
+  <!-- CHAMFERED KUROHITSUGI EDITORIAL WORK SPREADS & HOVER-PREVIEW ARCHIVE -->
   <section class="sec" id="work">
     <div class="wrap">
       <div class="sec-hd rv">
-        <h2>Work</h2>
-        <p class="sec-sub">Real web applications, Python tools, and normalized 3NF relational models — presented without boilerplate mockups.</p>
+        <div class="sec-title-grp">
+          <span class="sec-kanji" aria-hidden="true">壱</span>
+          <h2>Work</h2>
+        </div>
+        <p class="sec-sub">Real web applications, Python tools, and normalized 3NF relational models &mdash; presented without boilerplate mockups.</p>
       </div>
 
       <div id="work-spreads"></div>
@@ -129,11 +190,16 @@ try{if(localStorage.getItem('mong87_aizen_mode')==='light')document.documentElem
     </div>
   </section>
 
-  <!-- PRO-TOOL FULL-BLEED SCHEMA LAB (CHEN ERD & CROW'S FOOT LRS) -->
+  <div class="tsuba-div" aria-hidden="true"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/><polygon points="12 7 16.5 12 12 17 7.5 12"/></svg></span></div>
+
+  <!-- MUKEN OBSIDIAN PRO SCHEMA LAB (CHEN ERD & CROW'S FOOT LRS) -->
   <section class="sec sec-alt" id="schema">
     <div class="wrap">
       <div class="sec-hd rv">
-        <h2>Schema Lab</h2>
+        <div class="sec-title-grp">
+          <span class="sec-kanji" aria-hidden="true">弐</span>
+          <h2>Schema Lab</h2>
+        </div>
         <p class="sec-sub">Interactive Chen ERD and Crow&rsquo;s Foot LRS drafting canvas. Drag entities or tables to trace keys, zoom, tilt in 3D, and step from UNF through 3NF.</p>
       </div>
 
@@ -144,7 +210,7 @@ try{if(localStorage.getItem('mong87_aizen_mode')==='light')document.documentElem
     </div>
   </section>
 
-  <!-- HIGH-CONTRAST WARM IVORY ABOUT CHAPTER, VINYL + SPOTIFY 2:17, EXPERIENCE & VERIFIED CERTIFICATES -->
+  <!-- HIGH-CONTRAST MOONLIT MIRROR ABOUT CHAPTER, VINYL + SPOTIFY 2:17, EXPERIENCE & CERTIFICATES -->
   <section class="sec sec-light" id="about">
     <div class="wrap about-grid">
       <div class="about-sticky rv">
@@ -187,6 +253,7 @@ try{if(localStorage.getItem('mong87_aizen_mode')==='light')document.documentElem
       </div>
 
       <div class="rv">
+        <div class="ab-kicker" aria-hidden="true"><span class="sec-kanji sm">参</span><span>SUIGETSU &middot; MIRROR REFLECTION</span></div>
         <h2 class="ab-head" id="aboutHeadline"></h2>
         <p class="ab-body" id="aboutText"></p>
 
@@ -206,11 +273,14 @@ try{if(localStorage.getItem('mong87_aizen_mode')==='light')document.documentElem
     </div>
   </section>
 
-  <!-- UNBOXED GITHUB ACTIVITY, WAKATIME & SQL CONSOLE -->
+  <!-- REIATSU AMETHYST GITHUB ACTIVITY, WAKATIME & SQL CONSOLE -->
   <section class="sec sec-alt" id="activity">
     <div class="wrap">
       <div class="sec-hd rv">
-        <h2>Activity</h2>
+        <div class="sec-title-grp">
+          <span class="sec-kanji" aria-hidden="true">肆</span>
+          <h2>Activity</h2>
+        </div>
         <div class="seg-sw" role="group" aria-label="Switch activity view">
           <button type="button" id="tab-act" aria-pressed="true">GitHub &amp; WakaTime</button>
           <button type="button" id="tab-sql" aria-pressed="false">SQL Console</button>
@@ -268,13 +338,15 @@ try{if(localStorage.getItem('mong87_aizen_mode')==='light')document.documentElem
   </section>
 </main>
 
-<!-- MUKEN CLOSING OVER LIVING REIATSU ATMOSPHERE -->
+<!-- HADO #90: KUROHITSUGI MUKEN CLOSING FINALE -->
 <footer class="closing" id="contact">
-  <canvas class="atmo-canvas" aria-hidden="true"></canvas>
+  <div class="bankai-bg closing-bg" aria-hidden="true">
+    <img src="assets/img/aizen-closing.jpg" alt="" loading="lazy" decoding="async">
+  </div>
   <canvas class="motes-canvas" aria-hidden="true"></canvas>
-  <span class="closing-kanji" aria-hidden="true">黒棺</span>
+  <span class="closing-kanji" aria-hidden="true">破道九十・黒棺</span>
   <div class="wrap rv">
-    <p class="closing-eyebrow">Available for web collaborations, database projects &amp; internships</p>
+    <p class="closing-eyebrow"><span class="sec-kanji sm" aria-hidden="true">伍</span> Available for web collaborations, database projects &amp; internships</p>
     <h2>Start a conversation.</h2>
 
     <div class="mail-line">

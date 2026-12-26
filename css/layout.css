@@ -1,6 +1,4 @@
-/* css/layout.css: Aizen Muken Abyss & Kyoka Suigetsu Architecture —
-   Adaptive Header with Shatter Prism toggle, Kurohitsugi Monolith Hairlines,
-   Ghosted Vertical Kanji Seal, 3D Reiatsu Card-Shuffle Deck, and Muken Shader Finale */
+/* css/layout.css: Detailed Aizen Unseen Bankai × Kyoka Suigetsu × Hado #90 Kurohitsugi Architecture */
 
 .top-wrap{
   position:sticky;top:0;z-index:80;
@@ -20,7 +18,7 @@
 }
 .id img{
   width:32px;height:32px;border-radius:50%;object-fit:cover;
-  box-shadow:0 0 0 1.5px var(--reiatsu-bd),0 0 16px -3px rgba(168,85,247,.55);
+  box-shadow:0 0 0 1.5px var(--reiatsu-bd),0 0 18px -2px rgba(168,85,247,.62);
 }
 .nav{display:flex;align-items:center;gap:28px}
 .nav a{
@@ -54,27 +52,28 @@
 .snd.go .eq i:nth-child(3){animation-delay:-.44s}
 @keyframes eq{0%{height:22%}100%{height:100%}}
 
-/* Kyoka Suigetsu Prism Reality-Shift Button */
+/* Hexagonal Kyoka Suigetsu Tsuba Reality-Shift Button */
 .theme-btn{
   display:inline-flex;align-items:center;justify-content:center;
-  width:36px;height:36px;border-radius:50%;
-  border:1px solid var(--reiatsu-bd);background:var(--reiatsu-soft);
+  width:36px;height:36px;border-radius:0;
+  clip-path:polygon(50% 0%,94% 25%,94% 75%,50% 100%,6% 75%,6% 25%);
+  border:0;background:var(--reiatsu-soft);
   color:var(--reiatsu-hi);cursor:pointer;
-  transition:border-color .22s,transform .32s var(--ease),background-color .22s,box-shadow .25s;
+  box-shadow:inset 0 0 0 1px var(--reiatsu-bd);
+  transition:transform .36s var(--ease),background-color .22s,color .22s;
 }
 .theme-btn:hover{
-  border-color:var(--gold);background:var(--surf);color:var(--gold);
-  transform:rotate(45deg) scale(1.06);
-  box-shadow:0 0 22px -4px rgba(168,85,247,.55);
+  background:var(--reiatsu);color:#FFFFFF;
+  transform:rotate(60deg) scale(1.08);
 }
 .theme-btn .ic-moon{display:none}
 :root[data-theme="light"] .theme-btn .ic-sun{display:none}
 :root[data-theme="light"] .theme-btn .ic-moon{display:block}
-.top-wrap.over-light .theme-btn{color:var(--reiatsu);border-color:var(--reiatsu-bd);background:var(--reiatsu-soft)}
+.top-wrap.over-light .theme-btn{color:var(--reiatsu);background:var(--reiatsu-soft)}
 
 .mbtn{
   display:none;align-items:center;justify-content:center;
-  width:34px;height:34px;border-radius:50%;
+  width:34px;height:34px;
   border:1px solid var(--line-2);background:transparent;cursor:pointer;
 }
 .mbtn span{display:flex;flex-direction:column;gap:4px;width:14px}
@@ -96,72 +95,127 @@
 .mdrawer a span{font:400 .78rem var(--mono);color:var(--mute)}
 
 /* =====================================================================
-   AIZEN MUKEN ABYSS × KYOKA SUIGETSU HERO
+   BESPOKE AIZEN BANKAI HERO SCENE (KYOKA SUIGETSU × KUROHITSUGI × HOGYOKU)
    ===================================================================== */
 .hero{
   position:relative;overflow:hidden;
   min-height:calc(100svh - 66px);
-  display:flex;flex-direction:column;justify-content:space-between;
-  padding:clamp(34px,5.6vh,68px) 0 clamp(32px,4.5vh,48px);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(26px,4.2vh,52px) 0 clamp(30px,4.5vh,52px);
+  background:#040308;
 }
-/* Subtle Kurohitsugi monolithic vertical refraction lines */
-.hero::before{
-  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:
-    linear-gradient(90deg,transparent 0%,transparent calc(25% - .5px),rgba(192,132,252,.055) 25%,transparent calc(25% + .5px),transparent calc(75% - .5px),rgba(233,196,106,.05) 75%,transparent calc(75% + .5px),transparent 100%),
-    radial-gradient(65% 55% at 84% 72%,rgba(168,85,247,.12),transparent 70%);
+:root[data-theme="light"] .hero{background:#F2EFF7}
+
+/* Full-bleed Key-Visual Layer with Multi-Plane Parallax & Clean Left Contrast Vignette */
+.bankai-bg{
+  position:absolute;inset:-24px;z-index:0;pointer-events:none;
+  transform:translate3d(var(--bpx,0px),var(--bpy,0px),0) scale(1.03);
+  transition:transform .45s var(--ease),filter .45s var(--ease),opacity .45s var(--ease);
+  will-change:transform;
 }
-:root[data-theme="light"] .hero::before{
+.bankai-bg img{
+  width:100%;height:100%;object-fit:cover;object-position:72% 48%;
+  opacity:.94;
+  animation:bankaiBreath 18s ease-in-out infinite alternate;
+}
+@keyframes bankaiBreath{from{transform:scale(1)}to{transform:scale(1.035)}}
+/* Crisp left & bottom obsidian fade so typography has 100% AAA readability while right Bankai art shines! */
+.bankai-bg::after{
+  content:"";position:absolute;inset:0;
   background:
-    linear-gradient(90deg,transparent 0%,transparent calc(25% - .5px),rgba(109,40,217,.06) 25%,transparent calc(25% + .5px),transparent calc(75% - .5px),rgba(109,40,217,.05) 75%,transparent calc(75% + .5px),transparent 100%);
+    linear-gradient(90deg,#040308 0%,rgba(4,3,8,.90) 32%,rgba(4,3,8,.42) 56%,rgba(4,3,8,.10) 78%,rgba(4,3,8,.38) 100%),
+    linear-gradient(180deg,rgba(4,3,8,.52) 0%,transparent 22%,transparent 76%,#05040A 100%);
+}
+/* Moonlit Mirror (Light Mode) ethereal inverted silver-lavender key visual */
+:root[data-theme="light"] .bankai-bg img{
+  filter:invert(1) hue-rotate(178deg) saturate(1.15) contrast(.92) brightness(1.04);
+  opacity:.42;
+}
+:root[data-theme="light"] .bankai-bg::after{
+  background:
+    linear-gradient(90deg,#F2EFF7 0%,rgba(242,239,247,.94) 36%,rgba(242,239,247,.58) 64%,rgba(242,239,247,.25) 100%),
+    linear-gradient(180deg,rgba(242,239,247,.65) 0%,transparent 22%,transparent 76%,#F2EFF7 100%);
 }
 
-.atmo-canvas,.motes-canvas{
+/* Multi-Ring Rotating Bleach Kido / Hogyoku / Kyoka Suigetsu Seal SVG */
+.kido-seal-bg{
+  position:absolute;right:clamp(3%,9vw,13%);top:50%;z-index:1;pointer-events:none;
+  width:clamp(340px,36vw,520px);aspect-ratio:1/1;
+  transform:translate3d(var(--spx,0px),calc(-52% + var(--spy,0px)),0);
+  transition:transform .5s var(--ease);
+  mix-blend-mode:screen;opacity:.62;
+  will-change:transform;
+}
+:root[data-theme="light"] .kido-seal-bg{mix-blend-mode:multiply;opacity:.22;filter:invert(1) hue-rotate(180deg)}
+.kido-seal-bg svg{width:100%;height:100%;overflow:visible}
+.kido-cw{transform-origin:230px 230px;animation:kidoSpin 68s linear infinite}
+.kido-ccw{transform-origin:230px 230px;animation:kidoSpin 44s linear infinite reverse}
+.kido-core{transform-origin:230px 230px;animation:hogyokuPulse 4.2s ease-in-out infinite}
+@keyframes kidoSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes hogyokuPulse{0%,100%{transform:scale(.94);opacity:.78}50%{transform:scale(1.07);opacity:1}}
+
+.motes-canvas{
   position:absolute;inset:0;width:100%;height:100%;
-  pointer-events:none;
+  z-index:2;pointer-events:none;
 }
-.atmo-canvas{z-index:0}
-.motes-canvas{z-index:1}
-.hero>.wrap{position:relative;z-index:2;width:100%}
+.hero>.wrap{position:relative;z-index:3;width:100%}
 
-/* Kubo-inspired ghosted vertical Japanese editorial seal (click to shatter illusion!) */
+/* Clickable Vertical Kubo-style Japanese Seal (click to shatter illusion!) */
 .kanji-seal{
-  position:absolute;right:clamp(12px,2.2vw,34px);top:clamp(74px,11vh,118px);z-index:3;
+  position:absolute;right:clamp(12px,2vw,30px);top:clamp(68px,10vh,112px);z-index:4;
   writing-mode:vertical-rl;text-orientation:upright;
-  font:500 clamp(2.4rem,4.6vw,4.3rem)/1 var(--serif);
-  letter-spacing:.18em;color:var(--reiatsu-hi);opacity:.13;
-  background:none;border:0;padding:6px;cursor:pointer;
-  transition:opacity .35s var(--ease),color .35s,transform .4s var(--ease),text-shadow .35s;
+  font:700 clamp(2.1rem,3.8vw,3.5rem)/1 var(--serif);
+  letter-spacing:.22em;color:var(--ink);opacity:.26;
+  background:none;border:0;padding:8px 4px;cursor:pointer;
+  text-shadow:0 0 24px rgba(168,85,247,.55);
+  transition:opacity .32s var(--ease),color .32s,transform .38s var(--ease),text-shadow .32s;
 }
 .kanji-seal:hover{
-  opacity:.46;color:var(--gold);transform:translateY(-4px);
-  text-shadow:0 0 28px rgba(192,132,252,.55);
+  opacity:.95;color:var(--gold);transform:translateY(-4px);
+  text-shadow:0 0 30px rgba(233,196,106,.75),0 0 12px rgba(168,85,247,.8);
 }
-:root[data-theme="light"] .kanji-seal{color:var(--reiatsu);opacity:.11}
-:root[data-theme="light"] .kanji-seal:hover{opacity:.42;color:var(--reiatsu)}
+:root[data-theme="light"] .kanji-seal{color:var(--reiatsu);opacity:.22;text-shadow:none}
+:root[data-theme="light"] .kanji-seal:hover{opacity:.85;color:var(--reiatsu)}
 
 .hero-top-meta{
   display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;
-  font:400 .79rem var(--mono);color:var(--ink-2);
-  margin-bottom:clamp(26px,4.5vh,52px);
+  font:400 .78rem var(--mono);color:var(--ink-2);
+  margin-bottom:clamp(22px,4vh,44px);
 }
 .hero-top-meta .jp-mark{
-  font-family:var(--serif);color:var(--gold);letter-spacing:.12em;margin-right:8px;opacity:.9;
+  font-family:var(--serif);color:var(--gold);letter-spacing:.14em;margin-right:10px;
 }
-@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(168,85,247,.6)}60%{box-shadow:0 0 0 8px rgba(168,85,247,0)}}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(168,85,247,.65)}60%{box-shadow:0 0 0 8px rgba(168,85,247,0)}}
 .hero-top-meta .dot{
   display:inline-block;width:7px;height:7px;border-radius:50%;
   background:var(--reiatsu-hi);margin-right:8px;vertical-align:middle;
   animation:pulseDot 2.6s ease-out infinite;
 }
 
+.hero-stage{
+  display:grid;
+  grid-template-columns:minmax(0,740px) minmax(0,1fr);
+  align-items:end;
+}
+.hero-copy{display:flex;flex-direction:column;align-items:flex-start}
+
+.bankai-kicker{
+  display:inline-flex;align-items:center;gap:10px;white-space:nowrap;
+  font:500 clamp(.64rem,2.6vw,.74rem)/1 var(--mono);letter-spacing:.12em;color:var(--reiatsu-hi);
+  margin-bottom:16px;
+}
+.bankai-kicker .bk-jp{font-family:var(--serif);color:var(--gold);letter-spacing:.16em;font-size:clamp(.72rem,2.9vw,.82rem)}
+.bankai-kicker i{display:block;width:24px;height:1px;flex:none;background:linear-gradient(90deg,var(--gold),var(--reiatsu))}
+
 @keyframes maskUp{from{transform:translateY(112%);opacity:.01}to{transform:none;opacity:1}}
 .hero h1{
   margin:0;
-  font:700 clamp(2.9rem,7.2vw,6.95rem)/.95 var(--disp);
-  letter-spacing:-.048em;color:var(--ink);
+  font:700 clamp(2.55rem,4.75vw,4.75rem)/.97 var(--disp);
+  letter-spacing:-.046em;color:var(--ink);
+  text-shadow:0 12px 42px rgba(4,3,8,.65);
   will-change:transform,opacity;
 }
+:root[data-theme="light"] .hero h1{text-shadow:none}
 .hero h1 .ln-mask{display:block;overflow:hidden;padding-bottom:.07em;margin-bottom:-.07em}
 .hero h1 .ln-in{display:block;animation:maskUp .88s var(--ease) both}
 .hero h1 .ln-mask:nth-child(2) .ln-in{animation-delay:.09s;font-weight:500;color:var(--ink-2)}
@@ -173,98 +227,102 @@
   padding-right:.08em;
 }
 
-.hero-bottom{
-  margin-top:clamp(34px,5.4vh,64px);
-  display:grid;
-  grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
-  gap:28px 56px;align-items:end;
+.hero-lead{
+  margin:22px 0 26px;max-width:44ch;
+  font-size:1.02rem;line-height:1.68;color:var(--ink-2);
 }
-.hero-bio p{
-  margin:0 0 24px;max-width:44ch;
-  font-size:1.03rem;line-height:1.68;color:var(--ink-2);
-}
-.hero-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.btn-ink{
+
+/* Chamfered Bleach TYBW Action Bar */
+.hero-actions{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap}
+.btn-bankai{
   display:inline-flex;align-items:center;gap:8px;
-  padding:13px 24px;border-radius:999px;
+  padding:13px 26px;
+  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
   background:var(--ink);color:var(--bg);
   font:600 .88rem var(--sans);letter-spacing:-.01em;
-  box-shadow:0 12px 32px -8px rgba(168,85,247,.45);
-  transition:transform .28s var(--ease),box-shadow .28s var(--ease),opacity .2s;
+  transition:transform .28s var(--ease),background-color .22s,color .22s;
   will-change:transform;
 }
-.btn-ink:hover{box-shadow:0 16px 40px -8px rgba(233,196,106,.45),0 0 0 1px var(--reiatsu-bd)}
+.btn-bankai:hover{background:var(--reiatsu-hi);color:#05040A;transform:translateY(-2px)}
+:root[data-theme="light"] .btn-bankai:hover{background:var(--reiatsu);color:#FFFFFF}
+
+.btn-shatter{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:12px 20px;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  border:0;background:rgba(168,85,247,.16);
+  box-shadow:inset 0 0 0 1px var(--reiatsu-bd);
+  color:var(--ink);cursor:pointer;
+  font:500 .84rem var(--sans);
+  backdrop-filter:blur(10px);
+  transition:background-color .22s,transform .26s var(--ease),color .22s;
+}
+.btn-shatter .sh-gem{
+  width:8px;height:8px;background:var(--gold);transform:rotate(45deg);
+  box-shadow:0 0 10px var(--gold);
+  transition:transform .35s var(--ease);
+}
+.btn-shatter:hover{background:rgba(168,85,247,.32);transform:translateY(-2px)}
+.btn-shatter:hover .sh-gem{transform:rotate(225deg) scale(1.2)}
+
 .lnk-line{
-  font:500 .9rem var(--sans);color:var(--ink);
+  font:500 .89rem var(--sans);color:var(--ink);
   padding-bottom:3px;border-bottom:1.5px solid var(--line-2);
   transition:border-color .2s,color .2s;
 }
-.lnk-line:hover{border-bottom-color:var(--reiatsu-hi);color:var(--ink)}
+.lnk-line:hover{border-bottom-color:var(--gold);color:var(--ink)}
 
-/* 3D PERSPECTIVE KYOKA SUIGETSU CARD-SHUFFLE SHOWCASE DECK */
-.fan-wrap{
-  position:relative;height:clamp(236px,29vh,302px);padding-bottom:32px;
-  display:flex;align-items:flex-end;justify-content:flex-end;
-  perspective:1100px;
+/* Bottom-Left Chamfered Mirror-Shard Project Strip (leaves right Bankai art wide open!) */
+.hero-strip{
+  margin-top:clamp(28px,4.2vh,46px);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;width:min(540px,100%);
 }
-.fan{
-  position:relative;width:min(540px,100%);height:100%;
-  cursor:pointer;transform-style:preserve-3d;
-  transform:rotateX(var(--frx,0deg)) rotateY(var(--fry,0deg));
-  transition:transform .32s var(--ease);
+.hshot{
+  position:relative;padding:0;border:0;text-align:left;cursor:pointer;
+  background:#0B0815;overflow:hidden;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  box-shadow:0 16px 38px -12px rgba(0,0,0,.78);
+  transition:transform .38s var(--ease);
 }
-.fan-shot{
-  position:absolute;bottom:0;right:0;
-  width:73%;aspect-ratio:16/10;border-radius:11px;overflow:hidden;
-  box-shadow:0 30px 76px -16px rgba(0,0,0,.85),0 0 0 1px rgba(192,132,252,.22);
-  transform-origin:bottom center;
-  transition:transform .64s var(--ease),box-shadow .45s var(--ease),filter .42s,opacity .42s;
-  background:#090612;
+.hshot::before{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  border:1px solid rgba(192,132,252,.28);
+  transition:border-color .25s;
 }
-/* Diagonal Kyoka Suigetsu mirror-refraction glint across front card */
-.fan-shot::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(122deg,transparent 28%,rgba(216,180,254,.16) 47%,rgba(233,196,106,.12) 51%,transparent 68%);
-  transform:translateX(-115%);
-  transition:transform .72s var(--ease);
+.hshot::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(125deg,transparent 25%,rgba(216,180,254,.24) 48%,rgba(233,196,106,.16) 52%,transparent 72%);
+  transform:translateX(-120%);transition:transform .65s var(--ease);
 }
-.fan:hover .fan-shot[data-slot="0"]::after{transform:translateX(115%)}
-.fan-shot img{width:100%;height:100%;object-fit:cover;object-position:top center}
-
-.fan-shot[data-slot="0"]{z-index:3;transform:translate3d(0,0,24px) rotate(0deg)}
-.fan-shot[data-slot="1"]{z-index:2;transform:translate3d(-18%,-10px,0) rotate(-5.5deg) scale(.94);filter:brightness(.86)}
-.fan-shot[data-slot="2"]{z-index:1;transform:translate3d(-34%,-18px,-20px) rotate(-10.5deg) scale(.88);filter:brightness(.72)}
-
-.fan:hover .fan-shot[data-slot="0"]{
-  transform:translate3d(6px,-8px,32px) rotate(1.6deg);
-  box-shadow:0 36px 86px -14px rgba(88,28,135,.55),0 0 0 1px rgba(216,180,254,.36);
+.hshot:hover{transform:translateY(-4px)}
+.hshot:hover::before{border-color:var(--gold)}
+.hshot:hover::after{transform:translateX(120%)}
+.hshot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center;opacity:.88;transition:transform .5s var(--ease),opacity .3s}
+.hshot:hover img{transform:scale(1.06);opacity:1}
+.hshot span{
+  display:block;padding:7px 9px;
+  font:500 .7rem var(--mono);color:var(--ink-2);
+  background:rgba(9,6,18,.92);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.fan:hover .fan-shot[data-slot="1"]{transform:translate3d(-25%,-17px,4px) rotate(-7.5deg) scale(.95);filter:brightness(.94)}
-.fan:hover .fan-shot[data-slot="2"]{transform:translate3d(-45%,-25px,-16px) rotate(-13.5deg) scale(.90);filter:brightness(.84)}
-
-/* Physical card-deal sweep out animation on click */
-.fan-shot.dealing{
-  z-index:5!important;
-  transform:translate3d(42%,-36px,44px) rotate(11deg) scale(.95)!important;
-  opacity:.12;
-  transition:transform .28s cubic-bezier(.4,0,.2,1),opacity .26s ease;
-}
-
-.fan-cap{
-  position:absolute;right:0;bottom:-30px;z-index:4;
-  font:400 .75rem var(--mono);color:var(--ink-2);
-  display:flex;align-items:center;gap:10px;pointer-events:none;
-}
-.fan-dots{display:inline-flex;gap:5px}
-.fan-dots i{width:6px;height:6px;border-radius:50%;background:var(--line-2);transition:background-color .25s,transform .25s}
-.fan-dots i.on{background:var(--reiatsu-hi);box-shadow:0 0 8px var(--reiatsu);transform:scale(1.3)}
+:root[data-theme="light"] .hshot span{background:rgba(250,248,253,.95);color:var(--ink)}
+.hshot span b{color:var(--gold);margin-right:4px}
 
 /* =====================================================================
-   SHARED UNBOXED EDITORIAL SECTION RHYTHM
+   HEXAGONAL KYOKA SUIGETSU TSUBA DIVIDERS & BLEACH TYBW CHAPTER HEADERS
    ===================================================================== */
+.tsuba-div{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  height:1px;background:var(--line);
+}
+.tsuba-div span{
+  display:grid;place-items:center;width:44px;height:28px;
+  background:var(--bg);color:var(--reiatsu-hi);opacity:.72;
+}
+:root[data-theme="light"] .tsuba-div span{color:var(--reiatsu)}
+
 .sec{
-  padding:clamp(78px,10.5vh,128px) 0;
-  border-top:1px solid var(--line);
+  padding:clamp(78px,10.5vh,126px) 0;
 }
 .sec-alt{background:var(--bg-alt)}
 .sec-hd{
@@ -272,6 +330,16 @@
   gap:24px 48px;flex-wrap:wrap;
   margin-bottom:clamp(38px,5.2vh,58px);
 }
+.sec-title-grp{display:flex;align-items:center;gap:16px}
+.sec-kanji{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:42px;height:42px;flex:none;line-height:1;
+  clip-path:polygon(50% 0%,94% 25%,94% 75%,50% 100%,6% 75%,6% 25%);
+  background:var(--reiatsu-soft);color:var(--gold);
+  font:700 1.05rem/1 var(--serif);
+}
+.sec-kanji.sm{width:30px;height:30px;font-size:.82rem;line-height:1}
+:root[data-theme="light"] .sec-kanji,.sec-light .sec-kanji{color:var(--reiatsu);background:rgba(109,40,217,.14)}
 .sec-hd h2{
   margin:0;
   font:700 clamp(2.15rem,4.5vw,4rem)/.98 var(--disp);
@@ -290,6 +358,11 @@
   align-items:start;
 }
 .about-sticky{position:sticky;top:92px}
+.ab-kicker{
+  display:inline-flex;align-items:center;gap:10px;
+  font:500 .74rem var(--mono);letter-spacing:.12em;color:var(--reiatsu);
+  margin-bottom:14px;
+}
 .ab-head{
   margin:0 0 18px;
   font:700 clamp(1.9rem,3.5vw,3.1rem)/1.05 var(--disp);
@@ -309,27 +382,40 @@
 .ed-h span{font:400 .78rem var(--mono);color:var(--mute)}
 
 /* =====================================================================
-   MUKEN FINALE OVER LIVING REIATSU SHADER
+   HADO #90: KUROHITSUGI MUKEN CLOSING FINALE
    ===================================================================== */
 .closing{
   position:relative;overflow:hidden;
-  min-height:min(74svh,620px);
+  min-height:min(76svh,640px);
   display:flex;flex-direction:column;justify-content:flex-end;
   padding:clamp(90px,13vh,148px) 0 clamp(34px,4vh,46px);
   border-top:1px solid var(--line);
+  background:#040308;
 }
-.closing::before{
-  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(90deg,transparent 0%,transparent calc(25% - .5px),rgba(192,132,252,.05) 25%,transparent calc(25% + .5px),transparent calc(75% - .5px),rgba(233,196,106,.045) 75%,transparent calc(75% + .5px),transparent 100%);
+:root[data-theme="light"] .closing{background:#F2EFF7}
+.closing-bg img{object-position:65% 50%;opacity:.88}
+.closing-bg::after{
+  background:
+    linear-gradient(90deg,#040308 0%,rgba(4,3,8,.88) 38%,rgba(4,3,8,.42) 70%,rgba(4,3,8,.28) 100%),
+    linear-gradient(180deg,#0B0815 0%,rgba(4,3,8,.28) 26%,rgba(4,3,8,.55) 100%);
 }
-.closing>.wrap{position:relative;z-index:2;width:100%}
+:root[data-theme="light"] .closing-bg::after{
+  background:
+    linear-gradient(90deg,#F2EFF7 0%,rgba(242,239,247,.94) 42%,rgba(242,239,247,.52) 100%),
+    linear-gradient(180deg,#E8E2F2 0%,rgba(242,239,247,.4) 30%,rgba(242,239,247,.8) 100%);
+}
+.closing>.wrap{position:relative;z-index:3;width:100%}
 .closing-kanji{
-  position:absolute;right:clamp(14px,2.5vw,38px);top:clamp(36px,6vh,72px);z-index:2;
+  position:absolute;right:clamp(14px,2.4vw,36px);top:clamp(36px,6vh,68px);z-index:3;
   writing-mode:vertical-rl;text-orientation:upright;
-  font:500 clamp(2.1rem,4vw,3.6rem)/1 var(--serif);
-  letter-spacing:.22em;color:var(--reiatsu-hi);opacity:.11;pointer-events:none;
+  font:700 clamp(1.8rem,3.4vw,3rem)/1 var(--serif);
+  letter-spacing:.22em;color:var(--ink);opacity:.20;pointer-events:none;
+  text-shadow:0 0 24px rgba(168,85,247,.55);
 }
-.closing-eyebrow{font:400 .82rem var(--mono);color:var(--ink-2);margin:0 0 16px}
+.closing-eyebrow{
+  display:flex;align-items:center;gap:10px;
+  font:400 .82rem var(--mono);color:var(--ink-2);margin:0 0 18px;
+}
 .closing h2{
   margin:0 0 28px;
   font:700 clamp(2.45rem,5.8vw,5.3rem)/.97 var(--disp);
@@ -356,7 +442,8 @@
 .mail-mega.ping{animation:mailPing .85s var(--ease)}
 .mail-cue{
   font:500 .76rem var(--mono);color:var(--ink-2);
-  padding:4px 11px;border-radius:999px;border:1px solid var(--line-2);
+  padding:5px 13px;border:1px solid var(--line-2);
+  clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px);
   transition:color .2s,border-color .2s,background-color .2s;
 }
 .mail-cue.ok{background:var(--reiatsu);border-color:var(--reiatsu);color:#FFFFFF}
@@ -369,7 +456,7 @@
   padding-bottom:2px;border-bottom:1px solid transparent;
   transition:color .18s,border-color .18s;
 }
-.closing-links a:hover{color:var(--ink);border-bottom-color:var(--reiatsu-hi)}
+.closing-links a:hover{color:var(--ink);border-bottom-color:var(--gold)}
 
 .foot{
   margin-top:clamp(56px,8vh,88px);
@@ -380,15 +467,15 @@
 }
 
 @media(max-height:780px) and (min-width:1021px){
-  .hero{padding:24px 0 32px}
-  .hero-top-meta{margin-bottom:22px}
-  .hero h1{font-size:clamp(2.8rem,6.2vw,5.4rem)}
-  .hero-bottom{margin-top:28px}
-  .fan-wrap{height:232px}
+  .hero{padding:20px 0 28px}
+  .hero-top-meta{margin-bottom:18px}
+  .hero h1{font-size:clamp(2.6rem,5.4vw,4.7rem)}
+  .hero-lead{margin:16px 0 20px}
+  .hero-strip{margin-top:22px}
 }
 @media(max-width:1020px){
-  .hero-bottom{grid-template-columns:1fr;gap:36px}
-  .fan-wrap{height:248px;justify-content:flex-start}
+  .hero-stage{grid-template-columns:1fr}
+  .kido-seal-bg{right:-60px;top:38%;width:320px;opacity:.45}
   .about-grid{grid-template-columns:1fr}
   .about-sticky{position:static;max-width:380px}
 }
@@ -398,11 +485,16 @@
   .top{gap:10px}
   .top-r{gap:10px}
   .kanji-seal,.closing-kanji{display:none}
+  .bankai-bg img{object-position:66% 36%;opacity:.75}
+  .bankai-bg::after{
+    background:
+      linear-gradient(180deg,rgba(4,3,8,.55) 0%,rgba(4,3,8,.68) 44%,rgba(4,3,8,.92) 78%,#05040A 100%);
+  }
 }
 @media(max-width:540px){
   .id .mid-name,.snd .s-art{display:none}
-  .hero{min-height:auto;padding-top:24px}
-  .hero-top-meta{font-size:.71rem;margin-bottom:22px}
-  .fan-wrap{height:212px}
-  .fan-shot{width:76%}
+  .hero{min-height:auto;padding:24px 0 38px}
+  .hero-top-meta{font-size:.71rem;margin-bottom:18px}
+  .hero-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .hshot span{font-size:.62rem;padding:5px 6px}
 }

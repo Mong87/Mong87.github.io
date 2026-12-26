@@ -21,13 +21,14 @@
 .slab-tabs button:hover,.slab-tabs button[aria-pressed="true"]{color:var(--ink)}
 .slab-tabs button[aria-pressed="true"]::after{transform:scaleX(1)}
 
-/* Edge-to-edge architectural dot-matrix workspace */
+/* Chamfered Muken architectural dot-matrix workspace */
 .canvas-lab{
   position:relative;
-  border-radius:16px;overflow:hidden;
+  clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);
+  overflow:hidden;
   background:var(--draft-bg);
   border:1px solid var(--reiatsu-bd);
-  box-shadow:0 26px 70px -22px rgba(0,0,0,.74),0 0 0 1px rgba(192,132,252,.08);
+  box-shadow:0 26px 70px -22px rgba(0,0,0,.74);
 }
 :root[data-theme="light"] .canvas-lab{border-color:var(--line-2);box-shadow:var(--sh-soft)}
 
