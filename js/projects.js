@@ -1,9 +1,9 @@
-/* js/projects.js: Archival Real-Asset Projects Gallery, Tearable JOMOKCINEMA Ticket Stub,
-   Theme-Adaptive Blueprint SVGs, Project Inspector Modal, Interactive Blueprint Schema Lab,
-   Experience Timeline, and Stack Cross-Filter */
+/* js/projects.js: Unboxed Flagship & Dual Editorial Work Spreads, Hairline Archive Index with Floating Spring Preview,
+   Clean Project Inspector Modal, Pro-Tool Schema Lab (Chen ERD, Crow's Foot LRS, Data, Dictionary, SQL DDL),
+   Experience Ledger, and Capabilities Filter */
 const SP='cubic-bezier(.19,1,.22,1)';
 (()=>{
-  const pgrid=$('#pgrid'),slabTabs=$('#slab-tabs'),slabHost=$('#slab-host');
+  const spreadsHost=$('#work-spreads'),plist=$('#plist'),slabTabs=$('#slab-tabs'),slabHost=$('#slab-host');
 
   if($('#skills')){
     $('#skills').append(...Object.entries(CFG.skills).map(([g,a])=>{
@@ -233,14 +233,14 @@ const SP='cubic-bezier(.19,1,.22,1)';
       world.style.transform=`translate3d(${r1(cam.x)}px,${r1(cam.y)}px,0) scale(${cam.z.toFixed(3)})`;
       stage.style.setProperty('--px',r1(cam.x)+'px');
       stage.style.setProperty('--py',r1(cam.y)+'px');
-      stage.style.setProperty('--gs',Math.max(14,r1(28*cam.z))+'px');
+      stage.style.setProperty('--gs',Math.max(14,r1(24*cam.z))+'px');
       if(zval)zval.textContent=Math.round(cam.z*100)+'%';
     };
 
     const fitCam=()=>{
       const L=a._L;if(!L)return;
-      const sw=stage.clientWidth||960,sh=stage.clientHeight||480,pad=44;
-      const z=clamp(Math.min((sw-pad*2)/Math.max(L.W,1),(sh-pad*2)/Math.max(L.H,1)),.44,1.08);
+      const sw=stage.clientWidth||960,sh=stage.clientHeight||520,pad=48;
+      const z=clamp(Math.min((sw-pad*2)/Math.max(L.W,1),(sh-pad*2)/Math.max(L.H,1)),.44,1.1);
       cam.z=z;cam.x=L.W*z>sw-28?22:(sw-L.W*z)/2;cam.y=(sh-L.H*z)/2;applyCam();
     };
     a._fitCam=fitCam;
@@ -310,11 +310,11 @@ const SP='cubic-bezier(.19,1,.22,1)';
 
   const VN={erd:'ERD',lrs:'LRS',data:'Sample Data',kamus:'Data Dictionary',sql:'SQL DDL'};
   const LG={
-    erd:'Chen notation: double-bordered rectangle = entity, oval = attribute (<i>crimson underline</i> = primary key), diamond = relationship. Hover or drag any entity to trace paths.',
-    lrs:'Relational tables with <i>PK</i> (amber) and <i>FK</i> (blueprint blue) connectors using crow\'s foot notation. Drag tables freely to rearrange.',
-    data:'Illustrative sample rows. Red-highlighted cells in UNF mark repeating values removed during normalization.',
-    kamus:'Data dictionary detailing column names, SQL data types, sizes, keys, and descriptions.',
-    sql:'Ready-to-run MySQL InnoDB DDL statements generated from the selected normalization stage.'};
+    erd:'Chen notation: double rectangle = entity, oval = attribute (underlined = primary key), diamond = relationship. Hover or drag any node to trace paths.',
+    lrs:'Relational tables with PK and FK connectors using crow\'s foot notation. Drag tables freely to rearrange.',
+    data:'Sample rows illustrating repeating groups removed during normalization.',
+    kamus:'Data dictionary listing column names, MySQL data types, sizes, keys, and descriptions.',
+    sql:'Ready-to-run MySQL InnoDB DDL statements generated from the current stage.'};
 
   function paint(a,p,j){
     const v=a._v,stage=$('.stage',a),T=parse(p.s[j][1]),pv=j?parse(p.s[j-1][1]).map(key):null,g=v==='erd'||v==='lrs',LS=p.s.length-1,old=a._pv===v&&a._pos?a._pos:null;a._j=j;
@@ -326,9 +326,9 @@ const SP='cubic-bezier(.19,1,.22,1)';
     nxc.hidden=!LS;nx.textContent=j<LS?'Next: '+p.s[j+1][0]+' \u2192':'\u2190 Start over';
     const fk=T.reduce((n,t)=>n+t.c.filter(c=>c.r).length,0);
     $('.lab-nfo',a).innerHTML=`<b>${T.length}</b> ${T.length===1?'table':'tables'} &middot; <b>${fk}</b> ${fk===1?'relation':'relations'}${p.s[j][2]?' &mdash; '+p.s[j][2]:''}`;
-    $('.lg',a).innerHTML=LG[v]+(g&&j?' Blocks highlighted in <i>crimson</i> are newly split or updated in this stage.':'');
-    const tbk=$('.tbk',a);$$('.tbk-meta',tbk).forEach(e=>e.remove());
-    tbk.insertAdjacentHTML('afterbegin',`<span class="tbk-meta"><small>View</small><b>${VN[v]} &middot; ${a._i+1}.${j+1}</b></span><span class="tbk-meta"><small>Project</small><b>${p.t}</b></span><span class="tbk-meta"><small>Stage</small><b>${p.s[j][0]}</b></span><span class="tbk-meta"><small>Author</small><b>${CFG.nama}</b></span>`);
+    $('.lg',a).innerHTML=LG[v]+(g&&j?' Nodes tinted in <i>cobalt</i> are newly introduced or split at this stage.':'');
+    const tbkL=$('.tbk-l',a);
+    if(tbkL)tbkL.innerHTML=`<span><b>${p.t}</b></span><span>${VN[v]}</span><span>${p.s[j][0]}</span>`;
     if(!g){a._pv=v;return}
 
     const isNew=t=>!!pv&&!pv.includes(key(t));
@@ -382,17 +382,17 @@ const SP='cubic-bezier(.19,1,.22,1)';
   if(slabTabs&&slabHost&&schemaProjects.length){
     schemaProjects.forEach(({p},si)=>{
       const tCnt=parse(p.s[p.s.length-1][1]).length;
-      const b=mk('button','',`${p.t}<small>${tCnt} tables</small>`);
+      const b=mk('button','',`${p.t}<small>${tCnt}</small>`);
       b.type='button';b.onclick=()=>selectSchema(si);slabTabs.append(b);
     });
     slabEl=mk('div','pj',`
       <div class="canvas-lab">
         <div class="lab-top">
-          <div class="stgw"><span>Stage</span><div class="stg" role="group" aria-label="Normalization stage"></div></div>
+          <div class="stgw"><div class="stg" role="group" aria-label="Normalization stage"></div></div>
           <div class="vw" role="group" aria-label="Diagram view"><button type="button" data-v="erd" aria-pressed="true">ERD</button><button type="button" data-v="lrs" aria-pressed="false">LRS</button><button type="button" data-v="data" aria-pressed="false">Sample Data</button><button type="button" data-v="kamus" aria-pressed="false">Data Dictionary</button><button type="button" data-v="sql" aria-pressed="false">SQL DDL</button></div>
         </div>
         <p class="lab-nfo"></p>
-        <div class="stage">
+        <div class="stage" data-cur="Drag">
           <div class="scene3d"><div class="tilt"><div class="world"><div class="floor"></div><svg class="wires" aria-hidden="true"></svg><div class="nodes"></div></div></div></div>
           <div class="hud-bl">Drag canvas &middot; Drag tables &middot; Ctrl+Scroll to zoom</div>
           <div class="hud-br" role="toolbar" aria-label="Canvas controls">
@@ -403,7 +403,7 @@ const SP='cubic-bezier(.19,1,.22,1)';
           </div>
         </div>
         <div class="dc" hidden></div><div class="sm" hidden></div><pre class="ddl" hidden></pre>
-        <div class="tbk"><div class="nx-cell"><button class="nx" type="button"></button></div></div>
+        <div class="tbk"><div class="tbk-l"></div><div class="nx-cell"><button class="nx" type="button"></button></div></div>
       </div>
       <div class="lab-meta"><p class="lg"></p></div>
     `);
@@ -416,47 +416,61 @@ const SP='cubic-bezier(.19,1,.22,1)';
   if(document.fonts)document.fonts.ready.then(()=>{if(slabEl&&slabEl._p){slabEl._pv=null;paint(slabEl,slabEl._p,slabEl._j)}});
 
   /* =====================================================================
-     THEME-ADAPTIVE BLUEPRINT SVGS (PAPER & NIGHT SAFE)
+     CLEAN THEME-ADAPTIVE DIAGRAM SVGS (FOR FLOATING PREVIEW & INSPECTOR)
      ===================================================================== */
   const invSvg=`<svg viewBox="0 0 540 215" role="img" aria-label="Pharmaceutical Inventory 3NF relational flow">
     <defs><marker id="inv-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="var(--draft-mk)" stroke-width="1.3"/></marker></defs>
     <g fill="none" stroke="var(--draft-wire)" stroke-width="1.25">
       <path d="M148 52 H198" marker-end="url(#inv-arr)"/><path d="M342 52 H392" marker-end="url(#inv-arr)"/>
       <path d="M148 160 H198" marker-end="url(#inv-arr)"/><path d="M342 160 H392" marker-end="url(#inv-arr)"/>
-      <path d="M80 128 V106 H460 V90" stroke="var(--blue)" stroke-dasharray="3.5 3" marker-end="url(#inv-arr)"/>
+      <path d="M80 128 V106 H460 V90" stroke="var(--accent)" stroke-dasharray="3.5 3" marker-end="url(#inv-arr)"/>
     </g>
     <g font-family="JetBrains Mono, monospace">
-      <g transform="translate(12,20)"><rect width="136" height="64" rx="5" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="136" height="22" rx="5" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">supplier</text><text x="10" y="38" fill="var(--pk)" font-size="8" font-weight="600">PK id_supplier</text><text x="10" y="52" fill="var(--ink-2)" font-size="8">name · contact</text></g>
-      <g transform="translate(202,20)"><rect width="140" height="64" rx="5" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="140" height="22" rx="5" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">purchase_order</text><text x="10" y="38" fill="var(--pk)" font-size="8" font-weight="600">PK id_order</text><text x="10" y="52" fill="var(--blue)" font-size="8">FK id_supplier</text></g>
-      <g transform="translate(394,20)"><rect width="134" height="68" rx="5" fill="var(--crimson-soft)" stroke="var(--crimson)"/><rect width="134" height="22" rx="5" fill="var(--crimson)"/><text x="10" y="14.5" fill="#FCF9F3" font-size="9" font-weight="600">goods_receipt</text><text x="10" y="38" fill="var(--pk)" font-size="8" font-weight="600">PK id_receipt</text><text x="10" y="50" fill="var(--blue)" font-size="8">FK id_order · id_mat</text><text x="10" y="62" fill="var(--ink-2)" font-size="7.6">qty · receipt_date</text></g>
-      <g transform="translate(12,128)"><rect width="136" height="64" rx="5" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="136" height="22" rx="5" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">material</text><text x="10" y="38" fill="var(--pk)" font-size="8" font-weight="600">PK id_material</text><text x="10" y="52" fill="var(--ink-2)" font-size="8">name · unit · stock</text></g>
-      <g transform="translate(202,128)"><rect width="140" height="64" rx="5" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="140" height="22" rx="5" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">requisition</text><text x="10" y="38" fill="var(--pk)" font-size="8" font-weight="600">PK id_req</text><text x="10" y="52" fill="var(--blue)" font-size="8">FK id_material · qty</text></g>
-      <g transform="translate(394,128)"><rect width="134" height="64" rx="5" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="134" height="22" rx="5" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">stock_issue</text><text x="10" y="38" fill="var(--pk)" font-size="8" font-weight="600">PK id_issue</text><text x="10" y="52" fill="var(--blue)" font-size="8">FK id_req · date</text></g>
+      <g transform="translate(12,20)"><rect width="136" height="64" rx="6" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="136" height="22" rx="6" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">supplier</text><text x="10" y="38" fill="var(--pk)" font-size="8" font-weight="600">PK id_supplier</text><text x="10" y="52" fill="var(--ink-2)" font-size="8">name · contact</text></g>
+      <g transform="translate(202,20)"><rect width="140" height="64" rx="6" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="140" height="22" rx="6" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">purchase_order</text><text x="10" y="38" fill="var(--pk)" font-size="8" font-weight="600">PK id_order</text><text x="10" y="52" fill="var(--accent)" font-size="8">FK id_supplier</text></g>
+      <g transform="translate(394,20)"><rect width="134" height="68" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/><rect width="134" height="22" rx="6" fill="var(--accent)"/><text x="10" y="14.5" fill="#FFFFFF" font-size="9" font-weight="600">goods_receipt</text><text x="10" y="38" fill="var(--pk)" font-size="8" font-weight="600">PK id_receipt</text><text x="10" y="50" fill="var(--accent)" font-size="8">FK id_order · id_mat</text><text x="10" y="62" fill="var(--ink-2)" font-size="7.6">qty · receipt_date</text></g>
+      <g transform="translate(12,128)"><rect width="136" height="64" rx="6" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="136" height="22" rx="6" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">material</text><text x="10" y="38" fill="var(--pk)" font-size="8" font-weight="600">PK id_material</text><text x="10" y="52" fill="var(--ink-2)" font-size="8">name · unit · stock</text></g>
+      <g transform="translate(202,128)"><rect width="140" height="64" rx="6" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="140" height="22" rx="6" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">requisition</text><text x="10" y="38" fill="var(--pk)" font-size="8" font-weight="600">PK id_req</text><text x="10" y="52" fill="var(--accent)" font-size="8">FK id_material · qty</text></g>
+      <g transform="translate(394,128)"><rect width="134" height="64" rx="6" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="134" height="22" rx="6" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">stock_issue</text><text x="10" y="38" fill="var(--pk)" font-size="8" font-weight="600">PK id_issue</text><text x="10" y="52" fill="var(--accent)" font-size="8">FK id_req · date</text></g>
     </g>
   </svg>`;
 
   const paySvg=`<svg viewBox="0 0 540 215" role="img" aria-label="Payroll Slip UNF to 3NF normalization">
-    <defs><marker id="pay-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="var(--crimson)" stroke-width="1.3"/></marker></defs>
+    <defs><marker id="pay-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="var(--accent)" stroke-width="1.3"/></marker></defs>
     <g font-family="JetBrains Mono, monospace">
-      <g transform="translate(12,30)"><rect width="166" height="154" rx="5" fill="var(--warn-bg)" stroke="var(--warn-bd)"/><rect width="166" height="23" rx="5" fill="var(--crimson)"/><text x="10" y="15" fill="#FCF9F3" font-size="9" font-weight="600">UNF · payroll_raw</text><text x="10" y="42" fill="var(--pk)" font-size="8" font-weight="600">PK id_slip</text><text x="10" y="58" fill="var(--warn)" font-size="8">× employee_name (dup)</text><text x="10" y="74" fill="var(--warn)" font-size="8">× job_title (dup)</text><text x="10" y="90" fill="var(--warn)" font-size="8">× base_salary (dup)</text><text x="10" y="108" fill="var(--ink-2)" font-size="8">period · component</text><text x="10" y="124" fill="var(--ink-2)" font-size="8">amount</text></g>
-      <g fill="none" stroke="var(--crimson)" stroke-width="1.4" stroke-dasharray="4 3"><path d="M180 107 H222" marker-end="url(#pay-arr)"/></g>
-      <text x="187" y="97" fill="var(--crimson)" font-size="8.5" font-weight="700">3NF</text>
-      <g transform="translate(230,20)"><rect width="142" height="78" rx="5" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="142" height="22" rx="5" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">position</text><text x="10" y="39" fill="var(--pk)" font-size="8" font-weight="600">PK id_position</text><text x="10" y="54" fill="var(--ink-2)" font-size="8">title · base_salary</text></g>
-      <g transform="translate(386,20)"><rect width="142" height="78" rx="5" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="142" height="22" rx="5" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">employee</text><text x="10" y="39" fill="var(--pk)" font-size="8" font-weight="600">PK id_employee</text><text x="10" y="54" fill="var(--blue)" font-size="8">FK id_position</text></g>
-      <g transform="translate(230,116)"><rect width="142" height="78" rx="5" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="142" height="22" rx="5" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">payslip</text><text x="10" y="39" fill="var(--pk)" font-size="8" font-weight="600">PK id_slip</text><text x="10" y="54" fill="var(--blue)" font-size="8">FK id_employee</text></g>
-      <g transform="translate(386,116)"><rect width="142" height="78" rx="5" fill="var(--crimson-soft)" stroke="var(--crimson)"/><rect width="142" height="22" rx="5" fill="var(--crimson)"/><text x="10" y="14.5" fill="#FCF9F3" font-size="9" font-weight="600">payslip_item</text><text x="10" y="39" fill="var(--pk)" font-size="8" font-weight="600">PK id_item</text><text x="10" y="54" fill="var(--blue)" font-size="8">FK id_slip · amount</text></g>
+      <g transform="translate(12,30)"><rect width="166" height="154" rx="6" fill="var(--warn-bg)" stroke="var(--warn-bd)"/><rect width="166" height="23" rx="6" fill="var(--warn)"/><text x="10" y="15" fill="#FFFFFF" font-size="9" font-weight="600">UNF · payroll_raw</text><text x="10" y="42" fill="var(--pk)" font-size="8" font-weight="600">PK id_slip</text><text x="10" y="58" fill="var(--warn)" font-size="8">× employee_name (dup)</text><text x="10" y="74" fill="var(--warn)" font-size="8">× job_title (dup)</text><text x="10" y="90" fill="var(--warn)" font-size="8">× base_salary (dup)</text><text x="10" y="108" fill="var(--ink-2)" font-size="8">period · component</text><text x="10" y="124" fill="var(--ink-2)" font-size="8">amount</text></g>
+      <g fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4 3"><path d="M180 107 H222" marker-end="url(#pay-arr)"/></g>
+      <text x="187" y="97" fill="var(--accent)" font-size="8.5" font-weight="700">3NF</text>
+      <g transform="translate(230,20)"><rect width="142" height="78" rx="6" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="142" height="22" rx="6" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">position</text><text x="10" y="39" fill="var(--pk)" font-size="8" font-weight="600">PK id_position</text><text x="10" y="54" fill="var(--ink-2)" font-size="8">title · base_salary</text></g>
+      <g transform="translate(386,20)"><rect width="142" height="78" rx="6" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="142" height="22" rx="6" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">employee</text><text x="10" y="39" fill="var(--pk)" font-size="8" font-weight="600">PK id_employee</text><text x="10" y="54" fill="var(--accent)" font-size="8">FK id_position</text></g>
+      <g transform="translate(230,116)"><rect width="142" height="78" rx="6" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="142" height="22" rx="6" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">payslip</text><text x="10" y="39" fill="var(--pk)" font-size="8" font-weight="600">PK id_slip</text><text x="10" y="54" fill="var(--accent)" font-size="8">FK id_employee</text></g>
+      <g transform="translate(386,116)"><rect width="142" height="78" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/><rect width="142" height="22" rx="6" fill="var(--accent)"/><text x="10" y="14.5" fill="#FFFFFF" font-size="9" font-weight="600">payslip_item</text><text x="10" y="39" fill="var(--pk)" font-size="8" font-weight="600">PK id_item</text><text x="10" y="54" fill="var(--accent)" font-size="8">FK id_slip · amount</text></g>
     </g>
   </svg>`;
 
-  /* Project Inspector Modal */
+  const cliPreviewHtml=`
+    <div class="pvis-cli">
+      <div class="pvis-cli-cmd"><span><b>$</b> python3 grade_manager.py</span><span>Pandas &middot; JSON</span></div>
+      <table class="pvis-cli-tbl">
+        <thead><tr><th>Student</th><th>NIM</th><th>Final</th><th>Grade</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Maulvi N. Abbas</td><td>15250618</td><td><b>95.9</b></td><td>A</td><td class="pass">Lulus</td></tr>
+          <tr><td>satriahayudhin</td><td>17250331</td><td><b>85.2</b></td><td>A</td><td class="pass">Lulus</td></tr>
+        </tbody>
+      </table>
+    </div>`;
+
+  /* =====================================================================
+     PROJECT INSPECTOR MODAL (<dialog id="pmodal">)
+     ===================================================================== */
   const pm=$('#pmodal');
-  const openModal=idx=>{
+  const openModal=(idx,initialMode)=>{
     if(!pm)return;
     const p=CFG.projects[idx];if(!p)return;
     $('#pm-title').textContent=p.t;
     $('#pm-sub').textContent=`${p.tag||''} \u00B7 ${p.year||'2026'}`;
     $('#pm-desc').textContent=p.d;
-    $('#pm-stack').innerHTML=p.stack.map(s=>`<li>${s}</li>`).join('');
+    $('#pm-stack').textContent=p.stack.join(' · ');
     const pl=$('#pm-links');
     pl.innerHTML=(p.links||[]).map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} &nearr;</a>`).join('')+(p.s?`<button type="button" id="pm-erd">Open in Schema Lab &rarr;</button>`:'');
     const eb=$('#pm-erd',pl);if(eb)eb.onclick=()=>{pm.close();openSchema(idx)};
@@ -466,8 +480,8 @@ const SP='cubic-bezier(.19,1,.22,1)';
 
     if(art==='jomokcinema'){
       const tabs=mk('div','pm-tabs',`
-        <button type="button" data-m="home" aria-pressed="true">Homepage Screenshot</button>
-        <button type="button" data-m="seats" aria-pressed="false">Seat Picker Screenshot</button>
+        <button type="button" data-m="home" aria-pressed="true">Homepage</button>
+        <button type="button" data-m="seats" aria-pressed="false">Seat Picker</button>
         <button type="button" data-m="live" aria-pressed="false">Interactive Seat Demo</button>
       `);
       const body=mk('div');
@@ -513,13 +527,13 @@ const SP='cubic-bezier(.19,1,.22,1)';
         }
       };
       tabs.onclick=e=>{const b=e.target.closest('button');if(b)renderMode(b.dataset.m)};
-      renderMode('home');
+      renderMode(initialMode||'home');
       st.append(tabs,body);
     }else if(art==='habit'){
       const im=mk('img','pm-img');im.src=p.img;im.alt='Habit Tracker live screenshot';st.append(im);
     }else if(art==='telemetry'){
       const isNight=root.dataset.theme==='night';
-      const tabs=mk('div','pm-tabs',`<button type="button" data-m="light" aria-pressed="${!isNight}">Light SVG Card</button><button type="button" data-m="dark" aria-pressed="${isNight}">Dark SVG Card</button>`);
+      const tabs=mk('div','pm-tabs',`<button type="button" data-m="light" aria-pressed="${!isNight}">Light SVG</button><button type="button" data-m="dark" aria-pressed="${isNight}">Dark SVG</button>`);
       const im=mk('img','pm-svg'+(isNight?' dark':''));im.src=isNight?p.imgDark:p.imgLight;im.alt='Mong87 Profile Telemetry SVG';
       tabs.onclick=e=>{
         const b=e.target.closest('button');if(!b)return;
@@ -549,129 +563,141 @@ const SP='cubic-bezier(.19,1,.22,1)';
     pm.onclick=e=>{if(e.target===pm)pm.close()};
   }
 
-  /* Render Archival Project Cards */
-  const cards=[];
+  /* =====================================================================
+     UNBOXED EDITORIAL WORK SPREADS (01 JOMOKCINEMA + 02 HABIT + 03 TELEMETRY)
+     ===================================================================== */
   const isNightInit=root.dataset.theme==='night';
+  if(spreadsHost&&CFG.projects.length>=3){
+    const jm=CFG.projects[0],hb=CFG.projects[1],tl=CFG.projects[2];
+    spreadsHost.innerHTML=`
+      <article class="flagship rv">
+        <div class="flag-stage" data-scroll-scale data-inspect="0" data-cur="Inspect">
+          <div class="flag-composition">
+            <div class="flag-shot primary" data-par="-16"><img src="${jm.imgHome}" alt="JOMOKCINEMA homepage with movie listings"></div>
+            <div class="flag-shot secondary" data-par="20"><img src="${jm.imgSeats}" alt="JOMOKCINEMA studio seat selection modal"></div>
+          </div>
+        </div>
+        <div class="spread-info">
+          <div class="spread-title">
+            <h3>${jm.t}</h3>
+            <span class="spread-meta">${jm.stack.slice(0,4).join(' · ')} &mdash; ${jm.year}</span>
+          </div>
+          <div class="spread-desc">
+            <p>${jm.d}</p>
+            <div class="spread-links">
+              <a href="${jm.links[0][1]}" target="_blank" rel="noopener">Live Demo &nearr;</a>
+              <a href="${jm.links[1][1]}" target="_blank" rel="noopener">GitHub &nearr;</a>
+              <button type="button" data-open-schema="0">3NF Schema &rarr;</button>
+              <button type="button" data-seat-demo="0">Seat Demo</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="duo-spread rv">
+        <article class="duo-item">
+          <div class="duo-frame" data-inspect="1" data-cur="Inspect">
+            <img src="${hb.img}" alt="Habit Tracker live web application" loading="lazy">
+          </div>
+          <div class="duo-txt">
+            <h3>${hb.t}</h3>
+            <span class="spread-meta">${hb.stack.join(' · ')} &mdash; ${hb.year}</span>
+            <p>${hb.d}</p>
+            <div class="spread-links">
+              <a href="${hb.links[0][1]}" target="_blank" rel="noopener">Live Demo &nearr;</a>
+              <a href="${hb.links[1][1]}" target="_blank" rel="noopener">GitHub &nearr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="duo-item">
+          <div class="duo-frame is-svg" data-inspect="2" data-cur="Inspect">
+            <img id="proj-tel-img" src="${isNightInit?tl.imgDark:tl.imgLight}" alt="Mong87 automated GitHub and WakaTime telemetry SVG" loading="lazy">
+          </div>
+          <div class="duo-txt">
+            <h3>${tl.t}</h3>
+            <span class="spread-meta">${tl.stack.join(' · ')} &mdash; ${tl.year}</span>
+            <p>${tl.d}</p>
+            <div class="spread-links">
+              <a href="${tl.links[0][1]}" target="_blank" rel="noopener">Profile &nearr;</a>
+              <a href="${tl.links[1][1]}" target="_blank" rel="noopener">GitHub &nearr;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    `;
+    $$('[data-inspect]',spreadsHost).forEach(el=>el.addEventListener('click',()=>openModal(+el.dataset.inspect)));
+    $$('[data-open-schema]',spreadsHost).forEach(el=>el.addEventListener('click',()=>openSchema(+el.dataset.openSchema)));
+    $$('[data-seat-demo]',spreadsHost).forEach(el=>el.addEventListener('click',()=>openModal(+el.dataset.seatDemo,'live')));
+  }
+
+  /* =====================================================================
+     HAIRLINE ARCHIVE INDEX + FLOATING SPRING PREVIEW CARD
+     ===================================================================== */
+  const hf=$('#hover-float');
+  let hfx=-400,hfy=-400,htx=-400,hty=-400,hfRaf=0;
+  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const stepHf=()=>{
+    hfx+=(htx-hfx)*.16;hfy+=(hty-hfy)*.16;
+    if(hf)hf.style.transform=`translate3d(${hfx.toFixed(1)}px,${hfy.toFixed(1)}px,0)`;
+    if(Math.abs(htx-hfx)>.4||Math.abs(hty-hfy)>.4)hfRaf=requestAnimationFrame(stepHf);
+    else hfRaf=0;
+  };
+  const showFloat=(p,e)=>{
+    if(!hf||!fine||reduce)return;
+    hf.classList.toggle('is-svg',p.artifact==='telemetry');
+    if(p.artifact==='jomokcinema')hf.innerHTML=`<img src="${p.imgHome}" alt="">`;
+    else if(p.artifact==='habit')hf.innerHTML=`<img src="${p.img}" alt="">`;
+    else if(p.artifact==='telemetry')hf.innerHTML=`<img src="${root.dataset.theme==='night'?p.imgDark:p.imgLight}" alt="">`;
+    else if(p.artifact==='gradecli')hf.innerHTML=cliPreviewHtml;
+    else if(p.artifact==='inventory')hf.innerHTML=`<div class="hf-pad">${invSvg}</div>`;
+    else hf.innerHTML=`<div class="hf-pad">${paySvg}</div>`;
+    const minX=Math.min(innerWidth*.36,innerWidth-410);
+    htx=clamp(e.clientX+60,minX,innerWidth-404);
+    hty=clamp(e.clientY-110,80,innerHeight-260);
+    if(!hf.classList.contains('on')){hfx=htx;hfy=hty;hf.style.transform=`translate3d(${hfx}px,${hfy}px,0)`}
+    hf.classList.add('on');
+    if(!hfRaf)hfRaf=requestAnimationFrame(stepHf);
+  };
+  const hideFloat=()=>{if(hf)hf.classList.remove('on')};
+
+  const rows=[];
   CFG.projects.forEach((p,i)=>{
-    const idx=String(i+1).padStart(2,'0');
-    const isLead=p.artifact==='jomokcinema';
-    const isWide=p.artifact==='gradecli';
-    const card=mk('article','pcard'+(isLead?' lead':isWide?' wide':''));
-    card.dataset.tags=p.stack.join('|');
-
-    const linksHtml=(p.links||[]).map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} &nearr;</a>`).join('')+
-      (p.s?`<button type="button" data-open-schema="${i}">3NF Schema &rarr;</button>`:'');
-
-    const ticketHtml=isLead?`
-      <div class="ticket-wrap">
-        <div class="ticket" id="jm-ticket" role="button" tabindex="0" aria-pressed="false" aria-label="Tearable JOMOKCINEMA studio ticket stub. Click to tear.">
-          <div class="tk-main">
-            <div class="tk-brand"><span>JOMOKCINEMA &middot; ADMIT ONE</span><span>#JM-087</span></div>
-            <div class="tk-film">Dune: Part Three</div>
-            <div class="tk-meta">Thamrin Jakarta &middot; Studio 2 &middot; 20:15 WIB</div>
-          </div>
-          <div class="tk-stub">
-            <b>B3, B4</b>
-            <span>Rp 90.000</span>
-            <small>Tear &#9986;</small>
-          </div>
-          <span class="tk-admitted" aria-hidden="true">ADMITTED &middot; 3NF</span>
-        </div>
-      </div>`:'';
-
-    const bodyHtml=`
-      <div class="pbody">
-        <div>
-          <div class="pmeta-top"><span>${idx} &middot; ${p.tag||''}</span><span>${p.year||'2026'}</span></div>
-          <h3 style="margin-top:6px">${p.t}</h3>
-          <p style="margin-top:8px">${p.d}</p>
-          <ul class="stack">${p.stack.map(s=>`<li>${s}</li>`).join('')}</ul>
-          ${ticketHtml}
-        </div>
-        <div class="pacts">
-          <div class="plinks">${linksHtml}</div>
-          <button class="p-open" type="button" data-inspect="${i}">Inspect &nearr;</button>
-        </div>
-      </div>`;
-
-    if(isLead){
-      card.innerHTML=`
-        <div class="pvis-col">
-          <div class="pvis" data-inspect="${i}" title="Click to open interactive inspector">
-            <img id="jm-lead-img" src="${p.imgHome}" alt="JOMOKCINEMA homepage screenshot">
-          </div>
-          <div class="lead-shots">
-            <button class="lead-shot-btn" type="button" data-shot="${p.imgHome}" aria-pressed="true">
-              <img src="${p.imgHome}" alt="">
-              <span>Now Showing<small>Catalog &amp; schedule</small></span>
-            </button>
-            <button class="lead-shot-btn" type="button" data-shot="${p.imgSeats}" aria-pressed="false">
-              <img src="${p.imgSeats}" alt="">
-              <span>Studio Seat Picker<small>Live seat hold &amp; checkout</small></span>
-            </button>
-          </div>
-        </div>${bodyHtml}`;
-      const mainImg=$('#jm-lead-img',card);
-      $$('.lead-shot-btn',card).forEach(btn=>{
-        btn.onclick=()=>{
-          mainImg.src=btn.dataset.shot;
-          $$('.lead-shot-btn',card).forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
-        };
-      });
-      const tk=$('#jm-ticket',card);
-      if(tk){
-        const tear=()=>{const on=tk.classList.toggle('torn');tk.setAttribute('aria-pressed',String(on))};
-        tk.onclick=tear;
-        tk.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tear()}};
-      }
-    }else if(p.artifact==='habit'){
-      card.innerHTML=`<div class="pvis" data-inspect="${i}"><img src="${p.img}" alt="Habit Tracker live app screenshot" loading="lazy"></div>${bodyHtml}`;
-    }else if(p.artifact==='telemetry'){
-      card.innerHTML=`<div class="pvis is-svg" data-inspect="${i}"><img id="proj-tel-img" src="${isNightInit?p.imgDark:p.imgLight}" alt="Mong87 automated telemetry SVG" loading="lazy"></div>${bodyHtml}`;
-    }else if(p.artifact==='gradecli'){
-      card.innerHTML=`
-        <div class="pvis" data-inspect="${i}">
-          <div class="pvis-cli">
-            <div class="pvis-cli-cmd"><span><b>$</b> python3 grade_manager.py</span><em>Pandas &middot; JSON</em></div>
-            <table class="pvis-cli-tbl">
-              <thead><tr><th>Student</th><th>NIM</th><th>Final</th><th>Grade</th><th>Status</th></tr></thead>
-              <tbody>
-                <tr><td>Maulvi N. Abbas</td><td>15250618</td><td><b>95.9</b></td><td>A</td><td class="pass">Lulus</td></tr>
-                <tr><td>satriahayudhin</td><td>17250331</td><td><b>85.2</b></td><td>A</td><td class="pass">Lulus</td></tr>
-              </tbody>
-            </table>
-            <div class="pvis-cli-ft"><span>Weights: 30% Task · 30% Mid · 40% Final</span><span>Exported &rarr; grades.json</span></div>
-          </div>
-        </div>${bodyHtml}`;
-    }else if(p.artifact==='inventory'){
-      card.innerHTML=`<div class="pvis is-bp" data-inspect="${i}">${invSvg}</div>${bodyHtml}`;
-    }else{
-      card.innerHTML=`<div class="pvis is-bp" data-inspect="${i}">${paySvg}</div>${bodyHtml}`;
-    }
-
-    $$('[data-inspect]',card).forEach(el=>el.addEventListener('click',()=>openModal(i)));
-    const sb=$('[data-open-schema]',card);
-    if(sb)sb.onclick=()=>openSchema(i);
-
-    if(pgrid)pgrid.append(card);
-    cards.push(card);
+    const row=mk('button','prow',`
+      <span class="prow-title">${p.t}</span>
+      <span class="prow-stack">${p.stack.slice(0,4).join(' · ')}</span>
+      <span class="prow-go"><span>${p.tag||''}</span><em>&rarr;</em></span>
+    `);
+    row.type='button';
+    row.dataset.tags=p.stack.join('|');
+    row.dataset.cur=p.s?'Inspect / 3NF':'Inspect';
+    row.addEventListener('pointerenter',e=>showFloat(p,e));
+    row.addEventListener('pointermove',e=>{
+      if(!hf||!hf.classList.contains('on'))return;
+      const minX=Math.min(innerWidth*.36,innerWidth-410);
+      htx=clamp(e.clientX+60,minX,innerWidth-404);
+      hty=clamp(e.clientY-110,80,innerHeight-260);
+      if(!hfRaf)hfRaf=requestAnimationFrame(stepHf);
+    });
+    row.addEventListener('pointerleave',hideFloat);
+    row.addEventListener('click',()=>{hideFloat();openModal(i)});
+    if(plist)plist.append(row);
+    rows.push(row);
   });
 
-  /* Filter chips & Stack cross-filter */
-  const chips=$('#chips'),pc=$('#pcount'),cnt={};
-  cards.forEach(c=>c.dataset.tags.split('|').forEach(t=>cnt[t]=(cnt[t]||0)+1));
+  /* Minimal Text Filter Bar & About Capabilities Cross-Filter */
+  const chips=$('#chips'),cnt={};
+  rows.forEach(r=>r.dataset.tags.split('|').forEach(t=>cnt[t]=(cnt[t]||0)+1));
   if(chips){
-    ['All',...Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b)).slice(0,6)].forEach(t=>{
+    ['All',...Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b)).slice(0,5)].forEach(t=>{
       const b=mk('button','',t);b.type='button';b.dataset.t=t;
-      b.append(mk('small','',String(t==='All'?cards.length:cnt[t])));
+      b.append(mk('small','',String(t==='All'?rows.length:cnt[t])));
       chips.append(b);
     });
   }
   function filt(t){
-    let n=0;
-    cards.forEach(c=>{const ok=t==='All'||c.dataset.tags.split('|').includes(t);c.classList.toggle('off',!ok);if(ok)n++});
+    rows.forEach(r=>{const ok=t==='All'||r.dataset.tags.split('|').includes(t);r.classList.toggle('off',!ok)});
     if(chips)$$('button',chips).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===t)));
-    if(pc)pc.textContent=`${n} of ${cards.length} projects`;
   }
   if(chips){
     chips.onclick=e=>{const b=e.target.closest('button');if(b)filt(b.dataset.t)};
@@ -679,7 +705,7 @@ const SP='cubic-bezier(.19,1,.22,1)';
   }
 
   $$('.sl button').forEach(b=>{
-    const s=b.dataset.skill,hit=on=>cards.forEach(c=>c.classList.toggle('hit',on&&c.dataset.tags.split('|').includes(s)));
+    const s=b.dataset.skill,hit=on=>rows.forEach(r=>r.classList.toggle('hit',on&&r.dataset.tags.split('|').includes(s)));
     b.onpointerenter=b.onfocus=()=>hit(true);
     b.onpointerleave=b.onblur=()=>hit(false);
     b.onclick=()=>{
@@ -687,12 +713,10 @@ const SP='cubic-bezier(.19,1,.22,1)';
       const hasChip=chips&&!!$(`button[data-t="${s}"]`,chips);
       if(hasChip)filt(s);
       else{
-        let n=0;
-        cards.forEach(c=>{const ok=c.dataset.tags.split('|').includes(s);c.classList.toggle('off',!ok);if(ok)n++});
+        rows.forEach(r=>r.classList.toggle('off',!r.dataset.tags.split('|').includes(s)));
         if(chips)$$('button',chips).forEach(x=>x.setAttribute('aria-pressed','false'));
-        if(pc)pc.textContent=`${n} of ${cards.length} projects (${s})`;
       }
-      $('#work').scrollIntoView({behavior:reduce?'auto':'smooth'});
+      $('#plist').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
     };
   });
 })();

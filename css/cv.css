@@ -1,36 +1,32 @@
-/* css/cv.css: Editorial hairline Experience timeline and interactive Stack tags (Paper & Night safe) */
+/* css/cv.css: Unboxed hairline Experience ledger and clean inline typographic capabilities */
 
 .tl{list-style:none;margin:0;padding:0}
 .tl li{
-  display:grid;grid-template-columns:138px minmax(0,1fr);gap:10px 24px;
-  padding:14px 0;border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:148px minmax(0,1fr);gap:10px 28px;
+  padding:16px 0;border-bottom:1px solid var(--line);
 }
 .tl li:last-child{border-bottom:0}
-.tl time{font:400 .76rem var(--mono);color:var(--crimson);padding-top:3px}
-.tl h3{margin:0 0 4px;font:700 .98rem var(--disp);letter-spacing:-.015em;color:var(--ink)}
-.tl p{margin:0;font-size:.88rem;line-height:1.58;color:var(--ink-2)}
+.tl time{font:400 .78rem var(--mono);color:var(--mute);padding-top:3px}
+.tl h3{margin:0 0 5px;font:600 1.02rem var(--disp);letter-spacing:-.018em;color:var(--ink)}
+.tl p{margin:0;font-size:.92rem;line-height:1.62;color:var(--ink-2)}
 
+/* Zero box frame — clean typographic 3-column capability list */
 .sk-box{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;
-  padding:18px;border-radius:var(--rad);
-  background:var(--bg);border:1px solid var(--line-2);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 32px;
+  padding:8px 0 4px;
 }
 .sk-box h3{
-  margin:0 0 10px;font:600 .72rem var(--mono);text-transform:uppercase;
-  letter-spacing:.06em;color:var(--crimson);
+  margin:0 0 10px;font:400 .76rem var(--mono);color:var(--mute);
 }
-.sl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.sl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
 .sl button{
-  padding:5px 10px;border-radius:5px;
-  border:1px solid var(--line-2);background:var(--surf);
-  font:500 .78rem var(--sans);color:var(--ink-2);cursor:pointer;
-  transition:border-color .15s,color .15s,background-color .15s,transform .15s;
+  background:none;border:0;padding:3px 0;text-align:left;cursor:pointer;
+  font:500 .9rem var(--sans);color:var(--ink);
+  transition:color .16s,transform .2s var(--ease);
 }
-.sl button:hover,.sl button:focus-visible{
-  border-color:var(--crimson);color:var(--crimson);transform:translateY(-1px);
-}
+.sl button:hover,.sl button:focus-visible{color:var(--accent);transform:translateX(4px)}
 
 @media(max-width:680px){
   .tl li{grid-template-columns:1fr;gap:4px}
-  .sk-box{grid-template-columns:1fr}
+  .sk-box{grid-template-columns:1fr;gap:20px}
 }
