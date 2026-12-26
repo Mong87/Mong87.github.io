@@ -43,23 +43,26 @@ svg{display:block}
   padding:0 clamp(20px,4vw,56px);
 }
 
-/* Custom spring-lag interactive cursor (desktop pointer only) */
+/* Custom spring-lag interactive cursor (desktop pointer only — difference ring at rest never obscures text) */
 .cur{
   position:fixed;top:0;left:0;z-index:200;pointer-events:none;
-  width:10px;height:10px;margin:-5px 0 0 -5px;
-  border-radius:999px;background:var(--ink);color:var(--bg);
+  width:14px;height:14px;margin:-7px 0 0 -7px;
+  border-radius:999px;border:1.5px solid #FFFFFF;background:transparent;
+  mix-blend-mode:difference;color:var(--bg);
   display:grid;place-items:center;opacity:0;
-  transition:width .24s var(--ease),height .24s var(--ease),margin .24s var(--ease),opacity .2s,background-color .2s;
+  transition:width .24s var(--ease),height .24s var(--ease),margin .24s var(--ease),opacity .18s,background-color .2s,border-color .2s;
   will-change:transform;
 }
-.cur.vis{opacity:.9}
+.cur.vis{opacity:.85}
+.cur.hide-dot{opacity:0}
 .cur span{
   font:500 .72rem var(--sans);letter-spacing:.01em;white-space:nowrap;
-  opacity:0;transform:scale(.8);transition:opacity .18s,transform .2s var(--ease);
+  opacity:0;transform:scale(.82);transition:opacity .16s,transform .2s var(--ease);
 }
 .cur.pill{
-  width:auto;height:30px;padding:0 13px;margin:-15px 0 0 -36px;
-  background:var(--ink);color:var(--bg);
+  width:auto;height:30px;padding:0 13px;margin:-15px 0 0 -38px;
+  border-color:transparent;background:var(--ink);color:var(--bg);
+  mix-blend-mode:normal;opacity:.96;
   box-shadow:0 8px 24px rgba(0,0,0,.22);
 }
 .cur.pill span{opacity:1;transform:none}

@@ -36,11 +36,11 @@
   syncThemeAssets();
   queueMicrotask(syncThemeAssets);
 
-  /* 2. Hero Tactile Fanned Print Stack (click or Enter/Space cycles front print) */
-  const fan=$('#hero-fan'),fanCap=$('#fan-cap');
+  /* 2. Hero Tactile Fanned Print Stack (click or Enter/Space cycles front print + gentle drift) */
+  const fan=$('#hero-fan'),fanCap=$('#fan-cap'),fanDots=$$('#fan-dots i');
   if(fan){
     const shots=$$('.fan-shot',fan);
-    const labels=['01 / 03 — JOMOKCINEMA','02 / 03 — Studio Seat Picker','03 / 03 — Habit Tracker'];
+    const labels=['01 / 03 \u2014 JOMOKCINEMA','02 / 03 \u2014 Studio Seat Picker','03 / 03 \u2014 Habit Tracker'];
     let topIdx=0;
     const cycle=()=>{
       topIdx=(topIdx+1)%shots.length;
@@ -49,9 +49,23 @@
         el.dataset.slot=String(slot);
       });
       if(fanCap)fanCap.textContent=labels[topIdx];
+      fanDots.forEach((d,i)=>d.classList.toggle('on',i===topIdx));
     };
     fan.addEventListener('click',cycle);
     fan.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cycle()}});
+    if(!reduce){
+      fan.addEventListener('pointermove',e=>{
+        const r=fan.getBoundingClientRect();
+        const fx=((e.clientX-r.left)/r.width-.5)*14;
+        const fy=((e.clientY-r.top)/r.height-.5)*10;
+        fan.style.setProperty('--fx',fx.toFixed(1)+'px');
+        fan.style.setProperty('--fy',fy.toFixed(1)+'px');
+      });
+      fan.addEventListener('pointerleave',()=>{
+        fan.style.setProperty('--fx','0px');
+        fan.style.setProperty('--fy','0px');
+      });
+    }
   }
 
   /* 3. Mobile navigation drawer */
@@ -101,7 +115,10 @@
     copyBtn.textContent=CFG.email;
     copyBtn.onclick=()=>{
       const done=()=>{
-        if(fb){fb.classList.add('show');setTimeout(()=>fb.classList.remove('show'),2000)}
+        if(fb){
+          fb.textContent='Copied \u2713';fb.classList.add('ok');
+          setTimeout(()=>{fb.textContent='Copy';fb.classList.remove('ok')},1900);
+        }
       };
       if(navigator.clipboard&&navigator.clipboard.writeText){
         navigator.clipboard.writeText(CFG.email).then(done).catch(()=>{

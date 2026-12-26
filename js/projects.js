@@ -318,7 +318,7 @@ const SP='cubic-bezier(.19,1,.22,1)';
 
   function paint(a,p,j){
     const v=a._v,stage=$('.stage',a),T=parse(p.s[j][1]),pv=j?parse(p.s[j-1][1]).map(key):null,g=v==='erd'||v==='lrs',LS=p.s.length-1,old=a._pv===v&&a._pos?a._pos:null;a._j=j;
-    stage.hidden=!g;$('.dc',a).hidden=v!=='kamus';$('.ddl',a).hidden=v!=='sql';$('.sm',a).hidden=v!=='data';
+    stage.hidden=!g;$('.dc',a).hidden=v!=='kamus';$('.ddl-wrap',a).hidden=v!=='sql';$('.sm',a).hidden=v!=='data';
     if(v==='kamus')$('.dc',a).innerHTML=dict(T);if(v==='sql')$('.ddl',a).innerHTML=ddl(T);if(v==='data')$('.sm',a).innerHTML=smp(T);
     $$('.vw button',a).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
     $$('.stg button',a).forEach((b,k)=>b.setAttribute('aria-pressed',k===j));
@@ -366,6 +366,13 @@ const SP='cubic-bezier(.19,1,.22,1)';
     $('#schema').scrollIntoView({behavior:reduce?'auto':'smooth'});
   };
 
+  const shortStage=lbl=>{
+    if(/UNF/i.test(lbl))return'UNF';
+    if(/2NF/i.test(lbl))return'2NF';
+    if(/3NF/i.test(lbl))return'3NF';
+    return lbl;
+  };
+
   function selectSchema(si){
     const {p,idx}=schemaProjects[si];
     $$('button',slabTabs).forEach((b,k)=>b.setAttribute('aria-pressed',k===si));
@@ -373,7 +380,10 @@ const SP='cubic-bezier(.19,1,.22,1)';
     slabEl._p=p;slabEl._i=idx;slabEl._pos=null;slabEl._pv=null;
     const tabs=$('.stg',slabEl),last=p.s.length-1;
     tabs.innerHTML='';
-    p.s.forEach((s,j)=>{const b=mk('button','',s[0]);b.type='button';b.onclick=()=>paint(slabEl,p,j);tabs.append(b)});
+    p.s.forEach((s,j)=>{
+      const b=mk('button','',shortStage(s[0]));
+      b.type='button';b.title=s[0];b.onclick=()=>paint(slabEl,p,j);tabs.append(b);
+    });
     $('.stgw',slabEl).hidden=!last;
     $('.nx',slabEl).onclick=()=>paint(slabEl,p,slabEl._j<last?slabEl._j+1:0);
     paint(slabEl,p,last);
@@ -402,13 +412,20 @@ const SP='cubic-bezier(.19,1,.22,1)';
             <button class="brst" type="button" title="Reset layout">Reset</button>
           </div>
         </div>
-        <div class="dc" hidden></div><div class="sm" hidden></div><pre class="ddl" hidden></pre>
+        <div class="dc" hidden></div><div class="sm" hidden></div><div class="ddl-wrap" hidden><button class="ddl-copy" type="button">Copy SQL</button><pre class="ddl"></pre></div>
         <div class="tbk"><div class="tbk-l"></div><div class="nx-cell"><button class="nx" type="button"></button></div></div>
       </div>
       <div class="lab-meta"><p class="lg"></p></div>
     `);
     slabHost.append(slabEl);slabEl._v='erd';attachStage(slabEl);
     $('.vw',slabEl).onclick=e=>{const b=e.target.closest('button');if(!b)return;slabEl._v=b.dataset.v;paint(slabEl,slabEl._p,slabEl._j)};
+    const cpSql=$('.ddl-copy',slabEl);
+    if(cpSql)cpSql.onclick=()=>{
+      const txt=$('.ddl',slabEl).textContent||'';
+      const done=()=>{cpSql.textContent='Copied \u2713';cpSql.classList.add('ok');setTimeout(()=>{cpSql.textContent='Copy SQL';cpSql.classList.remove('ok')},1600)};
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(done);
+      else done();
+    };
     selectSchema(0);
   }
 
@@ -663,7 +680,9 @@ const SP='cubic-bezier(.19,1,.22,1)';
 
   const rows=[];
   CFG.projects.forEach((p,i)=>{
+    const idx=String(i+1).padStart(2,'0');
     const row=mk('button','prow',`
+      <span class="prow-num">${idx}</span>
       <span class="prow-title">${p.t}</span>
       <span class="prow-stack">${p.stack.slice(0,4).join(' · ')}</span>
       <span class="prow-go"><span>${p.tag||''}</span><em>&rarr;</em></span>
@@ -685,11 +704,12 @@ const SP='cubic-bezier(.19,1,.22,1)';
     rows.push(row);
   });
 
-  /* Minimal Text Filter Bar & About Capabilities Cross-Filter */
+  /* Meaningful Minimal Text Filter Bar & About Capabilities Cross-Filter */
   const chips=$('#chips'),cnt={};
   rows.forEach(r=>r.dataset.tags.split('|').forEach(t=>cnt[t]=(cnt[t]||0)+1));
   if(chips){
-    ['All',...Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b)).slice(0,5)].forEach(t=>{
+    const preferred=['MySQL','JavaScript','Python','PHP','Normalization'];
+    ['All',...preferred.filter(t=>cnt[t])].forEach(t=>{
       const b=mk('button','',t);b.type='button';b.dataset.t=t;
       b.append(mk('small','',String(t==='All'?rows.length:cnt[t])));
       chips.append(b);

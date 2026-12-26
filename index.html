@@ -99,7 +99,7 @@ try{if(localStorage.getItem('mong87_theme')==='night')document.documentElement.d
             <div class="fan-shot" data-slot="0"><img src="assets/img/real-jomok-home.jpg" alt="JOMOKCINEMA homepage"></div>
             <div class="fan-shot" data-slot="1"><img src="assets/img/real-jomok-seats.jpg" alt="JOMOKCINEMA seat picker"></div>
             <div class="fan-shot" data-slot="2"><img src="assets/img/real-habit.jpg" alt="Habit Tracker live app"></div>
-            <span class="fan-cap" id="fan-cap">01 / 03 &mdash; JOMOKCINEMA</span>
+            <span class="fan-cap"><span class="fan-dots" id="fan-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span id="fan-cap">01 / 03 &mdash; JOMOKCINEMA</span></span>
           </div>
         </div>
       </div>
@@ -160,7 +160,7 @@ try{if(localStorage.getItem('mong87_theme')==='night')document.documentElement.d
           <div>
             <div class="np-head">
               <div><b id="mtitle">Star</b><small id="martist">Gakuen</small></div>
-              <span class="np-st"><span class="st-on">Playing</span><span class="st-off">Paused</span></span>
+              <span class="np-st"><span class="st-on">Playing</span><span class="st-off">Ready</span></span>
             </div>
             <input class="rng" id="mseek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek track">
             <div class="np-times"><span id="mcur">0:00</span><span id="mdur">0:17</span></div>
@@ -272,9 +272,9 @@ try{if(localStorage.getItem('mong87_theme')==='night')document.documentElement.d
     <p class="closing-eyebrow">Available for web collaborations, database projects &amp; internships</p>
     <h2>Start a conversation.</h2>
 
-    <div>
+    <div class="mail-line">
       <button class="mail-mega" id="copy-mail" type="button" data-cur="Click to copy">raymondtompeter99@gmail.com</button>
-      <span class="mail-feedback" id="mail-fb" aria-live="polite">Copied to clipboard</span>
+      <span class="mail-cue" id="mail-fb" aria-live="polite">Copy</span>
     </div>
 
     <div class="closing-links">

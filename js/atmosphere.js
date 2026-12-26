@@ -163,11 +163,14 @@
       if(!shown){x=tx;y=ty;shown=true;cur.classList.add('vis')}
       const el=e.target.closest('[data-cur]');
       if(el){
+        cur.classList.remove('hide-dot');
         cur.classList.add('pill');
         if(lbl)lbl.textContent=el.dataset.cur;
       }else{
         cur.classList.remove('pill');
         if(lbl)lbl.textContent='';
+        const overCtrl=!!e.target.closest('a,button,input,dialog');
+        cur.classList.toggle('hide-dot',overCtrl);
       }
     },{passive:true});
     document.addEventListener('pointerleave',()=>{shown=false;cur.classList.remove('vis')});
@@ -177,6 +180,28 @@
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
+
+    /* Subtle magnetic pull on primary CTA pill */
+    $$('.btn-ink').forEach(btn=>{
+      btn.addEventListener('pointermove',e=>{
+        const r=btn.getBoundingClientRect();
+        const dx=((e.clientX-r.left)/r.width-.5)*10;
+        const dy=((e.clientY-r.top)/r.height-.5)*8;
+        btn.style.transform=`translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0)`;
+      });
+      btn.addEventListener('pointerleave',()=>{btn.style.transform=''});
+    });
+
+    /* Subtle cinema spotlight inside JOMOKCINEMA flagship stage */
+    $$('.flag-stage').forEach(st=>{
+      st.addEventListener('pointermove',e=>{
+        const r=st.getBoundingClientRect();
+        st.style.setProperty('--sx',(e.clientX-r.left).toFixed(0)+'px');
+        st.style.setProperty('--sy',(e.clientY-r.top).toFixed(0)+'px');
+        st.style.setProperty('--spot','1');
+      });
+      st.addEventListener('pointerleave',()=>{st.style.setProperty('--spot','0')});
+    });
   }
 
   /* ---------------------------------------------------------------------
