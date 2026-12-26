@@ -20,7 +20,7 @@
     };
     resize();addEventListener('resize',resize);
 
-    const N=34;
+    const N=36;
     const pts=Array.from({length:N},(_,i)=>({
       x:Math.random()*w,
       y:Math.random()*h,
@@ -34,6 +34,20 @@
       vt:.012+Math.random()*.018,
       kind:i%5===0?'gold':i%3===0?'shard':'reiatsu',
       ph:Math.random()*Math.PI*2
+    }));
+
+    /* Volumetric Rising Reiatsu Spiritual-Pressure Flame Plumes */
+    const FN=7;
+    const flames=Array.from({length:FN},(_,i)=>({
+      xr:.48+(i/(FN-1))*.48+(Math.random()-.5)*.06,
+      y:h*(.35+Math.random()*.75),
+      vy:-(.28+Math.random()*.32),
+      rw:44+Math.random()*54,
+      rh:130+Math.random()*140,
+      ph:Math.random()*Math.PI*2,
+      sp:.55+Math.random()*.55,
+      gold:i%3===1,
+      a:.085+Math.random()*.075
     }));
 
     /* Interactive Kyoka Suigetsu concentric water ripples on backdrop click */
@@ -56,6 +70,40 @@
         ctx.clearRect(0,0,w,h);
         const light=root.dataset.theme==='light';
         const t=now*.001;
+
+        /* Render living volumetric Reiatsu flame plumes drifting along the Kurohitsugi pillars */
+        ctx.save();
+        ctx.globalCompositeOperation=light?'source-over':'lighter';
+        for(let i=0;i<FN;i++){
+          const f=flames[i];
+          f.y+=f.vy;
+          if(f.y<-f.rh){f.y=h+f.rh*.55}
+          const fx=f.xr*w+Math.sin(t*f.sp+f.ph)*24;
+          const life=Math.min(1,Math.max(0,(f.y+f.rh*.4)/(h*.55)))*Math.min(1,Math.max(0,(h-f.y+f.rh*.6)/(h*.45)));
+          const pulse=.84+.16*Math.sin(t*1.6+f.ph);
+          const op=f.a*life*pulse*(light?.35:1);
+          if(op<=.004)continue;
+          ctx.save();
+          ctx.translate(fx,f.y);
+          ctx.rotate(Math.sin(t*.7+f.ph)*.12);
+          ctx.scale(1,f.rh/f.rw);
+          const rg=ctx.createRadialGradient(0,0,f.rw*.06,0,0,f.rw);
+          if(f.gold){
+            rg.addColorStop(0,`rgba(233,196,106,${(op*.75).toFixed(3)})`);
+            rg.addColorStop(.45,`rgba(168,85,247,${(op*.62).toFixed(3)})`);
+            rg.addColorStop(1,'rgba(124,58,237,0)');
+          }else{
+            rg.addColorStop(0,`rgba(192,132,252,${(op*.85).toFixed(3)})`);
+            rg.addColorStop(.5,`rgba(124,58,237,${(op*.48).toFixed(3)})`);
+            rg.addColorStop(1,'rgba(88,28,135,0)');
+          }
+          ctx.fillStyle=rg;
+          ctx.beginPath();
+          ctx.arc(0,0,f.rw,0,Math.PI*2);
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.restore();
 
         /* Render expanding Kyoka Suigetsu mirror-water click ripples */
         for(let i=ripples.length-1;i>=0;i--){
@@ -95,8 +143,9 @@
           ctx.translate(p.x,p.y);
           ctx.rotate(p.rot);
           if(p.kind==='shard'){
-            /* 3D-tilting faceted Kyoka Suigetsu glass shard with glint */
+            /* 3D-tilting faceted Kyoka Suigetsu glass shard with moonlight specular flash */
             const sx=Math.max(.22,Math.abs(Math.cos(p.tilt)));
+            const glint=sx>.86?(sx-.86)/.14:0;
             ctx.scale(sx,1);
             ctx.beginPath();
             ctx.moveTo(0,-p.sz*2.2);
@@ -106,16 +155,16 @@
             ctx.closePath();
             const g=ctx.createLinearGradient(-p.sz,-p.sz*2,p.sz,p.sz*2);
             if(light){
-              g.addColorStop(0,`rgba(255,255,255,${(alpha*.8).toFixed(3)})`);
+              g.addColorStop(0,`rgba(255,255,255,${Math.min(1,alpha*(.82+glint*.25)).toFixed(3)})`);
               g.addColorStop(1,`rgba(109,40,217,${(alpha*.32).toFixed(3)})`);
             }else{
-              g.addColorStop(0,`rgba(243,240,250,${(alpha*.62).toFixed(3)})`);
-              g.addColorStop(.5,`rgba(192,132,252,${(alpha*.42).toFixed(3)})`);
+              g.addColorStop(0,`rgba(243,240,250,${Math.min(1,alpha*(.64+glint*.35)).toFixed(3)})`);
+              g.addColorStop(.5,`rgba(192,132,252,${(alpha*.44).toFixed(3)})`);
               g.addColorStop(1,`rgba(28,16,56,${(alpha*.45).toFixed(3)})`);
             }
             ctx.fillStyle=g;
             ctx.fill();
-            ctx.strokeStyle=light?`rgba(109,40,217,${(alpha*.55).toFixed(3)})`:`rgba(243,240,250,${(alpha*.85).toFixed(3)})`;
+            ctx.strokeStyle=light?`rgba(109,40,217,${(alpha*.55).toFixed(3)})`:`rgba(243,240,250,${Math.min(1,alpha*(.85+glint*.2)).toFixed(3)})`;
             ctx.lineWidth=.8;
             ctx.stroke();
           }else{
@@ -144,12 +193,21 @@
      2. INTERACTIVE "KUDAKERO, KYOKA SUIGETSU" MIRROR-GLASS FRACTURE FX
      --------------------------------------------------------------------- */
   const sCanvas=$('#shatter-fx');
-  let shatterRaf=0;
+  const sKanji=$('#shatter-kanji');
+  let shatterRaf=0,kanjiTimer=0,shakeTimer=0;
   window.triggerKyokaShatter=(ox,oy,onFlip)=>{
     if(!sCanvas||reduce){if(onFlip)onFlip();return}
     const ctx=sCanvas.getContext('2d');
     if(!ctx){if(onFlip)onFlip();return}
     cancelAnimationFrame(shatterRaf);
+    clearTimeout(kanjiTimer);clearTimeout(shakeTimer);
+    if(sKanji)sKanji.classList.add('show');
+    document.body.classList.remove('shattering');
+    void document.body.offsetWidth;
+    document.body.classList.add('shattering');
+    shakeTimer=setTimeout(()=>document.body.classList.remove('shattering'),280);
+    kanjiTimer=setTimeout(()=>{if(sKanji)sKanji.classList.remove('show')},680);
+
     const wasLight=root.dataset.theme==='light';
     const dpr=Math.min(1.5,devicePixelRatio||1);
     const W=innerWidth,H=innerHeight;
@@ -260,7 +318,7 @@
   };
 
   /* ---------------------------------------------------------------------
-     3. SPRING-LAG INTERACTIVE CURSOR & 3D TACTILE SURFACES
+     3. SPRING-LAG INTERACTIVE CURSOR & 60FPS 3D TACTILE SURFACES
      --------------------------------------------------------------------- */
   const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
   const cur=$('#cur');
@@ -298,13 +356,26 @@
     requestAnimationFrame(tick);
 
     $$('.btn-bankai').forEach(btn=>{
+      let bx=0,by=0,tbx=0,tby=0,raf=0;
+      const stepBtn=()=>{
+        bx+=(tbx-bx)*.16;by+=(tby-by)*.16;
+        btn.style.transform=`translate3d(${bx.toFixed(2)}px,${by.toFixed(2)}px,0)`;
+        if(Math.abs(tbx-bx)+Math.abs(tby-by)>.05){
+          raf=requestAnimationFrame(stepBtn);
+        }else{
+          bx=tbx;by=tby;
+          btn.style.transform=(bx===0&&by===0)?'':`translate3d(${bx.toFixed(2)}px,${by.toFixed(2)}px,0)`;
+          raf=0;
+        }
+      };
+      const wake=()=>{if(!raf)raf=requestAnimationFrame(stepBtn)};
       btn.addEventListener('pointermove',e=>{
         const r=btn.getBoundingClientRect();
-        const dx=((e.clientX-r.left)/r.width-.5)*10;
-        const dy=((e.clientY-r.top)/r.height-.5)*8;
-        btn.style.transform=`translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0)`;
-      });
-      btn.addEventListener('pointerleave',()=>{btn.style.transform=''});
+        tbx=((e.clientX-r.left)/r.width-.5)*10;
+        tby=((e.clientY-r.top)/r.height-.5)*8-2;
+        wake();
+      },{passive:true});
+      btn.addEventListener('pointerleave',()=>{tbx=0;tby=0;wake()});
     });
 
     $$('.flag-stage').forEach(st=>{
@@ -318,20 +389,36 @@
     });
 
     $$('.duo-frame').forEach(fr=>{
+      let rx=0,ry=0,trx=0,try_=0,raf=0;
+      const stepTilt=()=>{
+        rx+=(trx-rx)*.12;
+        ry+=(try_-ry)*.12;
+        fr.style.setProperty('--rx',rx.toFixed(2)+'deg');
+        fr.style.setProperty('--ry',ry.toFixed(2)+'deg');
+        if(Math.abs(trx-rx)+Math.abs(try_-ry)>.025){
+          raf=requestAnimationFrame(stepTilt);
+        }else{
+          rx=trx;ry=try_;
+          fr.style.setProperty('--rx',rx.toFixed(2)+'deg');
+          fr.style.setProperty('--ry',ry.toFixed(2)+'deg');
+          raf=0;
+        }
+      };
+      const wake=()=>{if(!raf)raf=requestAnimationFrame(stepTilt)};
       fr.addEventListener('pointermove',e=>{
         const r=fr.getBoundingClientRect();
         const nx=(e.clientX-r.left)/r.width-.5;
         const ny=(e.clientY-r.top)/r.height-.5;
-        fr.style.setProperty('--rx',(-ny*7).toFixed(2)+'deg');
-        fr.style.setProperty('--ry',(nx*8).toFixed(2)+'deg');
+        trx=-ny*7.5;try_=nx*8.5;
         fr.style.setProperty('--sx',(e.clientX-r.left).toFixed(0)+'px');
         fr.style.setProperty('--sy',(e.clientY-r.top).toFixed(0)+'px');
         fr.style.setProperty('--sh','1');
-      });
+        wake();
+      },{passive:true});
       fr.addEventListener('pointerleave',()=>{
-        fr.style.setProperty('--rx','0deg');
-        fr.style.setProperty('--ry','0deg');
+        trx=0;try_=0;
         fr.style.setProperty('--sh','0');
+        wake();
       });
     });
   }

@@ -16,10 +16,11 @@
   };
 
   /* 1. Muken Abyss (Default) <-> Kyoka Suigetsu Moonlit Mirror Switcher with Shatter-Glass FX */
-  const tBtn=$('#theme-btn'),kSeal=$('#kyoka-seal'),hShatter=$('#hero-shatter');
+  const tBtn=$('#theme-btn'),kSeal=$('#kyoka-seal'),hShatter=$('#hero-shatter'),hudLbl=$('#hud-mode-lbl');
   const syncThemeAssets=()=>{
     const isLight=root.dataset.theme==='light';
     if(tBtn)tBtn.setAttribute('aria-pressed',String(isLight));
+    if(hudLbl)hudLbl.textContent=isLight?'MOONLIT MIRROR \u00B7 \u6C34\u6708':'MUKEN SEAL \u00B7 \u93E1\u82B1\u6C34\u6708';
     const src=isLight?telLight:telDark;
     const projTel=$('#proj-tel-img');
     if(projTel)projTel.src=src;
@@ -45,25 +46,43 @@
   syncThemeAssets();
   queueMicrotask(syncThemeAssets);
 
-  /* 2. Multi-Plane 3D Parallax across Aizen Bankai Hero Key Visual & Rotating Kido Seal */
+  /* 2. 60fps Spring-Lerp Multi-Plane Parallax across Aizen Bankai Hero Art & Rotating Kido Seal */
   const heroSec=$('.hero'),heroBg=$('#hero-bg'),kidoSeal=$('#kido-seal');
   if(heroSec&&!reduce){
+    let bx=0,by=0,sx=0,sy=0,tbx=0,tby=0,tsx=0,tsy=0,pRaf=0;
+    const stepParallax=()=>{
+      bx+=(tbx-bx)*.08;
+      by+=(tby-by)*.08;
+      sx+=(tsx-sx)*.065;
+      sy+=(tsy-sy)*.065;
+      if(heroBg){
+        heroBg.style.setProperty('--bpx',bx.toFixed(2)+'px');
+        heroBg.style.setProperty('--bpy',by.toFixed(2)+'px');
+      }
+      if(kidoSeal){
+        kidoSeal.style.setProperty('--spx',sx.toFixed(2)+'px');
+        kidoSeal.style.setProperty('--spy',sy.toFixed(2)+'px');
+      }
+      if(Math.abs(tbx-bx)+Math.abs(tby-by)+Math.abs(tsx-sx)+Math.abs(tsy-sy)>.06){
+        pRaf=requestAnimationFrame(stepParallax);
+      }else{
+        bx=tbx;by=tby;sx=tsx;sy=tsy;
+        if(heroBg){heroBg.style.setProperty('--bpx',bx.toFixed(2)+'px');heroBg.style.setProperty('--bpy',by.toFixed(2)+'px')}
+        if(kidoSeal){kidoSeal.style.setProperty('--spx',sx.toFixed(2)+'px');kidoSeal.style.setProperty('--spy',sy.toFixed(2)+'px')}
+        pRaf=0;
+      }
+    };
+    const wake=()=>{if(!pRaf)pRaf=requestAnimationFrame(stepParallax)};
     heroSec.addEventListener('pointermove',e=>{
       const r=heroSec.getBoundingClientRect();
       const nx=(e.clientX-r.left)/Math.max(1,r.width)-.5;
       const ny=(e.clientY-r.top)/Math.max(1,r.height)-.5;
-      if(heroBg){
-        heroBg.style.setProperty('--bpx',(-nx*22).toFixed(1)+'px');
-        heroBg.style.setProperty('--bpy',(-ny*16).toFixed(1)+'px');
-      }
-      if(kidoSeal){
-        kidoSeal.style.setProperty('--spx',(nx*34).toFixed(1)+'px');
-        kidoSeal.style.setProperty('--spy',(ny*24).toFixed(1)+'px');
-      }
+      tbx=-nx*24;tby=-ny*16;
+      tsx=nx*36;tsy=ny*24;
+      wake();
     },{passive:true});
     heroSec.addEventListener('pointerleave',()=>{
-      if(heroBg){heroBg.style.setProperty('--bpx','0px');heroBg.style.setProperty('--bpy','0px')}
-      if(kidoSeal){kidoSeal.style.setProperty('--spx','0px');kidoSeal.style.setProperty('--spy','0px')}
+      tbx=0;tby=0;tsx=0;tsy=0;wake();
     });
   }
 

@@ -27,11 +27,35 @@ body::after{
   to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
 }
 
-/* Fullscreen Kyoka Suigetsu shattered-glass overlay canvas */
+/* Fullscreen Kyoka Suigetsu shattered-glass overlay canvas + calligraphic flash */
 #shatter-fx{
   position:fixed;inset:0;width:100vw;height:100vh;
   z-index:260;pointer-events:none;display:none;
 }
+#shatter-kanji{
+  position:fixed;inset:0;z-index:265;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  background:radial-gradient(ellipse 52% 28% at 50% 50%,rgba(6,4,14,.62) 0%,rgba(6,4,14,.22) 55%,transparent 100%);
+  opacity:0;transform:scale(1.06);
+  transition:opacity .14s var(--ease),transform .28s var(--ease);
+}
+#shatter-kanji.show{opacity:1;transform:scale(1)}
+#shatter-kanji span{
+  font:700 clamp(2.1rem,5.4vw,4.5rem)/1.12 var(--serif);letter-spacing:.24em;
+  color:#FAF8FF;
+  text-shadow:0 0 32px rgba(168,85,247,1),0 0 68px rgba(168,85,247,.72),0 4px 18px rgba(4,3,8,.98);
+}
+#shatter-kanji small{
+  font:600 .8rem var(--mono);letter-spacing:.36em;color:#F2D078;
+  text-shadow:0 2px 12px rgba(4,3,8,.98),0 0 18px rgba(233,196,106,.55);
+}
+@keyframes shatterShake{
+  0%,100%{transform:none}
+  25%{transform:translate3d(-3px,2px,0)}
+  55%{transform:translate3d(3px,-2px,0)}
+  80%{transform:translate3d(-1.5px,1px,0)}
+}
+body.shattering main{animation:shatterShake .26s ease-out}
 
 a{color:inherit;text-decoration:none}
 button,input{font:inherit;color:inherit}

@@ -9,13 +9,16 @@ $$('[data-cv]').forEach(a=>a.href=CFG.cvUrl);
 if($('#aboutHeadline')&&CFG.aboutHeadline)$('#aboutHeadline').textContent=CFG.aboutHeadline;
 if($('#aboutText')&&CFG.about)$('#aboutText').textContent=CFG.about;
 
-/* Smoothly scrolling browser tab title so the full name & title are always readable */
+/* Uniform-width browser tab marquee with calm dwell pause at start (smooth as OS tabs permit) */
 (()=>{
-  const ticker=`${CFG.nama} — Web & Database Engineering  \u2726  鏡花水月 \u00B7 @${CFG.handle}  \u2726  `;
+  if(reduce)return;
+  const ticker=`${CFG.nama}  \u2014  Web & Database Engineering  |  Kyoka Suigetsu  |  @${CFG.handle}  |  `;
   let idx=0;
   document.title=ticker;
-  setInterval(()=>{
+  const step=()=>{
     idx=(idx+1)%ticker.length;
     document.title=ticker.slice(idx)+ticker.slice(0,idx);
-  },260);
+    setTimeout(step,idx===0?1800:115);
+  };
+  setTimeout(step,1800);
 })();

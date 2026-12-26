@@ -17,10 +17,16 @@
 
 .gh{display:flex;flex-direction:column;gap:44px}
 
-/* Oversized editorial metrics separated only by clean hairlines */
+/* Oversized editorial metrics with luminous Reiatsu-Gold top hairline */
 .stats{
+  position:relative;
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  border-top:1px solid var(--line-2);border-bottom:1px solid var(--line);
+  border-top:1px solid var(--reiatsu-bd);border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(168,85,247,.06) 0%,transparent 100%);
+}
+.stats::before{
+  content:"";position:absolute;left:0;top:-1px;width:42%;height:2px;
+  background:linear-gradient(90deg,var(--gold),var(--reiatsu),transparent);
 }
 .stats>div{padding:24px 24px 24px 0;border-right:1px solid var(--line)}
 .stats>div:not(:first-child){padding-left:24px}
