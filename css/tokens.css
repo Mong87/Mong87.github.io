@@ -1,156 +1,175 @@
-/* css/tokens.css: Midnight Indigo & Crimson (Default) with High-Contrast Light Editorial Chapter + Full Light Mode toggle */
+/* css/tokens.css: Aizen's Unseen Bankai — Muken Abyss & Kyoka Suigetsu (Default Dark)
+   with Moonlit Mirror Porcelain (#about chapter break) and Full Moonlit Light Mode */
 :root{
   color-scheme:dark;
-  --bg:#09090F;
-  --bg-alt:#10101A;
-  --surf:#151522;
-  --surf-2:#1F1F30;
-  --ink:#F4F1EA;
-  --ink-2:#B4AEC2;
-  --mute:#7D7890;
-  --line:rgba(244,241,234,.11);
-  --line-2:rgba(244,241,234,.22);
-  --nav-bg:rgba(9,9,15,.74);
+  --bg:#05040A;
+  --bg-alt:#0B0815;
+  --surf:#120D20;
+  --surf-2:#1C1530;
+  --ink:#F3F0FA;
+  --ink-2:#B4A9CC;
+  --mute:#7A7094;
+  --line:rgba(216,198,255,.11);
+  --line-2:rgba(216,198,255,.23);
+  --nav-bg:rgba(5,4,10,.76);
 
-  /* Signature Midnight Indigo + JOMOKCINEMA Crimson accents */
-  --indigo:#8B7CFF;
-  --indigo-soft:rgba(139,124,255,.15);
-  --indigo-bd:rgba(139,124,255,.36);
-  --accent:#60A5FA;
-  --accent-soft:rgba(96,165,250,.15);
-  --accent-bd:rgba(96,165,250,.36);
-  --cinema:#E5484D;
-  --cinema-soft:rgba(229,72,77,.15);
+  /* Signature Aizen Reiatsu Amethyst, Kurohitsugi Indigo & Hogyoku Gold */
+  --reiatsu:#A855F7;
+  --reiatsu-hi:#D8B4FE;
+  --reiatsu-soft:rgba(168,85,247,.16);
+  --reiatsu-bd:rgba(192,132,252,.38);
+  --indigo:#9D6BFF;
+  --indigo-soft:rgba(157,107,255,.16);
+  --indigo-bd:rgba(192,132,252,.38);
+  --accent:#C084FC;
+  --accent-soft:rgba(192,132,252,.15);
+  --accent-bd:rgba(192,132,252,.38);
+  --cinema:#E9C46A;
+  --cinema-soft:rgba(233,196,106,.15);
+  --gold:#E9C46A;
 
-  /* Schema semantic keys */
-  --pk:#F59E0B;
-  --pk-bg:rgba(245,158,11,.14);
-  --pk-bd:rgba(245,158,11,.36);
-  --fk:#60A5FA;
-  --fk-bg:rgba(96,165,250,.14);
-  --fk-bd:rgba(96,165,250,.34);
-  --ok:#4ADE80;
-  --ok-bg:rgba(74,222,128,.12);
-  --warn:#F87171;
-  --warn-bg:rgba(248,113,113,.14);
-  --warn-bd:rgba(248,113,113,.34);
+  /* Schema semantic keys (Hogyoku Gold PK, Reiatsu Amethyst FK) */
+  --pk:#F0C96E;
+  --pk-bg:rgba(240,201,110,.14);
+  --pk-bd:rgba(240,201,110,.36);
+  --fk:#C084FC;
+  --fk-bg:rgba(192,132,252,.15);
+  --fk-bd:rgba(192,132,252,.36);
+  --ok:#6EE7B7;
+  --ok-bg:rgba(110,231,183,.12);
+  --warn:#FB7185;
+  --warn-bg:rgba(251,113,133,.14);
+  --warn-bd:rgba(251,113,133,.34);
 
-  /* Midnight Pro Schema Lab Canvas */
-  --draft-bg:#0D0D16;
-  --draft-dot:rgba(167,156,255,.16);
-  --draft-wire:rgba(244,241,234,.36);
-  --draft-mk:rgba(244,241,234,.68);
-  --draft-node:#161624;
-  --draft-head:#F4F1EA;
-  --draft-head-ink:#09090F;
-  --cli-bg:#12121D;
+  /* Muken Obsidian Pro Schema Lab Canvas */
+  --draft-bg:#07050F;
+  --draft-dot:rgba(192,132,252,.20);
+  --draft-wire:rgba(232,224,250,.36);
+  --draft-mk:rgba(232,224,250,.72);
+  --draft-node:#130E22;
+  --draft-head:#F3F0FA;
+  --draft-head-ink:#07050F;
+  --cli-bg:#0D0919;
 
-  /* Luminous Midnight GitHub Contributions */
-  --lv0:#191927;
-  --lv1:#1B4332;
-  --lv2:#2D6A4F;
-  --lv3:#40916C;
-  --lv4:#74C69D;
+  /* Reiatsu Amethyst GitHub Contribution Heatmap */
+  --lv0:#151024;
+  --lv1:#2E1659;
+  --lv2:#5824A8;
+  --lv3:#8B46F5;
+  --lv4:#D8B4FE;
 
   --disp:"Bricolage Grotesque",system-ui,sans-serif;
+  --serif:"Shippori Mincho",Georgia,serif;
   --sans:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --ease:cubic-bezier(.19,1,.22,1);
-  --sh-float:0 34px 90px -20px rgba(0,0,0,.78),0 0 0 1px rgba(255,255,255,.06);
-  --sh-soft:0 20px 52px -18px rgba(0,0,0,.62);
+  --sh-float:0 34px 90px -18px rgba(0,0,0,.84),0 0 0 1px rgba(192,132,252,.14);
+  --sh-soft:0 22px 56px -18px rgba(0,0,0,.68);
 }
 
-/* High-Contrast Warm Ivory Editorial Chapter Break (used on #about in Midnight mode so scroll rhythm breathes!) */
+/* Kyoka Suigetsu "Moonlit Water Mirror" Chapter Break (used on #about for crisp contrast!) */
 .sec-light{
   color-scheme:light;
-  --bg:#F4F1EA;
-  --bg-alt:#EAE4D8;
-  --surf:#FAF8F3;
-  --surf-2:#E5DFD3;
-  --ink:#121114;
-  --ink-2:#4E4B56;
-  --mute:#817C89;
-  --line:rgba(18,17,20,.12);
-  --line-2:rgba(18,17,20,.24);
-  --indigo:#4F46E5;
-  --indigo-soft:rgba(79,70,229,.10);
-  --indigo-bd:rgba(79,70,229,.28);
-  --accent:#4F46E5;
-  --accent-soft:rgba(79,70,229,.10);
-  --accent-bd:rgba(79,70,229,.28);
-  --cinema:#C81E2B;
-  --ok:#15803D;
-  --sh-float:0 28px 66px -22px rgba(18,17,20,.30);
-  --sh-soft:0 16px 38px -18px rgba(18,17,20,.20);
+  --bg:#F2EFF7;
+  --bg-alt:#E7E1F2;
+  --surf:#FAF8FD;
+  --surf-2:#DFD7EC;
+  --ink:#0D0917;
+  --ink-2:#4B4260;
+  --mute:#7C7294;
+  --line:rgba(13,9,23,.11);
+  --line-2:rgba(13,9,23,.23);
+  --reiatsu:#6D28D9;
+  --reiatsu-hi:#7C3AED;
+  --reiatsu-soft:rgba(109,40,217,.10);
+  --reiatsu-bd:rgba(109,40,217,.28);
+  --indigo:#6D28D9;
+  --indigo-soft:rgba(109,40,217,.10);
+  --indigo-bd:rgba(109,40,217,.28);
+  --accent:#6D28D9;
+  --accent-soft:rgba(109,40,217,.10);
+  --accent-bd:rgba(109,40,217,.28);
+  --cinema:#6D28D9;
+  --gold:#9A6B16;
+  --ok:#047857;
+  --sh-float:0 28px 66px -22px rgba(24,12,52,.28);
+  --sh-soft:0 16px 38px -18px rgba(24,12,52,.18);
   background:var(--bg);
   color:var(--ink);
 }
 
-/* Optional Full Light Mode when toggled via top bar Sun button */
+/* Full Kyoka Suigetsu "Moonlit Mirror" Reality (toggled via Shatter Prism button) */
 :root[data-theme="light"]{
   color-scheme:light;
-  --bg:#F4F1EA;
-  --bg-alt:#EAE4D8;
-  --surf:#FAF8F3;
-  --surf-2:#E4DDD0;
-  --ink:#121114;
-  --ink-2:#4E4B56;
-  --mute:#817C89;
-  --line:rgba(18,17,20,.11);
-  --line-2:rgba(18,17,20,.22);
-  --nav-bg:rgba(244,241,234,.80);
+  --bg:#F2EFF7;
+  --bg-alt:#E8E2F2;
+  --surf:#FAF8FD;
+  --surf-2:#DFD8EC;
+  --ink:#0D0917;
+  --ink-2:#4B4260;
+  --mute:#7C7294;
+  --line:rgba(13,9,23,.11);
+  --line-2:rgba(13,9,23,.22);
+  --nav-bg:rgba(242,239,247,.82);
 
-  --indigo:#4F46E5;
-  --indigo-soft:rgba(79,70,229,.10);
-  --indigo-bd:rgba(79,70,229,.28);
-  --accent:#2563EB;
-  --accent-soft:rgba(37,99,235,.09);
-  --accent-bd:rgba(37,99,235,.28);
-  --cinema:#C81E2B;
-  --cinema-soft:rgba(200,30,43,.10);
+  --reiatsu:#6D28D9;
+  --reiatsu-hi:#7C3AED;
+  --reiatsu-soft:rgba(109,40,217,.10);
+  --reiatsu-bd:rgba(109,40,217,.28);
+  --indigo:#6D28D9;
+  --indigo-soft:rgba(109,40,217,.10);
+  --indigo-bd:rgba(109,40,217,.28);
+  --accent:#6D28D9;
+  --accent-soft:rgba(109,40,217,.09);
+  --accent-bd:rgba(109,40,217,.28);
+  --cinema:#B45309;
+  --cinema-soft:rgba(180,83,9,.10);
+  --gold:#A16207;
 
-  --pk:#A16207;
+  --pk:#9A6B16;
   --pk-bg:#FEF9E7;
-  --pk-bd:rgba(161,98,7,.28);
-  --fk:#2563EB;
-  --fk-bg:#EFF6FF;
-  --fk-bd:rgba(37,99,235,.24);
-  --ok:#15803D;
-  --ok-bg:#ECFDF3;
-  --warn:#B91C1C;
-  --warn-bg:#FEF2F2;
-  --warn-bd:rgba(185,28,28,.24);
+  --pk-bd:rgba(154,107,22,.28);
+  --fk:#6D28D9;
+  --fk-bg:#F5F0FF;
+  --fk-bd:rgba(109,40,217,.24);
+  --ok:#047857;
+  --ok-bg:#ECFDF5;
+  --warn:#BE123C;
+  --warn-bg:#FFF1F2;
+  --warn-bd:rgba(190,18,60,.24);
 
-  --draft-bg:#F8F5EE;
-  --draft-dot:rgba(79,70,229,.14);
-  --draft-wire:rgba(18,17,20,.38);
-  --draft-mk:rgba(18,17,20,.64);
+  --draft-bg:#F7F4FC;
+  --draft-dot:rgba(109,40,217,.16);
+  --draft-wire:rgba(13,9,23,.36);
+  --draft-mk:rgba(13,9,23,.64);
   --draft-node:#FFFFFF;
-  --draft-head:#121114;
-  --draft-head-ink:#FAF8F3;
-  --cli-bg:#EFEBE2;
+  --draft-head:#120D20;
+  --draft-head-ink:#FAF8FD;
+  --cli-bg:#ECE6F6;
 
-  --lv0:#E4DFD4;
-  --lv1:#C3DFB8;
-  --lv2:#79BD76;
-  --lv3:#2E8E49;
-  --lv4:#165C2E;
+  --lv0:#E2DCEB;
+  --lv1:#D4C2F7;
+  --lv2:#A78BFA;
+  --lv3:#7C3AED;
+  --lv4:#4C1D95;
 
-  --sh-float:0 28px 70px -24px rgba(18,17,20,.26);
-  --sh-soft:0 16px 40px -20px rgba(18,17,20,.18);
+  --sh-float:0 28px 70px -24px rgba(24,12,52,.26);
+  --sh-soft:0 16px 40px -20px rgba(24,12,52,.18);
 }
 
-/* Adaptive Light Frosted Top Bar when scrolling over the bright About chapter */
+/* Adaptive Moonlit Frosted Top Bar when scrolling over the bright About mirror chapter */
 .top-wrap.over-light{
-  --nav-bg:rgba(244,241,234,.84);
-  --ink:#121114;
-  --ink-2:#4E4B56;
-  --mute:#817C89;
-  --line:rgba(18,17,20,.12);
-  --line-2:rgba(18,17,20,.24);
-  --surf:#FAF8F3;
-  --indigo:#4F46E5;
-  --indigo-bd:rgba(79,70,229,.28);
-  --cinema:#C81E2B;
-  color:#121114;
+  --nav-bg:rgba(242,239,247,.84);
+  --ink:#0D0917;
+  --ink-2:#4B4260;
+  --mute:#7C7294;
+  --line:rgba(13,9,23,.12);
+  --line-2:rgba(13,9,23,.24);
+  --surf:#FAF8FD;
+  --reiatsu:#6D28D9;
+  --indigo:#6D28D9;
+  --indigo-bd:rgba(109,40,217,.28);
+  --cinema:#6D28D9;
+  --gold:#9A6B16;
+  color:#0D0917;
 }

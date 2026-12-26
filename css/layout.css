@@ -1,5 +1,6 @@
-/* css/layout.css: Adaptive Frosted Header, Midnight Indigo & Crimson Sculptural Hero,
-   3D Perspective Card-Shuffle Stack, High-Contrast Chapter Rhythm, and Shader Finale */
+/* css/layout.css: Aizen Muken Abyss & Kyoka Suigetsu Architecture —
+   Adaptive Header with Shatter Prism toggle, Kurohitsugi Monolith Hairlines,
+   Ghosted Vertical Kanji Seal, 3D Reiatsu Card-Shuffle Deck, and Muken Shader Finale */
 
 .top-wrap{
   position:sticky;top:0;z-index:80;
@@ -18,8 +19,8 @@
   font:600 .9rem var(--sans);letter-spacing:-.015em;white-space:nowrap;
 }
 .id img{
-  width:30px;height:30px;border-radius:50%;object-fit:cover;
-  box-shadow:0 0 0 1.5px var(--indigo-bd);
+  width:32px;height:32px;border-radius:50%;object-fit:cover;
+  box-shadow:0 0 0 1.5px var(--reiatsu-bd),0 0 16px -3px rgba(168,85,247,.55);
 }
 .nav{display:flex;align-items:center;gap:28px}
 .nav a{
@@ -28,7 +29,7 @@
 }
 .nav a::after{
   content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;
-  background:linear-gradient(90deg,var(--cinema),var(--indigo));
+  background:linear-gradient(90deg,var(--reiatsu),var(--gold));
   transform:scaleX(0);transform-origin:0 50%;
   transition:transform .3s var(--ease);
 }
@@ -43,7 +44,7 @@
   white-space:nowrap;
 }
 .snd:hover,.snd.go{color:var(--ink)}
-.snd.go .eq{color:var(--cinema)}
+.snd.go .eq{color:var(--reiatsu-hi)}
 .eq{display:inline-flex;align-items:flex-end;gap:1.8px;width:10px;height:10px}
 .eq i{flex:1;height:35%;background:currentColor;border-radius:1px}
 .eq i:nth-child(2){height:82%}
@@ -53,18 +54,23 @@
 .snd.go .eq i:nth-child(3){animation-delay:-.44s}
 @keyframes eq{0%{height:22%}100%{height:100%}}
 
+/* Kyoka Suigetsu Prism Reality-Shift Button */
 .theme-btn{
   display:inline-flex;align-items:center;justify-content:center;
-  width:34px;height:34px;border-radius:50%;
-  border:1px solid var(--line-2);background:transparent;
-  color:var(--ink);cursor:pointer;
-  transition:border-color .2s,transform .24s var(--ease),background-color .2s;
+  width:36px;height:36px;border-radius:50%;
+  border:1px solid var(--reiatsu-bd);background:var(--reiatsu-soft);
+  color:var(--reiatsu-hi);cursor:pointer;
+  transition:border-color .22s,transform .32s var(--ease),background-color .22s,box-shadow .25s;
 }
-.theme-btn:hover{border-color:var(--ink);background:var(--surf);transform:rotate(-16deg)}
-/* Default = Midnight -> show Sun icon (click to switch to Light); in Light -> show Moon icon */
+.theme-btn:hover{
+  border-color:var(--gold);background:var(--surf);color:var(--gold);
+  transform:rotate(45deg) scale(1.06);
+  box-shadow:0 0 22px -4px rgba(168,85,247,.55);
+}
 .theme-btn .ic-moon{display:none}
 :root[data-theme="light"] .theme-btn .ic-sun{display:none}
 :root[data-theme="light"] .theme-btn .ic-moon{display:block}
+.top-wrap.over-light .theme-btn{color:var(--reiatsu);border-color:var(--reiatsu-bd);background:var(--reiatsu-soft)}
 
 .mbtn{
   display:none;align-items:center;justify-content:center;
@@ -90,7 +96,7 @@
 .mdrawer a span{font:400 .78rem var(--mono);color:var(--mute)}
 
 /* =====================================================================
-   CINEMATIC MIDNIGHT INDIGO & CRIMSON HERO
+   AIZEN MUKEN ABYSS × KYOKA SUIGETSU HERO
    ===================================================================== */
 .hero{
   position:relative;overflow:hidden;
@@ -98,21 +104,54 @@
   display:flex;flex-direction:column;justify-content:space-between;
   padding:clamp(34px,5.6vh,68px) 0 clamp(32px,4.5vh,48px);
 }
-.atmo-canvas{
-  position:absolute;inset:0;width:100%;height:100%;
-  z-index:0;pointer-events:none;
+/* Subtle Kurohitsugi monolithic vertical refraction lines */
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(90deg,transparent 0%,transparent calc(25% - .5px),rgba(192,132,252,.055) 25%,transparent calc(25% + .5px),transparent calc(75% - .5px),rgba(233,196,106,.05) 75%,transparent calc(75% + .5px),transparent 100%),
+    radial-gradient(65% 55% at 84% 72%,rgba(168,85,247,.12),transparent 70%);
 }
+:root[data-theme="light"] .hero::before{
+  background:
+    linear-gradient(90deg,transparent 0%,transparent calc(25% - .5px),rgba(109,40,217,.06) 25%,transparent calc(25% + .5px),transparent calc(75% - .5px),rgba(109,40,217,.05) 75%,transparent calc(75% + .5px),transparent 100%);
+}
+
+.atmo-canvas,.motes-canvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;
+}
+.atmo-canvas{z-index:0}
+.motes-canvas{z-index:1}
 .hero>.wrap{position:relative;z-index:2;width:100%}
+
+/* Kubo-inspired ghosted vertical Japanese editorial seal (click to shatter illusion!) */
+.kanji-seal{
+  position:absolute;right:clamp(12px,2.2vw,34px);top:clamp(74px,11vh,118px);z-index:3;
+  writing-mode:vertical-rl;text-orientation:upright;
+  font:500 clamp(2.4rem,4.6vw,4.3rem)/1 var(--serif);
+  letter-spacing:.18em;color:var(--reiatsu-hi);opacity:.13;
+  background:none;border:0;padding:6px;cursor:pointer;
+  transition:opacity .35s var(--ease),color .35s,transform .4s var(--ease),text-shadow .35s;
+}
+.kanji-seal:hover{
+  opacity:.46;color:var(--gold);transform:translateY(-4px);
+  text-shadow:0 0 28px rgba(192,132,252,.55);
+}
+:root[data-theme="light"] .kanji-seal{color:var(--reiatsu);opacity:.11}
+:root[data-theme="light"] .kanji-seal:hover{opacity:.42;color:var(--reiatsu)}
 
 .hero-top-meta{
   display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;
   font:400 .79rem var(--mono);color:var(--ink-2);
   margin-bottom:clamp(26px,4.5vh,52px);
 }
-@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,.45)}60%{box-shadow:0 0 0 7px rgba(74,222,128,0)}}
+.hero-top-meta .jp-mark{
+  font-family:var(--serif);color:var(--gold);letter-spacing:.12em;margin-right:8px;opacity:.9;
+}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(168,85,247,.6)}60%{box-shadow:0 0 0 8px rgba(168,85,247,0)}}
 .hero-top-meta .dot{
   display:inline-block;width:7px;height:7px;border-radius:50%;
-  background:var(--ok);margin-right:8px;vertical-align:middle;
+  background:var(--reiatsu-hi);margin-right:8px;vertical-align:middle;
   animation:pulseDot 2.6s ease-out infinite;
 }
 
@@ -128,9 +167,10 @@
 .hero h1 .ln-mask:nth-child(2) .ln-in{animation-delay:.09s;font-weight:500;color:var(--ink-2)}
 .hero h1 .ln-mask:nth-child(3) .ln-in{animation-delay:.18s;font-weight:500;color:var(--ink-2)}
 .hero h1 .amp{
-  background:linear-gradient(135deg,var(--cinema),var(--indigo));
+  font-family:var(--serif);font-style:italic;font-weight:700;
+  background:linear-gradient(135deg,var(--reiatsu-hi) 0%,var(--reiatsu) 52%,var(--gold) 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  font-weight:700;
+  padding-right:.08em;
 }
 
 .hero-bottom{
@@ -149,19 +189,19 @@
   padding:13px 24px;border-radius:999px;
   background:var(--ink);color:var(--bg);
   font:600 .88rem var(--sans);letter-spacing:-.01em;
-  box-shadow:0 12px 30px -10px rgba(139,124,255,.32);
+  box-shadow:0 12px 32px -8px rgba(168,85,247,.45);
   transition:transform .28s var(--ease),box-shadow .28s var(--ease),opacity .2s;
   will-change:transform;
 }
-.btn-ink:hover{box-shadow:0 16px 38px -10px rgba(229,72,77,.42)}
+.btn-ink:hover{box-shadow:0 16px 40px -8px rgba(233,196,106,.45),0 0 0 1px var(--reiatsu-bd)}
 .lnk-line{
   font:500 .9rem var(--sans);color:var(--ink);
   padding-bottom:3px;border-bottom:1.5px solid var(--line-2);
   transition:border-color .2s,color .2s;
 }
-.lnk-line:hover{border-bottom-color:var(--indigo);color:var(--ink)}
+.lnk-line:hover{border-bottom-color:var(--reiatsu-hi);color:var(--ink)}
 
-/* 3D PERSPECTIVE CARD-SHUFFLE SHOWCASE DECK */
+/* 3D PERSPECTIVE KYOKA SUIGETSU CARD-SHUFFLE SHOWCASE DECK */
 .fan-wrap{
   position:relative;height:clamp(236px,29vh,302px);padding-bottom:32px;
   display:flex;align-items:flex-end;justify-content:flex-end;
@@ -176,20 +216,31 @@
 .fan-shot{
   position:absolute;bottom:0;right:0;
   width:73%;aspect-ratio:16/10;border-radius:11px;overflow:hidden;
-  box-shadow:var(--sh-float);
+  box-shadow:0 30px 76px -16px rgba(0,0,0,.85),0 0 0 1px rgba(192,132,252,.22);
   transform-origin:bottom center;
   transition:transform .64s var(--ease),box-shadow .45s var(--ease),filter .42s,opacity .42s;
-  background:#111;
+  background:#090612;
 }
+/* Diagonal Kyoka Suigetsu mirror-refraction glint across front card */
+.fan-shot::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(122deg,transparent 28%,rgba(216,180,254,.16) 47%,rgba(233,196,106,.12) 51%,transparent 68%);
+  transform:translateX(-115%);
+  transition:transform .72s var(--ease);
+}
+.fan:hover .fan-shot[data-slot="0"]::after{transform:translateX(115%)}
 .fan-shot img{width:100%;height:100%;object-fit:cover;object-position:top center}
 
 .fan-shot[data-slot="0"]{z-index:3;transform:translate3d(0,0,24px) rotate(0deg)}
-.fan-shot[data-slot="1"]{z-index:2;transform:translate3d(-18%,-10px,0) rotate(-5.5deg) scale(.94);filter:brightness(.88)}
-.fan-shot[data-slot="2"]{z-index:1;transform:translate3d(-34%,-18px,-20px) rotate(-10.5deg) scale(.88);filter:brightness(.76)}
+.fan-shot[data-slot="1"]{z-index:2;transform:translate3d(-18%,-10px,0) rotate(-5.5deg) scale(.94);filter:brightness(.86)}
+.fan-shot[data-slot="2"]{z-index:1;transform:translate3d(-34%,-18px,-20px) rotate(-10.5deg) scale(.88);filter:brightness(.72)}
 
-.fan:hover .fan-shot[data-slot="0"]{transform:translate3d(6px,-8px,32px) rotate(1.6deg)}
-.fan:hover .fan-shot[data-slot="1"]{transform:translate3d(-25%,-17px,4px) rotate(-7.5deg) scale(.95);filter:brightness(.95)}
-.fan:hover .fan-shot[data-slot="2"]{transform:translate3d(-45%,-25px,-16px) rotate(-13.5deg) scale(.90);filter:brightness(.86)}
+.fan:hover .fan-shot[data-slot="0"]{
+  transform:translate3d(6px,-8px,32px) rotate(1.6deg);
+  box-shadow:0 36px 86px -14px rgba(88,28,135,.55),0 0 0 1px rgba(216,180,254,.36);
+}
+.fan:hover .fan-shot[data-slot="1"]{transform:translate3d(-25%,-17px,4px) rotate(-7.5deg) scale(.95);filter:brightness(.94)}
+.fan:hover .fan-shot[data-slot="2"]{transform:translate3d(-45%,-25px,-16px) rotate(-13.5deg) scale(.90);filter:brightness(.84)}
 
 /* Physical card-deal sweep out animation on click */
 .fan-shot.dealing{
@@ -206,7 +257,7 @@
 }
 .fan-dots{display:inline-flex;gap:5px}
 .fan-dots i{width:6px;height:6px;border-radius:50%;background:var(--line-2);transition:background-color .25s,transform .25s}
-.fan-dots i.on{background:var(--cinema);transform:scale(1.3)}
+.fan-dots i.on{background:var(--reiatsu-hi);box-shadow:0 0 8px var(--reiatsu);transform:scale(1.3)}
 
 /* =====================================================================
    SHARED UNBOXED EDITORIAL SECTION RHYTHM
@@ -231,7 +282,7 @@
   font-size:.98rem;line-height:1.66;color:var(--ink-2);
 }
 
-/* Unboxed High-Contrast About Magazine Grid */
+/* Unboxed High-Contrast Moonlit Mirror About Grid */
 .about-grid{
   display:grid;
   grid-template-columns:minmax(270px,340px) minmax(0,1fr);
@@ -258,7 +309,7 @@
 .ed-h span{font:400 .78rem var(--mono);color:var(--mute)}
 
 /* =====================================================================
-   CINEMATIC CLOSING OVER LIVING INDIGO & CRIMSON SHADER
+   MUKEN FINALE OVER LIVING REIATSU SHADER
    ===================================================================== */
 .closing{
   position:relative;overflow:hidden;
@@ -267,7 +318,17 @@
   padding:clamp(90px,13vh,148px) 0 clamp(34px,4vh,46px);
   border-top:1px solid var(--line);
 }
+.closing::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,transparent 0%,transparent calc(25% - .5px),rgba(192,132,252,.05) 25%,transparent calc(25% + .5px),transparent calc(75% - .5px),rgba(233,196,106,.045) 75%,transparent calc(75% + .5px),transparent 100%);
+}
 .closing>.wrap{position:relative;z-index:2;width:100%}
+.closing-kanji{
+  position:absolute;right:clamp(14px,2.5vw,38px);top:clamp(36px,6vh,72px);z-index:2;
+  writing-mode:vertical-rl;text-orientation:upright;
+  font:500 clamp(2.1rem,4vw,3.6rem)/1 var(--serif);
+  letter-spacing:.22em;color:var(--reiatsu-hi);opacity:.11;pointer-events:none;
+}
 .closing-eyebrow{font:400 .82rem var(--mono);color:var(--ink-2);margin:0 0 16px}
 .closing h2{
   margin:0 0 28px;
@@ -286,10 +347,10 @@
   transition:border-color .22s,color .22s,transform .28s var(--ease);
   word-break:break-all;
 }
-.mail-mega:hover{border-bottom-color:var(--cinema)}
+.mail-mega:hover{border-bottom-color:var(--gold)}
 @keyframes mailPing{
   0%{border-bottom-color:var(--line-2);transform:none}
-  38%{border-bottom-color:var(--cinema);transform:translateY(-2px)}
+  38%{border-bottom-color:var(--reiatsu-hi);transform:translateY(-2px)}
   100%{border-bottom-color:var(--line-2);transform:none}
 }
 .mail-mega.ping{animation:mailPing .85s var(--ease)}
@@ -298,7 +359,7 @@
   padding:4px 11px;border-radius:999px;border:1px solid var(--line-2);
   transition:color .2s,border-color .2s,background-color .2s;
 }
-.mail-cue.ok{background:var(--cinema);border-color:var(--cinema);color:#FFFFFF}
+.mail-cue.ok{background:var(--reiatsu);border-color:var(--reiatsu);color:#FFFFFF}
 
 .closing-links{
   margin-top:34px;display:flex;align-items:center;gap:28px;flex-wrap:wrap;
@@ -308,7 +369,7 @@
   padding-bottom:2px;border-bottom:1px solid transparent;
   transition:color .18s,border-color .18s;
 }
-.closing-links a:hover{color:var(--ink);border-bottom-color:var(--indigo)}
+.closing-links a:hover{color:var(--ink);border-bottom-color:var(--reiatsu-hi)}
 
 .foot{
   margin-top:clamp(56px,8vh,88px);
@@ -336,6 +397,7 @@
   .mbtn{display:inline-flex}
   .top{gap:10px}
   .top-r{gap:10px}
+  .kanji-seal,.closing-kanji{display:none}
 }
 @media(max-width:540px){
   .id .mid-name,.snd .s-art{display:none}

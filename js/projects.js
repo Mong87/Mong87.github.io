@@ -326,7 +326,7 @@ const SP='cubic-bezier(.19,1,.22,1)';
     nxc.hidden=!LS;nx.textContent=j<LS?'Next: '+p.s[j+1][0]+' \u2192':'\u2190 Start over';
     const fk=T.reduce((n,t)=>n+t.c.filter(c=>c.r).length,0);
     $('.lab-nfo',a).innerHTML=`<b>${T.length}</b> ${T.length===1?'table':'tables'} &middot; <b>${fk}</b> ${fk===1?'relation':'relations'}${p.s[j][2]?' &mdash; '+p.s[j][2]:''}`;
-    $('.lg',a).innerHTML=LG[v]+(g&&j?' Nodes tinted in <i>cobalt</i> are newly introduced or split at this stage.':'');
+    $('.lg',a).innerHTML=LG[v]+(g&&j?' Nodes tinted in <i>violet</i> are newly introduced or split at this stage.':'');
     const tbkL=$('.tbk-l',a);
     if(tbkL)tbkL.innerHTML=`<span><b>${p.t}</b></span><span>${VN[v]}</span><span>${p.s[j][0]}</span>`;
     if(!g){a._pv=v;return}

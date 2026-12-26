@@ -9,16 +9,17 @@
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500%3B600%3B700%3B800&family=Plus+Jakarta+Sans:wght@400%3B500%3B600&family=JetBrains+Mono:wght@400%3B500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500%3B600%3B700%3B800&family=Shippori+Mincho:wght@500%3B700&family=Plus+Jakarta+Sans:wght@400%3B500%3B600&family=JetBrains+Mono:wght@400%3B500&display=swap" rel="stylesheet">
 <script>
 document.documentElement.classList.add('js');
-try{if(localStorage.getItem('mong87_mode_v2')==='light')document.documentElement.dataset.theme='light'}catch(e){}
+try{if(localStorage.getItem('mong87_aizen_mode')==='light')document.documentElement.dataset.theme='light'}catch(e){}
 </script>
 <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
 <div class="prog" aria-hidden="true"><i></i></div>
 <div class="cur" id="cur" aria-hidden="true"><span></span></div>
+<canvas id="shatter-fx" aria-hidden="true"></canvas>
 
 <!-- MINIMAL FLOATING TOP BAR -->
 <div class="top-wrap">
@@ -43,9 +44,9 @@ try{if(localStorage.getItem('mong87_mode_v2')==='light')document.documentElement
           <span id="htitle">Star<span class="s-art"> &mdash; Gakuen</span></span>
         </button>
 
-        <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch between Midnight and Light theme">
-          <svg class="ic-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
-          <svg class="ic-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <button class="theme-btn" id="theme-btn" type="button" title="Shatter illusion (Muken Abyss / Moonlit Mirror)" aria-label="Shatter illusion to switch between Muken Dark and Moonlit Mirror Light theme">
+          <svg class="ic-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 21 12 12 22 3 12"/><line x1="12" y1="2" x2="12" y2="22"/><line x1="7.5" y1="7" x2="16.5" y2="17"/></svg>
+          <svg class="ic-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 21 12 12 22 3 12"/><circle cx="12" cy="12" r="3"/></svg>
         </button>
 
         <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="mdrawer" aria-label="Toggle navigation menu">
@@ -67,14 +68,16 @@ try{if(localStorage.getItem('mong87_mode_v2')==='light')document.documentElement
 </div>
 
 <main>
-  <!-- SCULPTURAL FULL-VIEWPORT HERO OVER LIVING ORGANIC ATMOSPHERE -->
+  <!-- AIZEN MUKEN ABYSS × KYOKA SUIGETSU HERO -->
   <section class="hero" id="top">
     <canvas class="atmo-canvas" aria-hidden="true"></canvas>
+    <canvas class="motes-canvas" aria-hidden="true"></canvas>
+    <button class="kanji-seal" id="kyoka-seal" type="button" title="Kudakero, Kyōka Suigetsu — click to shatter illusion" aria-label="Kyoka Suigetsu seal — switch reality" data-cur="砕けろ">鏡花水月</button>
 
     <div class="wrap">
       <div class="hero-top-meta">
         <span><i class="dot" aria-hidden="true"></i>Computer Science &middot; Indonesia</span>
-        <span id="top-clock">Jakarta &middot; WIB</span>
+        <span><span class="jp-mark" aria-hidden="true">鏡花水月</span><span id="top-clock">Jakarta &middot; WIB</span></span>
       </div>
 
       <h1>
@@ -265,9 +268,11 @@ try{if(localStorage.getItem('mong87_mode_v2')==='light')document.documentElement
   </section>
 </main>
 
-<!-- CINEMATIC CLOSING OVER LIVING ORGANIC ATMOSPHERE -->
+<!-- MUKEN CLOSING OVER LIVING REIATSU ATMOSPHERE -->
 <footer class="closing" id="contact">
   <canvas class="atmo-canvas" aria-hidden="true"></canvas>
+  <canvas class="motes-canvas" aria-hidden="true"></canvas>
+  <span class="closing-kanji" aria-hidden="true">黒棺</span>
   <div class="wrap rv">
     <p class="closing-eyebrow">Available for web collaborations, database projects &amp; internships</p>
     <h2>Start a conversation.</h2>

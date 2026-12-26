@@ -14,8 +14,8 @@
     topWrap.classList.toggle('over-light',r.top<=66&&r.bottom>66);
   };
 
-  /* 1. Midnight (Default) <-> Light Mode Switcher with circular View Transition */
-  const tBtn=$('#theme-btn');
+  /* 1. Muken Abyss (Default) <-> Kyoka Suigetsu Moonlit Mirror Switcher with Shatter-Glass FX */
+  const tBtn=$('#theme-btn'),kSeal=$('#kyoka-seal');
   const syncThemeAssets=()=>{
     const isLight=root.dataset.theme==='light';
     if(tBtn)tBtn.setAttribute('aria-pressed',String(isLight));
@@ -27,22 +27,21 @@
   };
   const applyTheme=next=>{
     if(next==='light')root.dataset.theme='light';else delete root.dataset.theme;
-    try{localStorage.setItem('mong87_mode_v2',next)}catch(e){}
+    try{localStorage.setItem('mong87_aizen_mode',next)}catch(e){}
     syncThemeAssets();
   };
-  if(tBtn){
-    tBtn.onclick=()=>{
-      const next=root.dataset.theme==='light'?'midnight':'light';
-      const r=tBtn.getBoundingClientRect();
-      root.style.setProperty('--tx',Math.round(r.left+r.width/2)+'px');
-      root.style.setProperty('--ty',Math.round(r.top+r.height/2)+'px');
-      if(document.startViewTransition&&!reduce){
-        document.startViewTransition(()=>applyTheme(next));
-      }else{
-        applyTheme(next);
-      }
-    };
-  }
+  const shatterSwitch=triggerEl=>{
+    const next=root.dataset.theme==='light'?'muken':'light';
+    const r=triggerEl.getBoundingClientRect();
+    const ox=Math.round(r.left+r.width/2),oy=Math.round(r.top+r.height/2);
+    if(window.triggerKyokaShatter&&!reduce){
+      window.triggerKyokaShatter(ox,oy,()=>applyTheme(next));
+    }else{
+      applyTheme(next);
+    }
+  };
+  if(tBtn)tBtn.onclick=()=>shatterSwitch(tBtn);
+  if(kSeal)kSeal.onclick=()=>shatterSwitch(kSeal);
   syncThemeAssets();
   queueMicrotask(syncThemeAssets);
 

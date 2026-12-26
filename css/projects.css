@@ -6,10 +6,10 @@
   position:relative;overflow:hidden;
   border-radius:var(--rad-dyn,16px);
   background:
-    radial-gradient(85% 90% at 14% 12%,rgba(229,72,77,.18) 0%,transparent 55%),
-    radial-gradient(75% 85% at 88% 84%,rgba(116,84,255,.16) 0%,transparent 58%),
-    linear-gradient(145deg,#17131B 0%,#0E0D14 54%,#0A090F 100%);
-  border:1px solid rgba(255,255,255,.08);
+    radial-gradient(85% 90% at 14% 12%,rgba(168,85,247,.22) 0%,transparent 56%),
+    radial-gradient(75% 85% at 88% 84%,rgba(233,196,106,.13) 0%,transparent 58%),
+    linear-gradient(145deg,#140D24 0%,#0B0816 54%,#07050F 100%);
+  border:1px solid rgba(192,132,252,.18);
   padding:clamp(24px,3.8vw,56px);
   transform:scale(var(--sc,1));
   transform-origin:center top;
@@ -19,7 +19,7 @@
 .flag-stage::before{
   content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
   opacity:var(--spot,0);transition:opacity .35s;
-  background:radial-gradient(560px circle at var(--sx,50%) var(--sy,50%),rgba(229,72,77,.18),transparent 64%);
+  background:radial-gradient(560px circle at var(--sx,50%) var(--sy,50%),rgba(192,132,252,.22),transparent 64%);
 }
 .flag-composition{
   position:relative;z-index:2;
@@ -31,7 +31,7 @@
 }
 .flag-shot{
   border-radius:11px;overflow:hidden;
-  box-shadow:0 36px 86px -18px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.10);
+  box-shadow:0 36px 86px -18px rgba(0,0,0,.88),0 0 0 1px rgba(216,180,254,.16);
   transform:translate3d(0,var(--py,0px),0);
   transition:transform .55s var(--ease),box-shadow .45s var(--ease);
   will-change:transform;
@@ -61,9 +61,9 @@
   border-bottom:1.5px solid var(--line-2);
   transition:border-color .18s,color .18s;
 }
-.spread-links a:hover,.spread-links button:hover{border-bottom-color:var(--cinema)}
+.spread-links a:hover,.spread-links button:hover{border-bottom-color:var(--reiatsu-hi)}
 
-/* High-Contrast Side-by-Side Duo Spreads (Bright Ivory Habit Studio vs Deep Obsidian Telemetry Studio!) */
+/* High-Contrast Side-by-Side Duo Spreads (Moonlit Porcelain Habit Studio vs Kurohitsugi Obsidian Telemetry Studio) */
 .duo-spread{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -81,16 +81,16 @@
   transition:transform .38s var(--ease),box-shadow .38s var(--ease);
   will-change:transform;
 }
-/* Deliberate Bright Ivory studio stage for Habit Tracker so it POPS against Midnight ground! */
+/* Moonlit Porcelain mirror stage for Habit Tracker so it POPS against Muken Abyss */
 .duo-frame.is-ivory{
-  background:linear-gradient(155deg,#F6F3EC 0%,#EAE4D7 100%);
-  box-shadow:0 28px 66px -22px rgba(0,0,0,.55);
+  background:linear-gradient(155deg,#F7F4FD 0%,#E6DFF3 100%);
+  box-shadow:0 28px 66px -22px rgba(0,0,0,.62),0 0 0 1px rgba(216,180,254,.24);
 }
-/* Deep Indigo-Obsidian stage for Mong87 Dark Telemetry SVG */
+/* Kurohitsugi Obsidian stage for Mong87 Dark Telemetry SVG */
 .duo-frame.is-obsidian{
-  background:radial-gradient(90% 90% at 80% 15%,rgba(139,124,255,.16),transparent 60%),linear-gradient(155deg,#171625 0%,#0E0E17 100%);
-  border:1px solid rgba(255,255,255,.09);
-  box-shadow:0 28px 66px -22px rgba(0,0,0,.62);
+  background:radial-gradient(90% 90% at 80% 15%,rgba(168,85,247,.22),transparent 62%),linear-gradient(155deg,#150E26 0%,#090612 100%);
+  border:1px solid rgba(192,132,252,.18);
+  box-shadow:0 28px 66px -22px rgba(0,0,0,.72);
 }
 :root[data-theme="light"] .duo-frame.is-obsidian{
   background:var(--bg-alt);border-color:var(--line);box-shadow:var(--sh-soft);
@@ -98,11 +98,11 @@
 .duo-frame::after{
   content:"";position:absolute;inset:0;pointer-events:none;
   opacity:var(--sh,0);transition:opacity .3s;
-  background:radial-gradient(360px circle at var(--sx,50%) var(--sy,50%),rgba(255,255,255,.16),transparent 65%);
+  background:radial-gradient(380px circle at var(--sx,50%) var(--sy,50%),rgba(216,180,254,.22),transparent 65%);
 }
 .duo-frame img{
   width:100%;height:100%;object-fit:cover;object-position:top center;
-  border-radius:9px;box-shadow:0 18px 44px -16px rgba(0,0,0,.35);
+  border-radius:9px;box-shadow:0 18px 44px -16px rgba(0,0,0,.38);
   transition:transform .65s var(--ease);
 }
 .duo-frame.is-svg img{object-fit:contain;object-position:center;padding:10px;background:#0D1117}
@@ -116,7 +116,7 @@
 .duo-txt .spread-meta{margin-top:4px;font-size:.77rem}
 .duo-txt p{margin:10px 0 14px;font-size:.93rem;line-height:1.62;color:var(--ink-2);max-width:48ch}
 
-/* Clean Hairline Technical Archive with Gradient Sweep & Spring Floating Preview */
+/* Clean Hairline Technical Archive with Reiatsu-Gold Gradient Sweep & Floating Preview */
 .arc-head{
   display:flex;justify-content:space-between;align-items:baseline;
   gap:16px 28px;flex-wrap:wrap;
@@ -131,7 +131,7 @@
 .chips button small{font:400 .72rem var(--mono);margin-left:4px;opacity:.75}
 .chips button::after{
   content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;
-  background:linear-gradient(90deg,var(--cinema),var(--indigo));
+  background:linear-gradient(90deg,var(--reiatsu),var(--gold));
   transform:scaleX(0);transform-origin:0 50%;
   transition:transform .28s var(--ease);
 }
@@ -150,14 +150,14 @@
 }
 .prow::after{
   content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;
-  background:linear-gradient(90deg,var(--cinema),var(--indigo));
+  background:linear-gradient(90deg,var(--reiatsu),var(--gold));
   transform:scaleX(0);transform-origin:0 50%;
   transition:transform .42s var(--ease);
 }
 .prow:hover::after{transform:scaleX(1)}
 .prow-num{font:400 .74rem var(--mono);color:var(--mute)}
 .prow.off{display:none}
-.prow.hit{border-bottom-color:var(--indigo)}
+.prow.hit{border-bottom-color:var(--reiatsu-hi)}
 .prow-title{
   font:700 clamp(1.18rem,2vw,1.74rem)/1.12 var(--disp);
   letter-spacing:-.03em;color:var(--ink);
@@ -170,7 +170,7 @@
   font:500 .84rem var(--sans);color:var(--ink-2);white-space:nowrap;
 }
 .prow-go em{font-style:normal;transition:transform .28s var(--ease),color .2s}
-.prow:hover .prow-go em{transform:translateX(5px);color:var(--cinema)}
+.prow:hover .prow-go em{transform:translateX(5px);color:var(--gold)}
 
 /* Floating Spring Hover Preview Card */
 .hover-float{
