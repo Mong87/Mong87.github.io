@@ -25,7 +25,10 @@
   const syncState=on=>{
     np.classList.toggle('go',on);
     if(hPlay)hPlay.classList.toggle('go',on);
-    if(hSnd)hSnd.setAttribute('aria-pressed',on);
+    if(hSnd){
+      hSnd.setAttribute('aria-pressed',on);
+      const sm=$('small',hSnd);if(sm)sm.textContent=on?'Pause':'Play';
+    }
   };
 
   T.forEach((t,i)=>{

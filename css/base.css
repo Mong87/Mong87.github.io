@@ -1,42 +1,39 @@
-/* css/base.css: crisp paper reset, tactile hairline scroll progress, typography */
+/* css/base.css: Full-bleed 4px architectural stone seam canvas, EB Garamond serif with optical ink stroke */
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:82px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
 body{
   margin:0;
-  background:var(--bg);
+  padding:4px;
+  background:var(--seam);
   color:var(--ink);
-  font:400 1rem/1.62 var(--body);
+  font:400 1.0625rem/1.5 var(--serif);
+  -webkit-text-stroke:.22px currentColor;
   overflow-x:clip;
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
   text-rendering:optimizeLegibility;
-  transition:background-color .32s var(--ease),color .32s var(--ease);
+  transition:background-color .3s var(--ease),color .3s var(--ease);
 }
 
-/* ultra-subtle uncoated paper tooth (non-intrusive) */
-body::before{
-  content:"";position:fixed;inset:0;z-index:95;pointer-events:none;
-  opacity:.022;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* Remove text stroke inside crisp monospace technical tools */
+code,pre,.mono,.sql,.canvas-lab,.cli-term,.jm-app{
+  -webkit-text-stroke:0;
 }
 
-.prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:90;pointer-events:none}
-.prog i{display:block;height:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0)}
+.prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:95;pointer-events:none}
+.prog i{display:block;height:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
 
-h1,h2,h3,h4{margin:0;font-family:var(--head);font-weight:600;line-height:1.04;letter-spacing:-.035em}
+h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:400;line-height:1.25;color:var(--ink)}
 p{margin:0}
 img{max-width:100%;display:block}
-a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.24em;transition:color .18s}
-a:hover{color:var(--acc)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em;transition:opacity .18s,color .18s}
+a:hover{opacity:.76}
 button{font:inherit;color:inherit}
-:focus-visible{outline:1.5px solid var(--acc);outline-offset:3px}
-::selection{background:var(--acc);color:#fff}
+:focus-visible{outline:1.5px solid var(--ink);outline-offset:3px}
+::selection{background:var(--ink);color:var(--panel)}
 [hidden]{display:none!important}
 
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 36px}
-@media(max-width:760px){.wrap{padding:0 20px}}
-
-.todo{font:400 .82rem/1.55 var(--body);color:var(--mute);margin:10px 0 0;max-width:56ch}
+.todo{font:400 .9rem/1.5 var(--serif);color:var(--mute);margin:8px 0 0}
 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}

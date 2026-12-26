@@ -1,49 +1,65 @@
-/* js/menu.js: 3-layer circular iris menu, adaptive top bar contrast, scroll progress, live CV timeline, and Light/Dark theme switch */
+/* js/menu.js: Draggable floating glassmorphic nav pill, dropdown drawer, scroll progress, and Light/Dark marble switch */
 (()=>{
-  const menu=$('#menu'),bg=$('#burger'),top=$('#topbar'),thm=$('#theme');
-  const setMenu=o=>{
-    if(o){const r=bg.getBoundingClientRect();menu.style.setProperty('--ox',(r.left+r.width/2).toFixed(1)+'px');menu.style.setProperty('--oy',(r.top+r.height/2).toFixed(1)+'px')}
-    menu.classList.toggle('open',o);
-    if(top)top.classList.toggle('menu-open',o);
-    menu.setAttribute('aria-hidden',!o);
-    bg.setAttribute('aria-expanded',o);
-    document.body.style.overflow=o?'hidden':'';
+  const wrap=$('#nav-float'),pill=$('#nav-pill'),btn=$('#burger'),drawer=$('#nav-drawer'),thm=$('#theme'),thmTxt=$('#theme-txt');
+  const setOpen=o=>{
+    if(!drawer||!btn)return;
+    drawer.hidden=!o;
+    btn.setAttribute('aria-expanded',String(o));
   };
-  bg.onclick=()=>setMenu(!menu.classList.contains('open'));
-  $$('a',menu).forEach(a=>a.addEventListener('click',()=>setMenu(false)));
-  addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+  if(btn)btn.onclick=e=>{e.stopPropagation();setOpen(drawer.hidden)};
+  if(drawer)$$('a',drawer).forEach(a=>a.addEventListener('click',()=>setOpen(false)));
+  document.addEventListener('click',e=>{
+    if(drawer&&!drawer.hidden&&wrap&&!wrap.contains(e.target))setOpen(false);
+  });
+  addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
 
-  const bar=$('.prog i'),tl=$('#tl');let q=0;
+  /* Smooth pointer dragging on the floating top-left glassmorphic pill */
+  if(wrap&&pill){
+    let down=false,moved=false,pid=null,sx=0,sy=0,ox=0,oy=0,nx=0,ny=0;
+    pill.addEventListener('pointerdown',e=>{
+      if(e.button!==0||e.target.closest('button,a'))return;
+      down=true;moved=false;pid=e.pointerId;
+      sx=e.clientX;sy=e.clientY;ox=nx;oy=ny;
+      pill.setPointerCapture(pid);
+    });
+    pill.addEventListener('pointermove',e=>{
+      if(!down||e.pointerId!==pid)return;
+      const dx=e.clientX-sx,dy=e.clientY-sy;
+      if(!moved&&Math.hypot(dx,dy)>4){moved=true;pill.classList.add('dragging')}
+      if(!moved)return;
+      nx=clamp(ox+dx,-16,window.innerWidth-170);
+      ny=clamp(oy+dy,-16,window.innerHeight-110);
+      wrap.style.setProperty('--nx',nx.toFixed(1)+'px');
+      wrap.style.setProperty('--ny',ny.toFixed(1)+'px');
+    });
+    const end=e=>{
+      if(!down||e.pointerId!==pid)return;
+      down=false;pill.classList.remove('dragging');
+      try{pill.releasePointerCapture(pid)}catch(err){}
+    };
+    pill.addEventListener('pointerup',end);
+    pill.addEventListener('pointercancel',end);
+  }
+
+  /* Hairline top scroll progress */
+  const bar=$('.prog i');let q=0;
   const upd=()=>{
     q=0;
-    const y=scrollY,max=root.scrollHeight-innerHeight;
-    if(top)top.classList.toggle('scrolled',y>18);
-    if(bar)bar.style.transform=`scaleX(${max>0?clamp(y/max,0,1):0})`;
-    if(tl){
-      const r=tl.getBoundingClientRect();
-      if(r.bottom>-80&&r.top<innerHeight+80){
-        tl.style.setProperty('--tp',clamp((innerHeight*.64-r.top)/r.height,0,1).toFixed(3));
-        [...tl.children].forEach(x=>x.classList.toggle('lit',x.getBoundingClientRect().top<innerHeight*.64));
-      }
-    }
+    const max=root.scrollHeight-innerHeight;
+    if(bar)bar.style.transform=`scaleX(${max>0?clamp(scrollY/max,0,1):0})`;
   };
   addEventListener('scroll',()=>{q||(q=requestAnimationFrame(upd))},{passive:true});
   addEventListener('DOMContentLoaded',upd);upd();
 
-  const secs=['home','proyek','schema','tentang','sertifikat','aktivitas','kontak'];
-  const so=new IntersectionObserver(es=>es.forEach(e=>{
-    if(e.isIntersecting){
-      const id=e.target.id;
-      $$('.top-nav a').forEach(a=>a.classList.toggle('on',a.dataset.sec===id));
-    }
-  }),{rootMargin:'-34% 0px -54% 0px'});
-  secs.forEach(id=>{const el=$('#'+id);if(el)so.observe(el)});
-
-  const syncTheme=()=>{if(thm)thm.textContent=root.dataset.theme==='dark'?'Light':'Dark'};
+  /* Light Limestone (default) <-> Nocturnal Marble Dark Mode */
+  const syncTheme=()=>{
+    const isDark=root.dataset.theme==='dark';
+    if(thmTxt)thmTxt.textContent=isDark?'Light Mode':'Dark Mode';
+  };
   syncTheme();
   if(thm)thm.onclick=()=>{
     const t=root.dataset.theme==='dark'?'light':'dark';
     root.dataset.theme=t;syncTheme();
-    try{localStorage.setItem('theme9',t)}catch(e){}
+    try{localStorage.setItem('theme10',t)}catch(e){}
   };
 })();

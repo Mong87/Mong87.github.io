@@ -1,57 +1,38 @@
-/* css/cv.css: CV terbuka dengan skill teks garis bawah + garis lini masa ember-amber yang terisi saat discroll */
-.cvg{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:72px;align-items:start}
-
-.sk{position:sticky;top:96px}
-.sk h2{margin:0 0 20px}
-.sk h3{
-  font:500 .74rem var(--mono);letter-spacing:.06em;text-transform:uppercase;
-  color:var(--mute);margin:32px 0 10px;
-}
-.sl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
-.sl button{
-  position:relative;font:400 .92rem var(--body);color:var(--ink-2);
-  background:none;border:0;border-bottom:1px solid var(--line);
-  padding:3px 0 4px;cursor:pointer;
-  transition:border-color .18s,color .18s;
-}
-.sl button:hover,.sl button:focus-visible{border-color:var(--acc);color:var(--ink)}
-.skh{
-  display:block;color:var(--mute);font-size:.84rem;line-height:1.58;
-  max-width:34ch;margin-top:26px;
-}
-
-/* scroll-drawn timeline */
+/* css/cv.css: Museum Editorial Experience list with crisp 2px dashed stone dividers (exact nxndi.com restraint) + Interactive Skill Index */
 .tl{
-  position:relative;list-style:none;margin:6px 0 0;
-  padding:0 0 0 34px;border-left:1px solid var(--line);
+  list-style:none;margin:0;padding:0;
+  display:flex;flex-direction:column;gap:22px;
 }
-.tl::before{
-  content:"";position:absolute;left:-1px;top:0;bottom:0;width:1.5px;
-  background:var(--acc);
-  transform:scaleY(var(--tp,0));transform-origin:0 0;
+.tl li{
+  padding-bottom:22px;
+  border-bottom:2px dashed var(--dash-line);
 }
-.tl li{position:relative;padding:0 0 44px}
-.tl li:last-child{padding-bottom:6px}
-.tl li::before{
-  content:"";position:absolute;left:-39px;top:7px;width:9px;height:9px;border-radius:50%;
-  background:var(--bg);border:1.5px solid var(--line-2);
-  transition:background-color .28s,border-color .28s;
-}
-.tl li.lit::before{
-  border-color:var(--acc);background:var(--acc);
+.tl li:last-child{padding-bottom:0;border-bottom:0}
+.tl h3{
+  font:600 clamp(1.04rem,1.25vw,1.18rem)/1.28 var(--serif);
+  color:var(--ink);margin:0 0 3px;
 }
 .tl time{
-  display:block;font:500 .76rem var(--mono);letter-spacing:.03em;
-  color:var(--mute);margin-bottom:6px;
+  display:block;font:500 .95rem/1.3 var(--serif);
+  color:var(--ink-2);margin-bottom:8px;
 }
-.tl h3{
-  font:600 clamp(1.2rem,2vw,1.5rem)/1.2 var(--head);letter-spacing:-.028em;
-  color:var(--ink);margin:0 0 8px;
+.tl p:not(.todo){
+  margin:0;font:400 .98rem/1.55 var(--serif);
+  color:var(--ink-body);
 }
-.tl p:not(.todo){margin:0;color:var(--ink-2);line-height:1.68;max-width:54ch}
 
-@media(max-width:860px){
-  .cvg{grid-template-columns:1fr;gap:44px}
-  .sk{position:static}
+/* Compact skill filter list tucked neatly under Experience */
+.sk-box{margin-top:24px;padding-top:18px;border-top:2px dashed var(--dash-line)}
+.sk-box h3{
+  font:500 .86rem var(--serif);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-2);margin:14px 0 6px;
 }
-@media(prefers-reduced-motion:reduce){.tl::before{transform:none}}
+.sk-box h3:first-child{margin-top:0}
+.sl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 12px}
+.sl button{
+  font:500 .94rem var(--serif);color:var(--ink);
+  background:none;border:0;border-bottom:1px solid transparent;
+  padding:1px 0;cursor:pointer;transition:border-color .16s,opacity .16s;
+}
+.sl button:hover,.sl button:focus-visible{border-bottom-color:var(--ink)}
+.skh{display:block;color:var(--mute);font-size:.86rem;margin-top:10px}

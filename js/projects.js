@@ -47,7 +47,7 @@ const SP='cubic-bezier(.22,1,.36,1)';
 
   /* ---------- text measurement & orthogonal path rounding ---------- */
   const cx=document.createElement('canvas').getContext('2d'),tw=(s,f)=>{cx.font=f;return cx.measureText(s).width};
-  const F={en:'600 13px "Schibsted Grotesk", sans-serif',at:'400 10.2px "Schibsted Grotesk", sans-serif',rel:'italic 400 11.5px "Schibsted Grotesk", sans-serif',mono:'400 10.6px "IBM Plex Mono", monospace',mtype:'400 9px "IBM Plex Mono", monospace'};
+  const F={en:'600 13.5px "EB Garamond", Georgia, serif',at:'400 10px "IBM Plex Mono", monospace',rel:'italic 500 12px "EB Garamond", Georgia, serif',mono:'400 10.6px "IBM Plex Mono", monospace',mtype:'400 9px "IBM Plex Mono", monospace'};
   const r1=n=>Math.round(n*10)/10;
   const rnd=P=>{
     P=P.filter((p,i)=>!i||Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1])>.5);
@@ -456,315 +456,150 @@ const SP='cubic-bezier(.22,1,.36,1)';
   if(document.fonts)document.fonts.ready.then(()=>{if(slabEl&&slabEl._p){slabEl._pv=null;paint(slabEl,slabEl._p,slabEl._j)}});
 
   /* =====================================================================
-     2. TACTILE REAL-ARTIFACT PROJECT WINDOWS (0% AI IMAGES)
+     2. SERENE ANGLED-TABLET MUSEUM GALLERY + INTERACTIVE MODAL
      ===================================================================== */
-  const buildArtifactStage=(p,i)=>{
-    const art=p.artifact||'';
+  const invSvg=`<svg viewBox="0 0 540 198" role="img" aria-label="Pharmaceutical Inventory 3NF relational flow">
+    <defs><marker id="inv-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#DFA957" stroke-width="1.3"/></marker></defs>
+    <g fill="none" stroke="rgba(243,240,232,.36)" stroke-width="1.35">
+      <path d="M148 44 H198" marker-end="url(#inv-arr)"/><path d="M342 44 H392" marker-end="url(#inv-arr)"/>
+      <path d="M148 152 H198" marker-end="url(#inv-arr)"/><path d="M342 152 H392" marker-end="url(#inv-arr)"/>
+      <path d="M80 120 V98 H460 V82" stroke-dasharray="3 3" marker-end="url(#inv-arr)"/>
+    </g>
+    <g font-family="IBM Plex Mono, monospace">
+      <g transform="translate(12,14)"><rect width="136" height="62" rx="6" fill="#181B22" stroke="rgba(243,240,232,.2)"/><rect width="136" height="22" rx="6" fill="#212530"/><text x="10" y="14.5" fill="#F3F0E8" font-size="9.5" font-weight="600">supplier</text><text x="10" y="37" fill="#DFA957" font-size="8.2">PK id_supplier</text><text x="10" y="51" fill="#9B978E" font-size="8.2">name · contact</text></g>
+      <g transform="translate(202,14)"><rect width="140" height="62" rx="6" fill="#181B22" stroke="rgba(243,240,232,.2)"/><rect width="140" height="22" rx="6" fill="#212530"/><text x="10" y="14.5" fill="#F3F0E8" font-size="9.5" font-weight="600">purchase_order</text><text x="10" y="37" fill="#DFA957" font-size="8.2">PK id_order</text><text x="10" y="51" fill="#E84B39" font-size="8.2">FK id_supplier</text></g>
+      <g transform="translate(394,14)"><rect width="134" height="66" rx="6" fill="#211B13" stroke="#DFA957"/><rect width="134" height="22" rx="6" fill="#2D2418"/><text x="10" y="14.5" fill="#F3F0E8" font-size="9.5" font-weight="600">goods_receipt</text><text x="10" y="37" fill="#DFA957" font-size="8.2">PK id_receipt</text><text x="10" y="50" fill="#E84B39" font-size="8.2">FK id_order · id_mat</text><text x="10" y="61" fill="#9B978E" font-size="7.8">qty · receipt_date</text></g>
+      <g transform="translate(12,120)"><rect width="136" height="62" rx="6" fill="#181B22" stroke="rgba(243,240,232,.2)"/><rect width="136" height="22" rx="6" fill="#212530"/><text x="10" y="14.5" fill="#F3F0E8" font-size="9.5" font-weight="600">material</text><text x="10" y="37" fill="#DFA957" font-size="8.2">PK id_material</text><text x="10" y="51" fill="#9B978E" font-size="8.2">name · unit · stock</text></g>
+      <g transform="translate(202,120)"><rect width="140" height="62" rx="6" fill="#181B22" stroke="rgba(243,240,232,.2)"/><rect width="140" height="22" rx="6" fill="#212530"/><text x="10" y="14.5" fill="#F3F0E8" font-size="9.5" font-weight="600">requisition</text><text x="10" y="37" fill="#DFA957" font-size="8.2">PK id_req</text><text x="10" y="51" fill="#E84B39" font-size="8.2">FK id_material · qty</text></g>
+      <g transform="translate(394,120)"><rect width="134" height="62" rx="6" fill="#181B22" stroke="rgba(243,240,232,.2)"/><rect width="134" height="22" rx="6" fill="#212530"/><text x="10" y="14.5" fill="#F3F0E8" font-size="9.5" font-weight="600">stock_issue</text><text x="10" y="37" fill="#DFA957" font-size="8.2">PK id_issue</text><text x="10" y="51" fill="#E84B39" font-size="8.2">FK id_req · date</text></g>
+    </g>
+  </svg>`;
 
-    /* 1) JOMOKCINEMA: Interactive Mini Seat-Booking App powered by real db_jomokcinema data */
+  const paySvg=`<svg viewBox="0 0 540 198" role="img" aria-label="Payroll Slip UNF to 3NF normalization">
+    <defs><marker id="pay-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#E84B39" stroke-width="1.3"/></marker></defs>
+    <g font-family="IBM Plex Mono, monospace">
+      <g transform="translate(12,26)"><rect width="166" height="146" rx="6" fill="#1D1516" stroke="rgba(232,75,57,.55)"/><rect width="166" height="24" rx="6" fill="#2A1A1B"/><text x="10" y="15.5" fill="#FCA5A5" font-size="9.5" font-weight="600">UNF · payroll_raw</text><text x="10" y="42" fill="#DFA957" font-size="8.2">PK id_slip</text><text x="10" y="58" fill="#E84B39" font-size="8.2">× employee_name (dup)</text><text x="10" y="74" fill="#E84B39" font-size="8.2">× job_title (dup)</text><text x="10" y="90" fill="#E84B39" font-size="8.2">× base_salary (dup)</text><text x="10" y="106" fill="#9B978E" font-size="8.2">period · component</text><text x="10" y="122" fill="#9B978E" font-size="8.2">amount</text></g>
+      <g fill="none" stroke="#E84B39" stroke-width="1.4" stroke-dasharray="4 3"><path d="M180 98 H222" marker-end="url(#pay-arr)"/></g>
+      <text x="184" y="88" fill="#DFA957" font-size="8" font-weight="600">3NF</text>
+      <g transform="translate(230,14)"><rect width="142" height="76" rx="6" fill="#181B22" stroke="rgba(243,240,232,.22)"/><rect width="142" height="22" rx="6" fill="#212530"/><text x="10" y="14.5" fill="#F3F0E8" font-size="9.2" font-weight="600">position</text><text x="10" y="38" fill="#DFA957" font-size="8.2">PK id_position</text><text x="10" y="53" fill="#9B978E" font-size="8.2">title · base_salary</text></g>
+      <g transform="translate(386,14)"><rect width="142" height="76" rx="6" fill="#181B22" stroke="rgba(243,240,232,.22)"/><rect width="142" height="22" rx="6" fill="#212530"/><text x="10" y="14.5" fill="#F3F0E8" font-size="9.2" font-weight="600">employee</text><text x="10" y="38" fill="#DFA957" font-size="8.2">PK id_employee</text><text x="10" y="53" fill="#E84B39" font-size="8.2">FK id_position</text></g>
+      <g transform="translate(230,108)"><rect width="142" height="76" rx="6" fill="#181B22" stroke="rgba(243,240,232,.22)"/><rect width="142" height="22" rx="6" fill="#212530"/><text x="10" y="14.5" fill="#F3F0E8" font-size="9.2" font-weight="600">payslip</text><text x="10" y="38" fill="#DFA957" font-size="8.2">PK id_slip</text><text x="10" y="53" fill="#E84B39" font-size="8.2">FK id_employee</text></g>
+      <g transform="translate(386,108)"><rect width="142" height="76" rx="6" fill="#211B13" stroke="#DFA957"/><rect width="142" height="22" rx="6" fill="#2D2418"/><text x="10" y="14.5" fill="#F3F0E8" font-size="9.2" font-weight="600">payslip_item</text><text x="10" y="38" fill="#DFA957" font-size="8.2">PK id_item</text><text x="10" y="53" fill="#E84B39" font-size="8.2">FK id_slip · amount</text></g>
+    </g>
+  </svg>`;
+
+  /* Compact authentic screen rendered inside each floating tablet thumbnail */
+  const buildThumbScreen=p=>{
+    const a=p.artifact||'';
+    if(a==='jomokcinema'){
+      const seats=[0,0,0,2,0,0, 2,2,1,1,0,0, 0,0,0,2,2,0].map(s=>`<i class="${s===1?'on':s===2?'off':''}"></i>`).join('');
+      return`<div class="ptab-scr"><div class="mini-jm"><div class="mini-jm-hd"><b><i></i>JOMOKCINEMA</b><span>Studio 2 · 20:15</span></div><div class="mini-jm-sc"></div><div class="mini-jm-grid">${seats}</div><div class="mini-jm-ft"><span>B3, B4</span><b>Rp 90.000</b></div></div></div>`;
+    }
+    if(a==='habit'){
+      return`<div class="ptab-scr is-light"><img src="${p.img}" alt="Live Habit Tracker screenshot" loading="eager"></div>`;
+    }
+    if(a==='telemetry'){
+      return`<div class="ptab-scr is-svg"><img class="svg-light" src="${p.imgLight}" alt="Mong87 Profile Telemetry light SVG" loading="lazy"><img class="svg-dark" src="${p.imgDark}" alt="Mong87 Profile Telemetry dark SVG" loading="lazy"></div>`;
+    }
+    if(a==='gradecli'){
+      return`<div class="ptab-scr"><div class="mini-cli"><div class="cmd"><b>$</b> python3 grade_manager.py</div><div class="row hd"><span>Student</span><span>Final</span><span>Status</span></div><div class="row"><span>Maulvi N. Abbas</span><span>95.9 (A)</span><span class="ok">Lulus</span></div><div class="row"><span>satriahayudhin</span><span>85.2 (A)</span><span class="ok">Lulus</span></div></div></div>`;
+    }
+    if(a==='inventory')return`<div class="ptab-scr" style="padding:6px">${invSvg}</div>`;
+    return`<div class="ptab-scr" style="padding:6px">${paySvg}</div>`;
+  };
+
+  /* Full interactive artifact mounted inside the Exhibition Modal on click */
+  const pModal=$('#pmodal'),pmTitle=$('#pm-title'),pmSub=$('#pm-sub'),pmStage=$('#pm-stage'),pmDesc=$('#pm-desc'),pmStack=$('#pm-stack'),pmLinks=$('#pm-links');
+  if($('#pm-x')&&pModal){
+    $('#pm-x').onclick=()=>pModal.close();
+    pModal.onclick=e=>{if(e.target===pModal)pModal.close()};
+  }
+
+  const openProjectModal=(p,i)=>{
+    if(!pModal)return;
+    pmTitle.textContent=p.t;
+    pmSub.textContent=`${p.tag||''} · ${p.year||'2026'} · ${p.type==='personal'?'Personal':'Coursework'}`;
+    pmDesc.textContent=p.d;
+    pmStack.innerHTML=p.stack.map(s=>`<li>${s}</li>`).join('');
+    pmLinks.innerHTML=(p.links||[]).map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} &nearr;</a>`).join('')
+      +(p.s?`<button type="button" class="erd-btn">Inspect in Schema Lab &nearr;</button>`:'');
+    const eb=$('.erd-btn',pmLinks);
+    if(eb)eb.onclick=()=>{pModal.close();openSchema(i)};
+
+    pmStage.innerHTML='';
+    const win=mk('div','pm-win');
+    const art=p.artifact||'';
+    const isDarkBar=art==='jomokcinema'||art==='gradecli'||art==='inventory'||art==='payroll';
+    const bar=mk('div','pwin-bar'+(isDarkBar?' is-dark':''),`<div class="pwin-l"><span class="pwin-dots"><i></i><i></i><i></i></span><span class="pwin-url">${p.urlLabel||p.t}</span></div>`);
+    win.append(bar);
+
     if(art==='jomokcinema'){
       const shows=[
         {title:'Avengers: Doomsday',time:'12:30',studio:'Studio 1 · Reguler',price:40000,taken:['A2','A3','B5','C1']},
         {title:'Dune: Part Three',time:'20:15',studio:'Studio 2 · Reguler',price:45000,taken:['A4','B1','B2','C4','C5']},
         {title:'3726 MDPL',time:'16:30',studio:'Studio 3 · Premiere',price:55000,taken:['A1','A6','B6','C2']}
       ];
-      const box=mk('div','pstage is-dark');
-      box.innerHTML=`
-        <div class="jm-app">
-          <div class="jm-top">
-            <span class="jm-brand"><i></i>JOMOKCINEMA</span>
-            <span class="jm-branch" data-jm-branch>Thamrin Jakarta &middot; Studio 2</span>
-          </div>
-          <div class="jm-shows" role="group" aria-label="Select showtime"></div>
-          <div class="jm-screen">SCREEN &mdash; CLICK SEATS TO HOLD</div>
-          <div class="jm-seats" role="group" aria-label="Cinema seat map"></div>
-          <div class="jm-foot">
-            <span>Selected: <b data-jm-sel>B3, B4</b></span>
-            <span>Total: <span class="jm-price" data-jm-tot>Rp 90.000</span></span>
-          </div>
-        </div>
-      `;
-      let cur=1;
-      const picked=new Set(['B3','B4']);
-      const showsEl=$('.jm-shows',box),seatsEl=$('.jm-seats',box);
-      const selEl=$('[data-jm-sel]',box),totEl=$('[data-jm-tot]',box),brEl=$('[data-jm-branch]',box);
+      const app=mk('div','jm-app',`
+        <div class="jm-top"><span class="jm-brand"><i></i>JOMOKCINEMA</span><span class="jm-branch" data-jm-branch></span></div>
+        <div class="jm-shows" role="group" aria-label="Select showtime"></div>
+        <div class="jm-screen">SCREEN &mdash; CLICK SEATS TO HOLD</div>
+        <div class="jm-seats" role="group" aria-label="Cinema seat map"></div>
+        <div class="jm-foot"><span>Selected: <b data-jm-sel></b></span><span>Total: <span class="jm-price" data-jm-tot></span></span></div>
+      `);
+      let cur=1;const picked=new Set(['B3','B4']);
+      const showsEl=$('.jm-shows',app),seatsEl=$('.jm-seats',app),selEl=$('[data-jm-sel]',app),totEl=$('[data-jm-tot]',app),brEl=$('[data-jm-branch]',app);
       const fmtRp=n=>'Rp '+n.toLocaleString('id-ID');
-
-      const syncSummary=()=>{
-        const list=[...picked].sort();
-        selEl.textContent=list.length?list.join(', '):'None';
-        totEl.textContent=fmtRp(list.length*shows[cur].price);
-      };
-      const drawSeats=()=>{
-        const s=shows[cur];
-        brEl.textContent='Thamrin Jakarta \u00B7 '+s.studio;
-        seatsEl.innerHTML='';
+      const sync=()=>{const l=[...picked].sort();selEl.textContent=l.length?l.join(', '):'None';totEl.textContent=fmtRp(l.length*shows[cur].price)};
+      const draw=()=>{
+        const s=shows[cur];brEl.textContent='Thamrin Jakarta \u00B7 '+s.studio;seatsEl.innerHTML='';
         ['A','B','C'].forEach(row=>{
           seatsEl.append(mk('span','jm-rowlbl',row));
           for(let c=1;c<=6;c++){
-            const id=row+c,isTaken=s.taken.includes(id);
-            const btn=mk('button','jm-seat'+(picked.has(id)&&!isTaken?' sel':''),id);
-            btn.type='button';
-            if(isTaken){btn.disabled=true;btn.title='Booked'}
-            else{
-              btn.setAttribute('aria-pressed',picked.has(id));
-              btn.onclick=()=>{
-                if(picked.has(id))picked.delete(id);else picked.add(id);
-                btn.classList.toggle('sel',picked.has(id));
-                btn.setAttribute('aria-pressed',picked.has(id));
-                syncSummary();
-              };
+            const id=row+c,tk=s.taken.includes(id),b=mk('button','jm-seat'+(picked.has(id)&&!tk?' sel':''),id);
+            b.type='button';
+            if(tk){b.disabled=true}else{
+              b.onclick=()=>{if(picked.has(id))picked.delete(id);else picked.add(id);b.classList.toggle('sel',picked.has(id));sync()};
             }
-            seatsEl.append(btn);
+            seatsEl.append(b);
           }
-        });
-        syncSummary();
+        });sync();
       };
       shows.forEach((s,idx)=>{
-        const b=mk('button','',`${s.title} · ${s.time}`);
-        b.type='button';b.setAttribute('aria-pressed',idx===cur);
-        b.onclick=()=>{
-          cur=idx;picked.clear();
-          ['B3','B4'].forEach(x=>{if(!s.taken.includes(x))picked.add(x)});
-          $$('button',showsEl).forEach((x,k)=>x.setAttribute('aria-pressed',k===cur));
-          drawSeats();
-        };
+        const b=mk('button','',`${s.title} · ${s.time}`);b.type='button';b.setAttribute('aria-pressed',idx===cur);
+        b.onclick=()=>{cur=idx;picked.clear();['B3','B4'].forEach(x=>{if(!s.taken.includes(x))picked.add(x)});$$('button',showsEl).forEach((x,k)=>x.setAttribute('aria-pressed',k===cur));draw()};
         showsEl.append(b);
       });
-      drawSeats();
-      return{darkBar:true,el:box};
-    }
-
-    /* 2) Habit Tracker: Real live populated app screenshot */
-    if(art==='habit'){
-      const box=mk('div','pstage is-clickable',`<img class="pstage-img" src="${p.img}" alt="Live screenshot of Raymond's Habit Tracker web app showing daily check-ins and 12-week streak heatmap" loading="eager">`);
-      box.onclick=()=>window.open(p.links[0][1],'_blank','noopener');
-      return{darkBar:false,el:box};
-    }
-
-    /* 3) Mong87 Profile Telemetry: Real light_mode.svg & dark_mode.svg from Mong87/Mong87 */
-    if(art==='telemetry'){
-      const box=mk('div','pstage is-clickable pstage-svgwrap',`
-        <img class="svg-light" src="${p.imgLight}" alt="Real GitHub and WakaTime telemetry SVG generated by Mong87 Python workflow (light theme)" loading="lazy">
-        <img class="svg-dark" src="${p.imgDark}" alt="Real GitHub and WakaTime telemetry SVG generated by Mong87 Python workflow (dark theme)" loading="lazy">
-      `);
-      box.onclick=()=>window.open(p.links[1][1],'_blank','noopener');
-      return{darkBar:false,el:box};
-    }
-
-    /* 4) Student Grade Manager CLI: Interactive Table / JSON terminal output using real data_mahasiswa.json */
-    if(art==='gradecli'){
-      const box=mk('div','pstage is-dark');
+      draw();win.append(app);
+    }else if(art==='habit'){
+      win.insertAdjacentHTML('beforeend',`<img class="pm-img" src="${p.img}" alt="Live Habit Tracker screenshot">`);
+    }else if(art==='telemetry'){
+      win.insertAdjacentHTML('beforeend',`<div class="pm-svg"><img class="svg-light" src="${p.imgLight}" alt="Mong87 Telemetry Light SVG"><img class="svg-dark" src="${p.imgDark}" alt="Mong87 Telemetry Dark SVG"></div>`);
+    }else if(art==='gradecli'){
       const term=mk('div','cli-term');
-      const tableHTML=`
-        <div class="cli-cmd"><b>$</b> <span>python3 grade_manager.py --export data_mahasiswa.json</span></div>
-        <table class="cli-tbl">
-          <thead><tr><th>Student</th><th>NIM</th><th>Tgs</th><th>UTS</th><th>UAS</th><th>Final</th><th>Grade</th><th>Status</th></tr></thead>
-          <tbody>
-            <tr><td>Maulvi Nashir Abbas</td><td>15250618</td><td>90</td><td>99</td><td>98</td><td><b>95.9</b></td><td>A</td><td class="cli-pass">Lulus</td></tr>
-            <tr><td>satriahayudhin</td><td>17250331</td><td>90</td><td>90</td><td>78</td><td><b>85.2</b></td><td>A</td><td class="cli-pass">Lulus</td></tr>
-          </tbody>
-        </table>
-        <div class="cli-meta">Weights: 30% Tugas + 30% UTS + 40% UAS &middot; Saved 2 records &rarr; data_mahasiswa.json</div>
-      `;
-      const jsonHTML=`
-        <div class="cli-cmd"><b>$</b> <span>cat data_mahasiswa.json</span></div>
-        <pre class="cli-json">[
-  {
-    <span class="jk">"Nama"</span>: <span class="js">"Maulvi Nashir Abbas"</span>, <span class="jk">"NIM"</span>: <span class="js">"15250618"</span>,
-    <span class="jk">"Tugas"</span>: <span class="jn">90.0</span>, <span class="jk">"UTS"</span>: <span class="jn">99.0</span>, <span class="jk">"UAS"</span>: <span class="jn">98.0</span>,
-    <span class="jk">"Akhir"</span>: <span class="jn">95.9</span>, <span class="jk">"Huruf"</span>: <span class="js">"A"</span>, <span class="jk">"Status"</span>: <span class="js">"Lulus"</span>
-  },
-  {
-    <span class="jk">"Nama"</span>: <span class="js">"satriahayudhin"</span>, <span class="jk">"NIM"</span>: <span class="js">"17250331"</span>,
-    <span class="jk">"Akhir"</span>: <span class="jn">85.2</span>, <span class="jk">"Huruf"</span>: <span class="js">"A"</span>, <span class="jk">"Status"</span>: <span class="js">"Lulus"</span>
-  }
-]</pre>
-      `;
-      term.innerHTML=tableHTML;
-      box.append(term);
-      const toggle=mk('div','cli-toggle',`<button type="button" data-m="tbl" aria-pressed="true">Table</button><button type="button" data-m="json" aria-pressed="false">JSON</button>`);
-      toggle.onclick=e=>{
-        const b=e.target.closest('button');if(!b)return;
-        const isJson=b.dataset.m==='json';
-        term.innerHTML=isJson?jsonHTML:tableHTML;
-        $$('button',toggle).forEach(x=>x.setAttribute('aria-pressed',x===b));
-      };
-      return{darkBar:true,barRight:toggle,el:box};
+      const tHTML=`<div class="cli-cmd"><b>$</b> <span>python3 grade_manager.py --export data_mahasiswa.json</span></div><table class="cli-tbl"><thead><tr><th>Student</th><th>NIM</th><th>Tgs</th><th>UTS</th><th>UAS</th><th>Final</th><th>Grade</th><th>Status</th></tr></thead><tbody><tr><td>Maulvi Nashir Abbas</td><td>15250618</td><td>90</td><td>99</td><td>98</td><td><b>95.9</b></td><td>A</td><td class="cli-pass">Lulus</td></tr><tr><td>satriahayudhin</td><td>17250331</td><td>90</td><td>90</td><td>78</td><td><b>85.2</b></td><td>A</td><td class="cli-pass">Lulus</td></tr></tbody></table><div class="cli-meta">Weights: 30% Tugas + 30% UTS + 40% UAS &middot; Saved 2 records &rarr; data_mahasiswa.json</div>`;
+      const jHTML=`<div class="cli-cmd"><b>$</b> <span>cat data_mahasiswa.json</span></div><pre class="cli-json">[\n  {\n    <span class="jk">"Nama"</span>: <span class="js">"Maulvi Nashir Abbas"</span>, <span class="jk">"NIM"</span>: <span class="js">"15250618"</span>,\n    <span class="jk">"Tugas"</span>: <span class="jn">90.0</span>, <span class="jk">"UTS"</span>: <span class="jn">99.0</span>, <span class="jk">"UAS"</span>: <span class="jn">98.0</span>,\n    <span class="jk">"Akhir"</span>: <span class="jn">95.9</span>, <span class="jk">"Huruf"</span>: <span class="js">"A"</span>, <span class="jk">"Status"</span>: <span class="js">"Lulus"</span>\n  },\n  {\n    <span class="jk">"Nama"</span>: <span class="js">"satriahayudhin"</span>, <span class="jk">"NIM"</span>: <span class="js">"17250331"</span>,\n    <span class="jk">"Akhir"</span>: <span class="jn">85.2</span>, <span class="jk">"Huruf"</span>: <span class="js">"A"</span>, <span class="jk">"Status"</span>: <span class="js">"Lulus"</span>\n  }\n]</pre>`;
+      term.innerHTML=tHTML;
+      const tog=mk('div','cli-toggle',`<button type="button" data-m="tbl" aria-pressed="true">Table</button><button type="button" data-m="json" aria-pressed="false">JSON</button>`);
+      tog.onclick=e=>{const b=e.target.closest('button');if(!b)return;term.innerHTML=b.dataset.m==='json'?jHTML:tHTML;$$('button',tog).forEach(x=>x.setAttribute('aria-pressed',x===b))};
+      bar.append(tog);win.append(term);
+    }else if(art==='inventory'){
+      win.insertAdjacentHTML('beforeend',`<div class="bp-wrap">${invSvg}</div>`);
+    }else{
+      win.insertAdjacentHTML('beforeend',`<div class="bp-wrap">${paySvg}</div>`);
     }
-
-    /* 5) Pharmaceutical Inventory Schema: Clean vector 6-table relational flow */
-    if(art==='inventory'){
-      const box=mk('div','pstage is-dark is-clickable bp-wrap',`
-        <svg viewBox="0 0 540 198" role="img" aria-label="Pharmaceutical Inventory 3NF relational flow: supplier, purchase_order, goods_receipt, material, requisition, stock_issue">
-          <defs>
-            <marker id="inv-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M0 1 L7 4 L0 7" fill="none" stroke="#DFA957" stroke-width="1.3"/>
-            </marker>
-          </defs>
-          <g fill="none" stroke="rgba(243,240,232,.36)" stroke-width="1.35">
-            <path d="M148 44 H198" marker-end="url(#inv-arr)"/>
-            <path d="M342 44 H392" marker-end="url(#inv-arr)"/>
-            <path d="M148 152 H198" marker-end="url(#inv-arr)"/>
-            <path d="M342 152 H392" marker-end="url(#inv-arr)"/>
-            <path d="M80 120 V98 H460 V82" stroke-dasharray="3 3" marker-end="url(#inv-arr)"/>
-          </g>
-          <g font-family="IBM Plex Mono, monospace">
-            <g transform="translate(12,14)">
-              <rect width="136" height="62" rx="6" fill="#181B22" stroke="rgba(243,240,232,.2)"/>
-              <rect width="136" height="22" rx="6" fill="#212530"/>
-              <text x="10" y="14.5" fill="#F3F0E8" font-size="9.5" font-weight="600">supplier</text>
-              <text x="10" y="37" fill="#DFA957" font-size="8.2">PK id_supplier</text>
-              <text x="10" y="51" fill="#9B978E" font-size="8.2">name · contact</text>
-            </g>
-            <g transform="translate(202,14)">
-              <rect width="140" height="62" rx="6" fill="#181B22" stroke="rgba(243,240,232,.2)"/>
-              <rect width="140" height="22" rx="6" fill="#212530"/>
-              <text x="10" y="14.5" fill="#F3F0E8" font-size="9.5" font-weight="600">purchase_order</text>
-              <text x="10" y="37" fill="#DFA957" font-size="8.2">PK id_order</text>
-              <text x="10" y="51" fill="#E84B39" font-size="8.2">FK id_supplier</text>
-            </g>
-            <g transform="translate(394,14)">
-              <rect width="134" height="66" rx="6" fill="#211B13" stroke="#DFA957"/>
-              <rect width="134" height="22" rx="6" fill="#2D2418"/>
-              <text x="10" y="14.5" fill="#F3F0E8" font-size="9.5" font-weight="600">goods_receipt</text>
-              <text x="10" y="37" fill="#DFA957" font-size="8.2">PK id_receipt</text>
-              <text x="10" y="50" fill="#E84B39" font-size="8.2">FK id_order · id_mat</text>
-              <text x="10" y="61" fill="#9B978E" font-size="7.8">qty · receipt_date</text>
-            </g>
-            <g transform="translate(12,120)">
-              <rect width="136" height="62" rx="6" fill="#181B22" stroke="rgba(243,240,232,.2)"/>
-              <rect width="136" height="22" rx="6" fill="#212530"/>
-              <text x="10" y="14.5" fill="#F3F0E8" font-size="9.5" font-weight="600">material</text>
-              <text x="10" y="37" fill="#DFA957" font-size="8.2">PK id_material</text>
-              <text x="10" y="51" fill="#9B978E" font-size="8.2">name · unit · stock</text>
-            </g>
-            <g transform="translate(202,120)">
-              <rect width="140" height="62" rx="6" fill="#181B22" stroke="rgba(243,240,232,.2)"/>
-              <rect width="140" height="22" rx="6" fill="#212530"/>
-              <text x="10" y="14.5" fill="#F3F0E8" font-size="9.5" font-weight="600">requisition</text>
-              <text x="10" y="37" fill="#DFA957" font-size="8.2">PK id_req</text>
-              <text x="10" y="51" fill="#E84B39" font-size="8.2">FK id_material · qty</text>
-            </g>
-            <g transform="translate(394,120)">
-              <rect width="134" height="62" rx="6" fill="#181B22" stroke="rgba(243,240,232,.2)"/>
-              <rect width="134" height="22" rx="6" fill="#212530"/>
-              <text x="10" y="14.5" fill="#F3F0E8" font-size="9.5" font-weight="600">stock_issue</text>
-              <text x="10" y="37" fill="#DFA957" font-size="8.2">PK id_issue</text>
-              <text x="10" y="51" fill="#E84B39" font-size="8.2">FK id_req · date</text>
-            </g>
-          </g>
-        </svg>
-        <div class="bp-cap"><span>Procurement &rarr; Receiving &rarr; Production Dispatch</span><b>Open Interactive ERD &amp; LRS &nearr;</b></div>
-      `);
-      box.onclick=()=>openSchema(i);
-      return{darkBar:true,el:box};
-    }
-
-    /* 6) Payroll Slip Schema: Clean UNF -> 3NF split diagram */
-    const box=mk('div','pstage is-dark is-clickable bp-wrap',`
-      <svg viewBox="0 0 540 198" role="img" aria-label="Payroll Slip UNF to 3NF normalization splitting payroll_raw into position, employee, payslip, and payslip_item">
-        <defs>
-          <marker id="pay-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M0 1 L7 4 L0 7" fill="none" stroke="#E84B39" stroke-width="1.3"/>
-          </marker>
-        </defs>
-        <g font-family="IBM Plex Mono, monospace">
-          <g transform="translate(12,26)">
-            <rect width="166" height="146" rx="6" fill="#1D1516" stroke="rgba(232,75,57,.55)"/>
-            <rect width="166" height="24" rx="6" fill="#2A1A1B"/>
-            <text x="10" y="15.5" fill="#FCA5A5" font-size="9.5" font-weight="600">UNF · payroll_raw</text>
-            <text x="10" y="42" fill="#DFA957" font-size="8.2">PK id_slip</text>
-            <text x="10" y="58" fill="#E84B39" font-size="8.2">× employee_name (dup)</text>
-            <text x="10" y="74" fill="#E84B39" font-size="8.2">× job_title (dup)</text>
-            <text x="10" y="90" fill="#E84B39" font-size="8.2">× base_salary (dup)</text>
-            <text x="10" y="106" fill="#9B978E" font-size="8.2">period</text>
-            <text x="10" y="122" fill="#9B978E" font-size="8.2">component_name / type</text>
-            <text x="10" y="138" fill="#9B978E" font-size="8.2">amount</text>
-          </g>
-          <g fill="none" stroke="#E84B39" stroke-width="1.4" stroke-dasharray="4 3">
-            <path d="M180 98 H222" marker-end="url(#pay-arr)"/>
-          </g>
-          <text x="184" y="88" fill="#DFA957" font-size="8" font-weight="600">3NF</text>
-          <g transform="translate(230,14)">
-            <rect width="142" height="76" rx="6" fill="#181B22" stroke="rgba(243,240,232,.22)"/>
-            <rect width="142" height="22" rx="6" fill="#212530"/>
-            <text x="10" y="14.5" fill="#F3F0E8" font-size="9.2" font-weight="600">position</text>
-            <text x="10" y="38" fill="#DFA957" font-size="8.2">PK id_position</text>
-            <text x="10" y="53" fill="#9B978E" font-size="8.2">title</text>
-            <text x="10" y="67" fill="#9B978E" font-size="8.2">base_salary</text>
-          </g>
-          <g transform="translate(386,14)">
-            <rect width="142" height="76" rx="6" fill="#181B22" stroke="rgba(243,240,232,.22)"/>
-            <rect width="142" height="22" rx="6" fill="#212530"/>
-            <text x="10" y="14.5" fill="#F3F0E8" font-size="9.2" font-weight="600">employee</text>
-            <text x="10" y="38" fill="#DFA957" font-size="8.2">PK id_employee</text>
-            <text x="10" y="53" fill="#E84B39" font-size="8.2">FK id_position</text>
-            <text x="10" y="67" fill="#9B978E" font-size="8.2">name</text>
-          </g>
-          <g transform="translate(230,108)">
-            <rect width="142" height="76" rx="6" fill="#181B22" stroke="rgba(243,240,232,.22)"/>
-            <rect width="142" height="22" rx="6" fill="#212530"/>
-            <text x="10" y="14.5" fill="#F3F0E8" font-size="9.2" font-weight="600">payslip</text>
-            <text x="10" y="38" fill="#DFA957" font-size="8.2">PK id_slip</text>
-            <text x="10" y="53" fill="#E84B39" font-size="8.2">FK id_employee</text>
-            <text x="10" y="67" fill="#9B978E" font-size="8.2">period · total</text>
-          </g>
-          <g transform="translate(386,108)">
-            <rect width="142" height="76" rx="6" fill="#211B13" stroke="#DFA957"/>
-            <rect width="142" height="22" rx="6" fill="#2D2418"/>
-            <text x="10" y="14.5" fill="#F3F0E8" font-size="9.2" font-weight="600">payslip_item</text>
-            <text x="10" y="38" fill="#DFA957" font-size="8.2">PK id_item</text>
-            <text x="10" y="53" fill="#E84B39" font-size="8.2">FK id_slip</text>
-            <text x="10" y="67" fill="#9B978E" font-size="8.2">component · amount</text>
-          </g>
-        </g>
-      </svg>
-      <div class="bp-cap"><span>1 flat sheet &rarr; 4 normalized InnoDB tables</span><b>Step Through UNF &rarr; 3NF &nearr;</b></div>
-    `);
-    box.onclick=()=>openSchema(i);
-    return{darkBar:true,el:box};
+    pmStage.append(win);
+    if(!pModal.open)pModal.showModal();
   };
 
   CFG.projects.forEach((p,i)=>{
-    const idxStr=String(i+1).padStart(2,'0');
-    const layClass='lay-'+(p.layout||'half');
-    const art=buildArtifactStage(p,i);
-
-    const card=mk('article',`pcard ${layClass}`);
-    const bar=mk('div','pwin-bar'+(art.darkBar?' is-dark':''),`
-      <div class="pwin-l">
-        <span class="pwin-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="pwin-url">${p.urlLabel||p.t}</span>
-      </div>
-      <span class="pwin-tag">${idxStr} &middot; ${p.tag||''}</span>
+    const card=mk('button','pcard',`
+      <div class="pth"><div class="ptab">${buildThumbScreen(p)}</div></div>
+      <div class="pcap"><span>${p.t}</span><time>${p.year||'2026'}</time></div>
     `);
-    if(art.barRight){
-      const tagEl=$('.pwin-tag',bar);
-      if(tagEl)tagEl.replaceWith(art.barRight);
-    }
-
-    const body=mk('div','pbody',`
-      <div class="phead">
-        <h3>${p.t}</h3>
-        <time>${p.year||'2026'} &middot; ${p.type==='personal'?'Personal':'Coursework'}</time>
-      </div>
-      <p class="pdesc">${p.d}</p>
-      <div class="pfoot">
-        <ul class="stack">${p.stack.slice(0,4).map(s=>`<li>${s}</li>`).join('')}</ul>
-        <div class="plinks">
-          ${(p.links||[]).map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} &nearr;</a>`).join('')}
-          ${p.s?`<button type="button" class="erd-btn">Inspect ERD &amp; LRS &nearr;</button>`:''}
-        </div>
-      </div>
-    `);
-
-    card.append(bar,art.el,body);
+    card.type='button';
     card.dataset.tags=p.stack.join('|');
+    card.onclick=()=>openProjectModal(p,i);
     list.append(card);
-
-    const eb=$('.erd-btn',card);
-    if(eb)eb.onclick=()=>openSchema(i);
   });
 
   /* =====================================================================
@@ -772,16 +607,16 @@ const SP='cubic-bezier(.22,1,.36,1)';
      ===================================================================== */
   const chips=$('#chips'),pc=$('#pcount'),pjs=$$('.pcard'),cnt={};
   pjs.forEach(a=>a.dataset.tags.split('|').forEach(t=>cnt[t]=(cnt[t]||0)+1));
-  ['All',...Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b)).slice(0,8)].forEach(t=>{
+  ['All',...Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b)).slice(0,7)].forEach(t=>{
     const b=mk('button','',t);b.type='button';b.dataset.t=t;b.append(mk('small','',String(t==='All'?pjs.length:cnt[t])));chips.append(b);
   });
   function filt(t){
     let n=0;
     pjs.forEach(a=>{const ok=t==='All'||a.dataset.tags.split('|').includes(t);a.classList.toggle('off',!ok);n+=ok});
     $$('button',chips).forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
-    pc.textContent=`${n} of ${pjs.length} projects`;
+    if(pc)pc.textContent=`${n} / ${pjs.length}`;
   }
-  chips.onclick=e=>{const b=e.target.closest('button');if(b)filt(b.dataset.t)};filt('All');
+  if(chips){chips.onclick=e=>{const b=e.target.closest('button');if(b)filt(b.dataset.t)};filt('All')}
 
   $$('.sl button').forEach(b=>{
     const s=b.dataset.skill,hit=on=>pjs.forEach(a=>a.classList.toggle('hit',on&&a.dataset.tags.split('|').includes(s)));

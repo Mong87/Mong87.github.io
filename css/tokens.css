@@ -1,75 +1,98 @@
-/* css/tokens.css: Warm Light Gallery Paper (default) + Matte Studio Charcoal Dark Mode toggle */
+/* css/tokens.css: Classical Architectural Limestone Bento + Archival Cobalt Ink (default) & Nocturnal Marble Dark Mode */
 :root,
 [data-theme="light"]{
-  --bg:#F6F4EE;
-  --desk:#EAE5DA;
-  --surf:#EFECE4;
-  --card:#FFFFFF;
-  --stage-bg:#111317;
-  --ink:#141413;
-  --ink-2:#52504A;
-  --mute:#827E76;
-  --line:rgba(20,20,19,.10);
-  --line-2:rgba(20,20,19,.20);
-  --hover:rgba(20,20,19,.035);
-  --top-bg:rgba(246,244,238,.86);
+  /* Outer architectural seam canvas & flat matte limestone bento panels */
+  --seam:#C9C8C2;
+  --panel:#DBDAD5;
+  --panel-2:#E6E5E0;
+  --panel-in:#ECEBE6;
+  --bg:#DBDAD5;
+  --surf:#E4E3DE;
+  --card:#ECEBE6;
 
-  /* Signature studio accents */
-  --acc:#D93B2B;
-  --acc-2:#9E681B;
-  --ok:#1B8A5A;
-  --m2:#201B18;
+  /* Editorial archival fountain-pen cobalt ink palette */
+  --ink:#0A4DA8;
+  --ink-deep:#073A82;
+  --ink-2:#4B7AB8;
+  --ink-body:#1E3F73;
+  --mute:#637794;
+  --acc:#0A4DA8;
+  --acc-2:#2C66B8;
 
-  /* Crisp layered paper shadows */
-  --sh-sm:0 1px 2px rgba(20,20,19,.05),0 6px 16px -8px rgba(20,20,19,.11);
-  --sh-card:0 1px 2px rgba(20,20,19,.05),0 14px 32px -14px rgba(20,20,19,.16);
-  --sh-lift:0 4px 10px rgba(20,20,19,.08),0 28px 56px -18px rgba(20,20,19,.26);
+  /* Hairlines & borders */
+  --line:rgba(10,77,168,.16);
+  --line-2:rgba(10,77,168,.30);
+  --frame-line:#C8C6BE;
+  --dash-line:#BCBAB1;
+  --hover:rgba(10,77,168,.06);
 
-  /* Specialized dark drafting workbench (Schema Lab) */
-  --lab-bg:#101216;
-  --lab-node:#181B21;
-  --lab-node-hi:#231D15;
-  --lab-ink:#F4F1EA;
-  --lab-soft:#97938A;
-  --lab-line:rgba(244,241,234,.13);
-  --lab-wire:rgba(244,241,234,.42);
-  --lab-acc:#E84B39;
-  --lab-gold:#DFA957;
+  /* Floating glassmorphic pill controls */
+  --glass-bg:rgba(255,255,255,.36);
+  --glass-bg-2:rgba(255,255,255,.56);
+  --glass-line:rgba(255,255,255,.68);
+  --glass-sh:0 6px 24px rgba(10,30,66,.10);
+
+  /* Vellum Architectural Schema Workbench (light archival blueprint) */
+  --lab-bg:#E8E7E2;
+  --lab-top:#DFDED9;
+  --lab-node:#F3F2EE;
+  --lab-node-hi:#E4ECF7;
+  --lab-ink:#093F8C;
+  --lab-soft:#5474A1;
+  --lab-line:rgba(10,77,168,.18);
+  --lab-wire:rgba(10,77,168,.46);
+  --lab-acc:#0A4DA8;
+  --lab-gold:#8C5818;
 
   /* Typography */
-  --head:"Schibsted Grotesk",system-ui,-apple-system,sans-serif;
-  --body:"Schibsted Grotesk",system-ui,-apple-system,sans-serif;
+  --serif:"EB Garamond",Georgia,"Times New Roman",serif;
+  --disp:"Cinzel","EB Garamond",Georgia,serif;
+  --head:"EB Garamond",Georgia,serif;
+  --body:"EB Garamond",Georgia,serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 
-  --wrap:1240px;
   --ease:cubic-bezier(.22,1,.36,1);
   color-scheme:light;
 }
 
 [data-theme="dark"]{
-  --bg:#0F1013;
-  --desk:#15171C;
-  --surf:#14161B;
-  --card:#1A1D24;
-  --stage-bg:#0B0C0F;
-  --ink:#F3F0E8;
-  --ink-2:#AAA79F;
-  --mute:#78756E;
-  --line:rgba(243,240,232,.10);
-  --line-2:rgba(243,240,232,.20);
-  --hover:rgba(243,240,232,.045);
-  --top-bg:rgba(15,16,19,.84);
+  --seam:#292929;
+  --panel:#171717;
+  --panel-2:#1F1F1E;
+  --panel-in:#232322;
+  --bg:#171717;
+  --surf:#1D1D1C;
+  --card:#212120;
 
-  --acc:#E84B39;
-  --acc-2:#DFA957;
-  --ok:#2AB377;
+  --ink:#E6E4DD;
+  --ink-deep:#FFFFFF;
+  --ink-2:#A4A29B;
+  --ink-body:#C9C7BF;
+  --mute:#82807A;
+  --acc:#C8C6BE;
+  --acc-2:#9E9C94;
 
-  --sh-sm:0 1px 2px rgba(0,0,0,.32),0 8px 20px -10px rgba(0,0,0,.52);
-  --sh-card:0 2px 4px rgba(0,0,0,.34),0 18px 38px -16px rgba(0,0,0,.64);
-  --sh-lift:0 6px 14px rgba(0,0,0,.44),0 30px 62px -18px rgba(0,0,0,.80);
+  --line:rgba(230,228,221,.12);
+  --line-2:rgba(230,228,221,.24);
+  --frame-line:#333331;
+  --dash-line:#363633;
+  --hover:rgba(230,228,221,.05);
 
-  --lab-bg:#0B0C0F;
-  --lab-node:#14161C;
-  --lab-node-hi:#211B13;
+  --glass-bg:rgba(28,28,28,.56);
+  --glass-bg-2:rgba(40,40,40,.72);
+  --glass-line:rgba(255,255,255,.14);
+  --glass-sh:0 10px 30px rgba(0,0,0,.55);
+
+  --lab-bg:#131313;
+  --lab-top:#191918;
+  --lab-node:#1F1F1E;
+  --lab-node-hi:#28241C;
+  --lab-ink:#EAE8E1;
+  --lab-soft:#96948D;
+  --lab-line:rgba(234,232,225,.14);
+  --lab-wire:rgba(234,232,225,.42);
+  --lab-acc:#E6E4DD;
+  --lab-gold:#D6A85C;
+
   color-scheme:dark;
 }
