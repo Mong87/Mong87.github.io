@@ -1,102 +1,52 @@
-/* css/tokens.css: MONG87 // Dark Hardware Lab (Default Obsidian Matte + Signal Orange) & Braun Anodized Silver Light Mode */
-:root,
-[data-theme="dark"]{
-  --bg:#090A0C;
-  --surf:#0D0F12;
-  --panel:#111317;
-  --panel-2:#16191F;
-  --well:#060709;
-  --card:#111317;
+/* css/tokens.css: Starlight & Ink — Multi-Chapter Atmospheric Palette (Midnight Twilight + Warm Gallery Stone + Drafting Slate) */
+:root{
+  /* Midnight Starlight chapter (Hero & Closing Footer) */
+  --night:#0B0C11;
+  --night-2:#12141C;
+  --night-ink:#F4F1EA;
+  --night-mute:#8E919F;
+  --night-line:rgba(244,241,234,.11);
 
-  --ink:#F3F4F6;
-  --ink-2:#9CA3AF;
-  --mute:#5D6472;
+  /* Warm Gallery Stone chapter (Work & About) */
+  --stone:#EBE7DF;
+  --paper:#F4F1EA;
+  --ink:#141413;
+  --ink-2:#514F4A;
+  --mute:#827E76;
+  --line:rgba(20,20,19,.11);
+  --line-2:rgba(20,20,19,.22);
+  --hover:rgba(20,20,19,.045);
 
-  --sig:#FF5520;
-  --sig-hi:#FF7145;
-  --sig-dim:rgba(255,85,32,.16);
-  --sig-glow:0 0 18px rgba(255,85,32,.32);
-  --acc:#FF5520;
-  --acc-soft:#38BDF8;
-  --acc-warm:#F59E0B;
-  --ok:#22C55E;
+  /* Warm Starlight Accent (drawn directly from Star — Gakuen cover) */
+  --star:#D4AF6A;
+  --star-deep:#9F7B38;
+  --acc:#9F7B38;
+  --acc-warm:#B45309;
+  --ok:#1F8A5B;
 
-  --line:rgba(255,255,255,.085);
-  --line-2:rgba(255,255,255,.17);
-  --line-3:rgba(255,255,255,.26);
-  --hover:rgba(255,255,255,.04);
-  --bevel:inset 0 1px 0 rgba(255,255,255,.055);
-  --top-bg:rgba(9,10,12,.9);
-  --grid-dot:rgba(255,255,255,.07);
-  --sh-sm:0 2px 6px rgba(0,0,0,.45),0 14px 30px -14px rgba(0,0,0,.72);
-  --sh-md:0 4px 12px rgba(0,0,0,.55),0 26px 56px -18px rgba(0,0,0,.86);
+  /* Deep Drafting Slate chapter (Schema Lab) */
+  --lab-bg:#0F1117;
+  --lab-top:#151821;
+  --lab-node:#181C26;
+  --lab-node-hi:#241D14;
+  --lab-ink:#F4F1EA;
+  --lab-soft:#8D93A5;
+  --lab-line:rgba(244,241,234,.09);
+  --lab-wire:rgba(244,241,234,.32);
+  --lab-acc:#D4AF6A;
+  --lab-fk:#6CB4EE;
+  --lab-gold:#E4B865;
 
-  /* Schema Lab Hardware Drafting Scope */
-  --lab-bg:#07080A;
-  --lab-top:#0F1115;
-  --lab-node:#13161C;
-  --lab-node-hi:#21140E;
-  --lab-ink:#F3F4F6;
-  --lab-soft:#7C8392;
-  --lab-line:rgba(255,255,255,.09);
-  --lab-wire:rgba(255,255,255,.32);
-  --lab-acc:#FF5520;
-  --lab-fk:#38BDF8;
-  --lab-gold:#F59E0B;
+  --sh-sm:0 2px 6px rgba(15,15,14,.05),0 14px 32px -16px rgba(15,15,14,.16);
+  --sh-md:0 6px 18px rgba(15,15,14,.09),0 28px 64px -20px rgba(15,15,14,.26);
 
-  --sans:"Space Grotesk",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
-  --head:"Space Grotesk",system-ui,-apple-system,sans-serif;
-  --body:"Space Grotesk",system-ui,-apple-system,sans-serif;
+  --disp:"Syne",system-ui,sans-serif;
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  --head:"Syne",system-ui,sans-serif;
+  --body:"Plus Jakarta Sans",system-ui,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 
-  --wrap:1340px;
-  --ease:cubic-bezier(.22,1,.36,1);
-  color-scheme:dark;
-}
-
-/* Optional Braun / Dieter Rams Anodized Silver Light Lab Mode */
-[data-theme="light"]{
-  --bg:#E8EAE6;
-  --surf:#DFE2DC;
-  --panel:#F3F4F1;
-  --panel-2:#E4E6E1;
-  --well:#111316;
-  --card:#F3F4F1;
-
-  --ink:#111214;
-  --ink-2:#4B5059;
-  --mute:#737985;
-
-  --sig:#E54815;
-  --sig-hi:#FF5A24;
-  --sig-dim:rgba(229,72,21,.12);
-  --sig-glow:0 0 14px rgba(229,72,21,.22);
-  --acc:#E54815;
-  --acc-soft:#0284C7;
-  --acc-warm:#B45309;
-  --ok:#15803D;
-
-  --line:rgba(17,18,20,.12);
-  --line-2:rgba(17,18,20,.24);
-  --line-3:rgba(17,18,20,.36);
-  --hover:rgba(17,18,20,.045);
-  --bevel:inset 0 1px 0 rgba(255,255,255,.75);
-  --top-bg:rgba(232,234,230,.92);
-  --grid-dot:rgba(17,18,20,.09);
-  --sh-sm:0 1px 2px rgba(0,0,0,.06),0 10px 24px -14px rgba(0,0,0,.16);
-  --sh-md:0 2px 6px rgba(0,0,0,.08),0 22px 44px -18px rgba(0,0,0,.22);
-
-  --lab-bg:#F6F7F5;
-  --lab-top:#EAECE8;
-  --lab-node:#FFFFFF;
-  --lab-node-hi:#FFF3EC;
-  --lab-ink:#111214;
-  --lab-soft:#616773;
-  --lab-line:rgba(17,18,20,.11);
-  --lab-wire:rgba(17,18,20,.36);
-  --lab-acc:#E54815;
-  --lab-fk:#0284C7;
-  --lab-gold:#B45309;
-
+  --wrap:1260px;
+  --ease:cubic-bezier(.19,1,.22,1);
   color-scheme:light;
 }

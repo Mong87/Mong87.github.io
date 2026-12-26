@@ -1,8 +1,8 @@
-/* js/projects.js: Hardware Exhibition Modules (JOMOKCINEMA LED Seating Matrix, Habit Tracker Discrete Matrix + Real UI,
-   Mong87 Telemetry Scope, Python CLI Scope, 3NF Topology Blueprints) + Full Interactive Schema Lab (Chen ERD & Crow's Foot LRS) */
-const SP='cubic-bezier(.22,1,.36,1)';
+/* js/projects.js: Draggable 3D Spring-Tilted Exhibition Gallery + Editorial Project Index + Studio Sandbox Modal
+   + Full Interactive Schema Lab (Chen ERD, Crow's Foot LRS, Sample Data, Data Dictionary, SQL DDL, FLIP normalization) */
+const SP='cubic-bezier(.19,1,.22,1)';
 (()=>{
-  const deckRow=$('#hw-deck-row'),modGrid=$('#hw-mod-grid'),slabTabs=$('#slab-tabs'),slabHost=$('#slab-host');
+  const exStage=$('#ex-stage'),exTrack=$('#ex-track'),list=$('#plist'),slabTabs=$('#slab-tabs'),slabHost=$('#slab-host');
   $('#skills').append(...Object.entries(CFG.skills).flatMap(([g,a])=>{
     const u=mk('ul','sl');
     a.forEach(s=>{const li=mk('li'),b=mk('button','',s);b.type='button';b.dataset.skill=s;li.append(b);u.append(li)});
@@ -46,7 +46,7 @@ const SP='cubic-bezier(.22,1,.36,1)';
 
   /* ---------- text measurement & orthogonal path rounding ---------- */
   const cx=document.createElement('canvas').getContext('2d'),tw=(s,f)=>{cx.font=f;return cx.measureText(s).width};
-  const F={en:'600 13px "Space Grotesk", sans-serif',at:'400 10px "JetBrains Mono", monospace',rel:'italic 500 11.5px "Space Grotesk", sans-serif',mono:'400 10.5px "JetBrains Mono", monospace',mtype:'400 9px "JetBrains Mono", monospace'};
+  const F={en:'600 13px "Plus Jakarta Sans", sans-serif',at:'400 10px "JetBrains Mono", monospace',rel:'italic 500 11.5px "Plus Jakarta Sans", sans-serif',mono:'400 10.5px "JetBrains Mono", monospace',mtype:'400 9px "JetBrains Mono", monospace'};
   const r1=n=>Math.round(n*10)/10;
   const rnd=P=>{
     P=P.filter((p,i)=>!i||Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1])>.5);
@@ -80,7 +80,7 @@ const SP='cubic-bezier(.22,1,.36,1)';
     return{cw,xs,mx,W:x-gx,R:d=>xs[d]+cw[d],L:d=>xs[d]};
   }
 
-  /* ---------- Chen ERD layout & renderer ---------- */
+  /* ---------- Chen ERD & Crow's Foot LRS layout/render ---------- */
   const EH=42,OH=24,OG=8,AV=20,DH=44,HH=30,RH=24;
 
   function buildERDLayout(T,isNew){
@@ -90,8 +90,7 @@ const SP='cubic-bezier(.22,1,.36,1)';
       const row=a=>{const o=a.map(c=>({c,w:Math.max(50,tw(c.n,F.at)+22)}));return{o,w:o.reduce((s,q)=>s+q.w,0)+OG*Math.max(0,o.length-1)}};
       t.top=row(A.slice(0,k));t.bot=row(A.slice(k));t.ew=Math.max(122,tw(t.n,F.en)+46);
       t.bw=Math.max(t.ew,t.top.w,t.bot.w);t.ey=t.top.o.length?OH+AV:0;t.bh=t.ey+EH+(t.bot.o.length?AV+OH:0);
-      t.exOff=(t.bw-t.ew)/2;
-      t.isNew=isNew(t);
+      t.exOff=(t.bw-t.ew)/2;t.isNew=isNew(t);
     });
     const P=place(cols,E,gx,38,t=>t.y+t.ey+EH/2);
     const lg=E.filter(e=>e.a.d-e.b.d>1);lg.forEach((e,k)=>e.lane=k);const oy=lg.length?lg.length*(DH+12)+6:0;
@@ -167,7 +166,6 @@ const SP='cubic-bezier(.22,1,.36,1)';
     return`<g class="edges">${ln}${pls}${lt}${dm}</g>`;
   }
 
-  /* ---------- LRS layout & renderer ---------- */
   function buildLRSLayout(T,isNew){
     const{E,cols}=columns(T);
     const w=Math.max(216,...T.flatMap(t=>t.c.map(c=>tw(c.n,F.mono)+tw(c.t.replace(' UNSIGNED',''),F.mtype)+68)));
@@ -213,7 +211,6 @@ const SP='cubic-bezier(.22,1,.36,1)';
     return`<g class="edges">${ln}${pls}${mk}</g>`;
   }
 
-  /* ---------- interactive spatial canvas engine ---------- */
   function attachStage(a){
     const stage=$('.stage',a),world=$('.world',a),zval=$('.zval',a),b3d=$('.b3d',a);
     const cam={x:0,y:0,z:1,is3d:false,dirty:false};
@@ -231,32 +228,24 @@ const SP='cubic-bezier(.22,1,.36,1)';
       const L=a._L;if(!L)return;
       const sw=stage.clientWidth||960,sh=stage.clientHeight||500,pad=48;
       const z=clamp(Math.min((sw-pad*2)/Math.max(L.W,1),(sh-pad*2)/Math.max(L.H,1)),.46,1.12);
-      cam.z=z;
-      cam.x=L.W*z>sw-28?24:(sw-L.W*z)/2;
-      cam.y=(sh-L.H*z)/2;
-      applyCam();
+      cam.z=z;cam.x=L.W*z>sw-28?24:(sw-L.W*z)/2;cam.y=(sh-L.H*z)/2;applyCam();
     };
     a._fitCam=fitCam;
 
     const zoomBy=(factor,cx0,cy0)=>{
-      const sw=stage.clientWidth,sh=stage.clientHeight;
-      const px=cx0??sw/2,py=cy0??sh/2;
+      const sw=stage.clientWidth,sh=stage.clientHeight,px=cx0??sw/2,py=cy0??sh/2;
       const nz=clamp(cam.z*factor,.42,2.1),k=nz/cam.z;
-      cam.x=px-(px-cam.x)*k;cam.y=py-(py-cam.y)*k;cam.z=nz;
-      applyCam();
+      cam.x=px-(px-cam.x)*k;cam.y=py-(py-cam.y)*k;cam.z=nz;applyCam();
     };
 
     stage.addEventListener('pointermove',e=>{
-      const r=stage.getBoundingClientRect();
-      const nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height;
+      const r=stage.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height;
       if(cam.is3d&&!reduce&&!stage.classList.contains('panning')&&!stage.classList.contains('dragging')){
         stage.style.setProperty('--rx',(9-(ny-.5)*8).toFixed(2)+'deg');
         stage.style.setProperty('--ry',((nx-.5)*9-3).toFixed(2)+'deg');
       }
     });
-    stage.addEventListener('pointerleave',()=>{
-      if(cam.is3d){stage.style.setProperty('--rx','8deg');stage.style.setProperty('--ry','-3deg')}
-    });
+    stage.addEventListener('pointerleave',()=>{if(cam.is3d){stage.style.setProperty('--rx','8deg');stage.style.setProperty('--ry','-3deg')}});
 
     let mode=null,sx=0,sy=0,ox=0,oy=0,dragNode=null,dragT=null;
     stage.addEventListener('pointerdown',e=>{
@@ -265,58 +254,32 @@ const SP='cubic-bezier(.22,1,.36,1)';
       if(nd&&a._L){
         mode='node';dragNode=nd;dragT=a._L.T.find(t=>t.n===nd.dataset.n);
         sx=e.clientX;sy=e.clientY;ox=dragT.x;oy=dragT.y;
-        nd.classList.add('drag');stage.classList.add('dragging');
-        stage.setPointerCapture(e.pointerId);
+        nd.classList.add('drag');stage.classList.add('dragging');stage.setPointerCapture(e.pointerId);
       }else{
         mode='pan';sx=e.clientX;sy=e.clientY;ox=cam.x;oy=cam.y;
-        stage.classList.add('panning');
-        stage.setPointerCapture(e.pointerId);
+        stage.classList.add('panning');stage.setPointerCapture(e.pointerId);
       }
     });
     stage.addEventListener('pointermove',e=>{
       if(!mode)return;
-      if(mode==='pan'){
-        cam.x=ox+(e.clientX-sx);cam.y=oy+(e.clientY-sy);applyCam();
-      }else if(mode==='node'&&dragT){
-        dragT.x=ox+(e.clientX-sx)/cam.z;
-        dragT.y=oy+(e.clientY-sy)/cam.z;
-        dragNode.style.setProperty('--x',r1(dragT.x)+'px');
-        dragNode.style.setProperty('--y',r1(dragT.y)+'px');
+      if(mode==='pan'){cam.x=ox+(e.clientX-sx);cam.y=oy+(e.clientY-sy);applyCam()}
+      else if(mode==='node'&&dragT){
+        dragT.x=ox+(e.clientX-sx)/cam.z;dragT.y=oy+(e.clientY-sy)/cam.z;
+        dragNode.style.setProperty('--x',r1(dragT.x)+'px');dragNode.style.setProperty('--y',r1(dragT.y)+'px');
         cam.dirty=true;
-        const svg=$('svg.wires',a);
-        svg.innerHTML=a._L.mode==='erd'?renderERDWires(a._L,true):renderLRSWires(a._L,true);
+        $('svg.wires',a).innerHTML=a._L.mode==='erd'?renderERDWires(a._L,true):renderLRSWires(a._L,true);
       }
     });
-    const endDrag=()=>{
-      if(dragNode)dragNode.classList.remove('drag');
-      stage.classList.remove('panning','dragging');
-      mode=null;dragNode=null;dragT=null;
-    };
-    stage.addEventListener('pointerup',endDrag);
-    stage.addEventListener('pointercancel',endDrag);
+    const endDrag=()=>{if(dragNode)dragNode.classList.remove('drag');stage.classList.remove('panning','dragging');mode=null;dragNode=null;dragT=null};
+    stage.addEventListener('pointerup',endDrag);stage.addEventListener('pointercancel',endDrag);
 
-    stage.addEventListener('wheel',e=>{
-      if(!e.ctrlKey&&!e.metaKey)return;
-      e.preventDefault();
-      const r=stage.getBoundingClientRect();
-      zoomBy(e.deltaY<0?1.12:.89,e.clientX-r.left,e.clientY-r.top);
-    },{passive:false});
-    stage.addEventListener('dblclick',e=>{
-      if(e.target.closest('.hud-br')||e.target.closest('[data-n]'))return;
-      const r=stage.getBoundingClientRect();zoomBy(1.22,e.clientX-r.left,e.clientY-r.top);
-    });
+    stage.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const r=stage.getBoundingClientRect();zoomBy(e.deltaY<0?1.12:.89,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+    stage.addEventListener('dblclick',e=>{if(e.target.closest('.hud-br')||e.target.closest('[data-n]'))return;const r=stage.getBoundingClientRect();zoomBy(1.22,e.clientX-r.left,e.clientY-r.top)});
 
     const setHL=n=>{
-      $$('.on',stage).forEach(x=>x.classList.remove('on'));
-      stage.classList.toggle('hl',!!n);
-      if(!n)return;
+      $$('.on',stage).forEach(x=>x.classList.remove('on'));stage.classList.toggle('hl',!!n);if(!n)return;
       const nd=$(`[data-n="${n}"]`,stage);if(nd)nd.classList.add('on');
-      $$('[data-a]',stage).forEach(l=>{
-        if(l.dataset.a===n||l.dataset.b===n){
-          l.classList.add('on');
-          $$(`[data-n="${l.dataset.a}"],[data-n="${l.dataset.b}"]`,stage).forEach(x=>x.classList.add('on'));
-        }
-      });
+      $$('[data-a]',stage).forEach(l=>{if(l.dataset.a===n||l.dataset.b===n){l.classList.add('on');$$(`[data-n="${l.dataset.a}"],[data-n="${l.dataset.b}"]`,stage).forEach(x=>x.classList.add('on'))}});
     };
     stage.addEventListener('pointerover',e=>{if(mode)return;const nd=e.target.closest('[data-n]');setHL(nd?nd.dataset.n:null)});
     stage.addEventListener('pointerleave',()=>setHL(null));
@@ -324,41 +287,34 @@ const SP='cubic-bezier(.22,1,.36,1)';
     const sync3D=()=>{stage.classList.toggle('is3d',cam.is3d);if(b3d)b3d.setAttribute('aria-pressed',cam.is3d);if(!cam.is3d){stage.style.setProperty('--rx','0deg');stage.style.setProperty('--ry','0deg')}else{stage.style.setProperty('--rx','8deg');stage.style.setProperty('--ry','-3deg')}};
     sync3D();
     $('.b3d',a).onclick=()=>{cam.is3d=!cam.is3d;sync3D()};
-    $('.bzi',a).onclick=()=>zoomBy(1.18);
-    $('.bzo',a).onclick=()=>zoomBy(.85);
-    $('.bfit',a).onclick=fitCam;
+    $('.bzi',a).onclick=()=>zoomBy(1.18);$('.bzo',a).onclick=()=>zoomBy(.85);$('.bfit',a).onclick=fitCam;
     $('.brst',a).onclick=()=>{
       if(!a._L)return;
       a._L.T.forEach(t=>{t.x=t.ox;t.y=t.oy;const nd=$(`[data-n="${t.n}"]`,stage);if(nd){nd.style.setProperty('--x',r1(t.x)+'px');nd.style.setProperty('--y',r1(t.y)+'px')}});
-      cam.dirty=false;
-      $('svg.wires',a).innerHTML=a._L.mode==='erd'?renderERDWires(a._L,false):renderLRSWires(a._L,false);
-      fitCam();
+      cam.dirty=false;$('svg.wires',a).innerHTML=a._L.mode==='erd'?renderERDWires(a._L,false):renderLRSWires(a._L,false);fitCam();
     };
   }
 
   const VN={erd:'ERD',lrs:'LRS',data:'Sample Data',kamus:'Data Dictionary',sql:'SQL DDL'};
   const LG={
-    erd:'Chen notation: double-bordered rectangle = entity, oval = attribute (<i>underlined</i> = primary key), diamond = relationship, <i>1</i> &amp; <i>N</i> = cardinality. Hover or drag any entity to inspect live signal paths.',
-    lrs:'Each block represents a relational table with <i>PK</i> (amber) and <i>FK</i> (cyan) pin connectors. Crow\'s foot notation maps foreign keys to parent primary keys. Drag tables freely to rearrange.',
-    data:'Illustrative sample rows. Red-highlighted cells in the unnormalized stage mark repeating groups that motivate normalization.',
-    kamus:'Data dictionary listing field names, SQL data types, sizes, keys, and descriptions per table.',
-    sql:'Ready-to-run MySQL InnoDB DDL statements generated from the current schema stage.'};
+    erd:'Chen notation: double-bordered rectangle = entity, oval = attribute (<i>underlined</i> = primary key), diamond = relationship. Hover or drag any entity to trace live paths.',
+    lrs:'Relational tables with <i>PK</i> (gold) and <i>FK</i> (sky blue) connectors using crow\'s foot notation. Drag tables freely to rearrange.',
+    data:'Illustrative sample rows. Highlighted rows in UNF mark repeating groups removed during normalization.',
+    kamus:'Data dictionary detailing field names, SQL data types, sizes, keys, and descriptions.',
+    sql:'Ready-to-run MySQL InnoDB DDL statements generated from the current normalization stage.'};
 
   function paint(a,p,j){
     const v=a._v,stage=$('.stage',a),T=parse(p.s[j][1]),pv=j?parse(p.s[j-1][1]).map(key):null,g=v==='erd'||v==='lrs',LS=p.s.length-1,old=a._pv===v&&a._pos?a._pos:null;a._j=j;
     stage.hidden=!g;$('.dc',a).hidden=v!=='kamus';$('.ddl',a).hidden=v!=='sql';$('.sm',a).hidden=v!=='data';
-    if(v==='kamus')$('.dc',a).innerHTML=dict(T);
-    if(v==='sql')$('.ddl',a).innerHTML=ddl(T);
-    if(v==='data')$('.sm',a).innerHTML=smp(T);
+    if(v==='kamus')$('.dc',a).innerHTML=dict(T);if(v==='sql')$('.ddl',a).innerHTML=ddl(T);if(v==='data')$('.sm',a).innerHTML=smp(T);
     $$('.vw button',a).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
     $$('.stg button',a).forEach((b,k)=>b.setAttribute('aria-pressed',k===j));
     const nx=$('.nx',a),nxc=$('.nx-cell',a);
     nxc.hidden=!LS;nx.textContent=j<LS?'Next: '+p.s[j+1][0]+' \u2192':'\u2190 Start over';
     const fk=T.reduce((n,t)=>n+t.c.filter(c=>c.r).length,0);
     $('.lab-nfo',a).innerHTML=`<b>${T.length}</b> ${T.length===1?'table':'tables'} &middot; <b>${fk}</b> ${fk===1?'relation':'relations'}${p.s[j][2]?' &mdash; '+p.s[j][2]:''}`;
-    $('.lg',a).innerHTML=LG[v]+(g&&j?' Blocks highlighted in <i>signal orange</i> are newly split or updated in this stage.':'');
-    const tbk=$('.tbk',a);
-    $$('.tbk-meta',tbk).forEach(e=>e.remove());
+    $('.lg',a).innerHTML=LG[v]+(g&&j?' Blocks highlighted in <i>gold</i> are newly split or updated in this stage.':'');
+    const tbk=$('.tbk',a);$$('.tbk-meta',tbk).forEach(e=>e.remove());
     tbk.insertAdjacentHTML('afterbegin',`<span class="tbk-meta"><small>View</small><b>${VN[v]} &middot; ${a._i+1}.${j+1}</b></span><span class="tbk-meta"><small>Project</small><b>${p.t}</b></span><span class="tbk-meta"><small>Stage</small><b>${p.s[j][0]}</b></span><span class="tbk-meta"><small>Author</small><b>${CFG.nama}</b></span>`);
     if(!g){a._pv=v;return}
 
@@ -378,10 +334,7 @@ const SP='cubic-bezier(.22,1,.36,1)';
       $$('[data-n]',nodes).forEach(el=>{
         const n=el.dataset.n,t=L.T.find(x=>x.n===n),c=el.dataset.cols.split(',');let o=old[n];
         if(!o){let m=0;for(const k in old){const q=old[k].c.filter(z=>c.includes(z)).length;if(q>m){m=q;o=old[k]}}}
-        if(o){
-          const z=a._cam.is3d?36:0;
-          el.animate([{transform:`translate3d(${r1(o.x)}px,${r1(o.y)}px,${z}px) scale(.92)`,opacity:old[n]?1:.2},{transform:`translate3d(${r1(t.x)}px,${r1(t.y)}px,${z}px) scale(1)`,opacity:1}],{duration:520,easing:SP});
-        }
+        if(o){const z=a._cam.is3d?36:0;el.animate([{transform:`translate3d(${r1(o.x)}px,${r1(o.y)}px,${z}px) scale(.92)`,opacity:old[n]?1:.2},{transform:`translate3d(${r1(t.x)}px,${r1(t.y)}px,${z}px) scale(1)`,opacity:1}],{duration:520,easing:SP})}
       });
     }else if(!reduce){
       $$('.ln,.mk',svg).forEach((p,k)=>{try{const l=Math.ceil(p.getTotalLength());if(l>0){p.style.setProperty('--len',l);p.style.setProperty('--d',(0.06+k*.03).toFixed(2)+'s');p.classList.add('dr')}}catch(e){}});
@@ -390,7 +343,7 @@ const SP='cubic-bezier(.22,1,.36,1)';
   }
 
   /* =====================================================================
-     1. DEDICATED FULL-WIDTH SCHEMA LAB WORKBENCH
+     1. SCHEMA LAB WORKBENCH
      ===================================================================== */
   const schemaProjects=CFG.projects.map((p,idx)=>({p,idx})).filter(x=>x.p.s&&x.p.s.length);
   let slabEl=null;
@@ -418,24 +371,24 @@ const SP='cubic-bezier(.22,1,.36,1)';
   if(slabTabs&&slabHost&&schemaProjects.length){
     schemaProjects.forEach(({p},si)=>{
       const tCnt=parse(p.s[p.s.length-1][1]).length;
-      const b=mk('button','',`${p.t}<small>${tCnt} TBL</small>`);
+      const b=mk('button','',`${p.t}<small>${tCnt} tables</small>`);
       b.type='button';b.onclick=()=>selectSchema(si);slabTabs.append(b);
     });
     slabEl=mk('div','pj',`
       <div class="canvas-lab">
         <div class="lab-top">
-          <div class="stgw"><span>STAGE</span><div class="stg" role="group" aria-label="Normalization stage"></div></div>
+          <div class="stgw"><span>Stage</span><div class="stg" role="group" aria-label="Normalization stage"></div></div>
           <div class="vw" role="group" aria-label="Diagram view"><button type="button" data-v="erd" aria-pressed="true">ERD</button><button type="button" data-v="lrs" aria-pressed="false">LRS</button><button type="button" data-v="data" aria-pressed="false">Sample Data</button><button type="button" data-v="kamus" aria-pressed="false">Data Dictionary</button><button type="button" data-v="sql" aria-pressed="false">SQL DDL</button></div>
         </div>
         <p class="lab-nfo"></p>
         <div class="stage">
           <div class="scene3d"><div class="tilt"><div class="world"><div class="floor"></div><svg class="wires" aria-hidden="true"></svg><div class="nodes"></div></div></div></div>
-          <div class="hud-bl">DRAG CANVAS &middot; DRAG TABLES &middot; CTRL+SCROLL TO ZOOM</div>
+          <div class="hud-bl">Drag canvas &middot; Drag tables &middot; Ctrl+Scroll to zoom</div>
           <div class="hud-br" role="toolbar" aria-label="Canvas controls">
-            <button class="b3d" type="button" aria-pressed="false" title="Toggle 3D perspective">3D</button><i></i>
+            <button class="b3d" type="button" aria-pressed="false" title="Toggle 3D tilt">3D</button><i></i>
             <button class="bzo" type="button" aria-label="Zoom out">&minus;</button><span class="zval">100%</span><button class="bzi" type="button" aria-label="Zoom in">+</button><i></i>
-            <button class="bfit" type="button" title="Fit diagram to viewport">FIT</button>
-            <button class="brst" type="button" title="Reset layout">RST</button>
+            <button class="bfit" type="button" title="Fit diagram">Fit</button>
+            <button class="brst" type="button" title="Reset layout">Reset</button>
           </div>
         </div>
         <div class="dc" hidden></div><div class="sm" hidden></div><pre class="ddl" hidden></pre>
@@ -443,9 +396,7 @@ const SP='cubic-bezier(.22,1,.36,1)';
       </div>
       <div class="lab-meta"><p class="lg"></p></div>
     `);
-    slabHost.append(slabEl);
-    slabEl._v='erd';
-    attachStage(slabEl);
+    slabHost.append(slabEl);slabEl._v='erd';attachStage(slabEl);
     $('.vw',slabEl).onclick=e=>{const b=e.target.closest('button');if(!b)return;slabEl._v=b.dataset.v;paint(slabEl,slabEl._p,slabEl._j)};
     selectSchema(0);
   }
@@ -454,304 +405,241 @@ const SP='cubic-bezier(.22,1,.36,1)';
   if(document.fonts)document.fonts.ready.then(()=>{if(slabEl&&slabEl._p){slabEl._pv=null;paint(slabEl,slabEl._p,slabEl._j)}});
 
   /* =====================================================================
-     2. HARDWARE INSTRUMENT PROJECT MODULES
+     2. DRAGGABLE 3D EXHIBITION STAGE + EDITORIAL INDEX + STUDIO MODAL
      ===================================================================== */
-  const invSvg=`<svg viewBox="0 0 540 198" role="img" aria-label="Pharmaceutical Inventory 3NF relational flow">
-    <defs><marker id="inv-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#FF5520" stroke-width="1.4"/></marker></defs>
-    <g fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.3">
-      <path d="M148 44 H198" marker-end="url(#inv-arr)"/><path d="M342 44 H392" marker-end="url(#inv-arr)"/>
-      <path d="M148 152 H198" marker-end="url(#inv-arr)"/><path d="M342 152 H392" marker-end="url(#inv-arr)"/>
-      <path d="M80 120 V98 H460 V82" stroke="#FF5520" stroke-dasharray="3 3" marker-end="url(#inv-arr)"/>
+  const invSvg=`<svg viewBox="0 0 540 205" role="img" aria-label="Pharmaceutical Inventory 3NF relational flow">
+    <defs><marker id="inv-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#D4AF6A" stroke-width="1.3"/></marker></defs>
+    <g fill="none" stroke="rgba(244,241,234,.28)" stroke-width="1.25">
+      <path d="M148 48 H198" marker-end="url(#inv-arr)"/><path d="M342 48 H392" marker-end="url(#inv-arr)"/>
+      <path d="M148 156 H198" marker-end="url(#inv-arr)"/><path d="M342 156 H392" marker-end="url(#inv-arr)"/>
+      <path d="M80 124 V102 H460 V86" stroke="#D4AF6A" stroke-dasharray="3 3" marker-end="url(#inv-arr)"/>
     </g>
     <g font-family="JetBrains Mono, monospace">
-      <g transform="translate(12,14)"><rect width="136" height="62" rx="3" fill="#13161C" stroke="rgba(255,255,255,.18)"/><rect width="136" height="21" rx="3" fill="#1B1F28"/><text x="9" y="14" fill="#F3F4F6" font-size="9" font-weight="600">supplier</text><text x="9" y="36" fill="#F59E0B" font-size="8">PK id_supplier</text><text x="9" y="50" fill="#9CA3AF" font-size="8">name · contact</text></g>
-      <g transform="translate(202,14)"><rect width="140" height="62" rx="3" fill="#13161C" stroke="rgba(255,255,255,.18)"/><rect width="140" height="21" rx="3" fill="#1B1F28"/><text x="9" y="14" fill="#F3F4F6" font-size="9" font-weight="600">purchase_order</text><text x="9" y="36" fill="#F59E0B" font-size="8">PK id_order</text><text x="9" y="50" fill="#38BDF8" font-size="8">FK id_supplier</text></g>
-      <g transform="translate(394,14)"><rect width="134" height="66" rx="3" fill="#21130E" stroke="#FF5520"/><rect width="134" height="21" rx="3" fill="#2E1810"/><text x="9" y="14" fill="#F3F4F6" font-size="9" font-weight="600">goods_receipt</text><text x="9" y="36" fill="#F59E0B" font-size="8">PK id_receipt</text><text x="9" y="49" fill="#38BDF8" font-size="8">FK id_order · id_mat</text><text x="9" y="60" fill="#9CA3AF" font-size="7.5">qty · receipt_date</text></g>
-      <g transform="translate(12,120)"><rect width="136" height="62" rx="3" fill="#13161C" stroke="rgba(255,255,255,.18)"/><rect width="136" height="21" rx="3" fill="#1B1F28"/><text x="9" y="14" fill="#F3F4F6" font-size="9" font-weight="600">material</text><text x="9" y="36" fill="#F59E0B" font-size="8">PK id_material</text><text x="9" y="50" fill="#9CA3AF" font-size="8">name · unit · stock</text></g>
-      <g transform="translate(202,120)"><rect width="140" height="62" rx="3" fill="#13161C" stroke="rgba(255,255,255,.18)"/><rect width="140" height="21" rx="3" fill="#1B1F28"/><text x="9" y="14" fill="#F3F4F6" font-size="9" font-weight="600">requisition</text><text x="9" y="36" fill="#F59E0B" font-size="8">PK id_req</text><text x="9" y="50" fill="#38BDF8" font-size="8">FK id_material · qty</text></g>
-      <g transform="translate(394,120)"><rect width="134" height="62" rx="3" fill="#13161C" stroke="rgba(255,255,255,.18)"/><rect width="134" height="21" rx="3" fill="#1B1F28"/><text x="9" y="14" fill="#F3F4F6" font-size="9" font-weight="600">stock_issue</text><text x="9" y="36" fill="#F59E0B" font-size="8">PK id_issue</text><text x="9" y="50" fill="#38BDF8" font-size="8">FK id_req · date</text></g>
+      <g transform="translate(12,18)"><rect width="136" height="62" rx="5" fill="#181C26" stroke="rgba(244,241,234,.18)"/><rect width="136" height="21" rx="5" fill="#202533"/><text x="10" y="14" fill="#F4F1EA" font-size="9" font-weight="600">supplier</text><text x="10" y="36" fill="#D4AF6A" font-size="8">PK id_supplier</text><text x="10" y="50" fill="#9CA3AF" font-size="8">name · contact</text></g>
+      <g transform="translate(202,18)"><rect width="140" height="62" rx="5" fill="#181C26" stroke="rgba(244,241,234,.18)"/><rect width="140" height="21" rx="5" fill="#202533"/><text x="10" y="14" fill="#F4F1EA" font-size="9" font-weight="600">purchase_order</text><text x="10" y="36" fill="#D4AF6A" font-size="8">PK id_order</text><text x="10" y="50" fill="#6CB4EE" font-size="8">FK id_supplier</text></g>
+      <g transform="translate(394,18)"><rect width="134" height="66" rx="5" fill="#241D14" stroke="#D4AF6A"/><rect width="134" height="21" rx="5" fill="#302619"/><text x="10" y="14" fill="#F4F1EA" font-size="9" font-weight="600">goods_receipt</text><text x="10" y="36" fill="#D4AF6A" font-size="8">PK id_receipt</text><text x="10" y="49" fill="#6CB4EE" font-size="8">FK id_order · id_mat</text><text x="10" y="60" fill="#9CA3AF" font-size="7.6">qty · receipt_date</text></g>
+      <g transform="translate(12,124)"><rect width="136" height="62" rx="5" fill="#181C26" stroke="rgba(244,241,234,.18)"/><rect width="136" height="21" rx="5" fill="#202533"/><text x="10" y="14" fill="#F4F1EA" font-size="9" font-weight="600">material</text><text x="10" y="36" fill="#D4AF6A" font-size="8">PK id_material</text><text x="10" y="50" fill="#9CA3AF" font-size="8">name · unit · stock</text></g>
+      <g transform="translate(202,124)"><rect width="140" height="62" rx="5" fill="#181C26" stroke="rgba(244,241,234,.18)"/><rect width="140" height="21" rx="5" fill="#202533"/><text x="10" y="14" fill="#F4F1EA" font-size="9" font-weight="600">requisition</text><text x="10" y="36" fill="#D4AF6A" font-size="8">PK id_req</text><text x="10" y="50" fill="#6CB4EE" font-size="8">FK id_material · qty</text></g>
+      <g transform="translate(394,124)"><rect width="134" height="62" rx="5" fill="#181C26" stroke="rgba(244,241,234,.18)"/><rect width="134" height="21" rx="5" fill="#202533"/><text x="10" y="14" fill="#F4F1EA" font-size="9" font-weight="600">stock_issue</text><text x="10" y="36" fill="#D4AF6A" font-size="8">PK id_issue</text><text x="10" y="50" fill="#6CB4EE" font-size="8">FK id_req · date</text></g>
     </g>
   </svg>`;
 
-  const paySvg=`<svg viewBox="0 0 540 198" role="img" aria-label="Payroll Slip UNF to 3NF normalization">
-    <defs><marker id="pay-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#FF5520" stroke-width="1.4"/></marker></defs>
+  const paySvg=`<svg viewBox="0 0 540 205" role="img" aria-label="Payroll Slip UNF to 3NF normalization">
+    <defs><marker id="pay-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#D4AF6A" stroke-width="1.3"/></marker></defs>
     <g font-family="JetBrains Mono, monospace">
-      <g transform="translate(12,26)"><rect width="166" height="146" rx="3" fill="#1D1210" stroke="rgba(255,85,32,.55)"/><rect width="166" height="22" rx="3" fill="#2B1712"/><text x="9" y="14.5" fill="#FF855A" font-size="9" font-weight="600">UNF · payroll_raw</text><text x="9" y="40" fill="#F59E0B" font-size="8">PK id_slip</text><text x="9" y="56" fill="#FF7145" font-size="8">× employee_name (dup)</text><text x="9" y="72" fill="#FF7145" font-size="8">× job_title (dup)</text><text x="9" y="88" fill="#FF7145" font-size="8">× base_salary (dup)</text><text x="9" y="104" fill="#9CA3AF" font-size="8">period · component</text><text x="9" y="120" fill="#9CA3AF" font-size="8">amount</text></g>
-      <g fill="none" stroke="#FF5520" stroke-width="1.4" stroke-dasharray="4 3"><path d="M180 98 H222" marker-end="url(#pay-arr)"/></g>
-      <text x="186" y="88" fill="#FF7145" font-size="8" font-weight="600">3NF</text>
-      <g transform="translate(230,14)"><rect width="142" height="76" rx="3" fill="#13161C" stroke="rgba(255,255,255,.18)"/><rect width="142" height="21" rx="3" fill="#1B1F28"/><text x="9" y="14" fill="#F3F4F6" font-size="9" font-weight="600">position</text><text x="9" y="37" fill="#F59E0B" font-size="8">PK id_position</text><text x="9" y="52" fill="#9CA3AF" font-size="8">title · base_salary</text></g>
-      <g transform="translate(386,14)"><rect width="142" height="76" rx="3" fill="#13161C" stroke="rgba(255,255,255,.18)"/><rect width="142" height="21" rx="3" fill="#1B1F28"/><text x="9" y="14" fill="#F3F4F6" font-size="9" font-weight="600">employee</text><text x="9" y="37" fill="#F59E0B" font-size="8">PK id_employee</text><text x="9" y="52" fill="#38BDF8" font-size="8">FK id_position</text></g>
-      <g transform="translate(230,108)"><rect width="142" height="76" rx="3" fill="#13161C" stroke="rgba(255,255,255,.18)"/><rect width="142" height="21" rx="3" fill="#1B1F28"/><text x="9" y="14" fill="#F3F4F6" font-size="9" font-weight="600">payslip</text><text x="9" y="37" fill="#F59E0B" font-size="8">PK id_slip</text><text x="9" y="52" fill="#38BDF8" font-size="8">FK id_employee</text></g>
-      <g transform="translate(386,108)"><rect width="142" height="76" rx="3" fill="#21130E" stroke="#FF5520"/><rect width="142" height="21" rx="3" fill="#2E1810"/><text x="9" y="14" fill="#F3F4F6" font-size="9" font-weight="600">payslip_item</text><text x="9" y="37" fill="#F59E0B" font-size="8">PK id_item</text><text x="9" y="52" fill="#38BDF8" font-size="8">FK id_slip · amount</text></g>
+      <g transform="translate(12,28)"><rect width="166" height="148" rx="5" fill="#221618" stroke="rgba(240,90,75,.55)"/><rect width="166" height="22" rx="5" fill="#301D20"/><text x="10" y="14.5" fill="#FCA5A5" font-size="9" font-weight="600">UNF · payroll_raw</text><text x="10" y="40" fill="#D4AF6A" font-size="8">PK id_slip</text><text x="10" y="56" fill="#F87171" font-size="8">× employee_name (dup)</text><text x="10" y="72" fill="#F87171" font-size="8">× job_title (dup)</text><text x="10" y="88" fill="#F87171" font-size="8">× base_salary (dup)</text><text x="10" y="104" fill="#9CA3AF" font-size="8">period · component</text><text x="10" y="120" fill="#9CA3AF" font-size="8">amount</text></g>
+      <g fill="none" stroke="#D4AF6A" stroke-width="1.4" stroke-dasharray="4 3"><path d="M180 102 H222" marker-end="url(#pay-arr)"/></g>
+      <text x="186" y="92" fill="#D4AF6A" font-size="8" font-weight="600">3NF</text>
+      <g transform="translate(230,18)"><rect width="142" height="76" rx="5" fill="#181C26" stroke="rgba(244,241,234,.18)"/><rect width="142" height="21" rx="5" fill="#202533"/><text x="10" y="14" fill="#F4F1EA" font-size="9" font-weight="600">position</text><text x="10" y="37" fill="#D4AF6A" font-size="8">PK id_position</text><text x="10" y="52" fill="#9CA3AF" font-size="8">title · base_salary</text></g>
+      <g transform="translate(386,18)"><rect width="142" height="76" rx="5" fill="#181C26" stroke="rgba(244,241,234,.18)"/><rect width="142" height="21" rx="5" fill="#202533"/><text x="10" y="14" fill="#F4F1EA" font-size="9" font-weight="600">employee</text><text x="10" y="37" fill="#D4AF6A" font-size="8">PK id_employee</text><text x="10" y="52" fill="#6CB4EE" font-size="8">FK id_position</text></g>
+      <g transform="translate(230,112)"><rect width="142" height="76" rx="5" fill="#181C26" stroke="rgba(244,241,234,.18)"/><rect width="142" height="21" rx="5" fill="#202533"/><text x="10" y="14" fill="#F4F1EA" font-size="9" font-weight="600">payslip</text><text x="10" y="37" fill="#D4AF6A" font-size="8">PK id_slip</text><text x="10" y="52" fill="#6CB4EE" font-size="8">FK id_employee</text></g>
+      <g transform="translate(386,112)"><rect width="142" height="76" rx="5" fill="#241D14" stroke="#D4AF6A"/><rect width="142" height="21" rx="5" fill="#302619"/><text x="10" y="14" fill="#F4F1EA" font-size="9" font-weight="600">payslip_item</text><text x="10" y="37" fill="#D4AF6A" font-size="8">PK id_item</text><text x="10" y="52" fill="#6CB4EE" font-size="8">FK id_slip · amount</text></g>
     </g>
   </svg>`;
 
-  const mods=[];
-
-  const makeFoot=(p,i)=>{
-    const ft=mk('div','hmod-ft',`
-      <ul class="stack">${p.stack.map(s=>`<li>${s}</li>`).join('')}</ul>
-      <div class="plinks">
-        ${(p.links||[]).map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} &nearr;</a>`).join('')}
-        ${p.s?`<button type="button" class="erd-btn">ERD/LRS &nearr;</button>`:''}
-      </div>
-    `);
-    const eb=$('.erd-btn',ft);
-    if(eb)eb.onclick=()=>openSchema(i);
-    return ft;
+  const buildPosterVis=p=>{
+    const a=p.artifact||'';
+    if(a==='jomokcinema'){
+      const seats=[0,0,0,2,0,0, 2,2,1,1,0,0, 0,0,0,2,2,0].map(s=>`<i class="${s===1?'on':s===2?'off':''}"></i>`).join('');
+      return`<div class="ex-vis"><div class="ex-jm"><div class="ex-jm-hd"><b>JOMOKCINEMA</b><span>Studio 2 · 20:15</span></div><div class="ex-jm-sc"></div><div class="ex-jm-grid">${seats}</div><div class="ex-jm-ft"><span>Seats B3, B4</span><b>Rp 90.000</b></div></div><span class="ex-sheen"></span></div>`;
+    }
+    if(a==='habit')return`<div class="ex-vis is-light"><img src="${p.img}" alt="Habit Tracker live app"><span class="ex-sheen"></span></div>`;
+    if(a==='telemetry')return`<div class="ex-vis is-svg"><img src="${p.imgLight}" alt="Mong87 Telemetry SVG"><span class="ex-sheen"></span></div>`;
+    if(a==='gradecli')return`<div class="ex-vis"><div class="ex-cli"><div class="cmd"><b>$</b> python3 grade_manager.py</div><div class="rw hd"><span>Student</span><span>Final</span><span>Status</span></div><div class="rw"><span>Maulvi N. Abbas</span><span>95.9 (A)</span><span class="ok">Lulus</span></div><div class="rw"><span>satriahayudhin</span><span>85.2 (A)</span><span class="ok">Lulus</span></div></div><span class="ex-sheen"></span></div>`;
+    if(a==='inventory')return`<div class="ex-vis" style="padding:10px">${invSvg}<span class="ex-sheen"></span></div>`;
+    return`<div class="ex-vis" style="padding:10px">${paySvg}<span class="ex-sheen"></span></div>`;
   };
 
-  /* Build Module 01: JOMOKCINEMA Seating Topology Matrix */
-  const buildJomok=(p,i)=>{
-    const card=mk('article','hmod rv');
-    card.dataset.tags=p.stack.join('|');
-    const shows=[
-      {title:'DOOMSDAY',time:'12:30',studio:'STUDIO 1',price:40000,taken:['A2','A3','A6','B5','C1','C7','D2','D3','E4']},
-      {title:'DUNE III',time:'20:15',studio:'STUDIO 2',price:45000,taken:['A4','A5','B1','B2','B7','C4','C5','D6','E2','E3','E6']},
-      {title:'3726 MDPL',time:'16:30',studio:'PREMIERE',price:55000,taken:['A1','A8','B6','C2','C3','D5','D8','E1']}
-    ];
-    card.innerHTML=`
-      <div class="hmod-hd">
-        <div class="hmod-id"><h3>${p.t}</h3><small>PROJECT 01 // SEATING TOPOLOGY MATRIX</small></div>
-        <div class="hmod-ctrl"><div class="jm-shows" role="group" aria-label="Select showtime"></div></div>
-      </div>
-      <div class="hmod-body">
-        <div class="jm-split">
-          <div class="jm-bay">
-            <div class="jm-screen" data-jm-br>SCREEN &mdash; STUDIO 2</div>
-            <div class="jm-seats" role="group" aria-label="Interactive cinema seat map"></div>
-          </div>
-          <div class="jm-tel">
-            <div>
-              <div class="jm-kpi-lbl"><span>OCCUPANCY</span><b data-jm-occ>0%</b></div>
-              <div class="led-matrix" data-jm-leds>${'<i></i>'.repeat(40)}</div>
-            </div>
-            <div class="jm-readout">
-              <span>HOLDING SEATS</span>
-              <b data-jm-sel>B3, B4</b>
-            </div>
-            <div class="jm-readout">
-              <span>CHECKOUT_TOTAL</span>
-              <b class="price" data-jm-tot>Rp 90.000</b>
-            </div>
-            <div class="jm-spark">
-              <svg viewBox="0 0 140 34" aria-hidden="true">
-                <path d="M2 28 L22 24 L42 26 L62 18 L82 21 L102 11 L122 14 L138 6" fill="none" stroke="#FF5520" stroke-width="1.5"/>
-                <circle cx="138" cy="6" r="2.6" fill="#FF5520"/>
-              </svg>
-            </div>
-          </div>
-        </div>
-        <p class="hmod-desc">${p.d}</p>
-      </div>
-    `;
-    let cur=1;const picked=new Set(['B3','B4','C6']);
-    const showsEl=$('.jm-shows',card),seatsEl=$('.jm-seats',card),selEl=$('[data-jm-sel]',card),totEl=$('[data-jm-tot]',card),occEl=$('[data-jm-occ]',card),brEl=$('[data-jm-br]',card),leds=$$('[data-jm-leds] i',card);
-    const fmtRp=n=>'Rp '+n.toLocaleString('id-ID');
-    const sync=()=>{
-      const s=shows[cur],l=[...picked].sort();
-      selEl.textContent=l.length?l.join(', '):'NONE';
-      totEl.textContent=fmtRp(l.length*s.price);
-      const used=s.taken.length+l.length,pct=(used/40*100);
-      occEl.textContent=pct.toFixed(1)+'%';
-      const litN=Math.round(pct/100*leds.length);
-      leds.forEach((el,k)=>el.classList.toggle('lit',k<litN));
-    };
-    const draw=()=>{
-      const s=shows[cur];brEl.textContent=`THAMRIN JKT // ${s.studio} · ${s.time}`;seatsEl.innerHTML='';
-      ['A','B','C','D','E'].forEach(row=>{
-        seatsEl.append(mk('span','jm-rowlbl',row));
-        for(let c=1;c<=8;c++){
-          const id=row+c,tk=s.taken.includes(id),b=mk('button','jm-seat'+(picked.has(id)&&!tk?' sel':''),id);
-          b.type='button';
-          if(tk){b.disabled=true}else{
-            b.onclick=()=>{if(picked.has(id))picked.delete(id);else picked.add(id);b.classList.toggle('sel',picked.has(id));sync()};
-          }
-          seatsEl.append(b);
-        }
-      });sync();
-    };
-    shows.forEach((s,k)=>{
-      const b=mk('button','',`${s.title} ${s.time}`);b.type='button';b.setAttribute('aria-pressed',k===cur);
-      b.onclick=()=>{cur=k;picked.clear();['B3','B4','C6'].forEach(x=>{if(!s.taken.includes(x))picked.add(x)});$$('button',showsEl).forEach((x,j)=>x.setAttribute('aria-pressed',j===cur));draw()};
-      showsEl.append(b);
-    });
-    draw();
-    card.append(makeFoot(p,i));
-    return card;
-  };
+  /* Interactive Studio Modal */
+  const pm=$('#pmodal');
+  const openModal=idx=>{
+    if(!pm)return;
+    const p=CFG.projects[idx];if(!p)return;
+    $('#pm-title').textContent=p.t;
+    $('#pm-sub').textContent=`${p.tag||''} · ${p.year||'2026'}`;
+    $('#pm-desc').textContent=p.d;
+    $('#pm-stack').innerHTML=p.stack.map(s=>`<li>${s}</li>`).join('');
+    const pl=$('#pm-links');
+    pl.innerHTML=(p.links||[]).map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} &nearr;</a>`).join('')+(p.s?`<button type="button" id="pm-erd">Open in Schema Lab &nearr;</button>`:'');
+    const eb=$('#pm-erd',pl);if(eb)eb.onclick=()=>{pm.close();openSchema(idx)};
 
-  /* Build Module 02: Habit Tracker Discrete Time-Series Matrix + Real UI Toggle */
-  const buildHabit=(p,i)=>{
-    const card=mk('article','hmod rv');
-    card.dataset.tags=p.stack.join('|');
-    const seed=[
-      [2,3,1,0,2,3,2,1,3,3],
-      [1,2,3,2,1,2,3,3,2,3],
-      [0,1,2,3,3,2,1,2,3,2],
-      [2,2,0,1,2,3,3,2,1,3],
-      [3,1,2,2,0,1,2,3,3,2],
-      [1,3,2,1,2,2,3,1,2,3],
-      [2,1,3,2,3,1,2,2,3,3]
-    ];
-    const days=['MON','TUE','WED','THU','FRI','SAT','SUN'];
-    card.innerHTML=`
-      <div class="hmod-hd">
-        <div class="hmod-id"><h3>${p.t}</h3><small>PROJECT 02 // DISCRETE TIME-SERIES MATRIX</small></div>
-        <div class="hmod-ctrl"><div class="sw-pair" data-hb-sw><button type="button" data-m="mat" aria-pressed="true">MATRIX</button><button type="button" data-m="img" aria-pressed="false">REAL UI</button></div></div>
-      </div>
-      <div class="hmod-body">
-        <div class="hb-split" data-hb-mat>
-          <div class="hb-bay">
-            <div class="hb-days"><span></span>${Array.from({length:10},(_,k)=>`<span>W${k+1}</span>`).join('')}</div>
-            <div class="hb-grid" role="group" aria-label="Interactive habit log matrix"></div>
-          </div>
-          <div class="hb-side">
-            <div class="hb-dial-row">
-              <div class="hb-dial"><span class="hb-needle" data-hb-ndl></span></div>
-              <div class="hb-stat-txt">
-                <small>CONSISTENCY</small>
-                <b data-hb-pct>75%</b>
-                <em data-hb-str>STREAK 8D</em>
-              </div>
-            </div>
-            <div class="hb-sliders">
-              <div class="hb-sl"><span>TODAY</span><div class="hb-sl-trk"><i data-hb-b1 style="width:75%"></i></div><b data-hb-v1>3/4</b></div>
-              <div class="hb-sl"><span>30D</span><div class="hb-sl-trk"><i data-hb-b2 style="width:78%"></i></div><b data-hb-v2>78%</b></div>
-              <div class="hb-sl"><span>PEAK</span><div class="hb-sl-trk"><i data-hb-b3 style="width:86%"></i></div><b data-hb-v3>14D</b></div>
-            </div>
-            <div class="hb-bars" data-hb-bars></div>
-          </div>
-        </div>
-        <div class="hb-real" data-hb-real hidden><img src="${p.img}" alt="Live screenshot of Habit Tracker"></div>
-        <p class="hmod-desc">${p.d}</p>
-      </div>
-    `;
-    const grid=$('.hb-grid',card),ndl=$('[data-hb-ndl]',card),pctEl=$('[data-hb-pct]',card),strEl=$('[data-hb-str]',card),barsEl=$('[data-hb-bars]',card);
-    const b2=$('[data-hb-b2]',card),v2=$('[data-hb-v2]',card);
-    const syncHb=()=>{
-      let active=0,total=70;
-      const colSums=Array(10).fill(0);
-      seed.forEach(r=>r.forEach((v,ci)=>{if(v>0){active++;colSums[ci]+=v}}));
-      const pct=Math.round(active/total*100);
-      pctEl.textContent=pct+'%';
-      b2.style.width=pct+'%';v2.textContent=pct+'%';
-      ndl.style.setProperty('--deg',(-125+(pct/100)*250).toFixed(1)+'deg');
-      let st=0;for(let c=9;c>=0;c--){if(colSums[c]>=8)st++;else break}
-      strEl.textContent=`STREAK ${Math.max(4,st+3)}D`;
-      barsEl.innerHTML=colSums.map((s,idx)=>{
-        const h=Math.max(16,Math.round(s/21*100));
-        return`<i class="${idx>=8?'hi':''}" style="height:${h}%"></i>`;
-      }).join('');
-    };
-    seed.forEach((row,ri)=>{
-      grid.append(mk('span','hb-dlbl',days[ri]));
-      row.forEach((lv,ci)=>{
-        const btn=mk('button','hb-cell'+(lv?' lv'+lv:''));
-        btn.type='button';btn.setAttribute('aria-label',`${days[ri]} week ${ci+1}`);
-        btn.onclick=()=>{
-          seed[ri][ci]=(seed[ri][ci]+1)%4;
-          btn.className='hb-cell'+(seed[ri][ci]?' lv'+seed[ri][ci]:'');
-          syncHb();
-        };
-        grid.append(btn);
-      });
-    });
-    syncHb();
-    const sw=$('[data-hb-sw]',card),mPane=$('[data-hb-mat]',card),rPane=$('[data-hb-real]',card);
-    sw.onclick=e=>{
-      const b=e.target.closest('button');if(!b)return;
-      const isImg=b.dataset.m==='img';
-      mPane.hidden=isImg;rPane.hidden=!isImg;
-      $$('button',sw).forEach(x=>x.setAttribute('aria-pressed',x===b));
-    };
-    rPane.onclick=()=>window.open(p.links[0][1],'_blank','noopener');
-    card.append(makeFoot(p,i));
-    return card;
-  };
-
-  /* Build Row 2 Modules (Projects 03 - 06) */
-  const buildStdModule=(p,i)=>{
-    const num=String(i+1).padStart(2,'0');
-    const card=mk('article','hmod rv');
-    card.dataset.tags=p.stack.join('|');
+    const st=$('#pm-stage');st.innerHTML='';
     const art=p.artifact||'';
-
-    let ctrl='',inner='';
-    if(art==='telemetry'){
-      inner=`<div class="scope-svg"><img class="svg-dark" src="${p.imgDark}" alt="Mong87 Dark Telemetry SVG"><img class="svg-light" src="${p.imgLight}" alt="Mong87 Light Telemetry SVG"></div>`;
-    }else if(art==='gradecli'){
-      ctrl=`<div class="sw-pair" data-cli-sw><button type="button" data-m="tbl" aria-pressed="true">TABLE</button><button type="button" data-m="json" aria-pressed="false">JSON</button></div>`;
-      inner=`<div class="cli-term" data-cli-out></div>`;
-    }else if(art==='inventory'){
-      inner=`<div class="bp-wrap" data-bp-open>${invSvg}<div class="bp-cap"><span>6 NORMALIZED TABLES &middot; 5 FOREIGN KEYS</span><b>OPEN SCHEMA LAB &nearr;</b></div></div>`;
-    }else{
-      inner=`<div class="bp-wrap" data-bp-open>${paySvg}<div class="bp-cap"><span>1 FLAT SHEET &rarr; 4 INNODB TABLES</span><b>OPEN SCHEMA LAB &nearr;</b></div></div>`;
-    }
-
-    card.innerHTML=`
-      <div class="hmod-hd">
-        <div class="hmod-id"><h3>${p.t}</h3><small>PROJECT ${num} // ${(p.tag||'MODULE').toUpperCase()}</small></div>
-        <div class="hmod-ctrl">${ctrl}</div>
-      </div>
-      <div class="hmod-body">
-        ${inner}
-        <p class="hmod-desc">${p.d}</p>
-      </div>
-    `;
-
-    if(art==='gradecli'){
-      const term=$('[data-cli-out]',card),sw=$('[data-cli-sw]',card);
-      const tHTML=`<div class="cli-cmd"><b>$</b> <span>python3 grade_manager.py --export data_mahasiswa.json</span></div><table class="cli-tbl"><thead><tr><th>Student</th><th>NIM</th><th>Tgs</th><th>UTS</th><th>UAS</th><th>Final</th><th>Grd</th><th>Status</th></tr></thead><tbody><tr><td>Maulvi Nashir Abbas</td><td>15250618</td><td>90</td><td>99</td><td>98</td><td><b>95.9</b></td><td>A</td><td class="cli-pass">LULUS</td></tr><tr><td>satriahayudhin</td><td>17250331</td><td>90</td><td>90</td><td>78</td><td><b>85.2</b></td><td>A</td><td class="cli-pass">LULUS</td></tr></tbody></table><div class="cli-meta">WEIGHTS: 30% TUGAS + 30% UTS + 40% UAS &middot; SAVED 2 RECORDS</div>`;
-      const jHTML=`<div class="cli-cmd"><b>$</b> <span>cat data_mahasiswa.json</span></div><pre class="cli-json">[\n  {\n    <span class="jk">"Nama"</span>: <span class="js">"Maulvi Nashir Abbas"</span>, <span class="jk">"NIM"</span>: <span class="js">"15250618"</span>,\n    <span class="jk">"Tugas"</span>: <span class="jn">90.0</span>, <span class="jk">"UTS"</span>: <span class="jn">99.0</span>, <span class="jk">"UAS"</span>: <span class="jn">98.0</span>,\n    <span class="jk">"Akhir"</span>: <span class="jn">95.9</span>, <span class="jk">"Huruf"</span>: <span class="js">"A"</span>, <span class="jk">"Status"</span>: <span class="js">"Lulus"</span>\n  },\n  {\n    <span class="jk">"Nama"</span>: <span class="js">"satriahayudhin"</span>, <span class="jk">"NIM"</span>: <span class="js">"17250331"</span>,\n    <span class="jk">"Akhir"</span>: <span class="jn">85.2</span>, <span class="jk">"Huruf"</span>: <span class="js">"A"</span>, <span class="jk">"Status"</span>: <span class="js">"Lulus"</span>\n  }\n]</pre>`;
-      term.innerHTML=tHTML;
-      sw.onclick=e=>{
-        const b=e.target.closest('button');if(!b)return;
-        term.innerHTML=b.dataset.m==='json'?jHTML:tHTML;
-        $$('button',sw).forEach(x=>x.setAttribute('aria-pressed',x===b));
+    if(art==='jomokcinema'){
+      const shows=[
+        {title:'Avengers: Doomsday',time:'12:30',studio:'Studio 1',price:40000,taken:['A2','A3','B5','C1']},
+        {title:'Dune: Part Three',time:'20:15',studio:'Studio 2',price:45000,taken:['A4','B1','B2','C4','C5']},
+        {title:'3726 MDPL',time:'16:30',studio:'Premiere',price:55000,taken:['A1','A6','B6','C2']}
+      ];
+      const app=mk('div','jm-app',`
+        <div class="jm-top"><div class="jm-shows"></div><span style="font-size:.72rem;color:#8D93A5" data-br></span></div>
+        <div class="jm-screen">SCREEN &mdash; CLICK SEATS TO RESERVE</div>
+        <div class="jm-seats"></div>
+        <div class="jm-foot"><span>Selected: <b data-sel></b></span><span>Total: <span class="jm-price" data-tot></span></span></div>
+      `);
+      let cur=1;const picked=new Set(['B3','B4']);
+      const showsEl=$('.jm-shows',app),seatsEl=$('.jm-seats',app),selEl=$('[data-sel]',app),totEl=$('[data-tot]',app),brEl=$('[data-br]',app);
+      const sync=()=>{const l=[...picked].sort();selEl.textContent=l.length?l.join(', '):'None';totEl.textContent='Rp '+(l.length*shows[cur].price).toLocaleString('id-ID')};
+      const draw=()=>{
+        const s=shows[cur];brEl.textContent='Thamrin Jakarta · '+s.studio;seatsEl.innerHTML='';
+        ['A','B','C'].forEach(row=>{
+          seatsEl.append(mk('span','jm-rowlbl',row));
+          for(let c=1;c<=6;c++){
+            const id=row+c,tk=s.taken.includes(id),b=mk('button','jm-seat'+(picked.has(id)&&!tk?' sel':''),id);
+            b.type='button';if(tk)b.disabled=true;else b.onclick=()=>{if(picked.has(id))picked.delete(id);else picked.add(id);b.classList.toggle('sel',picked.has(id));sync()};
+            seatsEl.append(b);
+          }
+        });sync();
       };
+      shows.forEach((s,k)=>{
+        const b=mk('button','',`${s.title} · ${s.time}`);b.type='button';b.setAttribute('aria-pressed',k===cur);
+        b.onclick=()=>{cur=k;picked.clear();['B3','B4'].forEach(x=>{if(!s.taken.includes(x))picked.add(x)});$$('button',showsEl).forEach((x,j)=>x.setAttribute('aria-pressed',j===cur));draw()};
+        showsEl.append(b);
+      });
+      draw();st.append(app);
+    }else if(art==='habit'){
+      const img=mk('img','pm-img');img.src=p.img;img.alt='Habit Tracker live screenshot';st.append(img);
+    }else if(art==='telemetry'){
+      const img=mk('img','pm-svg');img.src=p.imgDark;img.alt='Mong87 Profile Telemetry SVG';st.append(img);
+    }else if(art==='gradecli'){
+      const hd=mk('div','cli-hd',`<span style="font:400 .76rem var(--mono);color:#9CA3AF"><b style="color:#66D9A3">$</b> python3 grade_manager.py</span><div class="cli-sw"><button type="button" data-m="tbl" aria-pressed="true">Table</button><button type="button" data-m="json" aria-pressed="false">JSON</button></div>`);
+      const out=mk('div');
+      const tH=`<table class="cli-tbl"><thead><tr><th>Student</th><th>NIM</th><th>Tgs</th><th>UTS</th><th>UAS</th><th>Final</th><th>Grade</th><th>Status</th></tr></thead><tbody><tr><td>Maulvi Nashir Abbas</td><td>15250618</td><td>90</td><td>99</td><td>98</td><td><b>95.9</b></td><td>A</td><td class="cli-pass">Lulus</td></tr><tr><td>satriahayudhin</td><td>17250331</td><td>90</td><td>90</td><td>78</td><td><b>85.2</b></td><td>A</td><td class="cli-pass">Lulus</td></tr></tbody></table>`;
+      const jH=`<pre class="cli-json">[\n  {\n    <span class="jk">"Nama"</span>: <span class="js">"Maulvi Nashir Abbas"</span>, <span class="jk">"NIM"</span>: <span class="js">"15250618"</span>,\n    <span class="jk">"Tugas"</span>: <span class="jn">90.0</span>, <span class="jk">"UTS"</span>: <span class="jn">99.0</span>, <span class="jk">"UAS"</span>: <span class="jn">98.0</span>,\n    <span class="jk">"Akhir"</span>: <span class="jn">95.9</span>, <span class="jk">"Huruf"</span>: <span class="js">"A"</span>, <span class="jk">"Status"</span>: <span class="js">"Lulus"</span>\n  },\n  {\n    <span class="jk">"Nama"</span>: <span class="js">"satriahayudhin"</span>, <span class="jk">"NIM"</span>: <span class="js">"17250331"</span>,\n    <span class="jk">"Akhir"</span>: <span class="jn">85.2</span>, <span class="jk">"Huruf"</span>: <span class="js">"A"</span>, <span class="jk">"Status"</span>: <span class="js">"Lulus"</span>\n  }\n]</pre>`;
+      out.innerHTML=tH;
+      $('.cli-sw',hd).onclick=e=>{const b=e.target.closest('button');if(!b)return;out.innerHTML=b.dataset.m==='json'?jH:tH;$$('button',$('.cli-sw',hd)).forEach(x=>x.setAttribute('aria-pressed',x===b))};
+      st.append(hd,out);
+    }else if(art==='inventory'){
+      st.innerHTML=invSvg;
+    }else{
+      st.innerHTML=paySvg;
     }
-    const bp=$('[data-bp-open]',card);
-    if(bp)bp.onclick=()=>openSchema(i);
-    card.append(makeFoot(p,i));
-    return card;
+    if(!pm.open)pm.showModal();
+  };
+  if(pm){
+    $('#pm-x').onclick=()=>pm.close();
+    pm.onclick=e=>{if(e.target===pm)pm.close()};
+  }
+
+  /* Mount Exhibition Plates & Editorial Rows */
+  const cards=[],rows=[];
+  let activeIdx=0,curX=0,tgtX=0,exRaf=0,dragging=false,dragMoved=false;
+
+  const centerCard=(idx,instant)=>{
+    if(!exStage||!exTrack||!cards[idx])return;
+    activeIdx=clamp(idx,0,cards.length-1);
+    const sw=exStage.clientWidth,card=cards[activeIdx];
+    const cxTarget=card.offsetLeft+card.offsetWidth/2;
+    tgtX=sw/2-cxTarget;
+    if(instant){curX=tgtX;applyTrack()}else if(!exRaf)exRaf=requestAnimationFrame(loopTrack);
+    cards.forEach((c,k)=>{
+      c.classList.toggle('center',k===activeIdx);
+      const diff=k-activeIdx;
+      c.style.setProperty('--ry',clamp(diff*-10,-18,18)+'deg');
+    });
+    rows.forEach((r,k)=>r.classList.toggle('active',k===activeIdx));
+    if($('#ex-idx'))$('#ex-idx').textContent=`${String(activeIdx+1).padStart(2,'0')} / ${String(cards.length).padStart(2,'0')}`;
   };
 
-  /* Mount Projects into Row 1 (before existing Cassette bay) and Row 2 */
-  const cassetteBay=$('.np-bay',deckRow);
+  const applyTrack=()=>{
+    if(!exTrack)return;
+    exTrack.style.transform=`translate3d(${curX.toFixed(1)}px,0,0)`;
+  };
+  const loopTrack=()=>{
+    curX+=(tgtX-curX)*0.12;
+    applyTrack();
+    if(Math.abs(tgtX-curX)>0.35)exRaf=requestAnimationFrame(loopTrack);
+    else{curX=tgtX;applyTrack();exRaf=0}
+  };
+
   CFG.projects.forEach((p,i)=>{
-    let card;
-    if(p.artifact==='jomokcinema'){
-      card=buildJomok(p,i);
-      if(cassetteBay)deckRow.insertBefore(card,cassetteBay);else deckRow.append(card);
-    }else if(p.artifact==='habit'){
-      card=buildHabit(p,i);
-      if(cassetteBay)deckRow.insertBefore(card,cassetteBay);else deckRow.append(card);
-    }else{
-      card=buildStdModule(p,i);
-      modGrid.append(card);
-    }
-    mods.push(card);
+    const idx=String(i+1).padStart(2,'0');
+    const card=mk('article','ex-card',`${buildPosterVis(p)}<div class="ex-cap"><b>${p.t}</b><span>${p.tag||''} &middot; ${p.year||'2026'}</span></div>`);
+    card.addEventListener('pointermove',e=>{
+      if(dragging||reduce)return;
+      const r=card.getBoundingClientRect();
+      const nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height;
+      card.style.setProperty('--rx',((0.5-ny)*9).toFixed(2)+'deg');
+      card.style.setProperty('--ry',((nx-0.5)*11).toFixed(2)+'deg');
+      card.style.setProperty('--sx',(nx*100).toFixed(1)+'%');
+      card.style.setProperty('--sy',(ny*100).toFixed(1)+'%');
+    });
+    card.addEventListener('pointerleave',()=>{
+      card.style.setProperty('--rx','0deg');
+      const diff=i-activeIdx;
+      card.style.setProperty('--ry',clamp(diff*-10,-18,18)+'deg');
+    });
+    card.addEventListener('click',()=>{
+      if(dragMoved)return;
+      if(i!==activeIdx)centerCard(i);else openModal(i);
+    });
+    if(exTrack)exTrack.append(card);
+    cards.push(card);
+
+    const row=mk('button','prow',`
+      <span class="prow-n">${idx}</span>
+      <span class="prow-t">${p.t}</span>
+      <span class="prow-st">${p.stack.slice(0,4).join(' · ')}</span>
+      <span class="prow-r"><span>${p.tag||''}</span><span class="prow-ar" aria-hidden="true">&rarr;</span></span>
+    `);
+    row.type='button';row.dataset.tags=p.stack.join('|');
+    row.addEventListener('pointerenter',()=>{if(i!==activeIdx)centerCard(i)});
+    row.addEventListener('click',()=>{centerCard(i);openModal(i)});
+    if(list)list.append(row);
+    rows.push(row);
   });
 
-  /* =====================================================================
-     3. TECHNOLOGY FILTER SWITCHES + STACK CROSS-HIGHLIGHT
-     ===================================================================== */
+  /* Inertial Drag on Exhibition Stage */
+  if(exStage){
+    let sx=0,ox=0;
+    exStage.addEventListener('pointerdown',e=>{
+      if(e.button!==0)return;
+      dragging=true;dragMoved=false;sx=e.clientX;ox=curX;
+      exStage.classList.add('grab');
+    });
+    addEventListener('pointermove',e=>{
+      if(!dragging)return;
+      const dx=e.clientX-sx;
+      if(Math.abs(dx)>6)dragMoved=true;
+      tgtX=ox+dx;if(!exRaf)exRaf=requestAnimationFrame(loopTrack);
+    },{passive:true});
+    addEventListener('pointerup',()=>{
+      if(!dragging)return;
+      dragging=false;exStage.classList.remove('grab');
+      /* Snap cleanly to closest card */
+      const sw=exStage.clientWidth;
+      let best=0,bestD=1e9;
+      cards.forEach((c,k)=>{
+        const d=Math.abs((c.offsetLeft+c.offsetWidth/2+tgtX)-sw/2);
+        if(d<bestD){bestD=d;best=k}
+      });
+      centerCard(best);
+      setTimeout(()=>{dragMoved=false},40);
+    });
+  }
+
+  if($('#ex-prev'))$('#ex-prev').onclick=()=>centerCard(activeIdx>0?activeIdx-1:cards.length-1);
+  if($('#ex-next'))$('#ex-next').onclick=()=>centerCard(activeIdx<cards.length-1?activeIdx+1:0);
+  requestAnimationFrame(()=>centerCard(0,true));
+  addEventListener('resize',()=>centerCard(activeIdx,true));
+
+  /* Filter chips + About stack cross-highlight */
   const chips=$('#chips'),pc=$('#pcount'),cnt={};
-  mods.forEach(a=>a.dataset.tags.split('|').forEach(t=>cnt[t]=(cnt[t]||0)+1));
-  ['All',...Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b)).slice(0,7)].forEach(t=>{
-    const b=mk('button','',t);b.type='button';b.dataset.t=t;b.append(mk('small','',`[${t==='All'?mods.length:cnt[t]}]`));chips.append(b);
+  rows.forEach(a=>a.dataset.tags.split('|').forEach(t=>cnt[t]=(cnt[t]||0)+1));
+  ['All',...Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b)).slice(0,6)].forEach(t=>{
+    const b=mk('button','',t);b.type='button';b.dataset.t=t;b.append(mk('small','',String(t==='All'?rows.length:cnt[t])));chips.append(b);
   });
   function filt(t){
-    let n=0;
-    mods.forEach(a=>{const ok=t==='All'||a.dataset.tags.split('|').includes(t);a.classList.toggle('off',!ok);if(ok)n++});
+    let n=0,firstOk=-1;
+    rows.forEach((a,i)=>{const ok=t==='All'||a.dataset.tags.split('|').includes(t);a.classList.toggle('off',!ok);if(ok){n++;if(firstOk<0)firstOk=i}});
     $$('button',chips).forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
-    if(pc)pc.textContent=`ACTIVE MODULES: ${String(n).padStart(2,'0')} / ${String(mods.length).padStart(2,'0')}`;
+    if(pc)pc.textContent=`${n} of ${rows.length} works`;
+    if(firstOk>=0&&rows[activeIdx].classList.contains('off'))centerCard(firstOk);
   }
   if(chips){chips.onclick=e=>{const b=e.target.closest('button');if(b)filt(b.dataset.t)};filt('All')}
 
   $$('.sl button').forEach(b=>{
-    const s=b.dataset.skill,hit=on=>mods.forEach(a=>a.classList.toggle('hit',on&&a.dataset.tags.split('|').includes(s)));
+    const s=b.dataset.skill,hit=on=>rows.forEach(a=>a.classList.toggle('hit',on&&a.dataset.tags.split('|').includes(s)));
     b.onpointerenter=b.onfocus=()=>hit(true);b.onpointerleave=b.onblur=()=>hit(false);
     b.onclick=()=>{hit(false);filt(cnt[s]?s:'All');$('#proyek').scrollIntoView({behavior:reduce?'auto':'smooth'})};
   });

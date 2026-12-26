@@ -1,52 +1,75 @@
-/* js/menu.js: Hardware instrument bar active section tracking, scroll progress hairline,
-   live cursor X/Y coordinate telemetry, Dark Obsidian / Braun Silver rotary switch,
-   Telemetry/SQL tab switch, and click-to-copy email button */
+/* js/menu.js: Adaptive floating corner chrome, full-screen curtain menu, spring cursor ring,
+   magnetic links, Activity/SQL switcher, and click-to-copy email */
 (()=>{
-  const bar=$('.prog i'),thm=$('#theme'),thmTxt=$('#theme-txt'),xyEl=$('#cur-xy');
+  const bar=$('.prog i'),chrome=$('#chrome'),mBtn=$('#mbtn'),curt=$('#curtain');
+  const darkIds=['home','schema','kontak'];
+
   let q=0;
   const upd=()=>{
     q=0;
     const max=root.scrollHeight-innerHeight;
     if(bar)bar.style.transform=`scaleX(${max>0?clamp(scrollY/max,0,1):0})`;
+
+    /* Adapt floating corner chrome ink to current chapter background */
+    if(chrome&&!(curt&&curt.classList.contains('open'))){
+      let onDark=false;
+      for(const id of darkIds){
+        const el=$('#'+id);
+        if(!el)continue;
+        const r=el.getBoundingClientRect();
+        if(r.top<=48&&r.bottom>=48){onDark=true;break}
+      }
+      chrome.classList.toggle('on-light',!onDark);
+    }
   };
   addEventListener('scroll',()=>{q||(q=requestAnimationFrame(upd))},{passive:true});
+  addEventListener('resize',()=>{q||(q=requestAnimationFrame(upd))},{passive:true});
   addEventListener('DOMContentLoaded',upd);upd();
 
-  /* Live cursor coordinate readout in Hero instrument telemetry strip */
-  if(xyEl&&!reduce){
-    let xraf=0,lx=0,ly=0;
-    addEventListener('pointermove',e=>{
-      lx=Math.round(e.clientX);ly=Math.round(e.clientY);
-      if(!xraf)xraf=requestAnimationFrame(()=>{
-        xraf=0;
-        xyEl.textContent=`${String(lx).padStart(4,'0')} X ${String(ly).padStart(4,'0')} Y`;
-      });
-    },{passive:true});
+  /* Full-screen curtain menu */
+  const setMenu=open=>{
+    if(!curt||!mBtn)return;
+    curt.classList.toggle('open',open);
+    mBtn.setAttribute('aria-expanded',String(open));
+    const lbl=$('.mlbl',mBtn);if(lbl)lbl.textContent=open?'Close':'Menu';
+    if(open&&chrome)chrome.classList.remove('on-light');else upd();
+  };
+  if(mBtn)mBtn.onclick=()=>setMenu(!curt.classList.contains('open'));
+  if(curt){
+    $$('a',curt).forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+    addEventListener('keydown',e=>{if(e.key==='Escape'&&curt.classList.contains('open'))setMenu(false)});
   }
 
-  /* Active section tracking on top instrument nav */
-  const secs=['proyek','schema','tentang','aktivitas','kontak'];
-  const so=new IntersectionObserver(es=>es.forEach(e=>{
-    if(e.isIntersecting){
-      const id=e.target.id;
-      $$('.top-nav a').forEach(a=>a.classList.toggle('on',a.dataset.sec===id));
-    }
-  }),{rootMargin:'-28% 0px -56% 0px'});
-  secs.forEach(id=>{const el=$('#'+id);if(el)so.observe(el)});
+  /* Spring cursor ring + magnetic pull on Hero links */
+  if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+    const ring=mk('div','cur-ring');ring.setAttribute('aria-hidden','true');
+    document.body.append(ring);
+    let tx=-100,ty=-100,cx=-100,cy=-100,craf=0;
+    const tick=()=>{
+      cx+=(tx-cx)*0.18;cy+=(ty-cy)*0.18;
+      ring.style.transform=`translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`;
+      if(Math.hypot(tx-cx,ty-cy)>0.2)craf=requestAnimationFrame(tick);else craf=0;
+    };
+    addEventListener('pointermove',e=>{
+      tx=e.clientX;ty=e.clientY;ring.classList.add('vis');
+      if(!craf)craf=requestAnimationFrame(tick);
+      const hit=e.target.closest('a,button,.ex-card,.trk,.en-node,.tb');
+      ring.classList.toggle('big',!!hit);
+    },{passive:true});
+    document.addEventListener('pointerleave',()=>ring.classList.remove('vis'));
 
-  /* Rotary Theme Switch: Obsidian Dark (default) <-> Braun Silver Light */
-  const syncTheme=()=>{
-    const isLight=root.dataset.theme==='light';
-    if(thmTxt)thmTxt.textContent=isLight?'LAB':'OBS';
-  };
-  syncTheme();
-  if(thm)thm.onclick=()=>{
-    const t=root.dataset.theme==='light'?'dark':'light';
-    root.dataset.theme=t;syncTheme();
-    try{localStorage.setItem('theme13',t)}catch(e){}
-  };
+    $$('.mag-link').forEach(el=>{
+      el.addEventListener('pointermove',e=>{
+        const r=el.getBoundingClientRect();
+        const dx=(e.clientX-(r.left+r.width/2))*0.18;
+        const dy=(e.clientY-(r.top+r.height/2))*0.24;
+        el.style.transform=`translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0)`;
+      });
+      el.addEventListener('pointerleave',()=>{el.style.transform=''});
+    });
+  }
 
-  /* Telemetry vs SQL Console segmented switch */
+  /* Activity vs SQL Console segmented switch */
   const tabAct=$('#tab-act'),tabSql=$('#tab-sql'),pAct=$('#panel-act'),pSql=$('#panel-sql');
   const setTab=which=>{
     const isSql=which==='sql';
@@ -65,16 +88,13 @@
     let tm=0;
     cp.onclick=async()=>{
       const val=CFG.email||'raymondtompeter99@gmail.com';
-      try{
-        await navigator.clipboard.writeText(val);
-      }catch(e){
-        const ta=document.createElement('textarea');
-        ta.value=val;ta.style.cssText='position:fixed;opacity:0';
+      try{await navigator.clipboard.writeText(val)}catch(e){
+        const ta=document.createElement('textarea');ta.value=val;ta.style.cssText='position:fixed;opacity:0';
         document.body.append(ta);ta.select();document.execCommand('copy');ta.remove();
       }
-      cp.classList.add('done');cp.textContent='COPIED \u2713';
+      cp.classList.add('done');cp.textContent='Copied \u2713';
       clearTimeout(tm);
-      tm=setTimeout(()=>{cp.classList.remove('done');cp.textContent='COPY EMAIL'},1800);
+      tm=setTimeout(()=>{cp.classList.remove('done');cp.textContent='Copy'},1800);
     };
   }
 })();
