@@ -119,22 +119,78 @@
     addEventListener('resize',()=>{if(innerWidth>780)close()});
   }
 
-  /* 4. Scroll reading hairline + active nav highlight + adaptive frosted header */
+  /* 4. Scroll reading hairline + active nav highlight (incl. bottom #contact) + adaptive frosted header */
   const prog=$('.prog');
   const navLinks=$$('.nav a');
   const sections=navLinks.map(a=>$(a.getAttribute('href'))).filter(Boolean);
+  const contactSec=$('#contact');
   const onScroll=()=>{
-    const h=document.documentElement.scrollHeight-innerHeight;
-    if(prog)prog.style.setProperty('--p',h>0?clamp(scrollY/h,0,1):0);
+    const maxY=Math.max(0,document.documentElement.scrollHeight-innerHeight);
+    if(prog)prog.style.setProperty('--p',maxY>0?clamp(scrollY/maxY,0,1):0);
     let activeId='';
     const y=scrollY+160;
     sections.forEach(sec=>{if(sec.offsetTop<=y)activeId='#'+sec.id});
+    if(contactSec){
+      const cr=contactSec.getBoundingClientRect();
+      if(scrollY>=maxY-60||cr.top<=innerHeight*.45)activeId='#contact';
+    }
     navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===activeId));
     syncHeaderSurface();
   };
   addEventListener('scroll',onScroll,{passive:true});
   addEventListener('resize',syncHeaderSurface);
   onScroll();
+
+  /* Silky cancelable smooth scroll for all in-page nav links (never stalls on long scrolls or repeat clicks) */
+  let scrollRaf=0;
+  const stopSmooth=()=>{if(scrollRaf){cancelAnimationFrame(scrollRaf);scrollRaf=0}};
+  addEventListener('wheel',stopSmooth,{passive:true});
+  addEventListener('touchstart',stopSmooth,{passive:true});
+
+  const smoothScrollTo=(getDest,onDone)=>{
+    stopSmooth();
+    if(reduce){window.scrollTo({top:getDest(),behavior:'instant'});if(onDone)onDone();return}
+    const startY=scrollY,t0=performance.now();
+    const dist=Math.abs(getDest()-startY);
+    const dur=clamp(Math.round(360+dist*.055),420,760);
+    const step=now=>{
+      const p=clamp((now-t0)/dur,0,1);
+      const ease=1-Math.pow(1-p,3);
+      const dest=getDest();
+      window.scrollTo({top:startY+(dest-startY)*ease,behavior:'instant'});
+      if(p<1){scrollRaf=requestAnimationFrame(step)}
+      else{scrollRaf=0;window.scrollTo({top:getDest(),behavior:'instant'});onScroll();if(onDone)onDone()}
+    };
+    scrollRaf=requestAnimationFrame(step);
+  };
+
+  $$('.nav a[href^="#"], .mdrawer a[href^="#"], .id[href="#top"], .hero-actions a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const href=a.getAttribute('href');
+      if(!href||href==='#')return;
+      const target=$(href);
+      if(!target)return;
+      e.preventDefault();
+      if(mdrawer&&!mdrawer.hidden){
+        mdrawer.hidden=true;
+        if(mbtn)mbtn.setAttribute('aria-expanded','false');
+      }
+      const isBottom=href==='#contact';
+      const getDest=()=>{
+        const maxY=Math.max(0,document.documentElement.scrollHeight-innerHeight);
+        if(href==='#top')return 0;
+        if(isBottom)return maxY;
+        return clamp(target.getBoundingClientRect().top+scrollY-64,0,maxY);
+      };
+      smoothScrollTo(getDest,()=>{
+        if(isBottom){
+          const mail=$('#copy-mail');
+          if(mail){mail.classList.remove('ping');void mail.offsetWidth;mail.classList.add('ping')}
+        }
+      });
+      try{history.replaceState(null,'',href)}catch(err){}
+    });
+  });
 
   /* 5. Activity / SQL Console tab toggle */
   const tabAct=$('#tab-act'),tabSql=$('#tab-sql'),pAct=$('#panel-act'),pSql=$('#panel-sql');

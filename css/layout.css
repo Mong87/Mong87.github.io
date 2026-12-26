@@ -18,7 +18,7 @@
   font:600 .9rem var(--sans);letter-spacing:-.015em;white-space:nowrap;
 }
 .id img{
-  width:28px;height:28px;border-radius:50%;object-fit:cover;
+  width:30px;height:30px;border-radius:50%;object-fit:cover;
   box-shadow:0 0 0 1.5px var(--indigo-bd);
 }
 .nav{display:flex;align-items:center;gap:28px}
@@ -262,10 +262,12 @@
    ===================================================================== */
 .closing{
   position:relative;overflow:hidden;
+  min-height:min(74svh,620px);
+  display:flex;flex-direction:column;justify-content:flex-end;
   padding:clamp(90px,13vh,148px) 0 clamp(34px,4vh,46px);
   border-top:1px solid var(--line);
 }
-.closing>.wrap{position:relative;z-index:2}
+.closing>.wrap{position:relative;z-index:2;width:100%}
 .closing-eyebrow{font:400 .82rem var(--mono);color:var(--ink-2);margin:0 0 16px}
 .closing h2{
   margin:0 0 28px;
@@ -281,10 +283,16 @@
   padding-bottom:6px;border-bottom:2px solid var(--line-2);
   background:none;border-top:0;border-left:0;border-right:0;
   cursor:pointer;text-align:left;
-  transition:border-color .22s,color .22s;
+  transition:border-color .22s,color .22s,transform .28s var(--ease);
   word-break:break-all;
 }
 .mail-mega:hover{border-bottom-color:var(--cinema)}
+@keyframes mailPing{
+  0%{border-bottom-color:var(--line-2);transform:none}
+  38%{border-bottom-color:var(--cinema);transform:translateY(-2px)}
+  100%{border-bottom-color:var(--line-2);transform:none}
+}
+.mail-mega.ping{animation:mailPing .85s var(--ease)}
 .mail-cue{
   font:500 .76rem var(--mono);color:var(--ink-2);
   padding:4px 11px;border-radius:999px;border:1px solid var(--line-2);

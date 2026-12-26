@@ -1,7 +1,20 @@
 /* js/github.js: live GitHub metrics, bespoke SVG contribution heatmap, smart repo ledger, and native 7-day WakaTime telemetry */
 const ghRun=async()=>{
-  const U=CFG.github||'Mong87',key='gh2:'+U,box=$('#gh');if(!box)return;
+  const U=CFG.github||'Mong87',key='gh3:'+U,box=$('#gh');if(!box)return;
   const list=$('#ghrepos'),langs=$('#ghlangs'),cBox=$('#ghcontrib'),cTot=$('#ghctot'),cTip=$('#ghctip'),wBox=$('#wakarows'),wTot=$('#wktot'),wPeak=$('#wkpeak');
+
+  const syncAvatar=url=>{
+    const els=$$('img[data-avatar]');
+    if(!url||!els.length)return;
+    const src=url+(url.includes('?')?'&':'?')+'s=160';
+    const probe=new Image();
+    probe.onload=()=>{
+      els.forEach(im=>{im.src=src});
+      const fav=$('link[rel="icon"]');
+      if(fav&&/^https?:/.test(location.protocol))fav.href=src;
+    };
+    probe.src=src;
+  };
 
   /* build fallback descriptions from CFG.projects for repos missing a GitHub description */
   const descByRepo={};
@@ -17,19 +30,19 @@ const ghRun=async()=>{
 
   /* verified public snapshot fallback if GitHub anonymous API rate-limits (HTTP 403) */
   const FALLBACK={
-    u:{public_repos:5,followers:2,created_at:'2025-03-10T00:00:00Z'},
+    u:{public_repos:5,followers:2,created_at:'2025-03-10T00:00:00Z',avatar_url:'https://github.com/'+U+'.png'},
     r:[
-      {name:'Mong87.github.io',html_url:'https://github.com/Mong87/Mong87.github.io',description:'Web & database engineering portfolio of Raymond Tompeter Werang (@Mong87)',language:'JavaScript',pushed_at:'2026-12-25T16:20:00Z',fork:false},
-      {name:'Mong87',html_url:'https://github.com/Mong87/Mong87',description:'Live GitHub & WakaTime profile README for Mong87',language:'Python',pushed_at:'2026-12-25T15:20:00Z',fork:false},
-      {name:'jomokcinema',html_url:'https://github.com/Mong87/jomokcinema',description:'',language:'PHP',pushed_at:'2026-12-22T12:00:00Z',fork:false},
-      {name:'habit-tracker',html_url:'https://github.com/Mong87/habit-tracker',description:'',language:'JavaScript',pushed_at:'2026-12-20T12:00:00Z',fork:false},
-      {name:'basic-programming-projects',html_url:'https://github.com/Mong87/basic-programming-projects',description:'',language:'Python',pushed_at:'2026-04-01T12:00:00Z',fork:false}
+      {name:'Mong87.github.io',html_url:'https://github.com/Mong87/Mong87.github.io',description:'Web & database engineering portfolio of Raymond Tompeter Werang (@Mong87)',language:'JavaScript',pushed_at:'2026-12-26T21:17:00Z',fork:false},
+      {name:'Mong87',html_url:'https://github.com/Mong87/Mong87',description:'Live GitHub & WakaTime profile README for Mong87',language:'Python',pushed_at:'2026-12-26T18:31:00Z',fork:false},
+      {name:'jomokcinema',html_url:'https://github.com/Mong87/jomokcinema',description:'',language:'PHP',pushed_at:'2026-12-23T00:03:00Z',fork:false},
+      {name:'habit-tracker',html_url:'https://github.com/Mong87/habit-tracker',description:'',language:'JavaScript',pushed_at:'2026-12-20T09:12:00Z',fork:false},
+      {name:'basic-programming-projects',html_url:'https://github.com/Mong87/basic-programming-projects',description:'',language:'Python',pushed_at:'2026-04-03T17:34:00Z',fork:false}
     ]
   };
 
   /* 1. Load GitHub user & repositories */
   let data=null;
-  try{const c=JSON.parse(sessionStorage.getItem(key)||'null');if(c&&Date.now()-c.t<6e5)data=c.d}catch(e){}
+  try{const c=JSON.parse(sessionStorage.getItem(key)||'null');if(c&&Date.now()-c.t<12e4)data=c.d}catch(e){}
   if(!data){
     try{
       const [u,r]=await Promise.all([fetch('https://api.github.com/users/'+U),fetch('https://api.github.com/users/'+U+'/repos?sort=pushed&per_page=100')]);
@@ -42,6 +55,7 @@ const ghRun=async()=>{
   }
 
   if(data){
+    if(data.u&&data.u.avatar_url)syncAvatar(data.u.avatar_url);
     const own=data.r.filter(x=>!x.fork);
     const sinceYear=data.u.created_at?String(new Date(data.u.created_at).getFullYear()):'2025';
     const target={repos:data.u.public_repos,followers:data.u.followers};
