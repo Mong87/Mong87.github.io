@@ -34,6 +34,8 @@ const CFG = {
       year: '2026',
       type: 'coursework',
       artifact: 'jomokcinema',
+      imgHome: 'assets/img/real-jomok-home.jpg',
+      imgSeats: 'assets/img/real-jomok-seats.jpg',
       urlLabel: 'jomokcinema-821070928982.asia-south1.run.app',
       stack: ['PHP', 'MySQL', 'JavaScript', 'CSS', 'HTML', 'Firebase'],
       d: 'Cinema ticketing platform built in PHP and MySQL with a cloud version on Google Cloud Run. Supports admin and customer flows, live seat holds, QRIS/VA/cash checkout, and a 3NF db_jomokcinema database.',

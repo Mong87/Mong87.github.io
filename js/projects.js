@@ -1,16 +1,29 @@
-/* js/projects.js: Draggable 3D Spring-Tilted Exhibition Gallery + Editorial Project Index + Studio Sandbox Modal
-   + Full Interactive Schema Lab (Chen ERD, Crow's Foot LRS, Sample Data, Data Dictionary, SQL DDL, FLIP normalization) */
+/* js/projects.js: Architectural Real-Asset Projects Gallery, Daylight Project Inspector Modal,
+   Interactive Daylight Schema Lab (Chen ERD, Crow's Foot LRS, Sample Data, Data Dictionary, SQL DDL),
+   Experience Timeline, and Stack Cross-Filter */
 const SP='cubic-bezier(.19,1,.22,1)';
 (()=>{
-  const exStage=$('#ex-stage'),exTrack=$('#ex-track'),list=$('#plist'),slabTabs=$('#slab-tabs'),slabHost=$('#slab-host');
-  $('#skills').append(...Object.entries(CFG.skills).flatMap(([g,a])=>{
-    const u=mk('ul','sl');
-    a.forEach(s=>{const li=mk('li'),b=mk('button','',s);b.type='button';b.dataset.skill=s;li.append(b);u.append(li)});
-    return[mk('h3','',g),u];
-  }));
-  $('#tl').append(...CFG.cv.map(c=>mk('li','',`<time>${c.w}</time><div><h3>${c.t}</h3>${c.todo?`<p class="todo">${c.todo}</p>`:`<p>${c.d}</p>`}</div>`)));
+  const pgrid=$('#pgrid'),slabTabs=$('#slab-tabs'),slabHost=$('#slab-host');
 
-  /* ---------- schema specification -> table metadata ---------- */
+  /* Render grouped Tools & Stack columns */
+  if($('#skills')){
+    $('#skills').append(...Object.entries(CFG.skills).map(([g,a])=>{
+      const col=mk('div');
+      const u=mk('ul','sl');
+      a.forEach(s=>{const li=mk('li'),b=mk('button','',s);b.type='button';b.dataset.skill=s;li.append(b);u.append(li)});
+      col.append(mk('h3','',g),u);
+      return col;
+    }));
+  }
+
+  /* Render Experience timeline */
+  if($('#tl')){
+    $('#tl').append(...CFG.cv.map(c=>mk('li','',`<time>${c.w}</time><div><h3>${c.t}</h3><p>${c.d}</p></div>`)));
+  }
+
+  /* =====================================================================
+     SCHEMA PARSER & METADATA GENERATORS
+     ===================================================================== */
   const TY=[
     [/^id(_|$)/,'INT UNSIGNED'],
     [/tanggal_pesan|tanggal_bayar|created_at|paid_at/,'DATETIME'],
@@ -44,7 +57,7 @@ const SP='cubic-bezier(.19,1,.22,1)';
     return T.map(t=>`<h4>${t.n}</h4><table><tr>${t.c.map(c=>`<th>${c.pk?`<u>${c.n}</u>`:c.n}</th>`).join('')}</tr>${[1,2,3].map(i=>`<tr>${t.c.map(c=>`<td${one&&!c.pk&&i===2?' class="rp"':''}>${sv(c,i)}</td>`).join('')}</tr>`).join('')}</table>`).join('');
   };
 
-  /* ---------- text measurement & orthogonal path rounding ---------- */
+  /* Text measurement & orthogonal path rounding */
   const cx=document.createElement('canvas').getContext('2d'),tw=(s,f)=>{cx.font=f;return cx.measureText(s).width};
   const F={en:'600 13px "Plus Jakarta Sans", sans-serif',at:'400 10px "JetBrains Mono", monospace',rel:'italic 500 11.5px "Plus Jakarta Sans", sans-serif',mono:'400 10.5px "JetBrains Mono", monospace',mtype:'400 9px "JetBrains Mono", monospace'};
   const r1=n=>Math.round(n*10)/10;
@@ -80,7 +93,9 @@ const SP='cubic-bezier(.19,1,.22,1)';
     return{cw,xs,mx,W:x-gx,R:d=>xs[d]+cw[d],L:d=>xs[d]};
   }
 
-  /* ---------- Chen ERD & Crow's Foot LRS layout/render ---------- */
+  /* =====================================================================
+     CHEN ERD & CROW'S FOOT LRS ENGINE
+     ===================================================================== */
   const EH=42,OH=24,OG=8,AV=20,DH=44,HH=30,RH=24;
 
   function buildERDLayout(T,isNew){
@@ -226,9 +241,9 @@ const SP='cubic-bezier(.19,1,.22,1)';
 
     const fitCam=()=>{
       const L=a._L;if(!L)return;
-      const sw=stage.clientWidth||960,sh=stage.clientHeight||500,pad=48;
-      const z=clamp(Math.min((sw-pad*2)/Math.max(L.W,1),(sh-pad*2)/Math.max(L.H,1)),.46,1.12);
-      cam.z=z;cam.x=L.W*z>sw-28?24:(sw-L.W*z)/2;cam.y=(sh-L.H*z)/2;applyCam();
+      const sw=stage.clientWidth||960,sh=stage.clientHeight||480,pad=44;
+      const z=clamp(Math.min((sw-pad*2)/Math.max(L.W,1),(sh-pad*2)/Math.max(L.H,1)),.44,1.08);
+      cam.z=z;cam.x=L.W*z>sw-28?22:(sw-L.W*z)/2;cam.y=(sh-L.H*z)/2;applyCam();
     };
     a._fitCam=fitCam;
 
@@ -297,11 +312,11 @@ const SP='cubic-bezier(.19,1,.22,1)';
 
   const VN={erd:'ERD',lrs:'LRS',data:'Sample Data',kamus:'Data Dictionary',sql:'SQL DDL'};
   const LG={
-    erd:'Chen notation: double-bordered rectangle = entity, oval = attribute (<i>underlined</i> = primary key), diamond = relationship. Hover or drag any entity to trace live paths.',
-    lrs:'Relational tables with <i>PK</i> (gold) and <i>FK</i> (sky blue) connectors using crow\'s foot notation. Drag tables freely to rearrange.',
-    data:'Illustrative sample rows. Highlighted rows in UNF mark repeating groups removed during normalization.',
-    kamus:'Data dictionary detailing field names, SQL data types, sizes, keys, and descriptions.',
-    sql:'Ready-to-run MySQL InnoDB DDL statements generated from the current normalization stage.'};
+    erd:'Chen notation: double-bordered rectangle = entity, oval = attribute (<i>underlined</i> = primary key), diamond = relationship. Hover or drag any entity to trace paths.',
+    lrs:'Relational tables with <i>PK</i> (amber) and <i>FK</i> (blue) connectors using crow\'s foot notation. Drag tables freely to rearrange.',
+    data:'Illustrative sample rows. Red-highlighted cells in UNF mark repeating values removed during normalization.',
+    kamus:'Data dictionary detailing column names, SQL data types, sizes, keys, and descriptions.',
+    sql:'Ready-to-run MySQL InnoDB DDL statements generated from the selected normalization stage.'};
 
   function paint(a,p,j){
     const v=a._v,stage=$('.stage',a),T=parse(p.s[j][1]),pv=j?parse(p.s[j-1][1]).map(key):null,g=v==='erd'||v==='lrs',LS=p.s.length-1,old=a._pv===v&&a._pos?a._pos:null;a._j=j;
@@ -313,7 +328,7 @@ const SP='cubic-bezier(.19,1,.22,1)';
     nxc.hidden=!LS;nx.textContent=j<LS?'Next: '+p.s[j+1][0]+' \u2192':'\u2190 Start over';
     const fk=T.reduce((n,t)=>n+t.c.filter(c=>c.r).length,0);
     $('.lab-nfo',a).innerHTML=`<b>${T.length}</b> ${T.length===1?'table':'tables'} &middot; <b>${fk}</b> ${fk===1?'relation':'relations'}${p.s[j][2]?' &mdash; '+p.s[j][2]:''}`;
-    $('.lg',a).innerHTML=LG[v]+(g&&j?' Blocks highlighted in <i>gold</i> are newly split or updated in this stage.':'');
+    $('.lg',a).innerHTML=LG[v]+(g&&j?' Blocks highlighted in <i>amber</i> are newly split or updated in this stage.':'');
     const tbk=$('.tbk',a);$$('.tbk-meta',tbk).forEach(e=>e.remove());
     tbk.insertAdjacentHTML('afterbegin',`<span class="tbk-meta"><small>View</small><b>${VN[v]} &middot; ${a._i+1}.${j+1}</b></span><span class="tbk-meta"><small>Project</small><b>${p.t}</b></span><span class="tbk-meta"><small>Stage</small><b>${p.s[j][0]}</b></span><span class="tbk-meta"><small>Author</small><b>${CFG.nama}</b></span>`);
     if(!g){a._pv=v;return}
@@ -342,9 +357,7 @@ const SP='cubic-bezier(.19,1,.22,1)';
     a._pos={};L.T.forEach(t=>a._pos[t.n]={x:t.x,y:t.y,c:t.c.map(c=>c.n)});a._pv=v;
   }
 
-  /* =====================================================================
-     1. SCHEMA LAB WORKBENCH
-     ===================================================================== */
+  /* Mount Schema Lab Workbench */
   const schemaProjects=CFG.projects.map((p,idx)=>({p,idx})).filter(x=>x.p.s&&x.p.s.length);
   let slabEl=null;
 
@@ -405,104 +418,120 @@ const SP='cubic-bezier(.19,1,.22,1)';
   if(document.fonts)document.fonts.ready.then(()=>{if(slabEl&&slabEl._p){slabEl._pv=null;paint(slabEl,slabEl._p,slabEl._j)}});
 
   /* =====================================================================
-     2. DRAGGABLE 3D EXHIBITION STAGE + EDITORIAL INDEX + STUDIO MODAL
+     ARCHITECTURAL PROJECTS GALLERY (100% REAL ASSETS + DAYLIGHT BLUEPRINTS)
      ===================================================================== */
-  const invSvg=`<svg viewBox="0 0 540 205" role="img" aria-label="Pharmaceutical Inventory 3NF relational flow">
-    <defs><marker id="inv-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#D4AF6A" stroke-width="1.3"/></marker></defs>
-    <g fill="none" stroke="rgba(244,241,234,.28)" stroke-width="1.25">
-      <path d="M148 48 H198" marker-end="url(#inv-arr)"/><path d="M342 48 H392" marker-end="url(#inv-arr)"/>
-      <path d="M148 156 H198" marker-end="url(#inv-arr)"/><path d="M342 156 H392" marker-end="url(#inv-arr)"/>
-      <path d="M80 124 V102 H460 V86" stroke="#D4AF6A" stroke-dasharray="3 3" marker-end="url(#inv-arr)"/>
+  const invSvg=`<svg viewBox="0 0 540 215" role="img" aria-label="Pharmaceutical Inventory 3NF relational flow">
+    <defs><marker id="inv-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#111110" stroke-width="1.3"/></marker></defs>
+    <g fill="none" stroke="rgba(17,17,16,.38)" stroke-width="1.25">
+      <path d="M148 52 H198" marker-end="url(#inv-arr)"/><path d="M342 52 H392" marker-end="url(#inv-arr)"/>
+      <path d="M148 160 H198" marker-end="url(#inv-arr)"/><path d="M342 160 H392" marker-end="url(#inv-arr)"/>
+      <path d="M80 128 V106 H460 V90" stroke="#1D4ED8" stroke-dasharray="3.5 3" marker-end="url(#inv-arr)"/>
     </g>
     <g font-family="JetBrains Mono, monospace">
-      <g transform="translate(12,18)"><rect width="136" height="62" rx="5" fill="#181C26" stroke="rgba(244,241,234,.18)"/><rect width="136" height="21" rx="5" fill="#202533"/><text x="10" y="14" fill="#F4F1EA" font-size="9" font-weight="600">supplier</text><text x="10" y="36" fill="#D4AF6A" font-size="8">PK id_supplier</text><text x="10" y="50" fill="#9CA3AF" font-size="8">name · contact</text></g>
-      <g transform="translate(202,18)"><rect width="140" height="62" rx="5" fill="#181C26" stroke="rgba(244,241,234,.18)"/><rect width="140" height="21" rx="5" fill="#202533"/><text x="10" y="14" fill="#F4F1EA" font-size="9" font-weight="600">purchase_order</text><text x="10" y="36" fill="#D4AF6A" font-size="8">PK id_order</text><text x="10" y="50" fill="#6CB4EE" font-size="8">FK id_supplier</text></g>
-      <g transform="translate(394,18)"><rect width="134" height="66" rx="5" fill="#241D14" stroke="#D4AF6A"/><rect width="134" height="21" rx="5" fill="#302619"/><text x="10" y="14" fill="#F4F1EA" font-size="9" font-weight="600">goods_receipt</text><text x="10" y="36" fill="#D4AF6A" font-size="8">PK id_receipt</text><text x="10" y="49" fill="#6CB4EE" font-size="8">FK id_order · id_mat</text><text x="10" y="60" fill="#9CA3AF" font-size="7.6">qty · receipt_date</text></g>
-      <g transform="translate(12,124)"><rect width="136" height="62" rx="5" fill="#181C26" stroke="rgba(244,241,234,.18)"/><rect width="136" height="21" rx="5" fill="#202533"/><text x="10" y="14" fill="#F4F1EA" font-size="9" font-weight="600">material</text><text x="10" y="36" fill="#D4AF6A" font-size="8">PK id_material</text><text x="10" y="50" fill="#9CA3AF" font-size="8">name · unit · stock</text></g>
-      <g transform="translate(202,124)"><rect width="140" height="62" rx="5" fill="#181C26" stroke="rgba(244,241,234,.18)"/><rect width="140" height="21" rx="5" fill="#202533"/><text x="10" y="14" fill="#F4F1EA" font-size="9" font-weight="600">requisition</text><text x="10" y="36" fill="#D4AF6A" font-size="8">PK id_req</text><text x="10" y="50" fill="#6CB4EE" font-size="8">FK id_material · qty</text></g>
-      <g transform="translate(394,124)"><rect width="134" height="62" rx="5" fill="#181C26" stroke="rgba(244,241,234,.18)"/><rect width="134" height="21" rx="5" fill="#202533"/><text x="10" y="14" fill="#F4F1EA" font-size="9" font-weight="600">stock_issue</text><text x="10" y="36" fill="#D4AF6A" font-size="8">PK id_issue</text><text x="10" y="50" fill="#6CB4EE" font-size="8">FK id_req · date</text></g>
+      <g transform="translate(12,20)"><rect width="136" height="64" rx="5" fill="#FFFFFF" stroke="rgba(17,17,16,.22)"/><rect width="136" height="22" rx="5" fill="#111110"/><text x="10" y="14.5" fill="#FFFFFF" font-size="9" font-weight="600">supplier</text><text x="10" y="38" fill="#9A5B13" font-size="8" font-weight="600">PK id_supplier</text><text x="10" y="52" fill="#53524E" font-size="8">name · contact</text></g>
+      <g transform="translate(202,20)"><rect width="140" height="64" rx="5" fill="#FFFFFF" stroke="rgba(17,17,16,.22)"/><rect width="140" height="22" rx="5" fill="#111110"/><text x="10" y="14.5" fill="#FFFFFF" font-size="9" font-weight="600">purchase_order</text><text x="10" y="38" fill="#9A5B13" font-size="8" font-weight="600">PK id_order</text><text x="10" y="52" fill="#1D4ED8" font-size="8">FK id_supplier</text></g>
+      <g transform="translate(394,20)"><rect width="134" height="68" rx="5" fill="#FDF6EB" stroke="#9A5B13"/><rect width="134" height="22" rx="5" fill="#9A5B13"/><text x="10" y="14.5" fill="#FFFFFF" font-size="9" font-weight="600">goods_receipt</text><text x="10" y="38" fill="#9A5B13" font-size="8" font-weight="600">PK id_receipt</text><text x="10" y="50" fill="#1D4ED8" font-size="8">FK id_order · id_mat</text><text x="10" y="62" fill="#53524E" font-size="7.6">qty · receipt_date</text></g>
+      <g transform="translate(12,128)"><rect width="136" height="64" rx="5" fill="#FFFFFF" stroke="rgba(17,17,16,.22)"/><rect width="136" height="22" rx="5" fill="#111110"/><text x="10" y="14.5" fill="#FFFFFF" font-size="9" font-weight="600">material</text><text x="10" y="38" fill="#9A5B13" font-size="8" font-weight="600">PK id_material</text><text x="10" y="52" fill="#53524E" font-size="8">name · unit · stock</text></g>
+      <g transform="translate(202,128)"><rect width="140" height="64" rx="5" fill="#FFFFFF" stroke="rgba(17,17,16,.22)"/><rect width="140" height="22" rx="5" fill="#111110"/><text x="10" y="14.5" fill="#FFFFFF" font-size="9" font-weight="600">requisition</text><text x="10" y="38" fill="#9A5B13" font-size="8" font-weight="600">PK id_req</text><text x="10" y="52" fill="#1D4ED8" font-size="8">FK id_material · qty</text></g>
+      <g transform="translate(394,128)"><rect width="134" height="64" rx="5" fill="#FFFFFF" stroke="rgba(17,17,16,.22)"/><rect width="134" height="22" rx="5" fill="#111110"/><text x="10" y="14.5" fill="#FFFFFF" font-size="9" font-weight="600">stock_issue</text><text x="10" y="38" fill="#9A5B13" font-size="8" font-weight="600">PK id_issue</text><text x="10" y="52" fill="#1D4ED8" font-size="8">FK id_req · date</text></g>
     </g>
   </svg>`;
 
-  const paySvg=`<svg viewBox="0 0 540 205" role="img" aria-label="Payroll Slip UNF to 3NF normalization">
-    <defs><marker id="pay-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#D4AF6A" stroke-width="1.3"/></marker></defs>
+  const paySvg=`<svg viewBox="0 0 540 215" role="img" aria-label="Payroll Slip UNF to 3NF normalization">
+    <defs><marker id="pay-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#9A5B13" stroke-width="1.3"/></marker></defs>
     <g font-family="JetBrains Mono, monospace">
-      <g transform="translate(12,28)"><rect width="166" height="148" rx="5" fill="#221618" stroke="rgba(240,90,75,.55)"/><rect width="166" height="22" rx="5" fill="#301D20"/><text x="10" y="14.5" fill="#FCA5A5" font-size="9" font-weight="600">UNF · payroll_raw</text><text x="10" y="40" fill="#D4AF6A" font-size="8">PK id_slip</text><text x="10" y="56" fill="#F87171" font-size="8">× employee_name (dup)</text><text x="10" y="72" fill="#F87171" font-size="8">× job_title (dup)</text><text x="10" y="88" fill="#F87171" font-size="8">× base_salary (dup)</text><text x="10" y="104" fill="#9CA3AF" font-size="8">period · component</text><text x="10" y="120" fill="#9CA3AF" font-size="8">amount</text></g>
-      <g fill="none" stroke="#D4AF6A" stroke-width="1.4" stroke-dasharray="4 3"><path d="M180 102 H222" marker-end="url(#pay-arr)"/></g>
-      <text x="186" y="92" fill="#D4AF6A" font-size="8" font-weight="600">3NF</text>
-      <g transform="translate(230,18)"><rect width="142" height="76" rx="5" fill="#181C26" stroke="rgba(244,241,234,.18)"/><rect width="142" height="21" rx="5" fill="#202533"/><text x="10" y="14" fill="#F4F1EA" font-size="9" font-weight="600">position</text><text x="10" y="37" fill="#D4AF6A" font-size="8">PK id_position</text><text x="10" y="52" fill="#9CA3AF" font-size="8">title · base_salary</text></g>
-      <g transform="translate(386,18)"><rect width="142" height="76" rx="5" fill="#181C26" stroke="rgba(244,241,234,.18)"/><rect width="142" height="21" rx="5" fill="#202533"/><text x="10" y="14" fill="#F4F1EA" font-size="9" font-weight="600">employee</text><text x="10" y="37" fill="#D4AF6A" font-size="8">PK id_employee</text><text x="10" y="52" fill="#6CB4EE" font-size="8">FK id_position</text></g>
-      <g transform="translate(230,112)"><rect width="142" height="76" rx="5" fill="#181C26" stroke="rgba(244,241,234,.18)"/><rect width="142" height="21" rx="5" fill="#202533"/><text x="10" y="14" fill="#F4F1EA" font-size="9" font-weight="600">payslip</text><text x="10" y="37" fill="#D4AF6A" font-size="8">PK id_slip</text><text x="10" y="52" fill="#6CB4EE" font-size="8">FK id_employee</text></g>
-      <g transform="translate(386,112)"><rect width="142" height="76" rx="5" fill="#241D14" stroke="#D4AF6A"/><rect width="142" height="21" rx="5" fill="#302619"/><text x="10" y="14" fill="#F4F1EA" font-size="9" font-weight="600">payslip_item</text><text x="10" y="37" fill="#D4AF6A" font-size="8">PK id_item</text><text x="10" y="52" fill="#6CB4EE" font-size="8">FK id_slip · amount</text></g>
+      <g transform="translate(12,30)"><rect width="166" height="154" rx="5" fill="#FEF2F2" stroke="rgba(185,28,28,.45)"/><rect width="166" height="23" rx="5" fill="#B91C1C"/><text x="10" y="15" fill="#FFFFFF" font-size="9" font-weight="600">UNF · payroll_raw</text><text x="10" y="42" fill="#9A5B13" font-size="8" font-weight="600">PK id_slip</text><text x="10" y="58" fill="#B91C1C" font-size="8">× employee_name (dup)</text><text x="10" y="74" fill="#B91C1C" font-size="8">× job_title (dup)</text><text x="10" y="90" fill="#B91C1C" font-size="8">× base_salary (dup)</text><text x="10" y="108" fill="#53524E" font-size="8">period · component</text><text x="10" y="124" fill="#53524E" font-size="8">amount</text></g>
+      <g fill="none" stroke="#9A5B13" stroke-width="1.4" stroke-dasharray="4 3"><path d="M180 107 H222" marker-end="url(#pay-arr)"/></g>
+      <text x="187" y="97" fill="#9A5B13" font-size="8.5" font-weight="600">3NF</text>
+      <g transform="translate(230,20)"><rect width="142" height="78" rx="5" fill="#FFFFFF" stroke="rgba(17,17,16,.22)"/><rect width="142" height="22" rx="5" fill="#111110"/><text x="10" y="14.5" fill="#FFFFFF" font-size="9" font-weight="600">position</text><text x="10" y="39" fill="#9A5B13" font-size="8" font-weight="600">PK id_position</text><text x="10" y="54" fill="#53524E" font-size="8">title · base_salary</text></g>
+      <g transform="translate(386,20)"><rect width="142" height="78" rx="5" fill="#FFFFFF" stroke="rgba(17,17,16,.22)"/><rect width="142" height="22" rx="5" fill="#111110"/><text x="10" y="14.5" fill="#FFFFFF" font-size="9" font-weight="600">employee</text><text x="10" y="39" fill="#9A5B13" font-size="8" font-weight="600">PK id_employee</text><text x="10" y="54" fill="#1D4ED8" font-size="8">FK id_position</text></g>
+      <g transform="translate(230,116)"><rect width="142" height="78" rx="5" fill="#FFFFFF" stroke="rgba(17,17,16,.22)"/><rect width="142" height="22" rx="5" fill="#111110"/><text x="10" y="14.5" fill="#FFFFFF" font-size="9" font-weight="600">payslip</text><text x="10" y="39" fill="#9A5B13" font-size="8" font-weight="600">PK id_slip</text><text x="10" y="54" fill="#1D4ED8" font-size="8">FK id_employee</text></g>
+      <g transform="translate(386,116)"><rect width="142" height="78" rx="5" fill="#FDF6EB" stroke="#9A5B13"/><rect width="142" height="22" rx="5" fill="#9A5B13"/><text x="10" y="14.5" fill="#FFFFFF" font-size="9" font-weight="600">payslip_item</text><text x="10" y="39" fill="#9A5B13" font-size="8" font-weight="600">PK id_item</text><text x="10" y="54" fill="#1D4ED8" font-size="8">FK id_slip · amount</text></g>
     </g>
   </svg>`;
 
-  const buildPosterVis=p=>{
-    const a=p.artifact||'';
-    if(a==='jomokcinema'){
-      const seats=[0,0,0,2,0,0, 2,2,1,1,0,0, 0,0,0,2,2,0].map(s=>`<i class="${s===1?'on':s===2?'off':''}"></i>`).join('');
-      return`<div class="ex-vis"><div class="ex-jm"><div class="ex-jm-hd"><b>JOMOKCINEMA</b><span>Studio 2 · 20:15</span></div><div class="ex-jm-sc"></div><div class="ex-jm-grid">${seats}</div><div class="ex-jm-ft"><span>Seats B3, B4</span><b>Rp 90.000</b></div></div><span class="ex-sheen"></span></div>`;
-    }
-    if(a==='habit')return`<div class="ex-vis is-light"><img src="${p.img}" alt="Habit Tracker live app"><span class="ex-sheen"></span></div>`;
-    if(a==='telemetry')return`<div class="ex-vis is-svg"><img src="${p.imgLight}" alt="Mong87 Telemetry SVG"><span class="ex-sheen"></span></div>`;
-    if(a==='gradecli')return`<div class="ex-vis"><div class="ex-cli"><div class="cmd"><b>$</b> python3 grade_manager.py</div><div class="rw hd"><span>Student</span><span>Final</span><span>Status</span></div><div class="rw"><span>Maulvi N. Abbas</span><span>95.9 (A)</span><span class="ok">Lulus</span></div><div class="rw"><span>satriahayudhin</span><span>85.2 (A)</span><span class="ok">Lulus</span></div></div><span class="ex-sheen"></span></div>`;
-    if(a==='inventory')return`<div class="ex-vis" style="padding:10px">${invSvg}<span class="ex-sheen"></span></div>`;
-    return`<div class="ex-vis" style="padding:10px">${paySvg}<span class="ex-sheen"></span></div>`;
-  };
-
-  /* Interactive Studio Modal */
+  /* Daylight Project Inspector Modal */
   const pm=$('#pmodal');
   const openModal=idx=>{
     if(!pm)return;
     const p=CFG.projects[idx];if(!p)return;
     $('#pm-title').textContent=p.t;
-    $('#pm-sub').textContent=`${p.tag||''} · ${p.year||'2026'}`;
+    $('#pm-sub').textContent=`${p.tag||''} \u00B7 ${p.year||'2026'}`;
     $('#pm-desc').textContent=p.d;
     $('#pm-stack').innerHTML=p.stack.map(s=>`<li>${s}</li>`).join('');
     const pl=$('#pm-links');
-    pl.innerHTML=(p.links||[]).map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} &nearr;</a>`).join('')+(p.s?`<button type="button" id="pm-erd">Open in Schema Lab &nearr;</button>`:'');
+    pl.innerHTML=(p.links||[]).map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} &nearr;</a>`).join('')+(p.s?`<button type="button" id="pm-erd">Open in Schema Lab &rarr;</button>`:'');
     const eb=$('#pm-erd',pl);if(eb)eb.onclick=()=>{pm.close();openSchema(idx)};
 
     const st=$('#pm-stage');st.innerHTML='';
     const art=p.artifact||'';
+
     if(art==='jomokcinema'){
-      const shows=[
-        {title:'Avengers: Doomsday',time:'12:30',studio:'Studio 1',price:40000,taken:['A2','A3','B5','C1']},
-        {title:'Dune: Part Three',time:'20:15',studio:'Studio 2',price:45000,taken:['A4','B1','B2','C4','C5']},
-        {title:'3726 MDPL',time:'16:30',studio:'Premiere',price:55000,taken:['A1','A6','B6','C2']}
-      ];
-      const app=mk('div','jm-app',`
-        <div class="jm-top"><div class="jm-shows"></div><span style="font-size:.72rem;color:#8D93A5" data-br></span></div>
-        <div class="jm-screen">SCREEN &mdash; CLICK SEATS TO RESERVE</div>
-        <div class="jm-seats"></div>
-        <div class="jm-foot"><span>Selected: <b data-sel></b></span><span>Total: <span class="jm-price" data-tot></span></span></div>
+      const tabs=mk('div','pm-tabs',`
+        <button type="button" data-m="home" aria-pressed="true">Homepage Screenshot</button>
+        <button type="button" data-m="seats" aria-pressed="false">Seat Picker Screenshot</button>
+        <button type="button" data-m="live" aria-pressed="false">Interactive Seat Demo</button>
       `);
-      let cur=1;const picked=new Set(['B3','B4']);
-      const showsEl=$('.jm-shows',app),seatsEl=$('.jm-seats',app),selEl=$('[data-sel]',app),totEl=$('[data-tot]',app),brEl=$('[data-br]',app);
-      const sync=()=>{const l=[...picked].sort();selEl.textContent=l.length?l.join(', '):'None';totEl.textContent='Rp '+(l.length*shows[cur].price).toLocaleString('id-ID')};
-      const draw=()=>{
-        const s=shows[cur];brEl.textContent='Thamrin Jakarta · '+s.studio;seatsEl.innerHTML='';
-        ['A','B','C'].forEach(row=>{
-          seatsEl.append(mk('span','jm-rowlbl',row));
-          for(let c=1;c<=6;c++){
-            const id=row+c,tk=s.taken.includes(id),b=mk('button','jm-seat'+(picked.has(id)&&!tk?' sel':''),id);
-            b.type='button';if(tk)b.disabled=true;else b.onclick=()=>{if(picked.has(id))picked.delete(id);else picked.add(id);b.classList.toggle('sel',picked.has(id));sync()};
-            seatsEl.append(b);
-          }
-        });sync();
+      const body=mk('div');
+      const renderMode=m=>{
+        $$('button',tabs).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)));
+        body.innerHTML='';
+        if(m==='home'){
+          const im=mk('img','pm-img');im.src=p.imgHome;im.alt='JOMOKCINEMA homepage screenshot';body.append(im);
+        }else if(m==='seats'){
+          const im=mk('img','pm-img');im.src=p.imgSeats;im.alt='JOMOKCINEMA studio seat picker modal screenshot';body.append(im);
+        }else{
+          const shows=[
+            {title:'Avengers: Doomsday',time:'12:30',studio:'Studio 1',price:40000,taken:['A2','A3','B5','C1']},
+            {title:'Dune: Part Three',time:'20:15',studio:'Studio 2',price:45000,taken:['A4','B1','B2','C4','C5']},
+            {title:'3726 MDPL',time:'16:30',studio:'Premiere',price:55000,taken:['A1','A6','B6','C2']}
+          ];
+          const app=mk('div','jm-app',`
+            <div class="jm-top"><div class="jm-shows"></div><span style="font:400 .74rem var(--mono);color:var(--mute)" data-br></span></div>
+            <div class="jm-screen">CINEMA SCREEN &mdash; CLICK SEATS TO RESERVE</div>
+            <div class="jm-seats"></div>
+            <div class="jm-foot"><span>Selected: <b data-sel></b></span><span>Total: <span class="jm-price" data-tot></span></span></div>
+          `);
+          let cur=1;const picked=new Set(['B3','B4']);
+          const showsEl=$('.jm-shows',app),seatsEl=$('.jm-seats',app),selEl=$('[data-sel]',app),totEl=$('[data-tot]',app),brEl=$('[data-br]',app);
+          const sync=()=>{const l=[...picked].sort();selEl.textContent=l.length?l.join(', '):'None';totEl.textContent='Rp '+(l.length*shows[cur].price).toLocaleString('id-ID')};
+          const draw=()=>{
+            const s=shows[cur];brEl.textContent='Thamrin Jakarta \u00B7 '+s.studio;seatsEl.innerHTML='';
+            ['A','B','C'].forEach(row=>{
+              seatsEl.append(mk('span','jm-rowlbl',row));
+              for(let c=1;c<=6;c++){
+                const id=row+c,tk=s.taken.includes(id),b=mk('button','jm-seat'+(picked.has(id)&&!tk?' sel':''),id);
+                b.type='button';if(tk)b.disabled=true;else b.onclick=()=>{if(picked.has(id))picked.delete(id);else picked.add(id);b.classList.toggle('sel',picked.has(id));sync()};
+                seatsEl.append(b);
+              }
+            });sync();
+          };
+          shows.forEach((s,k)=>{
+            const b=mk('button','',`${s.title} \u00B7 ${s.time}`);b.type='button';b.setAttribute('aria-pressed',k===cur);
+            b.onclick=()=>{cur=k;picked.clear();['B3','B4'].forEach(x=>{if(!s.taken.includes(x))picked.add(x)});$$('button',showsEl).forEach((x,j)=>x.setAttribute('aria-pressed',j===cur));draw()};
+            showsEl.append(b);
+          });
+          draw();body.append(app);
+        }
       };
-      shows.forEach((s,k)=>{
-        const b=mk('button','',`${s.title} · ${s.time}`);b.type='button';b.setAttribute('aria-pressed',k===cur);
-        b.onclick=()=>{cur=k;picked.clear();['B3','B4'].forEach(x=>{if(!s.taken.includes(x))picked.add(x)});$$('button',showsEl).forEach((x,j)=>x.setAttribute('aria-pressed',j===cur));draw()};
-        showsEl.append(b);
-      });
-      draw();st.append(app);
+      tabs.onclick=e=>{const b=e.target.closest('button');if(b)renderMode(b.dataset.m)};
+      renderMode('home');
+      st.append(tabs,body);
     }else if(art==='habit'){
-      const img=mk('img','pm-img');img.src=p.img;img.alt='Habit Tracker live screenshot';st.append(img);
+      const im=mk('img','pm-img');im.src=p.img;im.alt='Habit Tracker live screenshot';st.append(im);
     }else if(art==='telemetry'){
-      const img=mk('img','pm-svg');img.src=p.imgDark;img.alt='Mong87 Profile Telemetry SVG';st.append(img);
+      const tabs=mk('div','pm-tabs',`<button type="button" data-m="light" aria-pressed="true">Light SVG Card</button><button type="button" data-m="dark" aria-pressed="false">Dark SVG Card</button>`);
+      const im=mk('img','pm-svg');im.src=p.imgLight;im.alt='Mong87 Profile Telemetry SVG';
+      tabs.onclick=e=>{
+        const b=e.target.closest('button');if(!b)return;
+        const dark=b.dataset.m==='dark';
+        $$('button',tabs).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+        im.src=dark?p.imgDark:p.imgLight;
+        im.classList.toggle('dark',dark);
+      };
+      st.append(tabs,im);
     }else if(art==='gradecli'){
-      const hd=mk('div','cli-hd',`<span style="font:400 .76rem var(--mono);color:#9CA3AF"><b style="color:#66D9A3">$</b> python3 grade_manager.py</span><div class="cli-sw"><button type="button" data-m="tbl" aria-pressed="true">Table</button><button type="button" data-m="json" aria-pressed="false">JSON</button></div>`);
+      const hd=mk('div','cli-hd',`<span style="font:400 .78rem var(--mono);color:var(--ink-2)"><b style="color:var(--ok)">$</b> python3 grade_manager.py</span><div class="cli-sw"><button type="button" data-m="tbl" aria-pressed="true">Table</button><button type="button" data-m="json" aria-pressed="false">JSON</button></div>`);
       const out=mk('div');
       const tH=`<table class="cli-tbl"><thead><tr><th>Student</th><th>NIM</th><th>Tgs</th><th>UTS</th><th>UAS</th><th>Final</th><th>Grade</th><th>Status</th></tr></thead><tbody><tr><td>Maulvi Nashir Abbas</td><td>15250618</td><td>90</td><td>99</td><td>98</td><td><b>95.9</b></td><td>A</td><td class="cli-pass">Lulus</td></tr><tr><td>satriahayudhin</td><td>17250331</td><td>90</td><td>90</td><td>78</td><td><b>85.2</b></td><td>A</td><td class="cli-pass">Lulus</td></tr></tbody></table>`;
       const jH=`<pre class="cli-json">[\n  {\n    <span class="jk">"Nama"</span>: <span class="js">"Maulvi Nashir Abbas"</span>, <span class="jk">"NIM"</span>: <span class="js">"15250618"</span>,\n    <span class="jk">"Tugas"</span>: <span class="jn">90.0</span>, <span class="jk">"UTS"</span>: <span class="jn">99.0</span>, <span class="jk">"UAS"</span>: <span class="jn">98.0</span>,\n    <span class="jk">"Akhir"</span>: <span class="jn">95.9</span>, <span class="jk">"Huruf"</span>: <span class="js">"A"</span>, <span class="jk">"Status"</span>: <span class="js">"Lulus"</span>\n  },\n  {\n    <span class="jk">"Nama"</span>: <span class="js">"satriahayudhin"</span>, <span class="jk">"NIM"</span>: <span class="js">"17250331"</span>,\n    <span class="jk">"Akhir"</span>: <span class="jn">85.2</span>, <span class="jk">"Huruf"</span>: <span class="js">"A"</span>, <span class="jk">"Status"</span>: <span class="js">"Lulus"</span>\n  }\n]</pre>`;
@@ -510,9 +539,9 @@ const SP='cubic-bezier(.19,1,.22,1)';
       $('.cli-sw',hd).onclick=e=>{const b=e.target.closest('button');if(!b)return;out.innerHTML=b.dataset.m==='json'?jH:tH;$$('button',$('.cli-sw',hd)).forEach(x=>x.setAttribute('aria-pressed',x===b))};
       st.append(hd,out);
     }else if(art==='inventory'){
-      st.innerHTML=invSvg;
+      const box=mk('div','pm-svg');box.innerHTML=invSvg;st.append(box);
     }else{
-      st.innerHTML=paySvg;
+      const box=mk('div','pm-svg');box.innerHTML=paySvg;st.append(box);
     }
     if(!pm.open)pm.showModal();
   };
@@ -521,126 +550,125 @@ const SP='cubic-bezier(.19,1,.22,1)';
     pm.onclick=e=>{if(e.target===pm)pm.close()};
   }
 
-  /* Mount Exhibition Plates & Editorial Rows */
-  const cards=[],rows=[];
-  let activeIdx=0,curX=0,tgtX=0,exRaf=0,dragging=false,dragMoved=false;
-
-  const centerCard=(idx,instant)=>{
-    if(!exStage||!exTrack||!cards[idx])return;
-    activeIdx=clamp(idx,0,cards.length-1);
-    const sw=exStage.clientWidth,card=cards[activeIdx];
-    const cxTarget=card.offsetLeft+card.offsetWidth/2;
-    tgtX=sw/2-cxTarget;
-    if(instant){curX=tgtX;applyTrack()}else if(!exRaf)exRaf=requestAnimationFrame(loopTrack);
-    cards.forEach((c,k)=>{
-      c.classList.toggle('center',k===activeIdx);
-      const diff=k-activeIdx;
-      c.style.setProperty('--ry',clamp(diff*-10,-18,18)+'deg');
-    });
-    rows.forEach((r,k)=>r.classList.toggle('active',k===activeIdx));
-    if($('#ex-idx'))$('#ex-idx').textContent=`${String(activeIdx+1).padStart(2,'0')} / ${String(cards.length).padStart(2,'0')}`;
-  };
-
-  const applyTrack=()=>{
-    if(!exTrack)return;
-    exTrack.style.transform=`translate3d(${curX.toFixed(1)}px,0,0)`;
-  };
-  const loopTrack=()=>{
-    curX+=(tgtX-curX)*0.12;
-    applyTrack();
-    if(Math.abs(tgtX-curX)>0.35)exRaf=requestAnimationFrame(loopTrack);
-    else{curX=tgtX;applyTrack();exRaf=0}
-  };
-
+  /* Render Architectural Project Cards */
+  const cards=[];
   CFG.projects.forEach((p,i)=>{
     const idx=String(i+1).padStart(2,'0');
-    const card=mk('article','ex-card',`${buildPosterVis(p)}<div class="ex-cap"><b>${p.t}</b><span>${p.tag||''} &middot; ${p.year||'2026'}</span></div>`);
-    card.addEventListener('pointermove',e=>{
-      if(dragging||reduce)return;
-      const r=card.getBoundingClientRect();
-      const nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height;
-      card.style.setProperty('--rx',((0.5-ny)*9).toFixed(2)+'deg');
-      card.style.setProperty('--ry',((nx-0.5)*11).toFixed(2)+'deg');
-      card.style.setProperty('--sx',(nx*100).toFixed(1)+'%');
-      card.style.setProperty('--sy',(ny*100).toFixed(1)+'%');
-    });
-    card.addEventListener('pointerleave',()=>{
-      card.style.setProperty('--rx','0deg');
-      const diff=i-activeIdx;
-      card.style.setProperty('--ry',clamp(diff*-10,-18,18)+'deg');
-    });
-    card.addEventListener('click',()=>{
-      if(dragMoved)return;
-      if(i!==activeIdx)centerCard(i);else openModal(i);
-    });
-    if(exTrack)exTrack.append(card);
-    cards.push(card);
+    const isLead=p.artifact==='jomokcinema';
+    const isWide=p.artifact==='gradecli';
+    const card=mk('article','pcard'+(isLead?' lead':isWide?' wide':''));
+    card.dataset.tags=p.stack.join('|');
 
-    const row=mk('button','prow',`
-      <span class="prow-n">${idx}</span>
-      <span class="prow-t">${p.t}</span>
-      <span class="prow-st">${p.stack.slice(0,4).join(' · ')}</span>
-      <span class="prow-r"><span>${p.tag||''}</span><span class="prow-ar" aria-hidden="true">&rarr;</span></span>
-    `);
-    row.type='button';row.dataset.tags=p.stack.join('|');
-    row.addEventListener('pointerenter',()=>{if(i!==activeIdx)centerCard(i)});
-    row.addEventListener('click',()=>{centerCard(i);openModal(i)});
-    if(list)list.append(row);
-    rows.push(row);
-  });
+    const linksHtml=(p.links||[]).map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} &nearr;</a>`).join('')+
+      (p.s?`<button type="button" data-open-schema="${i}">3NF Schema &rarr;</button>`:'');
 
-  /* Inertial Drag on Exhibition Stage */
-  if(exStage){
-    let sx=0,ox=0;
-    exStage.addEventListener('pointerdown',e=>{
-      if(e.button!==0)return;
-      dragging=true;dragMoved=false;sx=e.clientX;ox=curX;
-      exStage.classList.add('grab');
-    });
-    addEventListener('pointermove',e=>{
-      if(!dragging)return;
-      const dx=e.clientX-sx;
-      if(Math.abs(dx)>6)dragMoved=true;
-      tgtX=ox+dx;if(!exRaf)exRaf=requestAnimationFrame(loopTrack);
-    },{passive:true});
-    addEventListener('pointerup',()=>{
-      if(!dragging)return;
-      dragging=false;exStage.classList.remove('grab');
-      /* Snap cleanly to closest card */
-      const sw=exStage.clientWidth;
-      let best=0,bestD=1e9;
-      cards.forEach((c,k)=>{
-        const d=Math.abs((c.offsetLeft+c.offsetWidth/2+tgtX)-sw/2);
-        if(d<bestD){bestD=d;best=k}
+    const bodyHtml=`
+      <div class="pbody">
+        <div>
+          <div class="pmeta-top"><span>${idx} &middot; ${p.tag||''}</span><span>${p.year||'2026'}</span></div>
+          <h3 style="margin-top:6px">${p.t}</h3>
+          <p style="margin-top:8px">${p.d}</p>
+          <ul class="stack">${p.stack.map(s=>`<li>${s}</li>`).join('')}</ul>
+        </div>
+        <div class="pacts">
+          <div class="plinks">${linksHtml}</div>
+          <button class="p-open" type="button" data-inspect="${i}">Inspect &nearr;</button>
+        </div>
+      </div>`;
+
+    if(isLead){
+      card.innerHTML=`
+        <div class="pvis-col">
+          <div class="pvis" data-inspect="${i}" title="Click to open interactive inspector">
+            <img id="jm-lead-img" src="${p.imgHome}" alt="JOMOKCINEMA homepage screenshot">
+          </div>
+          <div class="lead-shots">
+            <button class="lead-shot-btn" type="button" data-shot="${p.imgHome}" aria-pressed="true">
+              <img src="${p.imgHome}" alt="">
+              <span>Now Showing<small>Catalog &amp; schedule</small></span>
+            </button>
+            <button class="lead-shot-btn" type="button" data-shot="${p.imgSeats}" aria-pressed="false">
+              <img src="${p.imgSeats}" alt="">
+              <span>Studio Seat Picker<small>Live seat hold &amp; checkout</small></span>
+            </button>
+          </div>
+        </div>${bodyHtml}`;
+      const mainImg=$('#jm-lead-img',card);
+      $$('.lead-shot-btn',card).forEach(btn=>{
+        btn.onclick=()=>{
+          mainImg.src=btn.dataset.shot;
+          $$('.lead-shot-btn',card).forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+        };
       });
-      centerCard(best);
-      setTimeout(()=>{dragMoved=false},40);
+    }else if(p.artifact==='habit'){
+      card.innerHTML=`<div class="pvis" data-inspect="${i}"><img src="${p.img}" alt="Habit Tracker live app screenshot" loading="lazy"></div>${bodyHtml}`;
+    }else if(p.artifact==='telemetry'){
+      card.innerHTML=`<div class="pvis is-svg" data-inspect="${i}"><img src="${p.imgLight}" alt="Mong87 automated telemetry SVG" loading="lazy"></div>${bodyHtml}`;
+    }else if(p.artifact==='gradecli'){
+      card.innerHTML=`
+        <div class="pvis" data-inspect="${i}">
+          <div class="pvis-cli">
+            <div class="pvis-cli-cmd"><span><b>$</b> python3 grade_manager.py</span><em>Pandas &middot; JSON</em></div>
+            <table class="pvis-cli-tbl">
+              <thead><tr><th>Student</th><th>NIM</th><th>Final</th><th>Grade</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Maulvi N. Abbas</td><td>15250618</td><td><b>95.9</b></td><td>A</td><td class="pass">Lulus</td></tr>
+                <tr><td>satriahayudhin</td><td>17250331</td><td><b>85.2</b></td><td>A</td><td class="pass">Lulus</td></tr>
+              </tbody>
+            </table>
+            <div class="pvis-cli-ft"><span>Weights: 30% Task · 30% Mid · 40% Final</span><span>Exported &rarr; grades.json</span></div>
+          </div>
+        </div>${bodyHtml}`;
+    }else if(p.artifact==='inventory'){
+      card.innerHTML=`<div class="pvis is-bp" data-inspect="${i}">${invSvg}</div>${bodyHtml}`;
+    }else{
+      card.innerHTML=`<div class="pvis is-bp" data-inspect="${i}">${paySvg}</div>${bodyHtml}`;
+    }
+
+    $$('[data-inspect]',card).forEach(el=>el.addEventListener('click',()=>openModal(i)));
+    const sb=$('[data-open-schema]',card);
+    if(sb)sb.onclick=()=>openSchema(i);
+
+    if(pgrid)pgrid.append(card);
+    cards.push(card);
+  });
+
+  /* Filter chips & Stack cross-filter */
+  const chips=$('#chips'),pc=$('#pcount'),cnt={};
+  cards.forEach(c=>c.dataset.tags.split('|').forEach(t=>cnt[t]=(cnt[t]||0)+1));
+  if(chips){
+    ['All',...Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b)).slice(0,6)].forEach(t=>{
+      const b=mk('button','',t);b.type='button';b.dataset.t=t;
+      b.append(mk('small','',String(t==='All'?cards.length:cnt[t])));
+      chips.append(b);
     });
   }
-
-  if($('#ex-prev'))$('#ex-prev').onclick=()=>centerCard(activeIdx>0?activeIdx-1:cards.length-1);
-  if($('#ex-next'))$('#ex-next').onclick=()=>centerCard(activeIdx<cards.length-1?activeIdx+1:0);
-  requestAnimationFrame(()=>centerCard(0,true));
-  addEventListener('resize',()=>centerCard(activeIdx,true));
-
-  /* Filter chips + About stack cross-highlight */
-  const chips=$('#chips'),pc=$('#pcount'),cnt={};
-  rows.forEach(a=>a.dataset.tags.split('|').forEach(t=>cnt[t]=(cnt[t]||0)+1));
-  ['All',...Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b)).slice(0,6)].forEach(t=>{
-    const b=mk('button','',t);b.type='button';b.dataset.t=t;b.append(mk('small','',String(t==='All'?rows.length:cnt[t])));chips.append(b);
-  });
   function filt(t){
-    let n=0,firstOk=-1;
-    rows.forEach((a,i)=>{const ok=t==='All'||a.dataset.tags.split('|').includes(t);a.classList.toggle('off',!ok);if(ok){n++;if(firstOk<0)firstOk=i}});
-    $$('button',chips).forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
-    if(pc)pc.textContent=`${n} of ${rows.length} works`;
-    if(firstOk>=0&&rows[activeIdx].classList.contains('off'))centerCard(firstOk);
+    let n=0;
+    cards.forEach(c=>{const ok=t==='All'||c.dataset.tags.split('|').includes(t);c.classList.toggle('off',!ok);if(ok)n++});
+    if(chips)$$('button',chips).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===t)));
+    if(pc)pc.textContent=`${n} of ${cards.length} projects`;
   }
-  if(chips){chips.onclick=e=>{const b=e.target.closest('button');if(b)filt(b.dataset.t)};filt('All')}
+  if(chips){
+    chips.onclick=e=>{const b=e.target.closest('button');if(b)filt(b.dataset.t)};
+    filt('All');
+  }
 
   $$('.sl button').forEach(b=>{
-    const s=b.dataset.skill,hit=on=>rows.forEach(a=>a.classList.toggle('hit',on&&a.dataset.tags.split('|').includes(s)));
-    b.onpointerenter=b.onfocus=()=>hit(true);b.onpointerleave=b.onblur=()=>hit(false);
-    b.onclick=()=>{hit(false);filt(cnt[s]?s:'All');$('#proyek').scrollIntoView({behavior:reduce?'auto':'smooth'})};
+    const s=b.dataset.skill,hit=on=>cards.forEach(c=>c.classList.toggle('hit',on&&c.dataset.tags.split('|').includes(s)));
+    b.onpointerenter=b.onfocus=()=>hit(true);
+    b.onpointerleave=b.onblur=()=>hit(false);
+    b.onclick=()=>{
+      hit(false);
+      const hasChip=chips&&!!$(`button[data-t="${s}"]`,chips);
+      if(hasChip)filt(s);
+      else{
+        let n=0;
+        cards.forEach(c=>{const ok=c.dataset.tags.split('|').includes(s);c.classList.toggle('off',!ok);if(ok)n++});
+        if(chips)$$('button',chips).forEach(x=>x.setAttribute('aria-pressed','false'));
+        if(pc)pc.textContent=`${n} of ${cards.length} projects (${s})`;
+      }
+      $('#work').scrollIntoView({behavior:reduce?'auto':'smooth'});
+    };
   });
 })();

@@ -1,52 +1,41 @@
-/* css/tokens.css: Starlight & Ink — Multi-Chapter Atmospheric Palette (Midnight Twilight + Warm Gallery Stone + Drafting Slate) */
+/* css/tokens.css: daylight architectural palette & typography matching approved Hero */
 :root{
-  /* Midnight Starlight chapter (Hero & Closing Footer) */
-  --night:#0B0C11;
-  --night-2:#12141C;
-  --night-ink:#F4F1EA;
-  --night-mute:#8E919F;
-  --night-line:rgba(244,241,234,.11);
+  --bg:#F6F6F3;
+  --surf:#FFFFFF;
+  --surf-2:#EEEEE9;
+  --surf-3:#E5E5DF;
+  --ink:#111110;
+  --ink-2:#53524E;
+  --mute:#8A8983;
+  --line:rgba(17,17,16,.10);
+  --line-2:rgba(17,17,16,.20);
 
-  /* Warm Gallery Stone chapter (Work & About) */
-  --stone:#EBE7DF;
-  --paper:#F4F1EA;
-  --ink:#141413;
-  --ink-2:#514F4A;
-  --mute:#827E76;
-  --line:rgba(20,20,19,.11);
-  --line-2:rgba(20,20,19,.22);
-  --hover:rgba(20,20,19,.045);
+  /* Restrained semantic technical tokens (schema keys, status, validation) */
+  --pk:#9A5B13;
+  --pk-bg:#FDF6EB;
+  --pk-bd:rgba(154,91,19,.28);
+  --fk:#1D4ED8;
+  --fk-bg:#EFF6FF;
+  --fk-bd:rgba(29,78,216,.24);
+  --ok:#15803D;
+  --ok-bg:#F0FDF4;
+  --warn:#B91C1C;
+  --warn-bg:#FEF2F2;
+  --warn-bd:rgba(185,28,28,.24);
 
-  /* Warm Starlight Accent (drawn directly from Star — Gakuen cover) */
-  --star:#D4AF6A;
-  --star-deep:#9F7B38;
-  --acc:#9F7B38;
-  --acc-warm:#B45309;
-  --ok:#1F8A5B;
+  /* GitHub daylight botanical contribution levels */
+  --lv0:#EBECE7;
+  --lv1:#CBE8BA;
+  --lv2:#7AC777;
+  --lv3:#2E9B4B;
+  --lv4:#166534;
 
-  /* Deep Drafting Slate chapter (Schema Lab) */
-  --lab-bg:#0F1117;
-  --lab-top:#151821;
-  --lab-node:#181C26;
-  --lab-node-hi:#241D14;
-  --lab-ink:#F4F1EA;
-  --lab-soft:#8D93A5;
-  --lab-line:rgba(244,241,234,.09);
-  --lab-wire:rgba(244,241,234,.32);
-  --lab-acc:#D4AF6A;
-  --lab-fk:#6CB4EE;
-  --lab-gold:#E4B865;
-
-  --sh-sm:0 2px 6px rgba(15,15,14,.05),0 14px 32px -16px rgba(15,15,14,.16);
-  --sh-md:0 6px 18px rgba(15,15,14,.09),0 28px 64px -20px rgba(15,15,14,.26);
-
-  --disp:"Syne",system-ui,sans-serif;
-  --sans:"Plus Jakarta Sans",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
-  --head:"Syne",system-ui,sans-serif;
-  --body:"Plus Jakarta Sans",system-ui,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-
-  --wrap:1260px;
+  --disp:"Bricolage Grotesque",system-ui,sans-serif;
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --ease:cubic-bezier(.19,1,.22,1);
-  color-scheme:light;
+  --rad:10px;
+  --rad-sm:6px;
+  --sh-card:0 2px 4px rgba(17,17,16,.03),0 22px 54px -26px rgba(17,17,16,.20);
+  --sh-sm:0 4px 16px -10px rgba(17,17,16,.18);
 }

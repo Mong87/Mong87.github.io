@@ -1,4 +1,4 @@
-/* js/music.js: Spinning Vinyl native HTML5 playback + Official Spotify 2:17 full-track toggle */
+/* js/music.js: Native HTML5 playback for Star — Gakuen + Official Spotify 2:17 embed toggle */
 (()=>{
   const np=$('#deck'),A=$('#maud'),T=CFG.music||[],seek=$('#mseek'),vol=$('#mvol'),note=$('#mnote');
   const hPlay=$('#hplay'),hTitle=$('#htitle'),cov=$('#mcover');
@@ -31,12 +31,12 @@
     A.src=resolveSrc(t.src);
     if($('#mtitle'))$('#mtitle').textContent=t.title;
     if($('#martist'))$('#martist').textContent=t.artist;
-    if(hTitle)hTitle.textContent=t.title;
+    if(hTitle)hTitle.innerHTML=`${t.title}<span class="s-art"> &mdash; ${t.artist}</span>`;
     if(t.cover&&cov&&!cov.src.startsWith('data:'))cov.src=t.cover;
     if(seek){seek.value=0;fill(seek,0,1)}
     if($('#mcur'))$('#mcur').textContent='0:00';
     if($('#mdur'))$('#mdur').textContent='0:17';
-    if(note)note.innerHTML='Vinyl loops the 17s preview locally &middot; Click <b>Full 2:17 (Spotify)</b> for the complete song.';
+    if(note)note.innerHTML='Loops the 17s preview locally &middot; Click <b>Full 2:17 (Spotify)</b> for the complete song.';
     if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:t.artist});
     if(play)playNow();
   }
