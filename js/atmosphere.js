@@ -16,10 +16,10 @@
     },{passive:true});
 
     const getPalette=()=>{
-      const night=root.dataset.theme==='night';
-      return night
-        ?{bg:[.067,.067,.082],c1:[.28,.16,.52],c2:[.68,.16,.24],c3:[.14,.32,.68]}
-        :{bg:[.949,.937,.918],c1:[.91,.76,.72],c2:[.78,.84,.96],c3:[.95,.86,.74]};
+      const light=root.dataset.theme==='light';
+      return light
+        ?{bg:[.957,.945,.918],c1:[.90,.74,.71],c2:[.75,.82,.96],c3:[.94,.85,.73],str:.76}
+        :{bg:[.035,.035,.059],c1:[.42,.24,.88],c2:[.84,.21,.28],c3:[.18,.44,.92],str:1.0};
     };
 
     if(gl){
@@ -29,6 +29,7 @@
         uniform vec2 u_res;
         uniform vec2 u_m;
         uniform float u_t;
+        uniform float u_str;
         uniform vec3 u_bg;
         uniform vec3 u_c1;
         uniform vec3 u_c2;
@@ -47,21 +48,21 @@
         }
         void main(){
           vec2 uv=gl_FragCoord.xy/u_res;
-          vec2 p=uv*2.2;
-          float t=u_t*.14;
+          vec2 p=uv*2.15;
+          float t=u_t*.15;
           vec2 q=vec2(fbm(p+vec2(t,t*.6)),fbm(p+vec2(5.2-t*.5,1.3+t*.4)));
           float d=length(uv-u_m);
-          float mPull=exp(-d*2.4)*.38;
-          vec2 r=vec2(fbm(p+2.1*q+vec2(1.7,9.2)+t*.35),fbm(p+2.1*q+vec2(8.3,2.8)-t*.28));
-          float f=fbm(p+1.8*r+mPull);
+          float mPull=exp(-d*2.2)*.42;
+          vec2 r=vec2(fbm(p+2.1*q+vec2(1.7,9.2)+t*.36),fbm(p+2.1*q+vec2(8.3,2.8)-t*.3));
+          float f=fbm(p+1.85*r+mPull);
 
           vec3 col=u_bg;
-          col=mix(col,u_c1,smoothstep(.28,.86,f)*.46);
-          col=mix(col,u_c2,smoothstep(.35,.92,q.x)*.38);
-          col=mix(col,u_c3,smoothstep(.30,.85,r.y+mPull*.6)*.34);
+          col=mix(col,u_c1,smoothstep(.24,.84,f)*.54*u_str);
+          col=mix(col,u_c2,smoothstep(.32,.90,q.x)*.44*u_str);
+          col=mix(col,u_c3,smoothstep(.26,.82,r.y+mPull*.65)*.40*u_str);
 
           /* Subtle top/bottom dissolve into solid page ground */
-          float fade=smoothstep(0.,.22,uv.y)*smoothstep(1.,.72,uv.y);
+          float fade=smoothstep(0.,.18,uv.y)*smoothstep(1.,.82,uv.y);
           col=mix(u_bg,col,fade);
           gl_FragColor=vec4(col,1.);
         }`;
@@ -81,6 +82,7 @@
             res:gl.getUniformLocation(prog,'u_res'),
             m:gl.getUniformLocation(prog,'u_m'),
             t:gl.getUniformLocation(prog,'u_t'),
+            str:gl.getUniformLocation(prog,'u_str'),
             bg:gl.getUniformLocation(prog,'u_bg'),
             c1:gl.getUniformLocation(prog,'u_c1'),
             c2:gl.getUniformLocation(prog,'u_c2'),
@@ -106,6 +108,7 @@
               gl.uniform2f(U.res,canvas.width,canvas.height);
               gl.uniform2f(U.m,mx,my);
               gl.uniform1f(U.t,reduce?1.4:(now-t0)/1000);
+              gl.uniform1f(U.str,P.str);
               gl.uniform3fv(U.bg,P.bg);gl.uniform3fv(U.c1,P.c1);gl.uniform3fv(U.c2,P.c2);gl.uniform3fv(U.c3,P.c3);
               gl.drawArrays(gl.TRIANGLES,0,6);
             }
@@ -128,14 +131,14 @@
     resize();addEventListener('resize',resize);
     const t0=performance.now();
     const draw2d=now=>{
-      const w=canvas.width,h=canvas.height,t=reduce?1:(now-t0)*.00028;
+      const w=canvas.width,h=canvas.height,t=reduce?1:(now-t0)*.0003;
       mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;
-      const night=root.dataset.theme==='night';
-      ctx.fillStyle=night?'#111115':'#F2EFEA';
+      const light=root.dataset.theme==='light';
+      ctx.fillStyle=light?'#F4F1EA':'#09090F';
       ctx.fillRect(0,0,w,h);
-      const blobs=night
-        ?[[.26+Math.sin(t)*.10,.32+Math.cos(t*.8)*.08,.55,'rgba(98,54,185,.28)'],[.74+Math.cos(t*.9)*.09,.44+Math.sin(t)*.09,.52,'rgba(196,48,68,.22)'],[mx,1-my,.44,'rgba(44,108,220,.22)']]
-        :[[.24+Math.sin(t)*.09,.30+Math.cos(t*.8)*.08,.56,'rgba(218,162,150,.32)'],[.76+Math.cos(t*.9)*.09,.36+Math.sin(t)*.09,.52,'rgba(162,188,236,.34)'],[mx,1-my,.45,'rgba(232,196,158,.30)']];
+      const blobs=light
+        ?[[.24+Math.sin(t)*.09,.30+Math.cos(t*.8)*.08,.56,'rgba(218,162,150,.30)'],[.76+Math.cos(t*.9)*.09,.36+Math.sin(t)*.09,.52,'rgba(162,188,236,.32)'],[mx,1-my,.45,'rgba(232,196,158,.28)']]
+        :[[.24+Math.sin(t)*.10,.30+Math.cos(t*.8)*.08,.58,'rgba(124,88,248,.34)'],[.76+Math.cos(t*.9)*.09,.44+Math.sin(t)*.09,.54,'rgba(229,72,77,.28)'],[mx,1-my,.48,'rgba(56,128,248,.26)']];
       blobs.forEach(([bx,by,br,col])=>{
         const x=bx*w,y=by*h,r=Math.max(w,h)*br;
         const g=ctx.createRadialGradient(x,y,0,x,y,r);
@@ -151,17 +154,15 @@
   $$('.atmo-canvas').forEach(initCanvas);
 
   /* ---------------------------------------------------------------------
-     2. SPRING-LAG INTERACTIVE CURSOR (Desktop fine pointers only)
+     2. SPRING-LAG INTERACTIVE CURSOR & 3D TACTILE SURFACES (Desktop pointers)
      --------------------------------------------------------------------- */
   const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
   const cur=$('#cur');
   if(cur&&fine&&!reduce){
     let x=-100,y=-100,tx=-100,ty=-100,shown=false;
     const lbl=$('span',cur);
-    addEventListener('pointermove',e=>{
-      tx=e.clientX;ty=e.clientY;
-      if(!shown){x=tx;y=ty;shown=true;cur.classList.add('vis')}
-      const el=e.target.closest('[data-cur]');
+    const syncCur=target=>{
+      const el=target&&target.closest?target.closest('[data-cur]'):null;
       if(el){
         cur.classList.remove('hide-dot');
         cur.classList.add('pill');
@@ -169,9 +170,18 @@
       }else{
         cur.classList.remove('pill');
         if(lbl)lbl.textContent='';
-        const overCtrl=!!e.target.closest('a,button,input,dialog');
+        const overCtrl=!!(target&&target.closest&&target.closest('a,button,input,dialog'));
         cur.classList.toggle('hide-dot',overCtrl);
       }
+    };
+    addEventListener('pointermove',e=>{
+      tx=e.clientX;ty=e.clientY;
+      if(!shown){x=tx;y=ty;shown=true;cur.classList.add('vis')}
+      syncCur(e.target);
+    },{passive:true});
+    addEventListener('scroll',()=>{
+      if(!shown)return;
+      syncCur(document.elementFromPoint(tx,ty));
     },{passive:true});
     document.addEventListener('pointerleave',()=>{shown=false;cur.classList.remove('vis')});
     const tick=()=>{
@@ -202,18 +212,49 @@
       });
       st.addEventListener('pointerleave',()=>{st.style.setProperty('--spot','0')});
     });
+
+    /* 3D perspective tilt + specular sheen on Ivory vs Obsidian duo spreads */
+    $$('.duo-frame').forEach(fr=>{
+      fr.addEventListener('pointermove',e=>{
+        const r=fr.getBoundingClientRect();
+        const nx=(e.clientX-r.left)/r.width-.5;
+        const ny=(e.clientY-r.top)/r.height-.5;
+        fr.style.setProperty('--rx',(-ny*7).toFixed(2)+'deg');
+        fr.style.setProperty('--ry',(nx*8).toFixed(2)+'deg');
+        fr.style.setProperty('--sx',(e.clientX-r.left).toFixed(0)+'px');
+        fr.style.setProperty('--sy',(e.clientY-r.top).toFixed(0)+'px');
+        fr.style.setProperty('--sh','1');
+      });
+      fr.addEventListener('pointerleave',()=>{
+        fr.style.setProperty('--rx','0deg');
+        fr.style.setProperty('--ry','0deg');
+        fr.style.setProperty('--sh','0');
+      });
+    });
   }
 
   /* ---------------------------------------------------------------------
-     3. SCROLL-LINKED SCALE & DEPTH PARALLAX (Flagship Showcase + Parallax Frames)
+     3. SCROLL-LINKED SCALE, HERO DRIFT & DEPTH PARALLAX
      --------------------------------------------------------------------- */
   if(!reduce){
+    const heroH1=$('.hero h1');
     const scEls=$$('[data-scroll-scale]');
     const parEls=$$('[data-par]');
     let raf=0;
     const updateScroll=()=>{
       raf=0;
       const vh=innerHeight||900;
+      if(heroH1){
+        const hy=clamp(scrollY,0,vh*.85);
+        if(hy>2){
+          const p=hy/(vh*.85);
+          heroH1.style.transform=`translate3d(0,${(p*26).toFixed(1)}px,0)`;
+          heroH1.style.opacity=(1-p*.36).toFixed(3);
+        }else{
+          heroH1.style.transform='';
+          heroH1.style.opacity='';
+        }
+      }
       scEls.forEach(el=>{
         const r=el.getBoundingClientRect();
         const p=clamp(1-(r.top/(vh*.9)),0,1);

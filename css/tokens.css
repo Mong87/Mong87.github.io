@@ -1,106 +1,156 @@
-/* css/tokens.css: Unboxed Editorial Stone & Ink palette with single Cobalt/Crimson accents + Night Mode */
+/* css/tokens.css: Midnight Indigo & Crimson (Default) with High-Contrast Light Editorial Chapter + Full Light Mode toggle */
 :root{
-  color-scheme:light;
-  --bg:#F2EFEA;
-  --bg-alt:#EAE5DC;
-  --surf:#FAF8F4;
-  --surf-2:#E5DFD4;
-  --ink:#121110;
-  --ink-2:#524E48;
-  --mute:#857F76;
-  --line:rgba(18,17,16,.11);
-  --line-2:rgba(18,17,16,.22);
-  --nav-bg:rgba(242,239,234,.78);
+  color-scheme:dark;
+  --bg:#09090F;
+  --bg-alt:#10101A;
+  --surf:#151522;
+  --surf-2:#1F1F30;
+  --ink:#F4F1EA;
+  --ink-2:#B4AEC2;
+  --mute:#7D7890;
+  --line:rgba(244,241,234,.11);
+  --line-2:rgba(244,241,234,.22);
+  --nav-bg:rgba(9,9,15,.74);
 
-  /* Surgical restrained editorial accents (NEVER slapped on 40 pills!) */
-  --accent:#1D4ED8;
-  --accent-soft:rgba(29,78,216,.09);
-  --accent-bd:rgba(29,78,216,.28);
-  --cinema:#C81E2B;
+  /* Signature Midnight Indigo + JOMOKCINEMA Crimson accents */
+  --indigo:#8B7CFF;
+  --indigo-soft:rgba(139,124,255,.15);
+  --indigo-bd:rgba(139,124,255,.36);
+  --accent:#60A5FA;
+  --accent-soft:rgba(96,165,250,.15);
+  --accent-bd:rgba(96,165,250,.36);
+  --cinema:#E5484D;
+  --cinema-soft:rgba(229,72,77,.15);
 
   /* Schema semantic keys */
+  --pk:#F59E0B;
+  --pk-bg:rgba(245,158,11,.14);
+  --pk-bd:rgba(245,158,11,.36);
+  --fk:#60A5FA;
+  --fk-bg:rgba(96,165,250,.14);
+  --fk-bd:rgba(96,165,250,.34);
+  --ok:#4ADE80;
+  --ok-bg:rgba(74,222,128,.12);
+  --warn:#F87171;
+  --warn-bg:rgba(248,113,113,.14);
+  --warn-bd:rgba(248,113,113,.34);
+
+  /* Midnight Pro Schema Lab Canvas */
+  --draft-bg:#0D0D16;
+  --draft-dot:rgba(167,156,255,.16);
+  --draft-wire:rgba(244,241,234,.36);
+  --draft-mk:rgba(244,241,234,.68);
+  --draft-node:#161624;
+  --draft-head:#F4F1EA;
+  --draft-head-ink:#09090F;
+  --cli-bg:#12121D;
+
+  /* Luminous Midnight GitHub Contributions */
+  --lv0:#191927;
+  --lv1:#1B4332;
+  --lv2:#2D6A4F;
+  --lv3:#40916C;
+  --lv4:#74C69D;
+
+  --disp:"Bricolage Grotesque",system-ui,sans-serif;
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sh-float:0 34px 90px -20px rgba(0,0,0,.78),0 0 0 1px rgba(255,255,255,.06);
+  --sh-soft:0 20px 52px -18px rgba(0,0,0,.62);
+}
+
+/* High-Contrast Warm Ivory Editorial Chapter Break (used on #about in Midnight mode so scroll rhythm breathes!) */
+.sec-light{
+  color-scheme:light;
+  --bg:#F4F1EA;
+  --bg-alt:#EAE4D8;
+  --surf:#FAF8F3;
+  --surf-2:#E5DFD3;
+  --ink:#121114;
+  --ink-2:#4E4B56;
+  --mute:#817C89;
+  --line:rgba(18,17,20,.12);
+  --line-2:rgba(18,17,20,.24);
+  --indigo:#4F46E5;
+  --indigo-soft:rgba(79,70,229,.10);
+  --indigo-bd:rgba(79,70,229,.28);
+  --accent:#4F46E5;
+  --accent-soft:rgba(79,70,229,.10);
+  --accent-bd:rgba(79,70,229,.28);
+  --cinema:#C81E2B;
+  --ok:#15803D;
+  --sh-float:0 28px 66px -22px rgba(18,17,20,.30);
+  --sh-soft:0 16px 38px -18px rgba(18,17,20,.20);
+  background:var(--bg);
+  color:var(--ink);
+}
+
+/* Optional Full Light Mode when toggled via top bar Sun button */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#F4F1EA;
+  --bg-alt:#EAE4D8;
+  --surf:#FAF8F3;
+  --surf-2:#E4DDD0;
+  --ink:#121114;
+  --ink-2:#4E4B56;
+  --mute:#817C89;
+  --line:rgba(18,17,20,.11);
+  --line-2:rgba(18,17,20,.22);
+  --nav-bg:rgba(244,241,234,.80);
+
+  --indigo:#4F46E5;
+  --indigo-soft:rgba(79,70,229,.10);
+  --indigo-bd:rgba(79,70,229,.28);
+  --accent:#2563EB;
+  --accent-soft:rgba(37,99,235,.09);
+  --accent-bd:rgba(37,99,235,.28);
+  --cinema:#C81E2B;
+  --cinema-soft:rgba(200,30,43,.10);
+
   --pk:#A16207;
   --pk-bg:#FEF9E7;
   --pk-bd:rgba(161,98,7,.28);
-  --fk:#1D4ED8;
+  --fk:#2563EB;
   --fk-bg:#EFF6FF;
-  --fk-bd:rgba(29,78,216,.24);
+  --fk-bd:rgba(37,99,235,.24);
   --ok:#15803D;
   --ok-bg:#ECFDF3;
   --warn:#B91C1C;
   --warn-bg:#FEF2F2;
   --warn-bd:rgba(185,28,28,.24);
 
-  /* Pro Schema Lab drafting canvas */
-  --draft-bg:#F8F6F1;
-  --draft-dot:rgba(18,17,16,.14);
-  --draft-wire:rgba(18,17,16,.38);
-  --draft-mk:rgba(18,17,16,.62);
+  --draft-bg:#F8F5EE;
+  --draft-dot:rgba(79,70,229,.14);
+  --draft-wire:rgba(18,17,20,.38);
+  --draft-mk:rgba(18,17,20,.64);
   --draft-node:#FFFFFF;
-  --draft-head:#121110;
-  --draft-head-ink:#FAF8F4;
-  --cli-bg:#EFECE6;
+  --draft-head:#121114;
+  --draft-head-ink:#FAF8F3;
+  --cli-bg:#EFEBE2;
 
-  /* GitHub contribution levels */
   --lv0:#E4DFD4;
   --lv1:#C3DFB8;
   --lv2:#79BD76;
   --lv3:#2E8E49;
   --lv4:#165C2E;
 
-  --disp:"Bricolage Grotesque",system-ui,sans-serif;
-  --sans:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --ease:cubic-bezier(.19,1,.22,1);
-  --sh-float:0 28px 70px -24px rgba(18,17,16,.28);
-  --sh-soft:0 16px 40px -20px rgba(18,17,16,.18);
+  --sh-float:0 28px 70px -24px rgba(18,17,20,.26);
+  --sh-soft:0 16px 40px -20px rgba(18,17,20,.18);
 }
 
-:root[data-theme="night"]{
-  color-scheme:dark;
-  --bg:#111115;
-  --bg-alt:#17171D;
-  --surf:#1A1A21;
-  --surf-2:#25252F;
-  --ink:#F3EFE8;
-  --ink-2:#AFA99F;
-  --mute:#78736C;
-  --line:rgba(243,239,232,.10);
-  --line-2:rgba(243,239,232,.20);
-  --nav-bg:rgba(17,17,21,.76);
-
-  --accent:#60A5FA;
-  --accent-soft:rgba(96,165,250,.13);
-  --accent-bd:rgba(96,165,250,.32);
-  --cinema:#E5484D;
-
-  --pk:#F59E0B;
-  --pk-bg:rgba(245,158,11,.13);
-  --pk-bd:rgba(245,158,11,.34);
-  --fk:#60A5FA;
-  --fk-bg:rgba(96,165,250,.13);
-  --fk-bd:rgba(96,165,250,.32);
-  --ok:#4ADE80;
-  --ok-bg:rgba(74,222,128,.12);
-  --warn:#F87171;
-  --warn-bg:rgba(248,113,113,.13);
-  --warn-bd:rgba(248,113,113,.32);
-
-  --draft-bg:#14141A;
-  --draft-dot:rgba(243,239,232,.13);
-  --draft-wire:rgba(243,239,232,.36);
-  --draft-mk:rgba(243,239,232,.66);
-  --draft-node:#1C1C24;
-  --draft-head:#F3EFE8;
-  --draft-head-ink:#111115;
-  --cli-bg:#16161C;
-
-  --lv0:#21212B;
-  --lv1:#1B4332;
-  --lv2:#2D6A4F;
-  --lv3:#40916C;
-  --lv4:#74C69D;
-
-  --sh-float:0 32px 84px -20px rgba(0,0,0,.72);
-  --sh-soft:0 18px 46px -18px rgba(0,0,0,.55);
+/* Adaptive Light Frosted Top Bar when scrolling over the bright About chapter */
+.top-wrap.over-light{
+  --nav-bg:rgba(244,241,234,.84);
+  --ink:#121114;
+  --ink-2:#4E4B56;
+  --mute:#817C89;
+  --line:rgba(18,17,20,.12);
+  --line-2:rgba(18,17,20,.24);
+  --surf:#FAF8F3;
+  --indigo:#4F46E5;
+  --indigo-bd:rgba(79,70,229,.28);
+  --cinema:#C81E2B;
+  color:#121114;
 }

@@ -445,7 +445,7 @@ const SP='cubic-bezier(.19,1,.22,1)';
     <g font-family="JetBrains Mono, monospace">
       <g transform="translate(12,20)"><rect width="136" height="64" rx="6" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="136" height="22" rx="6" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">supplier</text><text x="10" y="38" fill="var(--pk)" font-size="8" font-weight="600">PK id_supplier</text><text x="10" y="52" fill="var(--ink-2)" font-size="8">name · contact</text></g>
       <g transform="translate(202,20)"><rect width="140" height="64" rx="6" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="140" height="22" rx="6" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">purchase_order</text><text x="10" y="38" fill="var(--pk)" font-size="8" font-weight="600">PK id_order</text><text x="10" y="52" fill="var(--accent)" font-size="8">FK id_supplier</text></g>
-      <g transform="translate(394,20)"><rect width="134" height="68" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/><rect width="134" height="22" rx="6" fill="var(--accent)"/><text x="10" y="14.5" fill="#FFFFFF" font-size="9" font-weight="600">goods_receipt</text><text x="10" y="38" fill="var(--pk)" font-size="8" font-weight="600">PK id_receipt</text><text x="10" y="50" fill="var(--accent)" font-size="8">FK id_order · id_mat</text><text x="10" y="62" fill="var(--ink-2)" font-size="7.6">qty · receipt_date</text></g>
+      <g transform="translate(394,20)"><rect width="134" height="68" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/><rect width="134" height="22" rx="6" fill="var(--accent)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">goods_receipt</text><text x="10" y="38" fill="var(--pk)" font-size="8" font-weight="600">PK id_receipt</text><text x="10" y="50" fill="var(--accent)" font-size="8">FK id_order · id_mat</text><text x="10" y="62" fill="var(--ink-2)" font-size="7.6">qty · receipt_date</text></g>
       <g transform="translate(12,128)"><rect width="136" height="64" rx="6" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="136" height="22" rx="6" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">material</text><text x="10" y="38" fill="var(--pk)" font-size="8" font-weight="600">PK id_material</text><text x="10" y="52" fill="var(--ink-2)" font-size="8">name · unit · stock</text></g>
       <g transform="translate(202,128)"><rect width="140" height="64" rx="6" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="140" height="22" rx="6" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">requisition</text><text x="10" y="38" fill="var(--pk)" font-size="8" font-weight="600">PK id_req</text><text x="10" y="52" fill="var(--accent)" font-size="8">FK id_material · qty</text></g>
       <g transform="translate(394,128)"><rect width="134" height="64" rx="6" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="134" height="22" rx="6" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">stock_issue</text><text x="10" y="38" fill="var(--pk)" font-size="8" font-weight="600">PK id_issue</text><text x="10" y="52" fill="var(--accent)" font-size="8">FK id_req · date</text></g>
@@ -455,13 +455,13 @@ const SP='cubic-bezier(.19,1,.22,1)';
   const paySvg=`<svg viewBox="0 0 540 215" role="img" aria-label="Payroll Slip UNF to 3NF normalization">
     <defs><marker id="pay-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="var(--accent)" stroke-width="1.3"/></marker></defs>
     <g font-family="JetBrains Mono, monospace">
-      <g transform="translate(12,30)"><rect width="166" height="154" rx="6" fill="var(--warn-bg)" stroke="var(--warn-bd)"/><rect width="166" height="23" rx="6" fill="var(--warn)"/><text x="10" y="15" fill="#FFFFFF" font-size="9" font-weight="600">UNF · payroll_raw</text><text x="10" y="42" fill="var(--pk)" font-size="8" font-weight="600">PK id_slip</text><text x="10" y="58" fill="var(--warn)" font-size="8">× employee_name (dup)</text><text x="10" y="74" fill="var(--warn)" font-size="8">× job_title (dup)</text><text x="10" y="90" fill="var(--warn)" font-size="8">× base_salary (dup)</text><text x="10" y="108" fill="var(--ink-2)" font-size="8">period · component</text><text x="10" y="124" fill="var(--ink-2)" font-size="8">amount</text></g>
+      <g transform="translate(12,30)"><rect width="166" height="154" rx="6" fill="var(--warn-bg)" stroke="var(--warn-bd)"/><rect width="166" height="23" rx="6" fill="var(--warn)"/><text x="10" y="15" fill="var(--draft-head-ink)" font-size="9" font-weight="600">UNF · payroll_raw</text><text x="10" y="42" fill="var(--pk)" font-size="8" font-weight="600">PK id_slip</text><text x="10" y="58" fill="var(--warn)" font-size="8">× employee_name (dup)</text><text x="10" y="74" fill="var(--warn)" font-size="8">× job_title (dup)</text><text x="10" y="90" fill="var(--warn)" font-size="8">× base_salary (dup)</text><text x="10" y="108" fill="var(--ink-2)" font-size="8">period · component</text><text x="10" y="124" fill="var(--ink-2)" font-size="8">amount</text></g>
       <g fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4 3"><path d="M180 107 H222" marker-end="url(#pay-arr)"/></g>
       <text x="187" y="97" fill="var(--accent)" font-size="8.5" font-weight="700">3NF</text>
       <g transform="translate(230,20)"><rect width="142" height="78" rx="6" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="142" height="22" rx="6" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">position</text><text x="10" y="39" fill="var(--pk)" font-size="8" font-weight="600">PK id_position</text><text x="10" y="54" fill="var(--ink-2)" font-size="8">title · base_salary</text></g>
       <g transform="translate(386,20)"><rect width="142" height="78" rx="6" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="142" height="22" rx="6" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">employee</text><text x="10" y="39" fill="var(--pk)" font-size="8" font-weight="600">PK id_employee</text><text x="10" y="54" fill="var(--accent)" font-size="8">FK id_position</text></g>
       <g transform="translate(230,116)"><rect width="142" height="78" rx="6" fill="var(--draft-node)" stroke="var(--line-2)"/><rect width="142" height="22" rx="6" fill="var(--draft-head)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">payslip</text><text x="10" y="39" fill="var(--pk)" font-size="8" font-weight="600">PK id_slip</text><text x="10" y="54" fill="var(--accent)" font-size="8">FK id_employee</text></g>
-      <g transform="translate(386,116)"><rect width="142" height="78" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/><rect width="142" height="22" rx="6" fill="var(--accent)"/><text x="10" y="14.5" fill="#FFFFFF" font-size="9" font-weight="600">payslip_item</text><text x="10" y="39" fill="var(--pk)" font-size="8" font-weight="600">PK id_item</text><text x="10" y="54" fill="var(--accent)" font-size="8">FK id_slip · amount</text></g>
+      <g transform="translate(386,116)"><rect width="142" height="78" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/><rect width="142" height="22" rx="6" fill="var(--accent)"/><text x="10" y="14.5" fill="var(--draft-head-ink)" font-size="9" font-weight="600">payslip_item</text><text x="10" y="39" fill="var(--pk)" font-size="8" font-weight="600">PK id_item</text><text x="10" y="54" fill="var(--accent)" font-size="8">FK id_slip · amount</text></g>
     </g>
   </svg>`;
 
@@ -549,9 +549,9 @@ const SP='cubic-bezier(.19,1,.22,1)';
     }else if(art==='habit'){
       const im=mk('img','pm-img');im.src=p.img;im.alt='Habit Tracker live screenshot';st.append(im);
     }else if(art==='telemetry'){
-      const isNight=root.dataset.theme==='night';
-      const tabs=mk('div','pm-tabs',`<button type="button" data-m="light" aria-pressed="${!isNight}">Light SVG</button><button type="button" data-m="dark" aria-pressed="${isNight}">Dark SVG</button>`);
-      const im=mk('img','pm-svg'+(isNight?' dark':''));im.src=isNight?p.imgDark:p.imgLight;im.alt='Mong87 Profile Telemetry SVG';
+      const isLight=root.dataset.theme==='light';
+      const tabs=mk('div','pm-tabs',`<button type="button" data-m="dark" aria-pressed="${!isLight}">Dark SVG</button><button type="button" data-m="light" aria-pressed="${isLight}">Light SVG</button>`);
+      const im=mk('img','pm-svg'+(isLight?'':' dark'));im.src=isLight?p.imgLight:p.imgDark;im.alt='Mong87 Profile Telemetry SVG';
       tabs.onclick=e=>{
         const b=e.target.closest('button');if(!b)return;
         const dark=b.dataset.m==='dark';
@@ -581,9 +581,9 @@ const SP='cubic-bezier(.19,1,.22,1)';
   }
 
   /* =====================================================================
-     UNBOXED EDITORIAL WORK SPREADS (01 JOMOKCINEMA + 02 HABIT + 03 TELEMETRY)
+     UNBOXED EDITORIAL WORK SPREADS (01 JOMOKCINEMA + 02 HABIT IVORY + 03 TELEMETRY OBSIDIAN)
      ===================================================================== */
-  const isNightInit=root.dataset.theme==='night';
+  const isLightInit=root.dataset.theme==='light';
   if(spreadsHost&&CFG.projects.length>=3){
     const jm=CFG.projects[0],hb=CFG.projects[1],tl=CFG.projects[2];
     spreadsHost.innerHTML=`
@@ -613,7 +613,7 @@ const SP='cubic-bezier(.19,1,.22,1)';
 
       <div class="duo-spread rv">
         <article class="duo-item">
-          <div class="duo-frame" data-inspect="1" data-cur="Inspect">
+          <div class="duo-frame is-ivory" data-inspect="1" data-cur="Inspect">
             <img src="${hb.img}" alt="Habit Tracker live web application" loading="lazy">
           </div>
           <div class="duo-txt">
@@ -628,8 +628,8 @@ const SP='cubic-bezier(.19,1,.22,1)';
         </article>
 
         <article class="duo-item">
-          <div class="duo-frame is-svg" data-inspect="2" data-cur="Inspect">
-            <img id="proj-tel-img" src="${isNightInit?tl.imgDark:tl.imgLight}" alt="Mong87 automated GitHub and WakaTime telemetry SVG" loading="lazy">
+          <div class="duo-frame is-svg is-obsidian" data-inspect="2" data-cur="Inspect">
+            <img id="proj-tel-img" src="${isLightInit?tl.imgLight:tl.imgDark}" alt="Mong87 automated GitHub and WakaTime telemetry SVG" loading="lazy">
           </div>
           <div class="duo-txt">
             <h3>${tl.t}</h3>
@@ -665,7 +665,7 @@ const SP='cubic-bezier(.19,1,.22,1)';
     hf.classList.toggle('is-svg',p.artifact==='telemetry');
     if(p.artifact==='jomokcinema')hf.innerHTML=`<img src="${p.imgHome}" alt="">`;
     else if(p.artifact==='habit')hf.innerHTML=`<img src="${p.img}" alt="">`;
-    else if(p.artifact==='telemetry')hf.innerHTML=`<img src="${root.dataset.theme==='night'?p.imgDark:p.imgLight}" alt="">`;
+    else if(p.artifact==='telemetry')hf.innerHTML=`<img src="${root.dataset.theme==='light'?p.imgLight:p.imgDark}" alt="">`;
     else if(p.artifact==='gradecli')hf.innerHTML=cliPreviewHtml;
     else if(p.artifact==='inventory')hf.innerHTML=`<div class="hf-pad">${invSvg}</div>`;
     else hf.innerHTML=`<div class="hf-pad">${paySvg}</div>`;

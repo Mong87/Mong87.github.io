@@ -1,13 +1,16 @@
-/* css/projects.css: Unboxed Editorial Flagship Spreads, Parallax Dual-Frame JOMOKCINEMA,
-   Minimal Hairline Archive Index with Floating Spring Preview, and Clean Project Inspector Modal */
+/* css/projects.css: Midnight Cinema JOMOKCINEMA Spread, High-Contrast Light vs Dark Duo Spreads with 3D Tilt,
+   Kinetic Hairline Archive with Floating Preview, and Clean Project Inspector Modal */
 
-/* Flagship Scroll-Expanding Spread (JOMOKCINEMA) — ZERO card border, pure art direction */
-.flagship{margin-bottom:clamp(56px,8vh,96px)}
+.flagship{margin-bottom:clamp(60px,8.5vh,104px)}
 .flag-stage{
   position:relative;overflow:hidden;
   border-radius:var(--rad-dyn,16px);
-  background:radial-gradient(110% 100% at 15% 10%,#211A1B 0%,#121011 58%,#0C0B0C 100%);
-  padding:clamp(22px,3.6vw,54px);
+  background:
+    radial-gradient(85% 90% at 14% 12%,rgba(229,72,77,.18) 0%,transparent 55%),
+    radial-gradient(75% 85% at 88% 84%,rgba(116,84,255,.16) 0%,transparent 58%),
+    linear-gradient(145deg,#17131B 0%,#0E0D14 54%,#0A090F 100%);
+  border:1px solid rgba(255,255,255,.08);
+  padding:clamp(24px,3.8vw,56px);
   transform:scale(var(--sc,1));
   transform-origin:center top;
   will-change:transform,border-radius;
@@ -16,47 +19,41 @@
 .flag-stage::before{
   content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
   opacity:var(--spot,0);transition:opacity .35s;
-  background:radial-gradient(520px circle at var(--sx,50%) var(--sy,50%),rgba(229,72,77,.14),transparent 65%);
+  background:radial-gradient(560px circle at var(--sx,50%) var(--sy,50%),rgba(229,72,77,.18),transparent 64%);
 }
 .flag-composition{
   position:relative;z-index:2;
   display:grid;
   grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
-  gap:clamp(16px,2.4vw,34px);
+  gap:clamp(18px,2.6vw,36px);
   align-items:center;
+  perspective:1100px;
 }
 .flag-shot{
-  border-radius:10px;overflow:hidden;
-  box-shadow:0 32px 80px -20px rgba(0,0,0,.78),0 0 0 1px rgba(255,255,255,.08);
+  border-radius:11px;overflow:hidden;
+  box-shadow:0 36px 86px -18px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.10);
   transform:translate3d(0,var(--py,0px),0);
-  transition:transform .5s var(--ease);
+  transition:transform .55s var(--ease),box-shadow .45s var(--ease);
   will-change:transform;
 }
 .flag-shot img{width:100%;height:auto;display:block}
-.flag-shot.secondary{
-  margin-top:clamp(18px,3.2vw,44px);
-}
-.flag-stage:hover .flag-shot.primary{transform:translate3d(0,calc(var(--py,0px) - 4px),0) scale(1.01)}
-.flag-stage:hover .flag-shot.secondary{transform:translate3d(0,calc(var(--py,0px) + 4px),0) scale(1.015)}
+.flag-shot.secondary{margin-top:clamp(18px,3.2vw,44px)}
+.flag-stage:hover .flag-shot.primary{transform:translate3d(0,calc(var(--py,0px) - 5px),14px) rotateY(2deg) scale(1.012)}
+.flag-stage:hover .flag-shot.secondary{transform:translate3d(0,calc(var(--py,0px) + 5px),22px) rotateY(-2.5deg) scale(1.018)}
 
 .spread-info{
   display:grid;
   grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
   gap:16px 48px;align-items:start;
-  padding-top:clamp(20px,2.8vh,30px);
+  padding-top:clamp(22px,3vh,32px);
 }
 .spread-title h3{
   margin:0;
-  font:700 clamp(1.55rem,2.6vw,2.35rem)/1.05 var(--disp);
+  font:700 clamp(1.6rem,2.7vw,2.45rem)/1.05 var(--disp);
   letter-spacing:-.035em;color:var(--ink);
 }
-.spread-meta{
-  display:block;margin-top:8px;
-  font:400 .8rem var(--mono);color:var(--mute);
-}
-.spread-desc p{
-  margin:0 0 18px;font-size:.97rem;line-height:1.68;color:var(--ink-2);max-width:54ch;
-}
+.spread-meta{display:block;margin-top:8px;font:400 .8rem var(--mono);color:var(--mute)}
+.spread-desc p{margin:0 0 18px;font-size:.98rem;line-height:1.68;color:var(--ink-2);max-width:54ch}
 .spread-links{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .spread-links a,.spread-links button{
   background:none;border:0;padding:0 0 3px;cursor:pointer;
@@ -64,60 +61,78 @@
   border-bottom:1.5px solid var(--line-2);
   transition:border-color .18s,color .18s;
 }
-.spread-links a:hover,.spread-links button:hover{border-bottom-color:var(--ink)}
+.spread-links a:hover,.spread-links button:hover{border-bottom-color:var(--cinema)}
 
-/* Secondary Unboxed Side-by-Side Real-Work Spreads (Habit Tracker + Mong87 Telemetry) */
+/* High-Contrast Side-by-Side Duo Spreads (Bright Ivory Habit Studio vs Deep Obsidian Telemetry Studio!) */
 .duo-spread{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:clamp(28px,3.6vw,48px);
-  margin-bottom:clamp(60px,8vh,104px);
+  margin-bottom:clamp(64px,8.5vh,108px);
 }
-.duo-item{display:flex;flex-direction:column;gap:18px}
+.duo-item{display:flex;flex-direction:column;gap:18px;perspective:1000px}
 .duo-frame{
-  position:relative;overflow:hidden;border-radius:14px;
-  background:var(--bg-alt);
-  padding:clamp(18px,2.4vw,30px);
+  position:relative;overflow:hidden;border-radius:16px;
+  padding:clamp(18px,2.5vw,32px);
   aspect-ratio:16/11;
   display:grid;place-items:center;
   cursor:pointer;
-  transition:background-color .3s;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .38s var(--ease),box-shadow .38s var(--ease);
+  will-change:transform;
+}
+/* Deliberate Bright Ivory studio stage for Habit Tracker so it POPS against Midnight ground! */
+.duo-frame.is-ivory{
+  background:linear-gradient(155deg,#F6F3EC 0%,#EAE4D7 100%);
+  box-shadow:0 28px 66px -22px rgba(0,0,0,.55);
+}
+/* Deep Indigo-Obsidian stage for Mong87 Dark Telemetry SVG */
+.duo-frame.is-obsidian{
+  background:radial-gradient(90% 90% at 80% 15%,rgba(139,124,255,.16),transparent 60%),linear-gradient(155deg,#171625 0%,#0E0E17 100%);
+  border:1px solid rgba(255,255,255,.09);
+  box-shadow:0 28px 66px -22px rgba(0,0,0,.62);
+}
+:root[data-theme="light"] .duo-frame.is-obsidian{
+  background:var(--bg-alt);border-color:var(--line);box-shadow:var(--sh-soft);
+}
+.duo-frame::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  opacity:var(--sh,0);transition:opacity .3s;
+  background:radial-gradient(360px circle at var(--sx,50%) var(--sy,50%),rgba(255,255,255,.16),transparent 65%);
 }
 .duo-frame img{
   width:100%;height:100%;object-fit:cover;object-position:top center;
-  border-radius:8px;box-shadow:var(--sh-soft);
+  border-radius:9px;box-shadow:0 18px 44px -16px rgba(0,0,0,.35);
   transition:transform .65s var(--ease);
 }
-.duo-frame.is-svg img{object-fit:contain;object-position:center;padding:10px;background:#FFFFFF}
-:root[data-theme="night"] .duo-frame.is-svg img{background:#0D1117}
+.duo-frame.is-svg img{object-fit:contain;object-position:center;padding:10px;background:#0D1117}
+:root[data-theme="light"] .duo-frame.is-svg img{background:#FFFFFF}
 .duo-frame:hover img{transform:scale(1.028)}
 
 .duo-txt h3{
-  margin:0;font:700 clamp(1.25rem,1.8vw,1.65rem)/1.12 var(--disp);
+  margin:0;font:700 clamp(1.28rem,1.9vw,1.7rem)/1.12 var(--disp);
   letter-spacing:-.028em;color:var(--ink);
 }
 .duo-txt .spread-meta{margin-top:4px;font-size:.77rem}
-.duo-txt p{margin:10px 0 14px;font-size:.92rem;line-height:1.62;color:var(--ink-2);max-width:48ch}
+.duo-txt p{margin:10px 0 14px;font-size:.93rem;line-height:1.62;color:var(--ink-2);max-width:48ch}
 
-/* Clean Hairline Technical Archive (Grade CLI, Inventory 3NF, Payroll 3NF + Filter) */
+/* Clean Hairline Technical Archive with Gradient Sweep & Spring Floating Preview */
 .arc-head{
   display:flex;justify-content:space-between;align-items:baseline;
   gap:16px 28px;flex-wrap:wrap;
   padding-bottom:16px;border-bottom:1px solid var(--line-2);
 }
-.arc-head h3{
-  margin:0;font:600 1.05rem var(--disp);letter-spacing:-.02em;color:var(--ink);
-}
+.arc-head h3{margin:0;font:600 1.05rem var(--disp);letter-spacing:-.02em;color:var(--ink)}
 .chips{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .chips button{
   position:relative;background:none;border:0;padding:4px 0;cursor:pointer;
-  font:500 .84rem var(--sans);color:var(--mute);
-  transition:color .18s;
+  font:500 .84rem var(--sans);color:var(--mute);transition:color .18s;
 }
 .chips button small{font:400 .72rem var(--mono);margin-left:4px;opacity:.75}
 .chips button::after{
   content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;
-  background:var(--ink);transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--cinema),var(--indigo));
+  transform:scaleX(0);transform-origin:0 50%;
   transition:transform .28s var(--ease);
 }
 .chips button:hover,.chips button[aria-pressed="true"]{color:var(--ink)}
@@ -125,19 +140,26 @@
 
 .plist{display:flex;flex-direction:column}
 .prow{
-  width:100%;display:grid;
+  position:relative;width:100%;display:grid;
   grid-template-columns:34px minmax(0,1.2fr) minmax(0,.85fr) auto;
   gap:12px 22px;align-items:center;
-  padding:clamp(18px,2.4vh,26px) 0;
+  padding:clamp(18px,2.5vh,26px) 0;
   border:0;border-bottom:1px solid var(--line);
   background:transparent;text-align:left;cursor:pointer;
-  transition:border-color .2s;
+  transition:border-color .22s;
 }
+.prow::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;
+  background:linear-gradient(90deg,var(--cinema),var(--indigo));
+  transform:scaleX(0);transform-origin:0 50%;
+  transition:transform .42s var(--ease);
+}
+.prow:hover::after{transform:scaleX(1)}
 .prow-num{font:400 .74rem var(--mono);color:var(--mute)}
 .prow.off{display:none}
-.prow.hit{border-bottom-color:var(--accent)}
+.prow.hit{border-bottom-color:var(--indigo)}
 .prow-title{
-  font:700 clamp(1.18rem,2vw,1.72rem)/1.12 var(--disp);
+  font:700 clamp(1.18rem,2vw,1.74rem)/1.12 var(--disp);
   letter-spacing:-.03em;color:var(--ink);
   transition:transform .38s var(--ease),color .2s;
 }
@@ -147,15 +169,13 @@
   display:inline-flex;align-items:center;gap:14px;
   font:500 .84rem var(--sans);color:var(--ink-2);white-space:nowrap;
 }
-.prow-go em{
-  font-style:normal;transition:transform .28s var(--ease),color .2s;
-}
-.prow:hover .prow-go em{transform:translateX(4px);color:var(--ink)}
+.prow-go em{font-style:normal;transition:transform .28s var(--ease),color .2s}
+.prow:hover .prow-go em{transform:translateX(5px);color:var(--cinema)}
 
-/* Floating Spring Hover Preview Card for Archive Rows */
+/* Floating Spring Hover Preview Card */
 .hover-float{
   position:fixed;top:0;left:0;z-index:70;pointer-events:none;
-  width:380px;border-radius:12px;overflow:hidden;
+  width:386px;border-radius:13px;overflow:hidden;
   background:var(--surf);border:1px solid var(--line-2);
   box-shadow:var(--sh-float);
   opacity:0;transform:translate3d(-999px,-999px,0) scale(.94);
@@ -164,12 +184,11 @@
 }
 .hover-float.on{opacity:1}
 .hover-float img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center;display:block}
-.hover-float.is-svg img{object-fit:contain;padding:12px;background:#FFFFFF}
-:root[data-theme="night"] .hover-float.is-svg img{background:#0D1117}
+.hover-float.is-svg img{object-fit:contain;padding:12px;background:#0D1117}
+:root[data-theme="light"] .hover-float.is-svg img{background:#FFFFFF}
 .hover-float .hf-pad{padding:14px;background:var(--draft-bg)}
 .hover-float .hf-pad svg{width:100%;height:auto}
 
-/* Theme-aware CLI preview inside hover-float & modal */
 .pvis-cli{
   padding:16px;background:var(--cli-bg);font-family:var(--mono);color:var(--ink);
   display:flex;flex-direction:column;gap:10px;
@@ -185,16 +204,16 @@
 .pvis-cli-tbl .pass{color:var(--ok);font-weight:600}
 
 /* =====================================================================
-   CLEAN PROJECT INSPECTOR MODAL (<dialog id="pmodal">)
+   PROJECT INSPECTOR MODAL (<dialog id="pmodal">)
    ===================================================================== */
 #pmodal{
   width:min(960px,calc(100vw - 28px));max-height:calc(100vh - 36px);
   margin:auto;padding:0;overflow:auto;
   border:1px solid var(--line-2);border-radius:16px;
   background:var(--surf);color:var(--ink);
-  box-shadow:0 36px 100px -20px rgba(0,0,0,.44);
+  box-shadow:0 36px 100px -20px rgba(0,0,0,.64);
 }
-#pmodal::backdrop{background:rgba(14,14,18,.58);backdrop-filter:blur(8px)}
+#pmodal::backdrop{background:rgba(7,7,12,.72);backdrop-filter:blur(10px)}
 .pm-hd{
   position:sticky;top:0;z-index:4;
   display:flex;justify-content:space-between;align-items:center;gap:16px;
