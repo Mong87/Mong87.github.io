@@ -95,17 +95,30 @@
 }
 .ln.dr,.mk.dr{
   stroke-dasharray:var(--len);stroke-dashoffset:var(--len);
-  animation:draw .55s var(--ease) var(--d,0s) forwards;
+  animation:draw .72s var(--spring) var(--d,0s) forwards;
 }
 @keyframes draw{to{stroke-dashoffset:0}}
 
 .pulse{
-  fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;
-  stroke-dasharray:8 180;opacity:0;transition:opacity .2s;
+  fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;
+  stroke-dasharray:8 210;opacity:.34;transition:opacity .25s,stroke-width .25s;
+  animation:flow 3.6s linear var(--pd,0s) infinite;
+}
+.stage.hl .pulse{opacity:.06}
+.stage.hl .pulse.on{
+  opacity:.98;stroke-width:2.7;
+  animation:flow 1.85s linear var(--pd,0s) infinite;
   filter:drop-shadow(0 0 6px var(--accent));
 }
-.stage.hl .pulse.on{opacity:.96;animation:flow 2.1s linear var(--pd,0s) infinite}
-@keyframes flow{from{stroke-dashoffset:188}to{stroke-dashoffset:0}}
+@keyframes flow{from{stroke-dashoffset:218}to{stroke-dashoffset:0}}
+
+@keyframes nodePop{
+  from{opacity:0;transform:translate3d(var(--x,0px),calc(var(--y,0px) + 14px),0) scale(.92)}
+  to{opacity:1;transform:translate3d(var(--x,0px),var(--y,0px),0) scale(1)}
+}
+.en-node.pop,.tb.pop{
+  animation:nodePop .56s var(--spring) var(--nd,0s) backwards;
+}
 
 .lt{font:600 10.5px var(--mono);fill:var(--ink-2);transition:fill .18s,opacity .18s}
 .dm polygon{

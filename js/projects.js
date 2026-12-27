@@ -326,7 +326,7 @@ const SP='cubic-bezier(.19,1,.22,1)';
     nxc.hidden=!LS;nx.textContent=j<LS?'Next: '+p.s[j+1][0]+' \u2192':'\u2190 Start over';
     const fk=T.reduce((n,t)=>n+t.c.filter(c=>c.r).length,0);
     $('.lab-nfo',a).innerHTML=`<b>${T.length}</b> ${T.length===1?'table':'tables'} &middot; <b>${fk}</b> ${fk===1?'relation':'relations'}${p.s[j][2]?' &mdash; '+p.s[j][2]:''}`;
-    $('.lg',a).innerHTML=LG[v]+(g&&j?' Nodes tinted in <i>violet</i> are newly introduced or split at this stage.':'');
+    $('.lg',a).innerHTML=LG[v]+(g&&j?' Nodes tinted in <i>blue</i> are newly introduced or split at this stage.':'');
     const tbkL=$('.tbk-l',a);
     if(tbkL)tbkL.innerHTML=`<span><b>${p.t}</b></span><span>${VN[v]}</span><span>${p.s[j][0]}</span>`;
     if(!g){a._pv=v;return}
@@ -343,14 +343,39 @@ const SP='cubic-bezier(.19,1,.22,1)';
     stage.setAttribute('role','region');stage.setAttribute('aria-label',(v==='erd'?'Interactive ERD canvas: ':'Interactive LRS canvas: ')+T.map(t=>t.n).join(', '));
     a._fitCam();
 
+    const playEntrance=()=>{
+      if(reduce)return;
+      $$('[data-n]',nodes).forEach((el,k)=>{
+        el.classList.remove('pop');
+        void el.offsetWidth;
+        el.style.setProperty('--nd',(k*.042).toFixed(2)+'s');
+        el.classList.add('pop');
+        el.addEventListener('animationend',()=>el.classList.remove('pop'),{once:true});
+      });
+      $$('.ln,.mk',svg).forEach((pEl,k)=>{
+        try{
+          const l=Math.ceil(pEl.getTotalLength());
+          if(l>0){
+            pEl.classList.remove('dr');
+            void pEl.offsetWidth;
+            pEl.style.setProperty('--len',l);
+            pEl.style.setProperty('--d',(0.08+k*.026).toFixed(2)+'s');
+            pEl.classList.add('dr');
+          }
+        }catch(e){}
+      });
+    };
+    a._playEntrance=playEntrance;
+
     if(old&&!reduce){
       $$('[data-n]',nodes).forEach(el=>{
         const n=el.dataset.n,t=L.T.find(x=>x.n===n),c=el.dataset.cols.split(',');let o=old[n];
         if(!o){let m=0;for(const k in old){const q=old[k].c.filter(z=>c.includes(z)).length;if(q>m){m=q;o=old[k]}}}
-        if(o){const z=a._cam.is3d?36:0;el.animate([{transform:`translate3d(${r1(o.x)}px,${r1(o.y)}px,${z}px) scale(.92)`,opacity:old[n]?1:.2},{transform:`translate3d(${r1(t.x)}px,${r1(t.y)}px,${z}px) scale(1)`,opacity:1}],{duration:520,easing:SP})}
+        if(o){const z=a._cam.is3d?36:0;el.animate([{transform:`translate3d(${r1(o.x)}px,${r1(o.y)}px,${z}px) scale(.92)`,opacity:old[n]?1:.2},{transform:`translate3d(${r1(t.x)}px,${r1(t.y)}px,${z}px) scale(1)`,opacity:1}],{duration:540,easing:SP})}
       });
+      $$('.ln,.mk',svg).forEach((pEl,k)=>{try{const l=Math.ceil(pEl.getTotalLength());if(l>0){pEl.style.setProperty('--len',l);pEl.style.setProperty('--d',(0.08+k*.024).toFixed(2)+'s');pEl.classList.add('dr')}}catch(e){}});
     }else if(!reduce){
-      $$('.ln,.mk',svg).forEach((p,k)=>{try{const l=Math.ceil(p.getTotalLength());if(l>0){p.style.setProperty('--len',l);p.style.setProperty('--d',(0.06+k*.03).toFixed(2)+'s');p.classList.add('dr')}}catch(e){}});
+      playEntrance();
     }
     a._pos={};L.T.forEach(t=>a._pos[t.n]={x:t.x,y:t.y,c:t.c.map(c=>c.n)});a._pv=v;
   }
@@ -358,6 +383,15 @@ const SP='cubic-bezier(.19,1,.22,1)';
   /* Mount Schema Lab Workbench */
   const schemaProjects=CFG.projects.map((p,idx)=>({p,idx})).filter(x=>x.p.s&&x.p.s.length);
   let slabEl=null;
+
+  if(slabHost){
+    let playedOnReveal=false;
+    slabHost.addEventListener('reveal',()=>{
+      if(playedOnReveal||!slabEl||!slabEl._playEntrance)return;
+      playedOnReveal=true;
+      slabEl._playEntrance();
+    });
+  }
 
   const openSchema=projIdx=>{
     const found=schemaProjects.findIndex(x=>x.idx===projIdx);

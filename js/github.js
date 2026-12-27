@@ -70,15 +70,24 @@ const ghRun=async()=>{
     const own=data.r.filter(x=>!x.fork);
     const sinceYear=data.u.created_at?String(new Date(data.u.created_at).getFullYear()):'2025';
     const target={repos:data.u.public_repos,followers:data.u.followers};
-    $$('[data-n]',box).forEach(el=>{
-      const k=el.dataset.n;
-      if(k==='since'){el.textContent=sinceYear;return}
-      const to=target[k]||0;
-      if(reduce||!to){el.textContent=to;return}
-      const t0=performance.now(),dur=650;
-      const step=now=>{const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(step)};
-      requestAnimationFrame(step);
-    });
+    const runCounters=()=>{
+      $$('[data-n]',box).forEach(el=>{
+        const k=el.dataset.n;
+        if(k==='since'){el.textContent=sinceYear;return}
+        const to=target[k]||0;
+        if(reduce||!to){el.textContent=to;return}
+        const t0=performance.now(),dur=780;
+        const step=now=>{const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,4);el.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(step)};
+        requestAnimationFrame(step);
+      });
+    };
+    const actCard=box.closest('.act-card');
+    if(!actCard||actCard.classList.contains('in')||reduce){
+      runCounters();
+    }else{
+      $$('[data-n]',box).forEach(el=>{el.textContent=el.dataset.n==='since'?sinceYear:'0'});
+      actCard.addEventListener('reveal',runCounters,{once:true});
+    }
 
     const L={};own.forEach(r=>{if(r.language)L[r.language]=(L[r.language]||0)+1});
     const top=Object.entries(L).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([n])=>n);
@@ -151,7 +160,8 @@ const ghRun=async()=>{
         lastMo=mo;lastCol=col;
       }
       const lbl=`${d.count?d.count+(d.count===1?' contribution':' contributions'):'No contributions'} \u00B7 ${fmtDate(d.date)}`;
-      rects+=`<rect class="cm-cell" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2" fill="var(--lv${lv})" data-tip="${lbl}"><title>${lbl}</title></rect>`;
+      const cd=Math.min(col*10+row*12,560);
+      rects+=`<rect class="cm-cell" style="--cd:${cd}ms" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2" fill="var(--lv${lv})" data-tip="${lbl}"><title>${lbl}</title></rect>`;
     });
 
     const dlbls=`<text class="cm-lbl" x="0" y="${oy+1*step+8}">Mon</text><text class="cm-lbl" x="0" y="${oy+3*step+8}">Wed</text><text class="cm-lbl" x="0" y="${oy+5*step+8}">Fri</text>`;
@@ -201,10 +211,10 @@ const ghRun=async()=>{
     if(wTot)wTot.textContent=(total?fmtM(total)+' \u00B7 ':'')+'Last 7 days';
     if(wPeak)wPeak.textContent=peak&&peak.mins?`Peak: ${peak.day} (${fmtM(peak.mins)})`:'VS Code';
 
-    wBox.innerHTML=rows.map(x=>{
+    wBox.innerHTML=rows.map((x,idx)=>{
       const pct=x.mins?Math.max(4,Math.round(x.mins/max*100)):0;
       const cls=['wk-row',x.mins?'is-active':'',peak&&x===peak&&x.mins?'is-peak':'',x.day==='Today'?'is-today':''].filter(Boolean).join(' ');
-      return`<div class="${cls}"><span class="wk-day">${x.day}</span><div class="wk-track"><i class="wk-bar" style="width:${pct}%"></i></div><span class="wk-val">${fmtM(x.mins)}</span></div>`;
+      return`<div class="${cls}"><span class="wk-day">${x.day}</span><div class="wk-track"><i class="wk-bar" style="width:${pct}%;--wd:${idx*65}ms"></i></div><span class="wk-val">${fmtM(x.mins)}</span></div>`;
     }).join('');
   };
 

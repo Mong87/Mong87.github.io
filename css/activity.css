@@ -60,8 +60,14 @@
 .contrib-svg{width:100%;overflow-x:auto;padding-bottom:4px}
 .contrib-svg svg{width:100%;min-width:640px;height:auto;display:block}
 .cm-lbl{font:400 9.5px var(--mono);fill:var(--mute)}
-.cm-cell{transition:opacity .12s;cursor:pointer}
-.cm-cell:hover{stroke:var(--ink);stroke-width:1.2}
+.cm-cell{
+  transition:opacity .15s,transform .22s var(--spring);
+  cursor:pointer;transform-box:fill-box;transform-origin:center;
+}
+.cm-cell:hover{stroke:var(--ink);stroke-width:1.2;transform:scale(1.22)}
+.js .act-card:not(.in) .cm-cell{opacity:0}
+.js .act-card.in .cm-cell{animation:cellWave .48s var(--spring) var(--cd,0ms) both}
+@keyframes cellWave{from{opacity:0;transform:scale(.45)}to{opacity:1;transform:scale(1)}}
 
 /* Clean 2-column Repos + WakaTime ledger */
 .act-split{
@@ -94,7 +100,13 @@
 }
 .wk-day{color:var(--ink-2)}
 .wk-track{height:6px;border-radius:99px;background:var(--surf-2);overflow:hidden}
-.wk-bar{display:block;height:100%;border-radius:99px;background:var(--ink-2);transition:width .5s var(--ease)}
+.wk-bar{
+  display:block;height:100%;border-radius:99px;background:var(--ink-2);
+  transform-origin:0 50%;
+  transition:transform .9s var(--spring) var(--wd,0ms);
+}
+.js .act-card:not(.in) .wk-bar{transform:scaleX(0)}
+.js .act-card.in .wk-bar{transform:scaleX(1)}
 .wk-row.is-today .wk-bar{background:var(--accent)}
 .wk-row.is-peak .wk-bar{background:var(--accent)}
 .wk-val{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}

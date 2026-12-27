@@ -1,23 +1,23 @@
 /* css/projects.css: Clean Kubo Obsidian Showcase Spreads, 60fps 3D Tilt Duo, Hairline Archive & Inspector */
 
-.flagship{margin-bottom:clamp(58px,8vh,98px)}
+.flagship{margin-bottom:clamp(58px,8vh,98px);perspective:1400px}
 .flag-stage{
   position:relative;overflow:hidden;border-radius:24px;
   background:#161614;
   border:1px solid var(--line);
   box-shadow:var(--sh-card);
   padding:clamp(24px,3.8vw,52px);
-  transform:scale(var(--sc,1));
+  transform:scale(var(--sc,1)) rotateX(var(--srx,0deg));
   transform-origin:center top;
   will-change:transform;
   cursor:pointer;
-  transition:box-shadow .32s var(--ease),border-color .24s var(--ease);
+  transition:box-shadow .38s var(--spring),border-color .24s var(--ease);
 }
 .flag-stage:hover{box-shadow:var(--sh-float);border-color:var(--line-2)}
 .flag-stage::before{
   content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
   opacity:var(--spot,0);transition:opacity .35s;
-  background:radial-gradient(520px circle at var(--sx,50%) var(--sy,50%),rgba(255,255,255,.06),transparent 64%);
+  background:radial-gradient(560px circle at var(--sx,50%) var(--sy,50%),rgba(255,255,255,.075),transparent 64%);
 }
 .flag-composition{
   position:relative;z-index:2;
