@@ -1,6 +1,6 @@
-/* css/base.css: clean reset, subtle grain, Kyoka Suigetsu mirror-shatter canvas, spring cursor */
+/* css/base.css: clean reset, Yokoso Soul Society split curtain, Kyoka Suigetsu mirror canvas, cursor */
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{
   margin:0;padding:0;
   background:var(--bg);color:var(--ink);
@@ -11,14 +11,40 @@ body{
   transition:background-color .36s var(--ease),color .36s var(--ease);
 }
 
-/* Whisper-subtle Kubo manga print grain */
-body::after{
-  content:"";position:fixed;inset:0;z-index:95;pointer-events:none;
-  opacity:.022;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+/* =====================================================================
+   CINEMATIC "YOKOSO, WATASHI NO SOUL SOCIETY" SPLIT CURTAIN (1.25s)
+   ===================================================================== */
+.ss-curtain{
+  position:fixed;inset:0;z-index:300;pointer-events:none;
+  display:grid;place-items:center;
 }
+.ss-curtain[hidden]{display:none!important}
+.ss-curtain .pane{
+  position:absolute;left:0;right:0;height:50%;
+  background:#050507;
+  transition:transform .78s cubic-bezier(.76,0,.24,1);
+}
+.ss-curtain .pane.top{top:0;border-bottom:1px solid rgba(244,244,246,.08)}
+.ss-curtain .pane.bot{bottom:0;border-top:1px solid rgba(244,244,246,.08)}
+.ss-curtain.open .pane.top{transform:translateY(-102%)}
+.ss-curtain.open .pane.bot{transform:translateY(102%)}
 
-/* Kyoka Suigetsu fullscreen shattered-mirror canvas */
+.ss-curtain .curtain-copy{
+  position:relative;z-index:2;text-align:center;padding:0 24px;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  transition:opacity .32s ease,transform .42s var(--ease);
+}
+.ss-curtain .curtain-copy span{
+  font:700 clamp(1.35rem,3.6vw,2.75rem)/1.2 var(--serif);
+  letter-spacing:.26em;color:#F4F4F6;
+}
+.ss-curtain .curtain-copy small{
+  font:400 .72rem var(--mono);letter-spacing:.28em;color:rgba(196,181,253,.82);
+  text-transform:uppercase;
+}
+.ss-curtain.open .curtain-copy{opacity:0;transform:scale(.96)}
+
+/* Clean fullscreen Kyoka Suigetsu glass-cut theme transition canvas */
 #shatter-fx{
   position:fixed;inset:0;width:100vw;height:100vh;
   z-index:260;pointer-events:none;display:none;
@@ -29,32 +55,32 @@ button,input{font:inherit;color:inherit}
 img{display:block;max-width:100%}
 svg{display:block}
 [hidden]{display:none!important}
-::selection{background:var(--reiatsu);color:#07080B}
+::selection{background:var(--reiatsu);color:#060608}
 :focus-visible{outline:2px solid var(--reiatsu-hi);outline-offset:3px;border-radius:2px}
 
-/* Razor Negacion pale-gold scroll hairline */
+/* Minimal 1.5px scroll reading hairline */
 .prog{
-  position:fixed;top:0;left:0;right:0;height:2px;z-index:120;
+  position:fixed;top:0;left:0;right:0;height:1.5px;z-index:120;
   pointer-events:none;background:transparent;
 }
 .prog i{
   display:block;height:100%;width:100%;
-  background:linear-gradient(90deg,var(--reiatsu),var(--reiatsu-hi));
+  background:var(--reiatsu);
   transform-origin:0 50%;
   transform:scaleX(var(--p,0));
 }
 
 .wrap{
-  max-width:1360px;margin:0 auto;
-  padding:0 clamp(20px,4vw,56px);
+  max-width:1380px;margin:0 auto;
+  padding:0 clamp(20px,3.8vw,56px);
 }
 
-/* Refined spring-lag cursor */
+/* Precision spring cursor */
 .cur{
   position:fixed;top:0;left:0;z-index:200;pointer-events:none;
-  width:14px;height:14px;margin:-7px 0 0 -7px;
-  border-radius:999px;border:1.5px solid #F5F6FA;background:transparent;
-  mix-blend-mode:difference;color:#07080B;
+  width:12px;height:12px;margin:-6px 0 0 -6px;
+  border-radius:999px;border:1.5px solid #F4F4F6;background:transparent;
+  mix-blend-mode:difference;color:#060608;
   display:grid;place-items:center;opacity:0;
   transition:width .22s var(--ease),height .22s var(--ease),margin .22s var(--ease),opacity .18s,background-color .2s,border-color .2s;
   will-change:transform;
@@ -67,23 +93,23 @@ svg{display:block}
 }
 .cur.pill{
   width:auto;height:30px;padding:0 13px;margin:-15px 0 0 -38px;
-  border-radius:2px;border-color:rgba(223,194,120,.45);background:#F5F6FA;color:#07080B;
+  border-radius:2px;border-color:rgba(244,244,246,.3);background:#F4F4F6;color:#060608;
   mix-blend-mode:normal;opacity:.97;
-  box-shadow:0 12px 28px rgba(0,0,0,.58);
+  box-shadow:0 12px 28px rgba(0,0,0,.55);
 }
-:root[data-theme="light"] .cur.pill{background:#0A0C12;color:#F5F4F0}
+:root[data-theme="light"] .cur.pill{background:#09090C;color:#F6F6F4}
 .cur.pill span{opacity:1;transform:none}
 
 /* Choreographed scroll reveals */
 .js .rv{
-  opacity:0;transform:translateY(22px);
-  transition:opacity .7s var(--ease) var(--stagger,0ms),transform .8s var(--ease) var(--stagger,0ms);
+  opacity:0;transform:translateY(20px);
+  transition:opacity .68s var(--ease) var(--stagger,0ms),transform .78s var(--ease) var(--stagger,0ms);
 }
 .js .rv.in{opacity:1;transform:none}
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .cur,#shatter-fx{display:none!important}
+  .cur,#shatter-fx,.ss-curtain{display:none!important}
   .js .rv{opacity:1;transform:none;transition:none}
   *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }

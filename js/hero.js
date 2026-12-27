@@ -1,12 +1,28 @@
-/* js/hero.js: Soul Society Kyoka Suigetsu Shatter Switcher, 60fps spring-lerp Seireitei skyline parallax,
-   quick-inspect bindings, silky rAF smooth scroll, mobile drawer, Activity/SQL toggle, and email copy */
+/* js/hero.js: Yokoso Soul Society split curtain, Kyoka Suigetsu theme switcher, quick-inspect,
+   silky rAF smooth scroll, mobile drawer, Activity/SQL toggle, and email copy */
 (()=>{
   const telProj=(CFG.projects||[]).find(p=>p.artifact==='telemetry')||{};
   const telLight=telProj.imgLight||'assets/img/mong87-light.svg';
   const telDark=telProj.imgDark||'assets/img/mong87-dark.svg';
 
-  /* 1. Seireitei Night (Default) <-> Soul Society Daylight Switcher with Kyoka Suigetsu Shatter FX */
-  const tBtn=$('#theme-btn'),kSeal=$('#kyoka-seal'),hShatter=$('#hero-shatter');
+  /* 0. Cinematic "Yokoso, Watashi no Soul Society" split-curtain entrance (1.45s total, replayable!) */
+  const curtain=$('#ss-curtain');
+  let cT1=0,cT2=0;
+  const playIntro=()=>{
+    if(!curtain||reduce){if(curtain)curtain.hidden=true;return}
+    clearTimeout(cT1);clearTimeout(cT2);
+    curtain.hidden=false;
+    curtain.classList.remove('open');
+    void curtain.offsetWidth;
+    cT1=setTimeout(()=>curtain.classList.add('open'),1050);
+    cT2=setTimeout(()=>{curtain.hidden=true},1880);
+  };
+  playIntro();
+  const repBtn=$('#replay-intro');
+  if(repBtn)repBtn.onclick=()=>{window.scrollTo({top:0,behavior:'instant'});playIntro()};
+
+  /* 1. Monochrome Obsidian (Default) <-> Manga Paper Light Switcher with Kyoka Suigetsu Glass Cut */
+  const tBtn=$('#theme-btn'),kSeal=$('#kyoka-seal');
   const syncThemeAssets=()=>{
     const isLight=root.dataset.theme==='light';
     if(tBtn)tBtn.setAttribute('aria-pressed',String(isLight));
@@ -17,11 +33,11 @@
   };
   const applyTheme=next=>{
     if(next==='light')root.dataset.theme='light';else delete root.dataset.theme;
-    try{localStorage.setItem('mong87_ss_mode',next)}catch(e){}
+    try{localStorage.setItem('mong87_mode',next)}catch(e){}
     syncThemeAssets();
   };
   const shatterSwitch=triggerEl=>{
-    const next=root.dataset.theme==='light'?'night':'light';
+    const next=root.dataset.theme==='light'?'dark':'light';
     const r=triggerEl.getBoundingClientRect();
     const ox=Math.round(r.left+r.width/2),oy=Math.round(r.top+r.height/2);
     if(window.triggerKyokaShatter&&!reduce){
@@ -30,40 +46,11 @@
       applyTheme(next);
     }
   };
-  [tBtn,kSeal,hShatter].forEach(el=>{if(el)el.onclick=()=>shatterSwitch(el)});
+  [tBtn,kSeal].forEach(el=>{if(el)el.onclick=()=>shatterSwitch(el)});
   syncThemeAssets();
   queueMicrotask(syncThemeAssets);
 
-  /* 2. Calm 60fps Spring-Lerp Parallax across Seireitei Skyline Vector */
-  const heroSec=$('.hero'),skyEl=$('#seireitei-skyline');
-  if(heroSec&&skyEl&&!reduce){
-    let bx=0,by=0,tbx=0,tby=0,pRaf=0;
-    const stepParallax=()=>{
-      bx+=(tbx-bx)*.075;
-      by+=(tby-by)*.075;
-      skyEl.style.setProperty('--bpx',bx.toFixed(2)+'px');
-      skyEl.style.setProperty('--bpy',by.toFixed(2)+'px');
-      if(Math.abs(tbx-bx)+Math.abs(tby-by)>.05){
-        pRaf=requestAnimationFrame(stepParallax);
-      }else{
-        bx=tbx;by=tby;
-        skyEl.style.setProperty('--bpx',bx.toFixed(2)+'px');
-        skyEl.style.setProperty('--bpy',by.toFixed(2)+'px');
-        pRaf=0;
-      }
-    };
-    const wake=()=>{if(!pRaf)pRaf=requestAnimationFrame(stepParallax)};
-    heroSec.addEventListener('pointermove',e=>{
-      const r=heroSec.getBoundingClientRect();
-      const nx=(e.clientX-r.left)/Math.max(1,r.width)-.5;
-      const ny=(e.clientY-r.top)/Math.max(1,r.height)-.5;
-      tbx=-nx*16;tby=-ny*8;
-      wake();
-    },{passive:true});
-    heroSec.addEventListener('pointerleave',()=>{tbx=0;tby=0;wake()});
-  }
-
-  /* Quick-inspect bindings for Hero bottom cinema index rail */
+  /* Quick-inspect bindings for Hero direct index */
   $$('[data-hero-inspect]').forEach(btn=>{
     btn.addEventListener('click',()=>{
       if(window.openProjectModal){
@@ -72,7 +59,7 @@
     });
   });
 
-  /* 3. Mobile navigation drawer */
+  /* 2. Mobile navigation drawer */
   const mbtn=$('#mbtn'),mdrawer=$('#mdrawer');
   if(mbtn&&mdrawer){
     const close=()=>{mdrawer.hidden=true;mbtn.setAttribute('aria-expanded','false')};
@@ -85,7 +72,7 @@
     addEventListener('resize',()=>{if(innerWidth>780)close()});
   }
 
-  /* 4. Scroll reading hairline + active nav highlight (incl. bottom #contact) */
+  /* 3. Scroll reading hairline + active nav highlight (incl. bottom #contact) */
   const prog=$('.prog');
   const navLinks=$$('.nav a');
   const sections=navLinks.map(a=>$(a.getAttribute('href'))).filter(Boolean);
@@ -128,7 +115,7 @@
     scrollRaf=requestAnimationFrame(step);
   };
 
-  $$('.nav a[href^="#"], .mdrawer a[href^="#"], .id[href="#top"], .hero-actions a[href^="#"]').forEach(a=>{
+  $$('.nav a[href^="#"], .mdrawer a[href^="#"], .id[href="#top"], .hl-index a[href^="#"]').forEach(a=>{
     a.addEventListener('click',e=>{
       const href=a.getAttribute('href');
       if(!href||href==='#')return;
@@ -144,7 +131,7 @@
         const maxY=Math.max(0,document.documentElement.scrollHeight-innerHeight);
         if(href==='#top')return 0;
         if(isBottom)return maxY;
-        return clamp(target.getBoundingClientRect().top+scrollY-64,0,maxY);
+        return clamp(target.getBoundingClientRect().top+scrollY-56,0,maxY);
       };
       smoothScrollTo(getDest,()=>{
         if(isBottom){
@@ -156,7 +143,7 @@
     });
   });
 
-  /* 5. Activity / SQL Console tab toggle */
+  /* 4. Activity / SQL Console tab toggle */
   const tabAct=$('#tab-act'),tabSql=$('#tab-sql'),pAct=$('#panel-act'),pSql=$('#panel-sql');
   if(tabAct&&tabSql&&pAct&&pSql){
     const sw=isSql=>{
@@ -169,7 +156,7 @@
     tabSql.onclick=()=>sw(true);
   }
 
-  /* 6. Oversized Click-to-Copy Email */
+  /* 5. Oversized Click-to-Copy Email */
   const copyBtn=$('#copy-mail'),fb=$('#mail-fb');
   if(copyBtn&&CFG.email){
     copyBtn.textContent=CFG.email;

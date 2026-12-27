@@ -12,27 +12,37 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500%3B600%3B700%3B800&family=Shippori+Mincho:wght@500%3B700&family=Plus+Jakarta+Sans:wght@400%3B500%3B600&family=JetBrains+Mono:wght@400%3B500&display=swap" rel="stylesheet">
 <script>
 document.documentElement.classList.add('js');
-try{if(localStorage.getItem('mong87_ss_mode')==='light')document.documentElement.dataset.theme='light'}catch(e){}
+try{if(localStorage.getItem('mong87_mode')==='light')document.documentElement.dataset.theme='light'}catch(e){}
 </script>
 <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
+<!-- CINEMATIC "YOKOSO, WATASHI NO SOUL SOCIETY" SPLIT OPENING CURTAIN -->
+<div class="ss-curtain" id="ss-curtain" aria-hidden="true">
+  <div class="pane top"></div>
+  <div class="pane bot"></div>
+  <div class="curtain-copy">
+    <span>ようこそ、私の尸魂界へ</span>
+    <small>Welcome to my Soul Society</small>
+  </div>
+</div>
+
 <div class="prog" aria-hidden="true"><i></i></div>
 <div class="cur" id="cur" aria-hidden="true"><span></span></div>
 <canvas id="shatter-fx" aria-hidden="true"></canvas>
 
-<!-- MINIMAL SEIREITEI ARCHITECTURAL TOP BAR -->
+<!-- MINIMAL SWISS-JAPANESE TOP BAR -->
 <div class="top-wrap">
   <div class="wrap">
     <header class="top">
       <a class="id" href="#top">
-        <img src="assets/img/avatar.jpg" data-avatar alt="@Mong87" width="30" height="30">
+        <img src="assets/img/avatar.jpg" data-avatar alt="@Mong87" width="28" height="28">
         <span>Raymond <span class="mid-name">Tompeter </span>Werang</span>
       </a>
 
       <nav class="nav" aria-label="Primary">
-        <a href="#work">Projects</a>
-        <a href="#schema">Schema Lab</a>
+        <a href="#work">Work</a>
+        <a href="#schema">Schemas</a>
         <a href="#about">About</a>
         <a href="#activity">Activity</a>
         <a href="#contact">Contact</a>
@@ -44,9 +54,9 @@ try{if(localStorage.getItem('mong87_ss_mode')==='light')document.documentElement
           <span id="htitle">Star<span class="s-art"> &mdash; Gakuen</span></span>
         </button>
 
-        <button class="theme-btn" id="theme-btn" type="button" title="Kyōka Suigetsu — switch Seireitei Night / Soul Society Daylight" aria-label="Shatter illusion to switch between Seireitei Night and Soul Society Daylight">
-          <svg class="ic-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 12 12 22 2 12"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
-          <svg class="ic-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 12 12 22 2 12"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
+        <button class="mode-toggle" id="theme-btn" type="button" title="Kyōka Suigetsu — switch dark / light mode" aria-label="Toggle dark and light mode">
+          <span class="m-light">LIGHT</span>
+          <span class="m-dark">DARK</span>
         </button>
 
         <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="mdrawer" aria-label="Toggle navigation menu">
@@ -58,8 +68,8 @@ try{if(localStorage.getItem('mong87_ss_mode')==='light')document.documentElement
 
   <div class="mdrawer" id="mdrawer" hidden>
     <nav aria-label="Mobile navigation">
-      <a href="#work">Projects<span>01 &middot; 06</span></a>
-      <a href="#schema">Schema Lab<span>02 &middot; ERD / LRS</span></a>
+      <a href="#work">Work<span>01 &middot; 06</span></a>
+      <a href="#schema">Schemas<span>02 &middot; ERD / LRS</span></a>
       <a href="#about">About<span>03 &middot; Bio &amp; Certs</span></a>
       <a href="#activity">Activity<span>04 &middot; GitHub &amp; SQL</span></a>
       <a href="#contact">Contact<span>05 &middot; Email</span></a>
@@ -68,116 +78,54 @@ try{if(localStorage.getItem('mong87_ss_mode')==='light')document.documentElement
 </div>
 
 <main>
-  <!-- HERO: BLEACH SOUL SOCIETY ARC — SOKYOKU HILL × NEGACION × KYOKA SUIGETSU (100% CODE-CRAFTED, ZERO AI WALLPAPER) -->
+  <!-- MONUMENTAL SWISS-JAPANESE EDITORIAL HERO (ZERO SAAS BUTTONS · ZERO AI WALLPAPERS · ZERO SVG CLIPART) -->
   <section class="hero" id="top">
-    <div class="ss-grid" aria-hidden="true"></div>
-    <canvas class="motes-canvas" data-scene="hero" aria-hidden="true"></canvas>
-
-    <!-- Razor-Sharp Vector Architectural Silhouette: Seireitei Castle Eaves & Sokyoku Hill -->
-    <svg class="seireitei-skyline" id="seireitei-skyline" viewBox="0 0 860 270" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <linearGradient id="ss-rim" x1="0" y1="0" x2="860" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#DFC278" stop-opacity="0"/>
-          <stop offset="55%" stop-color="#F3DFA8" stop-opacity=".46"/>
-          <stop offset="100%" stop-color="#DFC278" stop-opacity=".18"/>
-        </linearGradient>
-      </defs>
-      <!-- Distant Seireitei white-walled compound silhouette ridge -->
-      <path d="M0 270 L0 248 L112 242 L188 236 L274 226 L360 232 L456 216 L552 222 L658 202 L762 208 L860 194 L860 270 Z" fill="currentColor" opacity=".42"/>
-      <!-- Tiered Seireitei Division V Keep (sweeping curved eaves) -->
-      <g fill="currentColor">
-        <path d="M232 252 L232 222 L212 222 C244 214 270 204 294 192 L338 192 C362 204 388 214 420 222 L400 222 L400 252 Z" opacity=".78"/>
-        <path d="M248 194 C276 184 298 174 316 158 C334 174 356 184 384 194 Z" opacity=".88"/>
-        <path d="M276 164 C294 156 306 149 316 138 C326 149 338 156 356 164 Z" opacity=".94"/>
-        <line x1="316" y1="126" x2="316" y2="140" stroke="currentColor" stroke-width="2"/>
-      </g>
-      <!-- Seireitei perimeter wall & gate horizontal architectural linework -->
-      <path d="M232 226 H400 M264 194 H368 M160 246 H452" stroke="url(#ss-rim)" stroke-width=".85"/>
-      <!-- Sokyoku Hill Cliff Plateau & Iconic Execution Scaffold -->
-      <path d="M466 270 L516 206 L558 194 L734 194 L784 214 L860 226 L860 270 Z" fill="currentColor"/>
-      <g>
-        <rect x="596" y="102" width="9" height="96" fill="currentColor"/>
-        <rect x="684" y="102" width="9" height="96" fill="currentColor"/>
-        <path d="M572 114 C612 108 676 108 716 114 L710 122 L578 122 Z" fill="currentColor"/>
-        <rect x="584" y="132" width="120" height="5.5" fill="currentColor"/>
-        <line x1="601" y1="122" x2="688" y2="194" stroke="currentColor" stroke-width="3.6"/>
-        <line x1="688" y1="122" x2="601" y2="194" stroke="currentColor" stroke-width="3.6"/>
-        <rect x="635" y="95" width="19" height="19" fill="currentColor"/>
-        <!-- Fine Negacion light rim along Sokyoku beam & cliff plateau -->
-        <path d="M574 114 C612 108 676 108 714 114 M516 206 L558 194 L734 194" stroke="url(#ss-rim)" stroke-width="1.1"/>
-      </g>
-      <!-- Mirror water horizon reflection hairlines -->
-      <line x1="90" y1="262" x2="860" y2="262" stroke="url(#ss-rim)" stroke-width=".9"/>
-    </svg>
-
-    <div class="ss-epigraph" aria-hidden="true">
-      <b>天に立つ</b>
-      <span>NEGACIÓN &middot; SŌKYOKU HILL</span>
-    </div>
-
-    <button class="kanji-seal" id="kyoka-seal" type="button" title="Kyōka Suigetsu — click to shatter illusion" aria-label="Kyoka Suigetsu seal — switch theme" data-cur="Shatter"><span>鏡</span><span>花</span><span>水</span><span>月</span></button>
+    <canvas class="motes-canvas" aria-hidden="true"></canvas>
+    <button class="ss-watermark" id="kyoka-seal" type="button" title="Kyōka Suigetsu — click to invert reality" aria-label="Kyoka Suigetsu vertical stamp — switch theme" data-cur="Shatter"><span>鏡</span><span>花</span><span>水</span><span>月</span></button>
 
     <div class="wrap">
-      <div class="hero-top-meta">
-        <span><strong>Informatics</strong> &middot; Indonesia &middot; @Mong87</span>
+      <div class="hero-meta">
+        <span class="ss-quote">ようこそ、私の尸魂界へ<em>SOUL SOCIETY</em></span>
         <span id="top-clock">Jakarta &middot; WIB</span>
       </div>
 
-      <div class="hero-copy">
-        <div class="ss-kicker" aria-hidden="true">
-          <i></i>
-          <span class="jp">五番隊 &middot; 瀞霊廷</span>
-          <span>SOUL SOCIETY</span>
-        </div>
-
+      <div class="hero-display">
         <h1>
-          <span class="ln-mask"><span class="ln-in">Raymond Werang</span></span>
-          <span class="ln-mask"><span class="ln-in">Web apps <span class="amp">&amp;</span></span></span>
-          <span class="ln-mask"><span class="ln-in">relational databases.</span></span>
+          <span class="ln-mask"><span class="ln-in">Raymond</span></span>
+          <span class="ln-mask"><span class="ln-in"><span>Werang</span><span class="h-sub-jp">尸魂界 &middot; @MONG87</span></span></span>
         </h1>
-
-        <p class="hero-lead">Computer Science student building PHP/MySQL platforms, local-first JavaScript tools, and normalized 3NF relational models.</p>
-
-        <div class="hero-actions">
-          <a class="btn-captain" href="#work">View projects &darr;</a>
-          <button class="btn-shatter" id="hero-shatter" type="button">
-            <span class="sh-gem" aria-hidden="true"></span>
-            <span>Shatter &middot; 砕けろ</span>
-          </button>
-          <a class="lnk-line" href="#schema" data-cur="Open">Schema Lab &rarr;</a>
-          <a class="lnk-line" data-gh target="_blank" rel="noopener" data-cur="GitHub ↗">GitHub &nearr;</a>
-        </div>
       </div>
 
-      <!-- Minimal Bottom Architectural Index Rail -->
-      <div class="hero-rail" aria-label="Featured works quick inspect">
-        <button class="hshot" type="button" data-hero-inspect="0" data-cur="Inspect">
-          <img src="assets/img/real-jomok-home.jpg" alt="JOMOKCINEMA homepage">
-          <span><b>01 / PHP · MYSQL</b>JOMOKCINEMA</span>
-        </button>
-        <button class="hshot" type="button" data-hero-inspect="0" data-hero-mode="seats" data-cur="Seat UI">
-          <img src="assets/img/real-jomok-seats.jpg" alt="JOMOKCINEMA seat picker">
-          <span><b>02 / INTERACTIVE</b>Seat Picker</span>
-        </button>
-        <button class="hshot" type="button" data-hero-inspect="1" data-cur="Inspect">
-          <img src="assets/img/real-habit.jpg" alt="Habit Tracker live app">
-          <span><b>03 / JAVASCRIPT</b>Habit Tracker</span>
-        </button>
+      <div class="hero-ledger">
+        <div class="hl-col">
+          <span class="hl-lbl">Discipline</span>
+          <p class="hl-lead">Web engineering &amp; relational database design — building PHP/MySQL platforms, local-first JavaScript tools, and clean 3NF schemas.</p>
+        </div>
+
+        <div class="hl-col">
+          <span class="hl-lbl">Profile</span>
+          <p class="hl-meta-txt"><strong>Informatics Student</strong><br>Indonesia &middot; @Mong87<br>Available for web &amp; DB work</p>
+        </div>
+
+        <div class="hl-col">
+          <span class="hl-lbl">Index</span>
+          <div class="hl-index">
+            <button class="hl-item" type="button" data-hero-inspect="0" data-cur="Inspect"><div><b>01</b>JOMOKCINEMA</div><span>PHP / MySQL &nearr;</span></button>
+            <button class="hl-item" type="button" data-hero-inspect="1" data-cur="Inspect"><div><b>02</b>Habit Tracker</div><span>JavaScript &nearr;</span></button>
+            <a class="hl-item" href="#schema" data-cur="Open"><div><b>03</b>Schema Lab</div><span>ERD / LRS &darr;</span></a>
+            <a class="hl-item" data-gh target="_blank" rel="noopener" data-cur="GitHub ↗"><div><b>04</b>GitHub</div><span>@Mong87 &nearr;</span></a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="ss-rule" aria-hidden="true"></div>
-
-  <!-- 01 / PROJECTS -->
+  <!-- 01 / SELECTED WORK -->
   <section class="sec" id="work">
     <div class="wrap">
-      <div class="sec-hd rv">
-        <div>
-          <span class="sec-code" aria-hidden="true">01 &middot; PROJECTS</span>
-          <h2>Projects</h2>
-        </div>
-        <p class="sec-sub">PHP/MySQL applications, local-first JavaScript tools, Python CLI scripts, and normalized 3NF relational schemas.</p>
+      <div class="chap-bar rv">
+        <span class="cb-l"><b>01</b> Selected Work</span>
+        <span class="cb-r">PHP &middot; MySQL &middot; JavaScript &middot; Python &middot; 2025&ndash;2026</span>
       </div>
 
       <div id="work-spreads"></div>
@@ -192,17 +140,12 @@ try{if(localStorage.getItem('mong87_ss_mode')==='light')document.documentElement
     </div>
   </section>
 
-  <div class="ss-rule" aria-hidden="true"></div>
-
-  <!-- 02 / SCHEMA LAB -->
+  <!-- 02 / RELATIONAL ARCHITECTURE (SCHEMA LAB) -->
   <section class="sec sec-alt" id="schema">
     <div class="wrap">
-      <div class="sec-hd rv">
-        <div>
-          <span class="sec-code" aria-hidden="true">02 &middot; DATABASE DESIGN</span>
-          <h2>Schema Lab</h2>
-        </div>
-        <p class="sec-sub">Interactive Chen ERD and Crow&rsquo;s Foot LRS drafting canvas. Drag entities or tables to trace keys, zoom, tilt in 3D, and step from UNF through 3NF.</p>
+      <div class="chap-bar rv">
+        <span class="cb-l"><b>02</b> Schema Lab &mdash; ERD &amp; LRS</span>
+        <span class="cb-r">Interactive Chen ERD &amp; Crow&rsquo;s Foot LRS &middot; UNF to 3NF</span>
       </div>
 
       <div class="slab-bar rv">
@@ -212,81 +155,80 @@ try{if(localStorage.getItem('mong87_ss_mode')==='light')document.documentElement
     </div>
   </section>
 
-  <div class="ss-rule" aria-hidden="true"></div>
-
   <!-- 03 / ABOUT -->
   <section class="sec" id="about">
-    <div class="wrap about-grid">
-      <div class="about-sticky rv">
-        <div class="np" id="deck">
-          <div class="vinyl-stage" id="vinyl-stage" title="Click to play or pause Star — Gakuen" data-cur="Play">
-            <div class="vinyl-disc" aria-hidden="true"></div>
-            <div class="vinyl-sleeve">
-              <img id="mcover" src="assets/img/star-cover.jpg" alt="Album artwork for Star by Gakuen" width="640" height="640">
-              <button class="vinyl-play-fab" id="mplay" type="button" aria-label="Play or pause Star by Gakuen">
-                <svg class="i1" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                <svg class="i2" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
-              </button>
-            </div>
-          </div>
-
-          <div>
-            <div class="np-head">
-              <div><b id="mtitle">Star</b><small id="martist">Gakuen</small></div>
-              <span class="np-st"><span class="st-on">Playing</span><span class="st-off">Ready</span></span>
-            </div>
-            <input class="rng" id="mseek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek track">
-            <div class="np-times"><span id="mcur">0:00</span><span id="mdur">0:17</span></div>
-
-            <div class="np-ctl-row">
-              <button class="np-mode-btn" id="spot-toggle" type="button" aria-pressed="false">Full 2:17 (Spotify)</button>
-              <div class="vol-row">
-                <button id="mmute" type="button" aria-label="Mute"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
-                <input class="rng" id="mvol" type="range" min="0" max="100" value="85" aria-label="Volume">
-              </div>
-            </div>
-          </div>
-
-          <div class="spot-bay" id="deck-spot" hidden>
-            <div id="spot-host"></div>
-          </div>
-
-          <p class="npnote" id="mnote"></p>
-          <audio id="maud" preload="auto"></audio>
-        </div>
+    <div class="wrap">
+      <div class="chap-bar rv">
+        <span class="cb-l"><b>03</b> Profile &amp; Credentials</span>
+        <span class="cb-r">Indonesia &middot; Computer Science &middot; Verified Certificates</span>
       </div>
 
-      <div class="rv">
-        <span class="sec-code" aria-hidden="true">03 &middot; ABOUT</span>
-        <h2 class="ab-head" id="aboutHeadline"></h2>
-        <p class="ab-body" id="aboutText"></p>
+      <div class="about-grid">
+        <div class="about-sticky rv">
+          <div class="np" id="deck">
+            <div class="vinyl-stage" id="vinyl-stage" title="Click to play or pause Star — Gakuen" data-cur="Play">
+              <div class="vinyl-disc" aria-hidden="true"></div>
+              <div class="vinyl-sleeve">
+                <img id="mcover" src="assets/img/star-cover.jpg" alt="Album artwork for Star by Gakuen" width="640" height="640">
+                <button class="vinyl-play-fab" id="mplay" type="button" aria-label="Play or pause Star by Gakuen">
+                  <svg class="i1" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  <svg class="i2" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+                </button>
+              </div>
+            </div>
 
-        <div id="cv">
-          <div class="ed-h"><h3>Experience</h3><span>2025 &ndash; 2026</span></div>
-          <ol class="tl" id="tl"></ol>
+            <div>
+              <div class="np-head">
+                <div><b id="mtitle">Star</b><small id="martist">Gakuen</small></div>
+                <span class="np-st"><span class="st-on">Playing</span><span class="st-off">Ready</span></span>
+              </div>
+              <input class="rng" id="mseek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek track">
+              <div class="np-times"><span id="mcur">0:00</span><span id="mdur">0:17</span></div>
+
+              <div class="np-ctl-row">
+                <button class="np-mode-btn" id="spot-toggle" type="button" aria-pressed="false">Full 2:17 (Spotify)</button>
+                <div class="vol-row">
+                  <button id="mmute" type="button" aria-label="Mute"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+                  <input class="rng" id="mvol" type="range" min="0" max="100" value="85" aria-label="Volume">
+                </div>
+              </div>
+            </div>
+
+            <div class="spot-bay" id="deck-spot" hidden>
+              <div id="spot-host"></div>
+            </div>
+
+            <p class="npnote" id="mnote"></p>
+            <audio id="maud" preload="auto"></audio>
+          </div>
         </div>
 
-        <div class="ed-h"><h3>Capabilities</h3><span>Select any tool to filter archive</span></div>
-        <div class="sk-box" id="skills"></div>
+        <div class="rv">
+          <h2 class="ab-head" id="aboutHeadline"></h2>
+          <p class="ab-body" id="aboutText"></p>
 
-        <div id="sertifikat">
-          <div class="ed-h"><h3>Certificates</h3><span><span id="count"></span> verified</span></div>
-          <div class="tracks"></div>
+          <div id="cv">
+            <div class="ed-h"><h3>Experience</h3><span>2025 &ndash; 2026</span></div>
+            <ol class="tl" id="tl"></ol>
+          </div>
+
+          <div class="ed-h"><h3>Capabilities</h3><span>Select any tool to filter archive</span></div>
+          <div class="sk-box" id="skills"></div>
+
+          <div id="sertifikat">
+            <div class="ed-h"><h3>Certificates</h3><span><span id="count"></span> verified</span></div>
+            <div class="tracks"></div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="ss-rule" aria-hidden="true"></div>
-
   <!-- 04 / ACTIVITY -->
   <section class="sec sec-alt" id="activity">
     <div class="wrap">
-      <div class="sec-hd rv">
-        <div>
-          <span class="sec-code" aria-hidden="true">04 &middot; ACTIVITY</span>
-          <h2>Activity</h2>
-        </div>
+      <div class="chap-bar rv">
+        <span class="cb-l"><b>04</b> Activity &amp; SQL</span>
         <div class="seg-sw" role="group" aria-label="Switch activity view">
           <button type="button" id="tab-act" aria-pressed="true">GitHub &amp; WakaTime</button>
           <button type="button" id="tab-sql" aria-pressed="false">SQL Console</button>
@@ -344,12 +286,11 @@ try{if(localStorage.getItem('mong87_ss_mode')==='light')document.documentElement
   </section>
 </main>
 
-<!-- 05 / CONTACT — "STANDING IN HEAVEN" (天に立つ) NEGACION HORIZON -->
+<!-- 05 / CONTACT -->
 <footer class="closing" id="contact">
-  <canvas class="motes-canvas" data-scene="closing" aria-hidden="true"></canvas>
-  <span class="closing-kanji" aria-hidden="true"><span>天</span><span>に</span><span>立</span><span>つ</span></span>
+  <span class="closing-ghost" aria-hidden="true">尸魂界</span>
   <div class="wrap rv">
-    <p class="closing-eyebrow">05 &middot; CONTACT &middot; OPEN FOR WEB &amp; DATABASE WORK</p>
+    <p class="closing-jp">ようこそ、私の尸魂界へ</p>
     <h2>Get in touch.</h2>
 
     <div class="mail-line">
@@ -363,6 +304,7 @@ try{if(localStorage.getItem('mong87_ss_mode')==='light')document.documentElement
       <a data-x target="_blank" rel="noopener" data-cur="Open ↗">X &nearr;</a>
       <a data-th target="_blank" rel="noopener" data-cur="Open ↗">Threads &nearr;</a>
       <a data-mail data-cur="Mail">Open mail app &nearr;</a>
+      <button id="replay-intro" type="button">Replay intro &#8635;</button>
     </div>
 
     <div class="foot">

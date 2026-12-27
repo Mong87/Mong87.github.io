@@ -1,126 +1,125 @@
-/* css/tokens.css: Bleach Soul Society Arc — Sosuke Aizen (瀞霊廷 · 五番隊 · 反膜 · 鏡花水月)
-   Shihakusho Ink Black · Captain Haori Stark White · Negacion Pale Gold · Cold Katana Steel */
+/* css/tokens.css: Authentic Bleach TYBW "Welcome to my Soul Society" Monochrome Editorial System
+   Pure Void Ink · Stark Manga White · Cool Steel Ash · Single Restrained Aizen Violet Accent */
 :root{
   color-scheme:dark;
-  --bg:#07080B;
-  --bg-alt:#0D0F15;
-  --surf:#12151E;
-  --surf-2:#1A1E2B;
-  --ink:#F5F6FA;
-  --ink-2:#9FA6B8;
-  --mute:#687085;
-  --line:rgba(245,246,250,.085);
-  --line-2:rgba(245,246,250,.18);
-  --nav-bg:rgba(7,8,11,.84);
+  --bg:#060608;
+  --bg-alt:#0B0B0F;
+  --surf:#111117;
+  --surf-2:#1A1A22;
+  --ink:#F4F4F6;
+  --ink-2:#9898A6;
+  --mute:#636372;
+  --line:rgba(244,244,246,.08);
+  --line-2:rgba(244,244,246,.17);
+  --nav-bg:rgba(6,6,8,.82);
 
-  /* Signature Aizen Soul Society: Negacion Pale Gold & Cold Steel Mirror */
-  --reiatsu:#DFC278;
-  --reiatsu-hi:#F3DFA8;
-  --reiatsu-soft:rgba(223,194,120,.12);
-  --reiatsu-bd:rgba(223,194,120,.34);
-  --indigo:#93C5FD;
-  --indigo-soft:rgba(147,197,253,.12);
-  --indigo-bd:rgba(147,197,253,.32);
-  --accent:#DFC278;
-  --accent-soft:rgba(223,194,120,.13);
-  --accent-bd:rgba(223,194,120,.36);
-  --cinema:#DFC278;
-  --cinema-soft:rgba(223,194,120,.13);
+  /* Single restrained Aizen Reiatsu Violet accent (hairlines, active keys, subtle glints only) */
+  --reiatsu:#9B7BFF;
+  --reiatsu-hi:#C4B5FD;
+  --reiatsu-soft:rgba(155,123,255,.12);
+  --reiatsu-bd:rgba(155,123,255,.32);
+  --indigo:#9B7BFF;
+  --indigo-soft:rgba(155,123,255,.12);
+  --indigo-bd:rgba(155,123,255,.32);
+  --accent:#A78BFA;
+  --accent-soft:rgba(155,123,255,.13);
+  --accent-bd:rgba(167,139,250,.34);
+  --cinema:#A78BFA;
+  --cinema-soft:rgba(155,123,255,.12);
 
-  /* Schema Lab Semantic Keys (Negacion Gold PK, Cold Katana Blue FK) */
-  --pk:#F3DFA8;
-  --pk-bg:rgba(223,194,120,.12);
-  --pk-bd:rgba(223,194,120,.34);
-  --fk:#93C5FD;
-  --fk-bg:rgba(147,197,253,.12);
-  --fk-bd:rgba(147,197,253,.32);
+  /* Schema Lab Semantic Keys */
+  --pk:#F4F4F6;
+  --pk-bg:rgba(244,244,246,.09);
+  --pk-bd:rgba(244,244,246,.28);
+  --fk:#C4B5FD;
+  --fk-bg:rgba(155,123,255,.14);
+  --fk-bd:rgba(167,139,250,.34);
   --ok:#6EE7B7;
   --ok-bg:rgba(110,231,183,.11);
   --warn:#FB7185;
   --warn-bg:rgba(251,113,133,.13);
   --warn-bd:rgba(251,113,133,.32);
 
-  /* Seireitei Architectural Schema Drafting Canvas */
-  --draft-bg:#090B10;
-  --draft-dot:rgba(223,194,120,.16);
-  --draft-wire:rgba(245,246,250,.30);
-  --draft-mk:rgba(245,246,250,.72);
-  --draft-node:#11141D;
-  --draft-head:#F5F6FA;
-  --draft-head-ink:#07080B;
-  --cli-bg:#0B0D14;
+  /* Minimal Engineering Drafting Canvas */
+  --draft-bg:#08080B;
+  --draft-dot:rgba(244,244,246,.12);
+  --draft-wire:rgba(244,244,246,.26);
+  --draft-mk:rgba(244,244,246,.68);
+  --draft-node:#111117;
+  --draft-head:#F4F4F6;
+  --draft-head-ink:#060608;
+  --cli-bg:#0B0B10;
 
-  /* Negacion Gold GitHub Contribution Heatmap */
-  --lv0:#131620;
-  --lv1:#342D1C;
-  --lv2:#69572B;
-  --lv3:#B89646;
-  --lv4:#F5E2AC;
+  /* Monochrome-to-Violet GitHub Contribution Heatmap */
+  --lv0:#13131A;
+  --lv1:#2A2246;
+  --lv2:#4B3984;
+  --lv3:#7C5CE6;
+  --lv4:#D4C5FF;
 
-  /* Authentic Tite Kubo Bleach Contrast: Sharp Geometric Display + Stark Mincho Japanese + Mono */
   --disp:"Bricolage Grotesque",system-ui,sans-serif;
   --serif:"Shippori Mincho",Georgia,serif;
   --sans:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --ease:cubic-bezier(.19,1,.22,1);
-  --sh-float:0 32px 84px -18px rgba(0,0,0,.88),0 0 0 1px rgba(245,246,250,.08);
-  --sh-soft:0 18px 48px -16px rgba(0,0,0,.72);
+  --sh-float:0 30px 80px -18px rgba(0,0,0,.88),0 0 0 1px rgba(244,244,246,.08);
+  --sh-soft:0 18px 46px -16px rgba(0,0,0,.70);
 }
 
-/* Soul Society Daylight / Seireitei White Plaster Reality (toggled via Kyoka Suigetsu Shatter) */
+/* Inverted Stark Manga Paper Reality (clean monochrome white + sumi black) */
 :root[data-theme="light"]{
   color-scheme:light;
-  --bg:#F5F4F0;
-  --bg-alt:#ECEAE3;
+  --bg:#F6F6F4;
+  --bg-alt:#EEEEEA;
   --surf:#FFFFFF;
-  --surf-2:#E3E0D7;
-  --ink:#0A0C12;
-  --ink-2:#4B5162;
-  --mute:#787F92;
-  --line:rgba(10,12,18,.095);
-  --line-2:rgba(10,12,18,.21);
-  --nav-bg:rgba(245,244,240,.88);
+  --surf-2:#E4E4DF;
+  --ink:#09090C;
+  --ink-2:#52525E;
+  --mute:#7E7E8C;
+  --line:rgba(9,9,12,.09);
+  --line-2:rgba(9,9,12,.20);
+  --nav-bg:rgba(246,246,244,.86);
 
-  --reiatsu:#9A7420;
-  --reiatsu-hi:#B58927;
-  --reiatsu-soft:rgba(154,116,32,.10);
-  --reiatsu-bd:rgba(154,116,32,.30);
-  --indigo:#1D4ED8;
-  --indigo-soft:rgba(29,78,216,.08);
-  --indigo-bd:rgba(29,78,216,.26);
-  --accent:#9A7420;
-  --accent-soft:rgba(154,116,32,.10);
-  --accent-bd:rgba(154,116,32,.30);
-  --cinema:#9A7420;
-  --cinema-soft:rgba(154,116,32,.10);
+  --reiatsu:#6D28D9;
+  --reiatsu-hi:#7C3AED;
+  --reiatsu-soft:rgba(109,40,217,.08);
+  --reiatsu-bd:rgba(109,40,217,.26);
+  --indigo:#6D28D9;
+  --indigo-soft:rgba(109,40,217,.08);
+  --indigo-bd:rgba(109,40,217,.26);
+  --accent:#6D28D9;
+  --accent-soft:rgba(109,40,217,.09);
+  --accent-bd:rgba(109,40,217,.26);
+  --cinema:#6D28D9;
+  --cinema-soft:rgba(109,40,217,.08);
 
-  --pk:#856114;
-  --pk-bg:#FDF8E7;
-  --pk-bd:rgba(154,116,32,.28);
-  --fk:#1D4ED8;
-  --fk-bg:#EFF6FF;
-  --fk-bd:rgba(29,78,216,.24);
+  --pk:#09090C;
+  --pk-bg:rgba(9,9,12,.06);
+  --pk-bd:rgba(9,9,12,.22);
+  --fk:#6D28D9;
+  --fk-bg:#F3EEFF;
+  --fk-bd:rgba(109,40,217,.24);
   --ok:#047857;
   --ok-bg:#ECFDF5;
   --warn:#BE123C;
   --warn-bg:#FFF1F2;
   --warn-bd:rgba(190,18,60,.24);
 
-  --draft-bg:#F8F7F3;
-  --draft-dot:rgba(10,12,18,.14);
-  --draft-wire:rgba(10,12,18,.34);
-  --draft-mk:rgba(10,12,18,.70);
+  --draft-bg:#F9F9F7;
+  --draft-dot:rgba(9,9,12,.14);
+  --draft-wire:rgba(9,9,12,.32);
+  --draft-mk:rgba(9,9,12,.68);
   --draft-node:#FFFFFF;
-  --draft-head:#0A0C12;
-  --draft-head-ink:#F5F4F0;
-  --cli-bg:#EFECE5;
+  --draft-head:#09090C;
+  --draft-head-ink:#F6F6F4;
+  --cli-bg:#F0F0EC;
 
-  --lv0:#E4E1D8;
-  --lv1:#EFE0B8;
-  --lv2:#D8B86A;
-  --lv3:#A8822A;
-  --lv4:#6B4F10;
+  --lv0:#E6E6E1;
+  --lv1:#D7CCF7;
+  --lv2:#B09BF0;
+  --lv3:#7C3AED;
+  --lv4:#4C1D95;
 
-  --sh-float:0 24px 64px -20px rgba(10,12,18,.20);
-  --sh-soft:0 14px 36px -16px rgba(10,12,18,.13);
+  --sh-float:0 24px 64px -20px rgba(9,9,12,.18);
+  --sh-soft:0 14px 36px -16px rgba(9,9,12,.12);
 }

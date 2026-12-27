@@ -17,7 +17,7 @@ const ghRun=async()=>{
           const cv=document.createElement('canvas');
           cv.width=64;cv.height=64;
           const c=cv.getContext('2d');
-          c.beginPath();c.arc(32,32,32,0,Math.PI*2);c.fillStyle='#DFC278';c.fill();
+          c.beginPath();c.arc(32,32,32,0,Math.PI*2);c.fillStyle='#9B7BFF';c.fill();
           c.save();c.beginPath();c.arc(32,32,30,0,Math.PI*2);c.clip();
           c.drawImage(probe,2,2,60,60);c.restore();
           fav.href=cv.toDataURL('image/png');
