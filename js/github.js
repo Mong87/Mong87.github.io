@@ -17,7 +17,7 @@ const ghRun=async()=>{
           const cv=document.createElement('canvas');
           cv.width=64;cv.height=64;
           const c=cv.getContext('2d');
-          c.beginPath();c.arc(32,32,32,0,Math.PI*2);c.fillStyle='#9B7BFF';c.fill();
+          c.beginPath();c.arc(32,32,32,0,Math.PI*2);c.fillStyle='#141413';c.fill();
           c.save();c.beginPath();c.arc(32,32,30,0,Math.PI*2);c.clip();
           c.drawImage(probe,2,2,60,60);c.restore();
           fav.href=cv.toDataURL('image/png');
@@ -41,7 +41,7 @@ const ghRun=async()=>{
 
   /* verified public snapshot fallback if GitHub anonymous API rate-limits (HTTP 403) */
   const FALLBACK={
-    u:{public_repos:5,followers:2,created_at:'2025-03-10T00:00:00Z',avatar_url:'https://github.com/'+U+'.png'},
+    u:{public_repos:5,followers:2,created_at:'2025-03-10T00:00:00Z'},
     r:[
       {name:'Mong87.github.io',html_url:'https://github.com/Mong87/Mong87.github.io',description:'Web & database engineering portfolio of Raymond Tompeter Werang (@Mong87)',language:'JavaScript',pushed_at:'2026-12-26T21:17:00Z',fork:false},
       {name:'Mong87',html_url:'https://github.com/Mong87/Mong87',description:'Live GitHub & WakaTime profile README for Mong87',language:'Python',pushed_at:'2026-12-26T18:31:00Z',fork:false},

@@ -1,56 +1,52 @@
-/* js/hero.js: Yokoso Soul Society split curtain, Kyoka Suigetsu theme switcher, quick-inspect,
-   silky rAF smooth scroll, mobile drawer, Activity/SQL toggle, and email copy */
+/* js/hero.js: Warm Daylight / Charcoal theme switcher, Hero mini-player sync,
+   quick-inspect, silky cancelable smooth scroll, mobile drawer, Activity/SQL toggle, and email copy */
 (()=>{
   const telProj=(CFG.projects||[]).find(p=>p.artifact==='telemetry')||{};
   const telLight=telProj.imgLight||'assets/img/mong87-light.svg';
   const telDark=telProj.imgDark||'assets/img/mong87-dark.svg';
 
-  /* 0. Cinematic "Yokoso, Watashi no Soul Society" split-curtain entrance (1.45s total, replayable!) */
-  const curtain=$('#ss-curtain');
-  let cT1=0,cT2=0;
-  const playIntro=()=>{
-    if(!curtain||reduce){if(curtain)curtain.hidden=true;return}
-    clearTimeout(cT1);clearTimeout(cT2);
-    curtain.hidden=false;
-    curtain.classList.remove('open');
-    void curtain.offsetWidth;
-    cT1=setTimeout(()=>curtain.classList.add('open'),1050);
-    cT2=setTimeout(()=>{curtain.hidden=true},1880);
-  };
-  playIntro();
-  const repBtn=$('#replay-intro');
-  if(repBtn)repBtn.onclick=()=>{window.scrollTo({top:0,behavior:'instant'});playIntro()};
-
-  /* 1. Monochrome Obsidian (Default) <-> Manga Paper Light Switcher with Kyoka Suigetsu Glass Cut */
-  const tBtn=$('#theme-btn'),kSeal=$('#kyoka-seal');
+  /* 1. Warm Daylight Studio (Default) <-> Clean Warm Charcoal Dark Mode */
+  const tBtn=$('#theme-btn');
   const syncThemeAssets=()=>{
-    const isLight=root.dataset.theme==='light';
-    if(tBtn)tBtn.setAttribute('aria-pressed',String(isLight));
-    const src=isLight?telLight:telDark;
+    const isDark=root.dataset.theme==='dark';
+    if(tBtn){
+      tBtn.setAttribute('aria-pressed',String(isDark));
+      tBtn.title=isDark?'Switch to light mode':'Switch to dark mode';
+    }
     const projTel=$('#proj-tel-img');
-    if(projTel)projTel.src=src;
+    if(projTel)projTel.src=isDark?telDark:telLight;
     window.dispatchEvent(new Event('themechange'));
   };
   const applyTheme=next=>{
-    if(next==='light')root.dataset.theme='light';else delete root.dataset.theme;
-    try{localStorage.setItem('mong87_mode',next)}catch(e){}
+    if(next==='dark')root.dataset.theme='dark';else delete root.dataset.theme;
+    try{localStorage.setItem('mong87_studio_theme',next)}catch(e){}
     syncThemeAssets();
   };
-  const shatterSwitch=triggerEl=>{
-    const next=root.dataset.theme==='light'?'dark':'light';
-    const r=triggerEl.getBoundingClientRect();
-    const ox=Math.round(r.left+r.width/2),oy=Math.round(r.top+r.height/2);
-    if(window.triggerKyokaShatter&&!reduce){
-      window.triggerKyokaShatter(ox,oy,()=>applyTheme(next));
-    }else{
-      applyTheme(next);
-    }
-  };
-  [tBtn,kSeal].forEach(el=>{if(el)el.onclick=()=>shatterSwitch(el)});
+  if(tBtn){
+    tBtn.onclick=()=>applyTheme(root.dataset.theme==='dark'?'light':'dark');
+  }
   syncThemeAssets();
   queueMicrotask(syncThemeAssets);
 
-  /* Quick-inspect bindings for Hero direct index */
+  /* 2. Hero Mini-Player Card sync with #maud / #hplay */
+  const hbMusic=$('#hb-music'),hbPlay=$('#hb-play'),hbSt=$('#hb-audio-st'),hbProg=$('#hb-prog');
+  const aud=$('#maud'),hPlay=$('#hplay');
+  if(hbPlay&&hPlay){
+    hbPlay.addEventListener('click',()=>hPlay.click());
+  }
+  if(aud&&hbMusic){
+    const syncMini=on=>{
+      hbMusic.classList.toggle('go',on);
+      if(hbSt)hbSt.textContent=on?'Playing':'Ready';
+    };
+    aud.addEventListener('play',()=>syncMini(true));
+    aud.addEventListener('pause',()=>syncMini(false));
+    aud.addEventListener('timeupdate',()=>{
+      if(hbProg&&aud.duration)hbProg.style.setProperty('--p',(aud.currentTime/aud.duration*100).toFixed(1)+'%');
+    });
+  }
+
+  /* 3. Quick-inspect bindings for Hero Bento cards */
   $$('[data-hero-inspect]').forEach(btn=>{
     btn.addEventListener('click',()=>{
       if(window.openProjectModal){
@@ -59,7 +55,7 @@
     });
   });
 
-  /* 2. Mobile navigation drawer */
+  /* 4. Mobile navigation drawer */
   const mbtn=$('#mbtn'),mdrawer=$('#mdrawer');
   if(mbtn&&mdrawer){
     const close=()=>{mdrawer.hidden=true;mbtn.setAttribute('aria-expanded','false')};
@@ -72,7 +68,7 @@
     addEventListener('resize',()=>{if(innerWidth>780)close()});
   }
 
-  /* 3. Scroll reading hairline + active nav highlight (incl. bottom #contact) */
+  /* 5. Scroll reading hairline + active nav highlight */
   const prog=$('.prog');
   const navLinks=$$('.nav a');
   const sections=navLinks.map(a=>$(a.getAttribute('href'))).filter(Boolean);
@@ -92,7 +88,7 @@
   addEventListener('scroll',onScroll,{passive:true});
   onScroll();
 
-  /* Silky cancelable smooth scroll for all in-page nav links */
+  /* Silky cancelable smooth scroll for all in-page navigation links */
   let scrollRaf=0;
   const stopSmooth=()=>{if(scrollRaf){cancelAnimationFrame(scrollRaf);scrollRaf=0}};
   addEventListener('wheel',stopSmooth,{passive:true});
@@ -115,7 +111,7 @@
     scrollRaf=requestAnimationFrame(step);
   };
 
-  $$('.nav a[href^="#"], .mdrawer a[href^="#"], .id[href="#top"], .hl-index a[href^="#"]').forEach(a=>{
+  $$('.nav a[href^="#"], .nav-cta[href^="#"], .mdrawer a[href^="#"], .id[href="#top"], .hero-actions a[href^="#"], .hero-bento a[href^="#"]').forEach(a=>{
     a.addEventListener('click',e=>{
       const href=a.getAttribute('href');
       if(!href||href==='#')return;
@@ -131,7 +127,7 @@
         const maxY=Math.max(0,document.documentElement.scrollHeight-innerHeight);
         if(href==='#top')return 0;
         if(isBottom)return maxY;
-        return clamp(target.getBoundingClientRect().top+scrollY-56,0,maxY);
+        return clamp(target.getBoundingClientRect().top+scrollY-80,0,maxY);
       };
       smoothScrollTo(getDest,()=>{
         if(isBottom){
@@ -143,7 +139,7 @@
     });
   });
 
-  /* 4. Activity / SQL Console tab toggle */
+  /* 6. Activity / SQL Console tab toggle */
   const tabAct=$('#tab-act'),tabSql=$('#tab-sql'),pAct=$('#panel-act'),pSql=$('#panel-sql');
   if(tabAct&&tabSql&&pAct&&pSql){
     const sw=isSql=>{
@@ -156,24 +152,45 @@
     tabSql.onclick=()=>sw(true);
   }
 
-  /* 5. Oversized Click-to-Copy Email */
+  /* 7. Click-to-Copy Email (Hero quick button + Closing oversized button) */
+  const copyText=(text,onDone)=>{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(onDone).catch(()=>{
+        const t=mk('textarea');t.value=text;document.body.append(t);t.select();document.execCommand('copy');t.remove();onDone();
+      });
+    }else{
+      const t=mk('textarea');t.value=text;document.body.append(t);t.select();document.execCommand('copy');t.remove();onDone();
+    }
+  };
+
+  const heroCopy=$('#hero-copy-mail');
+  if(heroCopy&&CFG.email){
+    let hTimer=0;
+    heroCopy.onclick=()=>{
+      copyText(CFG.email,()=>{
+        clearTimeout(hTimer);
+        heroCopy.textContent='Copied email \u2713';
+        heroCopy.classList.add('copied');
+        hTimer=setTimeout(()=>{
+          heroCopy.textContent='Copy email';
+          heroCopy.classList.remove('copied');
+        },1900);
+      });
+    };
+  }
+
   const copyBtn=$('#copy-mail'),fb=$('#mail-fb');
   if(copyBtn&&CFG.email){
+    let cTimer=0;
     copyBtn.textContent=CFG.email;
     copyBtn.onclick=()=>{
-      const done=()=>{
+      copyText(CFG.email,()=>{
         if(fb){
+          clearTimeout(cTimer);
           fb.textContent='Copied \u2713';fb.classList.add('ok');
-          setTimeout(()=>{fb.textContent='Copy';fb.classList.remove('ok')},1900);
+          cTimer=setTimeout(()=>{fb.textContent='Copy';fb.classList.remove('ok')},1900);
         }
-      };
-      if(navigator.clipboard&&navigator.clipboard.writeText){
-        navigator.clipboard.writeText(CFG.email).then(done).catch(()=>{
-          const t=mk('textarea');t.value=CFG.email;document.body.append(t);t.select();document.execCommand('copy');t.remove();done();
-        });
-      }else{
-        const t=mk('textarea');t.value=CFG.email;document.body.append(t);t.select();document.execCommand('copy');t.remove();done();
-      }
+      });
     };
   }
 })();

@@ -1,125 +1,127 @@
-/* css/tokens.css: Authentic Bleach TYBW "Welcome to my Soul Society" Monochrome Editorial System
-   Pure Void Ink · Stark Manga White · Cool Steel Ash · Single Restrained Aizen Violet Accent */
+/* css/tokens.css: Warm Sunlit Daylight Studio Palette (Default) + Clean Optional Charcoal Dark Mode
+   Zero AI Purple · Real Paper Tactility · Editorial Cobalt & GitHub Forest Green */
 :root{
-  color-scheme:dark;
-  --bg:#060608;
-  --bg-alt:#0B0B0F;
-  --surf:#111117;
-  --surf-2:#1A1A22;
-  --ink:#F4F4F6;
-  --ink-2:#9898A6;
-  --mute:#636372;
-  --line:rgba(244,244,246,.08);
-  --line-2:rgba(244,244,246,.17);
-  --nav-bg:rgba(6,6,8,.82);
-
-  /* Single restrained Aizen Reiatsu Violet accent (hairlines, active keys, subtle glints only) */
-  --reiatsu:#9B7BFF;
-  --reiatsu-hi:#C4B5FD;
-  --reiatsu-soft:rgba(155,123,255,.12);
-  --reiatsu-bd:rgba(155,123,255,.32);
-  --indigo:#9B7BFF;
-  --indigo-soft:rgba(155,123,255,.12);
-  --indigo-bd:rgba(155,123,255,.32);
-  --accent:#A78BFA;
-  --accent-soft:rgba(155,123,255,.13);
-  --accent-bd:rgba(167,139,250,.34);
-  --cinema:#A78BFA;
-  --cinema-soft:rgba(155,123,255,.12);
-
-  /* Schema Lab Semantic Keys */
-  --pk:#F4F4F6;
-  --pk-bg:rgba(244,244,246,.09);
-  --pk-bd:rgba(244,244,246,.28);
-  --fk:#C4B5FD;
-  --fk-bg:rgba(155,123,255,.14);
-  --fk-bd:rgba(167,139,250,.34);
-  --ok:#6EE7B7;
-  --ok-bg:rgba(110,231,183,.11);
-  --warn:#FB7185;
-  --warn-bg:rgba(251,113,133,.13);
-  --warn-bd:rgba(251,113,133,.32);
-
-  /* Minimal Engineering Drafting Canvas */
-  --draft-bg:#08080B;
-  --draft-dot:rgba(244,244,246,.12);
-  --draft-wire:rgba(244,244,246,.26);
-  --draft-mk:rgba(244,244,246,.68);
-  --draft-node:#111117;
-  --draft-head:#F4F4F6;
-  --draft-head-ink:#060608;
-  --cli-bg:#0B0B10;
-
-  /* Monochrome-to-Violet GitHub Contribution Heatmap */
-  --lv0:#13131A;
-  --lv1:#2A2246;
-  --lv2:#4B3984;
-  --lv3:#7C5CE6;
-  --lv4:#D4C5FF;
-
-  --disp:"Bricolage Grotesque",system-ui,sans-serif;
-  --serif:"Shippori Mincho",Georgia,serif;
-  --sans:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --ease:cubic-bezier(.19,1,.22,1);
-  --sh-float:0 30px 80px -18px rgba(0,0,0,.88),0 0 0 1px rgba(244,244,246,.08);
-  --sh-soft:0 18px 46px -16px rgba(0,0,0,.70);
-}
-
-/* Inverted Stark Manga Paper Reality (clean monochrome white + sumi black) */
-:root[data-theme="light"]{
   color-scheme:light;
-  --bg:#F6F6F4;
-  --bg-alt:#EEEEEA;
+  --bg:#F6F5F1;
+  --bg-alt:#EFECE5;
   --surf:#FFFFFF;
-  --surf-2:#E4E4DF;
-  --ink:#09090C;
-  --ink-2:#52525E;
-  --mute:#7E7E8C;
-  --line:rgba(9,9,12,.09);
-  --line-2:rgba(9,9,12,.20);
-  --nav-bg:rgba(246,246,244,.86);
+  --surf-2:#E8E5DC;
+  --ink:#141413;
+  --ink-2:#57554F;
+  --mute:#8A877F;
+  --line:rgba(20,20,19,.085);
+  --line-2:rgba(20,20,19,.16);
+  --nav-bg:rgba(255,255,255,.84);
 
-  --reiatsu:#6D28D9;
-  --reiatsu-hi:#7C3AED;
-  --reiatsu-soft:rgba(109,40,217,.08);
-  --reiatsu-bd:rgba(109,40,217,.26);
-  --indigo:#6D28D9;
-  --indigo-soft:rgba(109,40,217,.08);
-  --indigo-bd:rgba(109,40,217,.26);
-  --accent:#6D28D9;
-  --accent-soft:rgba(109,40,217,.09);
-  --accent-bd:rgba(109,40,217,.26);
-  --cinema:#6D28D9;
-  --cinema-soft:rgba(109,40,217,.08);
+  /* Clean International Editorial Cobalt + Warm Accents (Zero AI Purple!) */
+  --reiatsu:#2563EB;
+  --reiatsu-hi:#1D4ED8;
+  --reiatsu-soft:rgba(37,99,235,.09);
+  --reiatsu-bd:rgba(37,99,235,.28);
+  --indigo:#2563EB;
+  --indigo-soft:rgba(37,99,235,.09);
+  --indigo-bd:rgba(37,99,235,.28);
+  --accent:#2563EB;
+  --accent-soft:rgba(37,99,235,.09);
+  --accent-bd:rgba(37,99,235,.28);
+  --cinema:#D94826;
+  --cinema-soft:rgba(217,72,38,.10);
 
-  --pk:#09090C;
-  --pk-bg:rgba(9,9,12,.06);
-  --pk-bd:rgba(9,9,12,.22);
-  --fk:#6D28D9;
-  --fk-bg:#F3EEFF;
-  --fk-bd:rgba(109,40,217,.24);
-  --ok:#047857;
-  --ok-bg:#ECFDF5;
+  /* Schema Lab Semantic Keys (Warm Amber PK, Cobalt FK, Emerald Status) */
+  --pk:#B45309;
+  --pk-bg:#FEF3C7;
+  --pk-bd:rgba(180,83,9,.28);
+  --fk:#1D4ED8;
+  --fk-bg:#EFF6FF;
+  --fk-bd:rgba(29,78,216,.24);
+  --ok:#15803D;
+  --ok-bg:#DCFCE7;
   --warn:#BE123C;
-  --warn-bg:#FFF1F2;
+  --warn-bg:#FFE4E6;
   --warn-bd:rgba(190,18,60,.24);
 
-  --draft-bg:#F9F9F7;
-  --draft-dot:rgba(9,9,12,.14);
-  --draft-wire:rgba(9,9,12,.32);
-  --draft-mk:rgba(9,9,12,.68);
+  /* Bright Figma/FigJam Architectural Drafting Canvas */
+  --draft-bg:#FCFBF9;
+  --draft-dot:rgba(20,20,19,.13);
+  --draft-wire:rgba(20,20,19,.30);
+  --draft-mk:rgba(20,20,19,.66);
   --draft-node:#FFFFFF;
-  --draft-head:#09090C;
-  --draft-head-ink:#F6F6F4;
-  --cli-bg:#F0F0EC;
+  --draft-head:#141413;
+  --draft-head-ink:#FFFFFF;
+  --cli-bg:#F3F1EC;
 
-  --lv0:#E6E6E1;
-  --lv1:#D7CCF7;
-  --lv2:#B09BF0;
-  --lv3:#7C3AED;
-  --lv4:#4C1D95;
+  /* Authentic GitHub Forest Green Contribution Heatmap */
+  --lv0:#EAE7DF;
+  --lv1:#BBF7D0;
+  --lv2:#4ADE80;
+  --lv3:#16A34A;
+  --lv4:#14532D;
 
-  --sh-float:0 24px 64px -20px rgba(9,9,12,.18);
-  --sh-soft:0 14px 36px -16px rgba(9,9,12,.12);
+  --disp:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --sh-card:0 1px 2px rgba(20,20,19,.04),0 14px 36px -14px rgba(20,20,19,.10);
+  --sh-float:0 24px 60px -18px rgba(20,20,19,.18),0 0 0 1px rgba(20,20,19,.06);
+  --sh-soft:0 12px 30px -14px rgba(20,20,19,.12);
+}
+
+/* Optional Clean Warm Charcoal Dark Mode (Zero Purple Neon!) */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111110;
+  --bg-alt:#171715;
+  --surf:#1D1D1B;
+  --surf-2:#272724;
+  --ink:#F4F3EE;
+  --ink-2:#A3A19A;
+  --mute:#73716A;
+  --line:rgba(244,243,238,.09);
+  --line-2:rgba(244,243,238,.18);
+  --nav-bg:rgba(24,24,22,.84);
+
+  --reiatsu:#60A5FA;
+  --reiatsu-hi:#93C5FD;
+  --reiatsu-soft:rgba(96,165,250,.13);
+  --reiatsu-bd:rgba(96,165,250,.32);
+  --indigo:#60A5FA;
+  --indigo-soft:rgba(96,165,250,.13);
+  --indigo-bd:rgba(96,165,250,.32);
+  --accent:#60A5FA;
+  --accent-soft:rgba(96,165,250,.13);
+  --accent-bd:rgba(96,165,250,.32);
+  --cinema:#F97316;
+  --cinema-soft:rgba(249,115,22,.14);
+
+  --pk:#FBBF24;
+  --pk-bg:rgba(251,191,36,.12);
+  --pk-bd:rgba(251,191,36,.32);
+  --fk:#60A5FA;
+  --fk-bg:rgba(96,165,250,.13);
+  --fk-bd:rgba(96,165,250,.32);
+  --ok:#4ADE80;
+  --ok-bg:rgba(74,222,128,.12);
+  --warn:#FB7185;
+  --warn-bg:rgba(251,113,133,.14);
+  --warn-bd:rgba(251,113,133,.32);
+
+  --draft-bg:#141413;
+  --draft-dot:rgba(244,243,238,.13);
+  --draft-wire:rgba(244,243,238,.28);
+  --draft-mk:rgba(244,243,238,.68);
+  --draft-node:#1E1E1C;
+  --draft-head:#F4F3EE;
+  --draft-head-ink:#111110;
+  --cli-bg:#181816;
+
+  --lv0:#232320;
+  --lv1:#14532D;
+  --lv2:#166534;
+  --lv3:#22C55E;
+  --lv4:#86EFAC;
+
+  --sh-card:0 1px 2px rgba(0,0,0,.22),0 18px 44px -16px rgba(0,0,0,.55);
+  --sh-float:0 28px 72px -18px rgba(0,0,0,.75),0 0 0 1px rgba(244,243,238,.08);
+  --sh-soft:0 16px 40px -16px rgba(0,0,0,.52);
 }

@@ -549,9 +549,9 @@ const SP='cubic-bezier(.19,1,.22,1)';
     }else if(art==='habit'){
       const im=mk('img','pm-img');im.src=p.img;im.alt='Habit Tracker live screenshot';st.append(im);
     }else if(art==='telemetry'){
-      const isLight=root.dataset.theme==='light';
-      const tabs=mk('div','pm-tabs',`<button type="button" data-m="dark" aria-pressed="${!isLight}">Dark SVG</button><button type="button" data-m="light" aria-pressed="${isLight}">Light SVG</button>`);
-      const im=mk('img','pm-svg'+(isLight?'':' dark'));im.src=isLight?p.imgLight:p.imgDark;im.alt='Mong87 Profile Telemetry SVG';
+      const isDark=root.dataset.theme==='dark';
+      const tabs=mk('div','pm-tabs',`<button type="button" data-m="light" aria-pressed="${!isDark}">Light SVG</button><button type="button" data-m="dark" aria-pressed="${isDark}">Dark SVG</button>`);
+      const im=mk('img','pm-svg'+(isDark?' dark':''));im.src=isDark?p.imgDark:p.imgLight;im.alt='Mong87 Profile Telemetry SVG';
       tabs.onclick=e=>{
         const b=e.target.closest('button');if(!b)return;
         const dark=b.dataset.m==='dark';
@@ -582,9 +582,9 @@ const SP='cubic-bezier(.19,1,.22,1)';
   }
 
   /* =====================================================================
-     UNBOXED EDITORIAL WORK SPREADS (01 JOMOKCINEMA + 02 HABIT IVORY + 03 TELEMETRY OBSIDIAN)
+     EDITORIAL WORK SPREADS (01 JOMOKCINEMA + 02 HABIT TRACKER + 03 TELEMETRY)
      ===================================================================== */
-  const isLightInit=root.dataset.theme==='light';
+  const isDarkInit=root.dataset.theme==='dark';
   if(spreadsHost&&CFG.projects.length>=3){
     const jm=CFG.projects[0],hb=CFG.projects[1],tl=CFG.projects[2];
     spreadsHost.innerHTML=`
@@ -630,7 +630,7 @@ const SP='cubic-bezier(.19,1,.22,1)';
 
         <article class="duo-item">
           <div class="duo-frame is-svg is-obsidian" data-inspect="2" data-cur="Inspect">
-            <img id="proj-tel-img" src="${isLightInit?tl.imgLight:tl.imgDark}" alt="Mong87 automated GitHub and WakaTime telemetry SVG" loading="lazy">
+            <img id="proj-tel-img" src="${isDarkInit?tl.imgDark:tl.imgLight}" alt="Mong87 automated GitHub and WakaTime telemetry SVG" loading="lazy">
           </div>
           <div class="duo-txt">
             <h3>${tl.t}</h3>
@@ -666,7 +666,7 @@ const SP='cubic-bezier(.19,1,.22,1)';
     hf.classList.toggle('is-svg',p.artifact==='telemetry');
     if(p.artifact==='jomokcinema')hf.innerHTML=`<img src="${p.imgHome}" alt="">`;
     else if(p.artifact==='habit')hf.innerHTML=`<img src="${p.img}" alt="">`;
-    else if(p.artifact==='telemetry')hf.innerHTML=`<img src="${root.dataset.theme==='light'?p.imgLight:p.imgDark}" alt="">`;
+    else if(p.artifact==='telemetry')hf.innerHTML=`<img src="${root.dataset.theme==='dark'?p.imgDark:p.imgLight}" alt="">`;
     else if(p.artifact==='gradecli')hf.innerHTML=cliPreviewHtml;
     else if(p.artifact==='inventory')hf.innerHTML=`<div class="hf-pad">${invSvg}</div>`;
     else hf.innerHTML=`<div class="hf-pad">${paySvg}</div>`;
