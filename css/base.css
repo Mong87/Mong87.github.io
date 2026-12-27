@@ -1,4 +1,4 @@
-/* css/base.css: clean reset, subtle grain, Kyoka Suigetsu glass-fracture canvas, spring cursor, scroll reveals */
+/* css/base.css: clean reset, subtle cinema film grain, Cleave & Dismantle slash canvas, spring cursor */
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{
@@ -11,14 +11,14 @@ body{
   transition:background-color .36s var(--ease),color .36s var(--ease);
 }
 
-/* Whisper-subtle monochrome manga paper grain */
+/* Subtle dark cinema film grain */
 body::after{
   content:"";position:fixed;inset:0;z-index:95;pointer-events:none;
-  opacity:.022;
+  opacity:.026;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Clean Kyoka Suigetsu mirror-glass fracture overlay canvas */
+/* Cleave & Dismantle fullscreen slash overlay canvas */
 #shatter-fx{
   position:fixed;inset:0;width:100vw;height:100vh;
   z-index:260;pointer-events:none;display:none;
@@ -32,7 +32,7 @@ svg{display:block}
 ::selection{background:var(--reiatsu);color:#FFFFFF}
 :focus-visible{outline:2px solid var(--reiatsu-hi);outline-offset:3px;border-radius:2px}
 
-/* Minimal royal-violet scroll reading hairline */
+/* Razor arterial-crimson reading hairline */
 .prog{
   position:fixed;top:0;left:0;right:0;height:2px;z-index:120;
   pointer-events:none;background:transparent;
@@ -49,12 +49,12 @@ svg{display:block}
   padding:0 clamp(20px,4vw,56px);
 }
 
-/* Refined spring-lag interactive cursor */
+/* Refined spring-lag cursor */
 .cur{
   position:fixed;top:0;left:0;z-index:200;pointer-events:none;
   width:14px;height:14px;margin:-7px 0 0 -7px;
-  border-radius:999px;border:1.5px solid #E4DCFF;background:transparent;
-  mix-blend-mode:difference;color:#050507;
+  border-radius:999px;border:1.5px solid #F2ECE4;background:transparent;
+  mix-blend-mode:difference;color:#070506;
   display:grid;place-items:center;opacity:0;
   transition:width .22s var(--ease),height .22s var(--ease),margin .22s var(--ease),opacity .18s,background-color .2s,border-color .2s;
   will-change:transform;
@@ -67,11 +67,11 @@ svg{display:block}
 }
 .cur.pill{
   width:auto;height:30px;padding:0 13px;margin:-15px 0 0 -38px;
-  border-radius:2px;border-color:rgba(196,181,253,.38);background:#F5F5F7;color:#050507;
+  border-radius:2px;border-color:rgba(220,38,38,.45);background:#F2ECE4;color:#070506;
   mix-blend-mode:normal;opacity:.97;
-  box-shadow:0 12px 28px rgba(0,0,0,.55);
+  box-shadow:0 12px 28px rgba(0,0,0,.62);
 }
-:root[data-theme="light"] .cur.pill{background:#08070C;color:#F5F4F8}
+:root[data-theme="light"] .cur.pill{background:#120C0D;color:#F4EFE8}
 .cur.pill span{opacity:1;transform:none}
 
 /* Choreographed scroll reveals */

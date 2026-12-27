@@ -9,10 +9,10 @@
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500%3B600%3B700%3B800&family=Shippori+Mincho:wght@500%3B700&family=Plus+Jakarta+Sans:wght@400%3B500%3B600&family=JetBrains+Mono:wght@400%3B500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500%3B700%3B800&family=Plus+Jakarta+Sans:wght@400%3B500%3B600&family=JetBrains+Mono:wght@400%3B500&display=swap" rel="stylesheet">
 <script>
 document.documentElement.classList.add('js');
-try{if(localStorage.getItem('mong87_aizen_mode')==='light')document.documentElement.dataset.theme='light'}catch(e){}
+try{if(localStorage.getItem('mong87_domain_mode')==='light')document.documentElement.dataset.theme='light'}catch(e){}
 </script>
 <link rel="stylesheet" href="css/main.css">
 </head>
@@ -21,7 +21,7 @@ try{if(localStorage.getItem('mong87_aizen_mode')==='light')document.documentElem
 <div class="cur" id="cur" aria-hidden="true"><span></span></div>
 <canvas id="shatter-fx" aria-hidden="true"></canvas>
 
-<!-- CLEAN BLEACH TYBW FLOATING TOP BAR -->
+<!-- MINIMAL DARK CINEMA TOP BAR -->
 <div class="top-wrap">
   <div class="wrap">
     <header class="top">
@@ -31,7 +31,7 @@ try{if(localStorage.getItem('mong87_aizen_mode')==='light')document.documentElem
       </a>
 
       <nav class="nav" aria-label="Primary">
-        <a href="#work">Work</a>
+        <a href="#work">Projects</a>
         <a href="#schema">Schema Lab</a>
         <a href="#about">About</a>
         <a href="#activity">Activity</a>
@@ -44,9 +44,9 @@ try{if(localStorage.getItem('mong87_aizen_mode')==='light')document.documentElem
           <span id="htitle">Star<span class="s-art"> &mdash; Gakuen</span></span>
         </button>
 
-        <button class="theme-btn" id="theme-btn" type="button" title="Kyōka Suigetsu — toggle dark / light reality" aria-label="Shatter illusion to switch between dark and light theme">
-          <svg class="ic-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 12 12 22 2 12"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
-          <svg class="ic-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 12 12 22 2 12"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
+        <button class="theme-btn" id="theme-btn" type="button" title="Dismantle — switch Malevolent Shrine dark / Bone Ink light" aria-label="Switch between Malevolent Shrine dark and Bone Ink light theme">
+          <svg class="ic-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="5" y1="19" x2="19" y2="5"/><line x1="11" y1="20" x2="20" y2="11"/></svg>
+          <svg class="ic-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="5" y1="19" x2="19" y2="5"/><line x1="4" y1="13" x2="13" y2="4"/></svg>
         </button>
 
         <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="mdrawer" aria-label="Toggle navigation menu">
@@ -58,7 +58,7 @@ try{if(localStorage.getItem('mong87_aizen_mode')==='light')document.documentElem
 
   <div class="mdrawer" id="mdrawer" hidden>
     <nav aria-label="Mobile navigation">
-      <a href="#work">Work<span>01 &middot; 06</span></a>
+      <a href="#work">Projects<span>01 &middot; 06</span></a>
       <a href="#schema">Schema Lab<span>02 &middot; ERD / LRS</span></a>
       <a href="#about">About<span>03 &middot; Bio &amp; Certs</span></a>
       <a href="#activity">Activity<span>04 &middot; GitHub &amp; SQL</span></a>
@@ -68,25 +68,25 @@ try{if(localStorage.getItem('mong87_aizen_mode')==='light')document.documentElem
 </div>
 
 <main>
-  <!-- HERO: BLEACH TYBW SOSUKE AIZEN × KYOKA SUIGETSU -->
+  <!-- HERO: MALEVOLENT SHRINE (伏魔御廚子) -->
   <section class="hero" id="top">
-    <div class="bankai-bg" id="hero-bg" aria-hidden="true">
-      <img src="assets/img/aizen-hero.jpg" alt="" decoding="async">
+    <div class="shrine-bg" id="hero-bg" aria-hidden="true">
+      <img src="assets/img/sukuna-hero.jpg" alt="" decoding="async">
     </div>
 
     <canvas class="motes-canvas" aria-hidden="true"></canvas>
-    <button class="kanji-seal" id="kyoka-seal" type="button" title="Kyōka Suigetsu — click to shatter illusion" aria-label="Kyoka Suigetsu seal — switch theme" data-cur="Shatter"><span>鏡</span><span>花</span><span>水</span><span>月</span></button>
+    <button class="kanji-seal" id="shrine-seal" type="button" title="伏魔御廚子 — click to invert domain" aria-label="Malevolent Shrine stamp — switch theme" data-cur="Dismantle"><span>伏</span><span>魔</span><span>御</span><span>廚</span><span>子</span></button>
 
     <div class="wrap">
       <div class="hero-top-meta">
-        <span><i class="dot" aria-hidden="true"></i>Computer Science &middot; Indonesia</span>
+        <span><strong>Informatics</strong> &middot; Indonesia &middot; @Mong87</span>
         <span id="top-clock">Jakarta &middot; WIB</span>
       </div>
 
       <div class="hero-copy">
-        <div class="kubo-kicker" aria-hidden="true">
+        <div class="shrine-kicker" aria-hidden="true">
           <i></i>
-          <span>KYŌKA SUIGETSU &middot; @MONG87</span>
+          <span>領域展開 &middot; 伏魔御廚子</span>
         </div>
 
         <h1>
@@ -95,55 +95,55 @@ try{if(localStorage.getItem('mong87_aizen_mode')==='light')document.documentElem
           <span class="ln-mask"><span class="ln-in">relational databases.</span></span>
         </h1>
 
-        <p class="hero-lead">CS student building PHP/MySQL platforms, local-first JavaScript tools, and clean 3NF database models under @Mong87.</p>
+        <p class="hero-lead">Computer Science student building PHP/MySQL platforms, local-first JavaScript tools, and normalized 3NF relational models.</p>
 
         <div class="hero-actions">
-          <a class="btn-bankai" href="#work">Explore work &darr;</a>
-          <button class="btn-shatter" id="hero-shatter" type="button">
-            <span class="sh-gem" aria-hidden="true"></span>
-            <span>Shatter illusion</span>
+          <a class="btn-domain" href="#work">View projects &darr;</a>
+          <button class="btn-slash" id="hero-slash" type="button">
+            <span class="sl-mark" aria-hidden="true"></span>
+            <span>Dismantle &middot; 解</span>
           </button>
           <a class="lnk-line" href="#schema" data-cur="Open">Schema Lab &rarr;</a>
           <a class="lnk-line" data-gh target="_blank" rel="noopener" data-cur="GitHub ↗">GitHub &nearr;</a>
         </div>
+      </div>
 
-        <!-- Clean Razor-Framed Featured Works Quick Inspect -->
-        <div class="hero-strip" aria-label="Featured works quick inspect">
-          <button class="hshot" type="button" data-hero-inspect="0" data-cur="Inspect">
-            <img src="assets/img/real-jomok-home.jpg" alt="JOMOKCINEMA homepage">
-            <span><b>01</b> JOMOKCINEMA</span>
-          </button>
-          <button class="hshot" type="button" data-hero-inspect="0" data-hero-mode="seats" data-cur="Seat UI">
-            <img src="assets/img/real-jomok-seats.jpg" alt="JOMOKCINEMA seat picker">
-            <span><b>02</b> Seat Picker</span>
-          </button>
-          <button class="hshot" type="button" data-hero-inspect="1" data-cur="Inspect">
-            <img src="assets/img/real-habit.jpg" alt="Habit Tracker live app">
-            <span><b>03</b> Habit Tracker</span>
-          </button>
-        </div>
+      <!-- Minimal Bottom Cinema Credit Rail (leaves Malevolent Shrine reflection unobstructed) -->
+      <div class="hero-rail" aria-label="Featured works quick inspect">
+        <button class="hshot" type="button" data-hero-inspect="0" data-cur="Inspect">
+          <img src="assets/img/real-jomok-home.jpg" alt="JOMOKCINEMA homepage">
+          <span><b>01 / PHP · MYSQL</b>JOMOKCINEMA</span>
+        </button>
+        <button class="hshot" type="button" data-hero-inspect="0" data-hero-mode="seats" data-cur="Seat UI">
+          <img src="assets/img/real-jomok-seats.jpg" alt="JOMOKCINEMA seat picker">
+          <span><b>02 / INTERACTIVE</b>Seat Picker</span>
+        </button>
+        <button class="hshot" type="button" data-hero-inspect="1" data-cur="Inspect">
+          <img src="assets/img/real-habit.jpg" alt="Habit Tracker live app">
+          <span><b>03 / JAVASCRIPT</b>Habit Tracker</span>
+        </button>
       </div>
     </div>
   </section>
 
-  <div class="manga-rule" aria-hidden="true"></div>
+  <div class="shrine-rule" aria-hidden="true"></div>
 
-  <!-- 01 / WORK -->
+  <!-- 01 / PROJECTS -->
   <section class="sec" id="work">
     <div class="wrap">
       <div class="sec-hd rv">
         <div>
-          <span class="sec-code" aria-hidden="true">01 / WORK</span>
-          <h2>Selected Work</h2>
+          <span class="sec-code" aria-hidden="true">01 &middot; PROJECTS</span>
+          <h2>Projects</h2>
         </div>
-        <p class="sec-sub">Real web applications, Python tools, and normalized 3NF relational models &mdash; presented without boilerplate mockups.</p>
+        <p class="sec-sub">PHP/MySQL applications, local-first JavaScript tools, Python CLI scripts, and normalized 3NF relational schemas.</p>
       </div>
 
       <div id="work-spreads"></div>
 
       <div class="rv">
         <div class="arc-head">
-          <h3>Index &amp; Technical Archive</h3>
+          <h3>Technical Archive</h3>
           <div class="chips" id="chips" role="group" aria-label="Filter archive by technology"></div>
         </div>
         <div class="plist" id="plist"></div>
@@ -151,14 +151,14 @@ try{if(localStorage.getItem('mong87_aizen_mode')==='light')document.documentElem
     </div>
   </section>
 
-  <div class="manga-rule" aria-hidden="true"></div>
+  <div class="shrine-rule" aria-hidden="true"></div>
 
   <!-- 02 / SCHEMA LAB -->
   <section class="sec sec-alt" id="schema">
     <div class="wrap">
       <div class="sec-hd rv">
         <div>
-          <span class="sec-code" aria-hidden="true">02 / SCHEMA LAB</span>
+          <span class="sec-code" aria-hidden="true">02 &middot; DATABASE DESIGN</span>
           <h2>Schema Lab</h2>
         </div>
         <p class="sec-sub">Interactive Chen ERD and Crow&rsquo;s Foot LRS drafting canvas. Drag entities or tables to trace keys, zoom, tilt in 3D, and step from UNF through 3NF.</p>
@@ -171,9 +171,9 @@ try{if(localStorage.getItem('mong87_aizen_mode')==='light')document.documentElem
     </div>
   </section>
 
-  <div class="manga-rule" aria-hidden="true"></div>
+  <div class="shrine-rule" aria-hidden="true"></div>
 
-  <!-- 03 / ABOUT (UNIFIED OBSIDIAN DARK + VINYL + CERTIFICATES) -->
+  <!-- 03 / ABOUT -->
   <section class="sec" id="about">
     <div class="wrap about-grid">
       <div class="about-sticky rv">
@@ -216,7 +216,7 @@ try{if(localStorage.getItem('mong87_aizen_mode')==='light')document.documentElem
       </div>
 
       <div class="rv">
-        <span class="sec-code" aria-hidden="true">03 / ABOUT</span>
+        <span class="sec-code" aria-hidden="true">03 &middot; ABOUT</span>
         <h2 class="ab-head" id="aboutHeadline"></h2>
         <p class="ab-body" id="aboutText"></p>
 
@@ -236,14 +236,14 @@ try{if(localStorage.getItem('mong87_aizen_mode')==='light')document.documentElem
     </div>
   </section>
 
-  <div class="manga-rule" aria-hidden="true"></div>
+  <div class="shrine-rule" aria-hidden="true"></div>
 
   <!-- 04 / ACTIVITY -->
   <section class="sec sec-alt" id="activity">
     <div class="wrap">
       <div class="sec-hd rv">
         <div>
-          <span class="sec-code" aria-hidden="true">04 / ACTIVITY</span>
+          <span class="sec-code" aria-hidden="true">04 &middot; ACTIVITY</span>
           <h2>Activity</h2>
         </div>
         <div class="seg-sw" role="group" aria-label="Switch activity view">
@@ -303,16 +303,16 @@ try{if(localStorage.getItem('mong87_aizen_mode')==='light')document.documentElem
   </section>
 </main>
 
-<!-- 05 / CONTACT — HADO #90: KUROHITSUGI OBSIDIAN CUBE -->
+<!-- 05 / CONTACT — SHIBUYA CRIMSON TORII -->
 <footer class="closing" id="contact">
-  <div class="bankai-bg closing-bg" aria-hidden="true">
-    <img src="assets/img/aizen-closing.jpg" alt="" loading="lazy" decoding="async">
+  <div class="shrine-bg closing-bg" aria-hidden="true">
+    <img src="assets/img/sukuna-closing.jpg" alt="" loading="lazy" decoding="async">
   </div>
   <canvas class="motes-canvas" aria-hidden="true"></canvas>
-  <span class="closing-kanji" aria-hidden="true"><span>破</span><span>道</span><span>九</span><span>十</span><span>・</span><span>黒</span><span>棺</span></span>
+  <span class="closing-kanji" aria-hidden="true"><span>領</span><span>域</span><span>展</span><span>開</span><span>・</span><span>伏</span><span>魔</span><span>御</span><span>廚</span><span>子</span></span>
   <div class="wrap rv">
-    <p class="closing-eyebrow">05 / CONTACT &middot; OPEN FOR COLLABORATIONS &amp; INTERNSHIPS</p>
-    <h2>Start a conversation.</h2>
+    <p class="closing-eyebrow">05 &middot; CONTACT &middot; OPEN FOR WEB &amp; DATABASE WORK</p>
+    <h2>Get in touch.</h2>
 
     <div class="mail-line">
       <button class="mail-mega" id="copy-mail" type="button" data-cur="Click to copy">raymondtompeter99@gmail.com</button>

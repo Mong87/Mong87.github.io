@@ -1,12 +1,12 @@
-/* js/hero.js: Kyoka Suigetsu Shatter-Glass Reality Switcher, 60fps spring-lerp Hero parallax,
+/* js/hero.js: Malevolent Shrine Cleave & Dismantle Theme Switcher, 60fps spring-lerp Shrine parallax,
    quick-inspect bindings, silky rAF smooth scroll, mobile drawer, Activity/SQL toggle, and email copy */
 (()=>{
   const telProj=(CFG.projects||[]).find(p=>p.artifact==='telemetry')||{};
   const telLight=telProj.imgLight||'assets/img/mong87-light.svg';
   const telDark=telProj.imgDark||'assets/img/mong87-dark.svg';
 
-  /* 1. Obsidian Dark (Default) <-> Manga Paper Light Switcher with clean Shatter-Glass FX */
-  const tBtn=$('#theme-btn'),kSeal=$('#kyoka-seal'),hShatter=$('#hero-shatter');
+  /* 1. Malevolent Shrine Dark (Default) <-> Bone Parchment Light Switcher with Cleave & Dismantle Slash FX */
+  const tBtn=$('#theme-btn'),sSeal=$('#shrine-seal'),hSlash=$('#hero-slash');
   const syncThemeAssets=()=>{
     const isLight=root.dataset.theme==='light';
     if(tBtn)tBtn.setAttribute('aria-pressed',String(isLight));
@@ -17,24 +17,24 @@
   };
   const applyTheme=next=>{
     if(next==='light')root.dataset.theme='light';else delete root.dataset.theme;
-    try{localStorage.setItem('mong87_aizen_mode',next)}catch(e){}
+    try{localStorage.setItem('mong87_domain_mode',next)}catch(e){}
     syncThemeAssets();
   };
-  const shatterSwitch=triggerEl=>{
-    const next=root.dataset.theme==='light'?'muken':'light';
+  const domainSwitch=triggerEl=>{
+    const next=root.dataset.theme==='light'?'shrine':'light';
     const r=triggerEl.getBoundingClientRect();
     const ox=Math.round(r.left+r.width/2),oy=Math.round(r.top+r.height/2);
-    if(window.triggerKyokaShatter&&!reduce){
-      window.triggerKyokaShatter(ox,oy,()=>applyTheme(next));
+    if(window.triggerDomainSlash&&!reduce){
+      window.triggerDomainSlash(ox,oy,()=>applyTheme(next));
     }else{
       applyTheme(next);
     }
   };
-  [tBtn,kSeal,hShatter].forEach(el=>{if(el)el.onclick=()=>shatterSwitch(el)});
+  [tBtn,sSeal,hSlash].forEach(el=>{if(el)el.onclick=()=>domainSwitch(el)});
   syncThemeAssets();
   queueMicrotask(syncThemeAssets);
 
-  /* 2. Calm 60fps Spring-Lerp Parallax across Aizen Hero Key Visual */
+  /* 2. Calm 60fps Spring-Lerp Parallax across Malevolent Shrine Backdrop */
   const heroSec=$('.hero'),heroBg=$('#hero-bg');
   if(heroSec&&heroBg&&!reduce){
     let bx=0,by=0,tbx=0,tby=0,pRaf=0;
@@ -63,7 +63,7 @@
     heroSec.addEventListener('pointerleave',()=>{tbx=0;tby=0;wake()});
   }
 
-  /* Quick-inspect bindings for Hero project strip */
+  /* Quick-inspect bindings for Hero bottom cinema index rail */
   $$('[data-hero-inspect]').forEach(btn=>{
     btn.addEventListener('click',()=>{
       if(window.openProjectModal){

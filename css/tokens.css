@@ -1,125 +1,126 @@
-/* css/tokens.css: Pure Tite Kubo / Bleach TYBW Sosuke Aizen Palette
-   Obsidian Black · Stark Ink White · Royal Reiatsu Violet · Cold Silver Steel */
+/* css/tokens.css: Ryomen Sukuna — Malevolent Shrine (伏魔御廚子)
+   Scorched Ash Black · Bleached Bone Ivory · Arterial Shrine Crimson */
 :root{
   color-scheme:dark;
-  --bg:#050507;
-  --bg-alt:#0A090F;
-  --surf:#100E17;
-  --surf-2:#171422;
-  --ink:#F5F5F7;
-  --ink-2:#A6A3B8;
-  --mute:#6E6A82;
-  --line:rgba(255,255,255,.08);
-  --line-2:rgba(255,255,255,.17);
-  --nav-bg:rgba(5,5,7,.84);
+  --bg:#070506;
+  --bg-alt:#0D080A;
+  --surf:#140C0E;
+  --surf-2:#1E1316;
+  --ink:#F2ECE4;
+  --ink-2:#ABA09A;
+  --mute:#746964;
+  --line:rgba(242,236,228,.085);
+  --line-2:rgba(242,236,228,.18);
+  --nav-bg:rgba(7,5,6,.86);
 
-  /* Signature Aizen Royal Reiatsu Violet & Silver Mirror Glint */
-  --reiatsu:#8B5CF6;
-  --reiatsu-hi:#C4B5FD;
-  --reiatsu-soft:rgba(139,92,246,.14);
-  --reiatsu-bd:rgba(167,139,250,.34);
-  --indigo:#8B5CF6;
-  --indigo-soft:rgba(139,92,246,.14);
-  --indigo-bd:rgba(167,139,250,.34);
-  --accent:#A78BFA;
-  --accent-soft:rgba(139,92,246,.15);
-  --accent-bd:rgba(167,139,250,.36);
-  --cinema:#A78BFA;
-  --cinema-soft:rgba(139,92,246,.14);
+  /* Signature Sukuna Arterial Shrine Crimson & Smoldering Ember */
+  --reiatsu:#C81D25;
+  --reiatsu-hi:#EF4444;
+  --reiatsu-soft:rgba(200,29,37,.15);
+  --reiatsu-bd:rgba(220,38,38,.38);
+  --indigo:#C81D25;
+  --indigo-soft:rgba(200,29,37,.15);
+  --indigo-bd:rgba(220,38,38,.38);
+  --accent:#DC2626;
+  --accent-soft:rgba(220,38,38,.15);
+  --accent-bd:rgba(239,68,68,.38);
+  --cinema:#DC2626;
+  --cinema-soft:rgba(220,38,38,.14);
 
-  /* Schema Lab Semantic Keys (Crisp White-Silver PK, Royal Violet FK) */
-  --pk:#F5F5F7;
-  --pk-bg:rgba(245,245,247,.10);
-  --pk-bd:rgba(245,245,247,.30);
-  --fk:#C4B5FD;
-  --fk-bg:rgba(139,92,246,.16);
-  --fk-bd:rgba(167,139,250,.36);
+  /* Schema Lab Semantic Keys (Bone Ivory PK, Arterial Crimson FK) */
+  --pk:#F2ECE4;
+  --pk-bg:rgba(242,236,228,.10);
+  --pk-bd:rgba(242,236,228,.30);
+  --fk:#F87171;
+  --fk-bg:rgba(220,38,38,.16);
+  --fk-bd:rgba(239,68,68,.38);
   --ok:#6EE7B7;
   --ok-bg:rgba(110,231,183,.12);
   --warn:#FB7185;
   --warn-bg:rgba(251,113,133,.14);
   --warn-bd:rgba(251,113,133,.34);
 
-  /* Kurohitsugi Obsidian Schema Drafting Canvas */
-  --draft-bg:#07060B;
-  --draft-dot:rgba(196,181,253,.16);
-  --draft-wire:rgba(245,245,247,.30);
-  --draft-mk:rgba(245,245,247,.68);
-  --draft-node:#110F19;
-  --draft-head:#F5F5F7;
-  --draft-head-ink:#050507;
-  --cli-bg:#0C0A12;
+  /* Scorched Obsidian Schema Drafting Canvas */
+  --draft-bg:#090607;
+  --draft-dot:rgba(220,38,38,.18);
+  --draft-wire:rgba(242,236,228,.30);
+  --draft-mk:rgba(242,236,228,.70);
+  --draft-node:#130C0E;
+  --draft-head:#F2ECE4;
+  --draft-head-ink:#070506;
+  --cli-bg:#0E080A;
 
-  /* Royal Reiatsu Violet GitHub Contribution Heatmap */
-  --lv0:#13111C;
-  --lv1:#2B1954;
-  --lv2:#4C249C;
-  --lv3:#7C3AED;
-  --lv4:#C4B5FD;
+  /* Arterial Shrine Crimson GitHub Contribution Heatmap */
+  --lv0:#160F10;
+  --lv1:#460D11;
+  --lv2:#84141C;
+  --lv3:#C81D25;
+  --lv4:#FCA5A5;
 
-  --disp:"Bricolage Grotesque",system-ui,sans-serif;
+  /* Authentic JJK Shibuya Cinema Serif Display + Clean Sans + Mono */
+  --disp:"Shippori Mincho",Georgia,serif;
   --serif:"Shippori Mincho",Georgia,serif;
   --sans:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --ease:cubic-bezier(.19,1,.22,1);
-  --sh-float:0 30px 80px -18px rgba(0,0,0,.86),0 0 0 1px rgba(255,255,255,.08);
-  --sh-soft:0 18px 48px -16px rgba(0,0,0,.72);
+  --sh-float:0 32px 84px -18px rgba(0,0,0,.90),0 0 0 1px rgba(242,236,228,.08);
+  --sh-soft:0 18px 48px -16px rgba(0,0,0,.76);
 }
 
-/* Optional Kyoka Suigetsu Inverted Manga Paper Reality (toggled via Shatter Illusion) */
+/* Optional Bleached Bone-Paper & Sumi-Ink Light Reality (toggled via Domain Shift) */
 :root[data-theme="light"]{
   color-scheme:light;
-  --bg:#F5F4F8;
-  --bg-alt:#ECEAF3;
-  --surf:#FFFFFF;
-  --surf-2:#E4E1EE;
-  --ink:#08070C;
-  --ink-2:#4B475C;
-  --mute:#78738C;
-  --line:rgba(8,7,12,.10);
-  --line-2:rgba(8,7,12,.22);
-  --nav-bg:rgba(245,244,248,.86);
+  --bg:#F4EFE8;
+  --bg-alt:#EAE3DA;
+  --surf:#FBF8F4;
+  --surf-2:#E0D7CC;
+  --ink:#120C0D;
+  --ink-2:#544745;
+  --mute:#827471;
+  --line:rgba(18,12,13,.10);
+  --line-2:rgba(18,12,13,.22);
+  --nav-bg:rgba(244,239,232,.88);
 
-  --reiatsu:#6D28D9;
-  --reiatsu-hi:#7C3AED;
-  --reiatsu-soft:rgba(109,40,217,.10);
-  --reiatsu-bd:rgba(109,40,217,.28);
-  --indigo:#6D28D9;
-  --indigo-soft:rgba(109,40,217,.10);
-  --indigo-bd:rgba(109,40,217,.28);
-  --accent:#6D28D9;
-  --accent-soft:rgba(109,40,217,.10);
-  --accent-bd:rgba(109,40,217,.28);
-  --cinema:#6D28D9;
-  --cinema-soft:rgba(109,40,217,.10);
+  --reiatsu:#B91C1C;
+  --reiatsu-hi:#DC2626;
+  --reiatsu-soft:rgba(185,28,28,.09);
+  --reiatsu-bd:rgba(185,28,28,.28);
+  --indigo:#B91C1C;
+  --indigo-soft:rgba(185,28,28,.09);
+  --indigo-bd:rgba(185,28,28,.28);
+  --accent:#B91C1C;
+  --accent-soft:rgba(185,28,28,.10);
+  --accent-bd:rgba(185,28,28,.28);
+  --cinema:#B91C1C;
+  --cinema-soft:rgba(185,28,28,.09);
 
-  --pk:#08070C;
-  --pk-bg:rgba(8,7,12,.07);
-  --pk-bd:rgba(8,7,12,.24);
-  --fk:#6D28D9;
-  --fk-bg:#F3EEFF;
-  --fk-bd:rgba(109,40,217,.26);
+  --pk:#120C0D;
+  --pk-bg:rgba(18,12,13,.07);
+  --pk-bd:rgba(18,12,13,.24);
+  --fk:#B91C1C;
+  --fk-bg:#FEF2F2;
+  --fk-bd:rgba(185,28,28,.26);
   --ok:#047857;
   --ok-bg:#ECFDF5;
   --warn:#BE123C;
   --warn-bg:#FFF1F2;
   --warn-bd:rgba(190,18,60,.24);
 
-  --draft-bg:#F8F7FC;
-  --draft-dot:rgba(109,40,217,.14);
-  --draft-wire:rgba(8,7,12,.34);
-  --draft-mk:rgba(8,7,12,.68);
+  --draft-bg:#F8F4EE;
+  --draft-dot:rgba(185,28,28,.14);
+  --draft-wire:rgba(18,12,13,.34);
+  --draft-mk:rgba(18,12,13,.68);
   --draft-node:#FFFFFF;
-  --draft-head:#08070C;
-  --draft-head-ink:#F5F4F8;
-  --cli-bg:#EFEDF6;
+  --draft-head:#120C0D;
+  --draft-head-ink:#F4EFE8;
+  --cli-bg:#EFE9E0;
 
-  --lv0:#E4E1EE;
-  --lv1:#D4C4F7;
-  --lv2:#A78BFA;
-  --lv3:#7C3AED;
-  --lv4:#4C1D95;
+  --lv0:#E5DDD3;
+  --lv1:#F6C4C4;
+  --lv2:#EB8585;
+  --lv3:#C81D25;
+  --lv4:#7F1D1D;
 
-  --sh-float:0 24px 64px -20px rgba(8,7,12,.22);
-  --sh-soft:0 14px 36px -16px rgba(8,7,12,.14);
+  --sh-float:0 24px 64px -20px rgba(18,12,13,.22);
+  --sh-soft:0 14px 36px -16px rgba(18,12,13,.14);
 }

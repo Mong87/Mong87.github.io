@@ -1,10 +1,10 @@
-/* js/atmosphere.js: Refined Kyoka Suigetsu 3D-tilting Mirror Shards, Mirror-Water Ripples,
-   Clean Glass-Fracture Theme Transition, 60fps Spring-Lerp Cursor & 3D Tactile Surfaces */
+/* js/atmosphere.js: Malevolent Shrine Scorched Shibuya Ash & Embers, Interactive Dismantle (解) Slash Cuts,
+   Fullscreen Cleave & Dismantle (解・捌) Domain Reality Transition, and 60fps Spring-Lerp Surfaces */
 (()=>{
   /* ---------------------------------------------------------------------
-     1. QUIET DRIFTING KYOKA SUIGETSU MIRROR SHARDS & WATER RIPPLES
+     1. SHIBUYA SCORCHED ASH, SMOLDERING EMBERS & INTERACTIVE DISMANTLE SLASHES
      --------------------------------------------------------------------- */
-  const initMotes=canvas=>{
+  const initShrineAtmosphere=canvas=>{
     if(!canvas||reduce)return;
     const ctx=canvas.getContext('2d');
     if(!ctx)return;
@@ -19,31 +19,39 @@
     };
     resize();addEventListener('resize',resize);
 
-    const N=16;
+    /* Delicate drifting Shibuya ash flakes & subtle rising crimson cinders */
+    const N=22;
     const pts=Array.from({length:N},(_,i)=>({
-      x:w*(.38+Math.random()*.60),
+      x:w*(.35+Math.random()*.64),
       y:Math.random()*h,
-      vy:-(.16+Math.random()*.32),
-      vx:(Math.random()-.5)*.10,
-      sz:2.2+Math.random()*4.4,
-      a:.22+Math.random()*.40,
+      vy:i%3===0?-(.22+Math.random()*.38):(.10+Math.random()*.20),
+      vx:(Math.random()-.5)*.22,
+      sz:1.2+Math.random()*2.6,
+      a:.22+Math.random()*.42,
       rot:Math.random()*Math.PI*2,
-      vr:(Math.random()-.5)*.010,
-      tilt:Math.random()*Math.PI*2,
-      vt:.009+Math.random()*.012,
-      kind:i%2===0?'shard':'mote',
+      vr:(Math.random()-.5)*.014,
+      ember:i%3===0,
       ph:Math.random()*Math.PI*2
     }));
 
-    const ripples=[];
+    /* Razor-sharp Dismantle (解) slash arcs triggered on click or quiet ambient intervals */
+    const slashes=[];
+    const spawnSlash=(x,y,ambient=false)=>{
+      const ang=(-0.55+(Math.random()-.5)*.85);
+      const len=ambient?(110+Math.random()*160):(170+Math.random()*190);
+      slashes.push({x,y,ang,len,t0:performance.now(),dur:ambient?560:460,ambient});
+    };
+
     const parent=canvas.parentElement;
     if(parent){
       parent.addEventListener('pointerdown',e=>{
         if(e.target.closest('a,button,input'))return;
         const r=canvas.getBoundingClientRect();
-        ripples.push({x:e.clientX-r.left,y:e.clientY-r.top,t0:performance.now()});
+        spawnSlash(e.clientX-r.left,e.clientY-r.top,false);
       },{passive:true});
     }
+
+    let nextAmbient=performance.now()+3400;
 
     if('IntersectionObserver' in window){
       new IntersectionObserver(es=>{visible=es[0].isIntersecting},{threshold:0}).observe(canvas);
@@ -55,69 +63,69 @@
         const light=root.dataset.theme==='light';
         const t=now*.001;
 
-        for(let i=ripples.length-1;i>=0;i--){
-          const rp=ripples[i],age=(now-rp.t0)/1050;
-          if(age>=1){ripples.splice(i,1);continue}
-          const ease=1-Math.pow(1-age,2.2);
-          for(let ring=0;ring<2;ring++){
-            const ra=Math.max(0,age-ring*.14);
-            if(ra<=0||ra>=1)continue;
-            const rad=12+ease*140-ring*22;
-            if(rad<=0)continue;
-            const op=(1-ra)*(ring===0?.44:.20);
-            ctx.save();
-            ctx.beginPath();
-            ctx.ellipse(rp.x,rp.y,rad,rad*.44,0,0,Math.PI*2);
-            ctx.strokeStyle=light?`rgba(109,40,217,${op.toFixed(3)})`:`rgba(196,181,253,${op.toFixed(3)})`;
-            ctx.lineWidth=ring===0?1.1:.7;
-            ctx.stroke();
-            ctx.restore();
-          }
+        if(now>=nextAmbient&&w>640){
+          nextAmbient=now+4200+Math.random()*3200;
+          spawnSlash(w*(.54+Math.random()*.36),h*(.22+Math.random()*.52),true);
         }
 
+        /* Render incandescent Dismantle (解) razor slash cuts */
+        for(let i=slashes.length-1;i>=0;i--){
+          const sl=slashes[i];
+          const age=(now-sl.t0)/sl.dur;
+          if(age>=1){slashes.splice(i,1);continue}
+          const grow=Math.min(1,age/.26);
+          const fade=age<.26?1:1-Math.pow((age-.26)/.74,1.35);
+          const half=sl.len*.5*grow;
+          const dx=Math.cos(sl.ang)*half,dy=Math.sin(sl.ang)*half;
+          const op=fade*(sl.ambient?.52:.92);
+
+          ctx.save();
+          ctx.translate(sl.x,sl.y);
+          ctx.beginPath();
+          ctx.moveTo(-dx,-dy);
+          ctx.lineTo(dx,dy);
+          ctx.strokeStyle=light?`rgba(185,28,28,${(op*.75).toFixed(3)})`:`rgba(220,38,38,${(op*.88).toFixed(3)})`;
+          ctx.shadowColor=light?'rgba(185,28,28,.45)':'rgba(239,68,68,.95)';
+          ctx.shadowBlur=sl.ambient?10:16;
+          ctx.lineWidth=sl.ambient?1.4:2.2;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(-dx*.82,-dy*.82);
+          ctx.lineTo(dx*.82,dy*.82);
+          ctx.strokeStyle=light?`rgba(255,255,255,${(op*.75).toFixed(3)})`:`rgba(255,244,240,${(op*.92).toFixed(3)})`;
+          ctx.shadowBlur=0;
+          ctx.lineWidth=.85;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        /* Render drifting Shibuya ash & smoldering crimson embers */
         for(let i=0;i<N;i++){
           const p=pts[i];
           p.y+=p.vy;
-          p.x+=p.vx+Math.sin(t*.6+p.ph)*.12;
+          p.x+=p.vx+Math.sin(t*.65+p.ph)*.15;
           p.rot+=p.vr;
-          p.tilt+=p.vt;
-          if(p.y<-28){p.y=h+22;p.x=w*(.38+Math.random()*.60)}
-          if(p.x<-24)p.x=w+20;
-          if(p.x>w+24)p.x=-20;
+          if(p.vy<0&&p.y<-18){p.y=h+14;p.x=w*(.36+Math.random()*.62)}
+          if(p.vy>0&&p.y>h+18){p.y=-14;p.x=w*(.36+Math.random()*.62)}
+          if(p.x<-18)p.x=w+14;
+          if(p.x>w+18)p.x=-14;
 
-          const edgeFade=Math.min(1,p.y/90,(h-p.y)/90);
-          const alpha=Math.max(0,p.a*edgeFade*(light?.48:1));
+          const edgeFade=Math.min(1,p.y/80,(h-p.y)/80);
+          const alpha=Math.max(0,p.a*edgeFade*(light?.42:1));
           ctx.save();
           ctx.translate(p.x,p.y);
           ctx.rotate(p.rot);
-          if(p.kind==='shard'){
-            const sx=Math.max(.24,Math.abs(Math.cos(p.tilt)));
-            ctx.scale(sx,1);
+          if(p.ember){
+            ctx.shadowColor='rgba(220,38,38,.9)';
+            ctx.shadowBlur=8;
+            ctx.fillStyle=light?`rgba(185,28,28,${alpha.toFixed(3)})`:`rgba(239,68,68,${alpha.toFixed(3)})`;
             ctx.beginPath();
-            ctx.moveTo(0,-p.sz*2.1);
-            ctx.lineTo(p.sz*.88,-p.sz*.2);
-            ctx.lineTo(p.sz*.18,p.sz*1.9);
-            ctx.lineTo(-p.sz*.8,p.sz*.25);
-            ctx.closePath();
-            const g=ctx.createLinearGradient(-p.sz,-p.sz*2,p.sz,p.sz*2);
-            if(light){
-              g.addColorStop(0,`rgba(255,255,255,${(alpha*.85).toFixed(3)})`);
-              g.addColorStop(1,`rgba(109,40,217,${(alpha*.28).toFixed(3)})`);
-            }else{
-              g.addColorStop(0,`rgba(245,245,247,${(alpha*.56).toFixed(3)})`);
-              g.addColorStop(.55,`rgba(139,92,246,${(alpha*.30).toFixed(3)})`);
-              g.addColorStop(1,`rgba(5,5,7,${(alpha*.45).toFixed(3)})`);
-            }
-            ctx.fillStyle=g;
+            ctx.arc(0,0,p.sz*.6,0,Math.PI*2);
             ctx.fill();
-            ctx.strokeStyle=light?`rgba(109,40,217,${(alpha*.50).toFixed(3)})`:`rgba(245,245,247,${(alpha*.78).toFixed(3)})`;
-            ctx.lineWidth=.75;
-            ctx.stroke();
           }else{
-            ctx.fillStyle=light?`rgba(109,40,217,${(alpha*.7).toFixed(3)})`:`rgba(196,181,253,${(alpha*.85).toFixed(3)})`;
-            ctx.beginPath();
-            ctx.arc(0,0,p.sz*.42,0,Math.PI*2);
-            ctx.fill();
+            ctx.fillStyle=light?`rgba(40,30,30,${(alpha*.5).toFixed(3)})`:`rgba(242,236,228,${(alpha*.48).toFixed(3)})`;
+            ctx.fillRect(-p.sz*.8,-p.sz*.35,p.sz*1.6,p.sz*.7);
           }
           ctx.restore();
         }
@@ -126,18 +134,18 @@
     };
     requestAnimationFrame(tick);
   };
-  $$('.motes-canvas').forEach(initMotes);
+  $$('.motes-canvas').forEach(initShrineAtmosphere);
 
   /* ---------------------------------------------------------------------
-     2. CLEAN KYOKA SUIGETSU MIRROR-GLASS FRACTURE TRANSITION
+     2. FULLSCREEN CLEAVE & DISMANTLE (解・捌) MULTI-SLASH REALITY SWITCH
      --------------------------------------------------------------------- */
   const sCanvas=$('#shatter-fx');
-  let shatterRaf=0;
-  window.triggerKyokaShatter=(ox,oy,onFlip)=>{
+  let slashRaf=0;
+  window.triggerDomainSlash=(ox,oy,onFlip)=>{
     if(!sCanvas||reduce){if(onFlip)onFlip();return}
     const ctx=sCanvas.getContext('2d');
     if(!ctx){if(onFlip)onFlip();return}
-    cancelAnimationFrame(shatterRaf);
+    cancelAnimationFrame(slashRaf);
 
     const wasLight=root.dataset.theme==='light';
     const dpr=Math.min(1.5,devicePixelRatio||1);
@@ -147,100 +155,98 @@
     sCanvas.height=Math.floor(H*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
 
-    const cx=ox??W*.85,cy=oy??44;
-    const maxR=Math.hypot(W,H)*1.06;
-    const rays=12;
-    const angles=Array.from({length:rays},(_,i)=>(i/rays)*Math.PI*2+(Math.random()-.5)*.20).sort((a,b)=>a-b);
+    const cx=ox??W*.5,cy=oy??H*.5;
+    const diag=Math.hypot(W,H)*1.12;
+    /* 6 crisp intersecting Cleave & Dismantle blade trajectories */
+    const cuts=[
+      {x:W*.46,y:H*.48,ang:-0.42,delay:0,w:3.2},
+      {x:W*.54,y:H*.52,ang:0.34,delay:36,w:2.6},
+      {x:cx,y:cy,ang:-0.78,delay:68,w:2.2},
+      {x:W*.32,y:H*.66,ang:-0.26,delay:92,w:2.4},
+      {x:W*.68,y:H*.32,ang:0.62,delay:118,w:2.0},
+      {x:W*.50,y:H*.50,ang:-0.14,delay:145,w:2.8}
+    ];
 
-    const shards=[];
-    for(let i=0;i<rays;i++){
-      const a1=angles[i],a2=angles[(i+1)%rays];
-      const rings=[0,maxR*.20,maxR*.48,maxR*.80,maxR*1.08];
-      for(let k=0;k<rings.length-1;k++){
-        const r0=rings[k]*(.84+Math.random()*.24);
-        const r1=rings[k+1]*(.86+Math.random()*.22);
-        const pts=[
-          [cx+Math.cos(a1)*r0,cy+Math.sin(a1)*r0],
-          [cx+Math.cos(a1)*r1,cy+Math.sin(a1)*r1],
-          [cx+Math.cos(a2)*r1,cy+Math.sin(a2)*r1],
-          ...(k>0?[[cx+Math.cos(a2)*r0,cy+Math.sin(a2)*r0]]:[])
-        ];
-        const mx0=pts.reduce((s,p)=>s+p[0],0)/pts.length;
-        const my0=pts.reduce((s,p)=>s+p[1],0)/pts.length;
-        const da=Math.atan2(my0-cy,mx0-cx);
-        const spd=140+Math.random()*240+k*60;
-        shards.push({
-          pts:pts.map(p=>[p[0]-mx0,p[1]-my0]),
-          x:mx0,y:my0,
-          vx:Math.cos(da)*spd,
-          vy:Math.sin(da)*spd+110,
-          vr:(Math.random()-.5)*1.4,
-          op:.46+Math.random()*.28
-        });
-      }
-    }
+    const sparks=Array.from({length:28},()=>{
+      const a=Math.random()*Math.PI*2;
+      const spd=180+Math.random()*360;
+      return {
+        x:W*(.2+Math.random()*.6),y:H*(.2+Math.random()*.6),
+        vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,
+        sz:1.4+Math.random()*2.2
+      };
+    });
 
-    const t0=performance.now(),crackMs=165,dur=840;
+    const t0=performance.now(),flipMs=210,dur=660;
     let flipped=false;
     const draw=now=>{
       const dt=Math.max(0,now-t0);
       const p=clamp(dt/dur,0,1);
       ctx.clearRect(0,0,W,H);
 
-      if(!flipped&&dt>=crackMs){
+      if(!flipped&&dt>=flipMs){
         flipped=true;
         if(onFlip)onFlip();
       }
 
-      if(dt<crackMs){
-        const kp=clamp(Math.max(.22,dt/crackMs),0,1);
-        ctx.save();
-        ctx.fillStyle=wasLight?`rgba(245,244,248,${(kp*.16).toFixed(3)})`:`rgba(139,92,246,${(kp*.14).toFixed(3)})`;
+      /* Brief crimson-obsidian domain flash around the peak cut */
+      const flash=dt<flipMs?clamp(dt/flipMs,0,1)*.26:Math.max(0,1-(dt-flipMs)/240)*.24;
+      if(flash>.005){
+        ctx.fillStyle=wasLight?`rgba(18,12,13,${flash.toFixed(3)})`:`rgba(153,27,27,${flash.toFixed(3)})`;
         ctx.fillRect(0,0,W,H);
-        ctx.strokeStyle=wasLight?'rgba(109,40,217,.90)':'rgba(245,245,247,.95)';
-        ctx.shadowColor=wasLight?'rgba(109,40,217,.60)':'rgba(139,92,246,.95)';
-        ctx.shadowBlur=14;
-        ctx.lineWidth=1.6;
-        angles.forEach(a=>{
-          const len=maxR*kp;
-          ctx.beginPath();
-          ctx.moveTo(cx,cy);
-          ctx.lineTo(cx+Math.cos(a)*len,cy+Math.sin(a)*len);
-          ctx.stroke();
-        });
+      }
+
+      /* Draw each razor Cleave & Dismantle slash blade */
+      cuts.forEach(c=>{
+        const ldt=dt-c.delay;
+        if(ldt<0)return;
+        const lp=clamp(ldt/(dur-c.delay),0,1);
+        const extend=Math.min(1,lp/.22);
+        const fade=lp<.22?1:1-Math.pow((lp-.22)/.78,1.35);
+        if(fade<=.01)return;
+        const half=diag*.52*extend;
+        const dx=Math.cos(c.ang)*half,dy=Math.sin(c.ang)*half;
+
+        ctx.save();
+        ctx.translate(c.x,c.y);
+        ctx.beginPath();
+        ctx.moveTo(-dx,-dy);
+        ctx.lineTo(dx,dy);
+        ctx.strokeStyle=`rgba(220,38,38,${(fade*.92).toFixed(3)})`;
+        ctx.shadowColor='rgba(239,68,68,1)';
+        ctx.shadowBlur=18;
+        ctx.lineWidth=c.w*(0.6+0.6*fade);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(-dx*.92,-dy*.92);
+        ctx.lineTo(dx*.92,dy*.92);
+        ctx.strokeStyle=`rgba(255,248,244,${(fade*.96).toFixed(3)})`;
+        ctx.shadowBlur=0;
+        ctx.lineWidth=Math.max(.9,c.w*.42);
+        ctx.stroke();
         ctx.restore();
-      }else{
-        const sp=clamp((dt-crackMs)/(dur-crackMs),0,1);
-        const ease=sp*sp;
-        const fade=1-Math.pow(sp,1.25);
-        shards.forEach(s=>{
-          const x=s.x+s.vx*ease*.50;
-          const y=s.y+s.vy*ease*.54+260*ease*ease;
-          const rot=s.vr*ease;
-          ctx.save();
-          ctx.translate(x,y);
-          ctx.rotate(rot);
+      });
+
+      /* Flying crimson sparks post-cleave */
+      if(dt>80){
+        const sp=clamp((dt-80)/(dur-80),0,1);
+        const sf=1-sp;
+        sparks.forEach(s=>{
+          const x=s.x+s.vx*sp*.42;
+          const y=s.y+s.vy*sp*.42+90*sp*sp;
+          ctx.fillStyle=`rgba(252,165,165,${(sf*.85).toFixed(3)})`;
           ctx.beginPath();
-          s.pts.forEach(([px,py],idx)=>idx?ctx.lineTo(px,py):ctx.moveTo(px,py));
-          ctx.closePath();
-          ctx.fillStyle=wasLight
-            ?`rgba(245,244,248,${(s.op*fade*.82).toFixed(3)})`
-            :`rgba(10,9,15,${(s.op*fade*.86).toFixed(3)})`;
+          ctx.arc(x,y,s.sz*sf,0,Math.PI*2);
           ctx.fill();
-          ctx.strokeStyle=wasLight
-            ?`rgba(109,40,217,${(fade*.72).toFixed(3)})`
-            :`rgba(196,181,253,${(fade*.82).toFixed(3)})`;
-          ctx.lineWidth=1.0;
-          ctx.stroke();
-          ctx.restore();
         });
       }
 
-      if(p<1){shatterRaf=requestAnimationFrame(draw)}
-      else{ctx.clearRect(0,0,W,H);sCanvas.style.display='none';shatterRaf=0}
+      if(p<1){slashRaf=requestAnimationFrame(draw)}
+      else{ctx.clearRect(0,0,W,H);sCanvas.style.display='none';slashRaf=0}
     };
     draw(t0);
-    shatterRaf=requestAnimationFrame(draw);
+    slashRaf=requestAnimationFrame(draw);
   };
 
   /* ---------------------------------------------------------------------
@@ -281,7 +287,7 @@
     };
     requestAnimationFrame(tick);
 
-    $$('.btn-bankai').forEach(btn=>{
+    $$('.btn-domain').forEach(btn=>{
       let bx=0,by=0,tbx=0,tby=0,raf=0;
       const stepBtn=()=>{
         bx+=(tbx-bx)*.16;by+=(tby-by)*.16;
