@@ -8,7 +8,7 @@
 }
 .seg-sw button::after{
   content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;
-  background:linear-gradient(90deg,var(--reiatsu),var(--gold));
+  background:var(--reiatsu-hi);
   transform:scaleX(0);transform-origin:0 50%;
   transition:transform .28s var(--ease);
 }
@@ -17,16 +17,15 @@
 
 .gh{display:flex;flex-direction:column;gap:44px}
 
-/* Oversized editorial metrics with luminous Reiatsu-Gold top hairline */
+/* Razor editorial metrics bar with subtle violet top hairline */
 .stats{
   position:relative;
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  border-top:1px solid var(--reiatsu-bd);border-bottom:1px solid var(--line);
-  background:linear-gradient(180deg,rgba(168,85,247,.06) 0%,transparent 100%);
+  border-top:1px solid var(--line-2);border-bottom:1px solid var(--line);
 }
 .stats::before{
-  content:"";position:absolute;left:0;top:-1px;width:42%;height:2px;
-  background:linear-gradient(90deg,var(--gold),var(--reiatsu),transparent);
+  content:"";position:absolute;left:0;top:-1px;width:32%;height:1.5px;
+  background:linear-gradient(90deg,var(--reiatsu),var(--reiatsu-hi),transparent);
 }
 .stats>div{padding:24px 24px 24px 0;border-right:1px solid var(--line)}
 .stats>div:not(:first-child){padding-left:24px}
@@ -100,7 +99,7 @@
 .wk-day{color:var(--ink-2)}
 .wk-track{height:6px;border-radius:99px;background:var(--surf-2);overflow:hidden}
 .wk-bar{display:block;height:100%;border-radius:99px;background:var(--ink-2);transition:width .5s var(--ease)}
-.wk-row.is-today .wk-bar{background:var(--gold)}
+.wk-row.is-today .wk-bar{background:var(--reiatsu-hi)}
 .wk-row.is-peak .wk-bar{background:linear-gradient(90deg,var(--reiatsu),var(--reiatsu-hi))}
 .wk-val{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
 .wk-row.is-active .wk-val{color:var(--ink)}

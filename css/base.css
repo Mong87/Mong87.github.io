@@ -1,61 +1,28 @@
-/* css/base.css: reset, Kyoka Suigetsu diagonal shatter transition, fine grain, smart Reiatsu cursor, staggered reveals */
+/* css/base.css: clean reset, subtle grain, Kyoka Suigetsu glass-fracture canvas, spring cursor, scroll reveals */
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{
   margin:0;padding:0;
   background:var(--bg);color:var(--ink);
-  font:400 15.5px/1.62 var(--sans);
+  font:400 15.5px/1.64 var(--sans);
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
   overflow-x:clip;
-  transition:background-color .42s var(--ease),color .42s var(--ease);
+  transition:background-color .36s var(--ease),color .36s var(--ease);
 }
 
-/* Ultra-subtle monochrome film grain */
+/* Whisper-subtle monochrome manga paper grain */
 body::after{
   content:"";position:fixed;inset:0;z-index:95;pointer-events:none;
-  opacity:.026;
+  opacity:.022;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Kyoka Suigetsu diagonal blade-cleave reality transition */
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-::view-transition-new(root){animation:kyoka-cleave .58s var(--ease) both}
-@keyframes kyoka-cleave{
-  from{clip-path:polygon(var(--tx,88%) var(--ty,34px),var(--tx,88%) var(--ty,34px),var(--tx,88%) var(--ty,34px),var(--tx,88%) var(--ty,34px))}
-  40%{clip-path:polygon(0 0,100% 0,100% 42%,0 74%)}
-  to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
-}
-
-/* Fullscreen Kyoka Suigetsu shattered-glass overlay canvas + calligraphic flash */
+/* Clean Kyoka Suigetsu mirror-glass fracture overlay canvas */
 #shatter-fx{
   position:fixed;inset:0;width:100vw;height:100vh;
   z-index:260;pointer-events:none;display:none;
 }
-#shatter-kanji{
-  position:fixed;inset:0;z-index:265;pointer-events:none;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
-  background:radial-gradient(ellipse 52% 28% at 50% 50%,rgba(6,4,14,.62) 0%,rgba(6,4,14,.22) 55%,transparent 100%);
-  opacity:0;transform:scale(1.06);
-  transition:opacity .14s var(--ease),transform .28s var(--ease);
-}
-#shatter-kanji.show{opacity:1;transform:scale(1)}
-#shatter-kanji span{
-  font:700 clamp(2.1rem,5.4vw,4.5rem)/1.12 var(--serif);letter-spacing:.24em;
-  color:#FAF8FF;
-  text-shadow:0 0 32px rgba(168,85,247,1),0 0 68px rgba(168,85,247,.72),0 4px 18px rgba(4,3,8,.98);
-}
-#shatter-kanji small{
-  font:600 .8rem var(--mono);letter-spacing:.36em;color:#F2D078;
-  text-shadow:0 2px 12px rgba(4,3,8,.98),0 0 18px rgba(233,196,106,.55);
-}
-@keyframes shatterShake{
-  0%,100%{transform:none}
-  25%{transform:translate3d(-3px,2px,0)}
-  55%{transform:translate3d(3px,-2px,0)}
-  80%{transform:translate3d(-1.5px,1px,0)}
-}
-body.shattering main{animation:shatterShake .26s ease-out}
 
 a{color:inherit;text-decoration:none}
 button,input{font:inherit;color:inherit}
@@ -63,16 +30,16 @@ img{display:block;max-width:100%}
 svg{display:block}
 [hidden]{display:none!important}
 ::selection{background:var(--reiatsu);color:#FFFFFF}
-:focus-visible{outline:2px solid var(--reiatsu-hi);outline-offset:3px;border-radius:3px}
+:focus-visible{outline:2px solid var(--reiatsu-hi);outline-offset:3px;border-radius:2px}
 
-/* Luminous Reiatsu Amethyst -> Hogyoku Gold scroll reading hairline */
+/* Minimal royal-violet scroll reading hairline */
 .prog{
-  position:fixed;top:0;left:0;right:0;height:2.5px;z-index:120;
+  position:fixed;top:0;left:0;right:0;height:2px;z-index:120;
   pointer-events:none;background:transparent;
 }
 .prog i{
   display:block;height:100%;width:100%;
-  background:linear-gradient(90deg,var(--reiatsu),var(--reiatsu-hi),var(--gold));
+  background:linear-gradient(90deg,var(--reiatsu),var(--reiatsu-hi));
   transform-origin:0 50%;
   transform:scaleX(var(--p,0));
 }
@@ -82,35 +49,35 @@ svg{display:block}
   padding:0 clamp(20px,4vw,56px);
 }
 
-/* Smart spring-lag interactive cursor (prismatic ring at rest, hides over plain controls, crystal pill on showcases) */
+/* Refined spring-lag interactive cursor */
 .cur{
   position:fixed;top:0;left:0;z-index:200;pointer-events:none;
-  width:15px;height:15px;margin:-7.5px 0 0 -7.5px;
-  border-radius:999px;border:1.5px solid #E9D5FF;background:transparent;
-  mix-blend-mode:difference;color:#07050F;
+  width:14px;height:14px;margin:-7px 0 0 -7px;
+  border-radius:999px;border:1.5px solid #E4DCFF;background:transparent;
+  mix-blend-mode:difference;color:#050507;
   display:grid;place-items:center;opacity:0;
-  transition:width .24s var(--ease),height .24s var(--ease),margin .24s var(--ease),opacity .18s,background-color .2s,border-color .2s;
+  transition:width .22s var(--ease),height .22s var(--ease),margin .22s var(--ease),opacity .18s,background-color .2s,border-color .2s;
   will-change:transform;
 }
-.cur.vis{opacity:.88}
+.cur.vis{opacity:.85}
 .cur.hide-dot{opacity:0}
 .cur span{
   font:600 .72rem var(--sans);letter-spacing:.01em;white-space:nowrap;
-  opacity:0;transform:scale(.82);transition:opacity .16s,transform .2s var(--ease);
+  opacity:0;transform:scale(.84);transition:opacity .15s,transform .18s var(--ease);
 }
 .cur.pill{
-  width:auto;height:32px;padding:0 14px;margin:-16px 0 0 -40px;
-  border-color:rgba(192,132,252,.35);background:#F3F0FA;color:#07050F;
+  width:auto;height:30px;padding:0 13px;margin:-15px 0 0 -38px;
+  border-radius:2px;border-color:rgba(196,181,253,.38);background:#F5F5F7;color:#050507;
   mix-blend-mode:normal;opacity:.97;
-  box-shadow:0 12px 30px rgba(88,28,135,.42);
+  box-shadow:0 12px 28px rgba(0,0,0,.55);
 }
-:root[data-theme="light"] .cur.pill{background:#0D0917;color:#FAF8FD}
+:root[data-theme="light"] .cur.pill{background:#08070C;color:#F5F4F8}
 .cur.pill span{opacity:1;transform:none}
 
-/* Choreographed scroll reveals with optional --stagger */
+/* Choreographed scroll reveals */
 .js .rv{
-  opacity:0;transform:translateY(26px);
-  transition:opacity .75s var(--ease) var(--stagger,0ms),transform .85s var(--ease) var(--stagger,0ms);
+  opacity:0;transform:translateY(22px);
+  transition:opacity .7s var(--ease) var(--stagger,0ms),transform .8s var(--ease) var(--stagger,0ms);
 }
 .js .rv.in{opacity:1;transform:none}
 

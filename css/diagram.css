@@ -14,21 +14,20 @@
 .slab-tabs button small{font:400 .74rem var(--mono);margin-left:6px;opacity:.75}
 .slab-tabs button::after{
   content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
-  background:linear-gradient(90deg,var(--reiatsu),var(--gold));
+  background:var(--reiatsu-hi);
   transform:scaleX(0);transform-origin:0 50%;
   transition:transform .28s var(--ease);
 }
 .slab-tabs button:hover,.slab-tabs button[aria-pressed="true"]{color:var(--ink)}
 .slab-tabs button[aria-pressed="true"]::after{transform:scaleX(1)}
 
-/* Chamfered Muken architectural dot-matrix workspace */
+/* Crisp Kurohitsugi Obsidian Schema Drafting Studio */
 .canvas-lab{
-  position:relative;
-  clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);
+  position:relative;border-radius:3px;
   overflow:hidden;
   background:var(--draft-bg);
-  border:1px solid var(--reiatsu-bd);
-  box-shadow:0 26px 70px -22px rgba(0,0,0,.74);
+  border:1px solid var(--line-2);
+  box-shadow:0 26px 70px -22px rgba(0,0,0,.78);
 }
 :root[data-theme="light"] .canvas-lab{border-color:var(--line-2);box-shadow:var(--sh-soft)}
 

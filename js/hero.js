@@ -1,30 +1,18 @@
-/* js/hero.js: Aizen Kyoka Suigetsu Shatter-Glass Reality Switcher, multi-plane Hero parallax,
-   Hero mirror-shard quick inspector, adaptive frosted header, silky rAF smooth scroll,
-   mobile drawer, Activity/SQL toggle, and click-to-copy email */
+/* js/hero.js: Kyoka Suigetsu Shatter-Glass Reality Switcher, 60fps spring-lerp Hero parallax,
+   quick-inspect bindings, silky rAF smooth scroll, mobile drawer, Activity/SQL toggle, and email copy */
 (()=>{
   const telProj=(CFG.projects||[]).find(p=>p.artifact==='telemetry')||{};
   const telLight=telProj.imgLight||'assets/img/mong87-light.svg';
   const telDark=telProj.imgDark||'assets/img/mong87-dark.svg';
-  const topWrap=$('.top-wrap');
-  const aboutSec=$('#about');
 
-  const syncHeaderSurface=()=>{
-    if(!topWrap||!aboutSec)return;
-    if(root.dataset.theme==='light'){topWrap.classList.remove('over-light');return}
-    const r=aboutSec.getBoundingClientRect();
-    topWrap.classList.toggle('over-light',r.top<=66&&r.bottom>66);
-  };
-
-  /* 1. Muken Abyss (Default) <-> Kyoka Suigetsu Moonlit Mirror Switcher with Shatter-Glass FX */
-  const tBtn=$('#theme-btn'),kSeal=$('#kyoka-seal'),hShatter=$('#hero-shatter'),hudLbl=$('#hud-mode-lbl');
+  /* 1. Obsidian Dark (Default) <-> Manga Paper Light Switcher with clean Shatter-Glass FX */
+  const tBtn=$('#theme-btn'),kSeal=$('#kyoka-seal'),hShatter=$('#hero-shatter');
   const syncThemeAssets=()=>{
     const isLight=root.dataset.theme==='light';
     if(tBtn)tBtn.setAttribute('aria-pressed',String(isLight));
-    if(hudLbl)hudLbl.textContent=isLight?'MOONLIT MIRROR \u00B7 \u6C34\u6708':'MUKEN SEAL \u00B7 \u93E1\u82B1\u6C34\u6708';
     const src=isLight?telLight:telDark;
     const projTel=$('#proj-tel-img');
     if(projTel)projTel.src=src;
-    syncHeaderSurface();
     window.dispatchEvent(new Event('themechange'));
   };
   const applyTheme=next=>{
@@ -46,29 +34,21 @@
   syncThemeAssets();
   queueMicrotask(syncThemeAssets);
 
-  /* 2. 60fps Spring-Lerp Multi-Plane Parallax across Aizen Bankai Hero Art & Rotating Kido Seal */
-  const heroSec=$('.hero'),heroBg=$('#hero-bg'),kidoSeal=$('#kido-seal');
-  if(heroSec&&!reduce){
-    let bx=0,by=0,sx=0,sy=0,tbx=0,tby=0,tsx=0,tsy=0,pRaf=0;
+  /* 2. Calm 60fps Spring-Lerp Parallax across Aizen Hero Key Visual */
+  const heroSec=$('.hero'),heroBg=$('#hero-bg');
+  if(heroSec&&heroBg&&!reduce){
+    let bx=0,by=0,tbx=0,tby=0,pRaf=0;
     const stepParallax=()=>{
-      bx+=(tbx-bx)*.08;
-      by+=(tby-by)*.08;
-      sx+=(tsx-sx)*.065;
-      sy+=(tsy-sy)*.065;
-      if(heroBg){
-        heroBg.style.setProperty('--bpx',bx.toFixed(2)+'px');
-        heroBg.style.setProperty('--bpy',by.toFixed(2)+'px');
-      }
-      if(kidoSeal){
-        kidoSeal.style.setProperty('--spx',sx.toFixed(2)+'px');
-        kidoSeal.style.setProperty('--spy',sy.toFixed(2)+'px');
-      }
-      if(Math.abs(tbx-bx)+Math.abs(tby-by)+Math.abs(tsx-sx)+Math.abs(tsy-sy)>.06){
+      bx+=(tbx-bx)*.075;
+      by+=(tby-by)*.075;
+      heroBg.style.setProperty('--bpx',bx.toFixed(2)+'px');
+      heroBg.style.setProperty('--bpy',by.toFixed(2)+'px');
+      if(Math.abs(tbx-bx)+Math.abs(tby-by)>.05){
         pRaf=requestAnimationFrame(stepParallax);
       }else{
-        bx=tbx;by=tby;sx=tsx;sy=tsy;
-        if(heroBg){heroBg.style.setProperty('--bpx',bx.toFixed(2)+'px');heroBg.style.setProperty('--bpy',by.toFixed(2)+'px')}
-        if(kidoSeal){kidoSeal.style.setProperty('--spx',sx.toFixed(2)+'px');kidoSeal.style.setProperty('--spy',sy.toFixed(2)+'px')}
+        bx=tbx;by=tby;
+        heroBg.style.setProperty('--bpx',bx.toFixed(2)+'px');
+        heroBg.style.setProperty('--bpy',by.toFixed(2)+'px');
         pRaf=0;
       }
     };
@@ -77,16 +57,13 @@
       const r=heroSec.getBoundingClientRect();
       const nx=(e.clientX-r.left)/Math.max(1,r.width)-.5;
       const ny=(e.clientY-r.top)/Math.max(1,r.height)-.5;
-      tbx=-nx*24;tby=-ny*16;
-      tsx=nx*36;tsy=ny*24;
+      tbx=-nx*18;tby=-ny*12;
       wake();
     },{passive:true});
-    heroSec.addEventListener('pointerleave',()=>{
-      tbx=0;tby=0;tsx=0;tsy=0;wake();
-    });
+    heroSec.addEventListener('pointerleave',()=>{tbx=0;tby=0;wake()});
   }
 
-  /* Quick-inspect bindings for Hero Mirror-Shard project strip */
+  /* Quick-inspect bindings for Hero project strip */
   $$('[data-hero-inspect]').forEach(btn=>{
     btn.addEventListener('click',()=>{
       if(window.openProjectModal){
@@ -108,7 +85,7 @@
     addEventListener('resize',()=>{if(innerWidth>780)close()});
   }
 
-  /* 4. Scroll reading hairline + active nav highlight (incl. bottom #contact) + adaptive frosted header */
+  /* 4. Scroll reading hairline + active nav highlight (incl. bottom #contact) */
   const prog=$('.prog');
   const navLinks=$$('.nav a');
   const sections=navLinks.map(a=>$(a.getAttribute('href'))).filter(Boolean);
@@ -124,10 +101,8 @@
       if(scrollY>=maxY-60||cr.top<=innerHeight*.45)activeId='#contact';
     }
     navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===activeId));
-    syncHeaderSurface();
   };
   addEventListener('scroll',onScroll,{passive:true});
-  addEventListener('resize',syncHeaderSurface);
   onScroll();
 
   /* Silky cancelable smooth scroll for all in-page nav links */

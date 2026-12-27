@@ -1,9 +1,8 @@
-/* js/atmosphere.js: Kyoka Suigetsu 3D-tilting Mirror Shards, Rising Reiatsu Embers,
-   Interactive Mirror-Water Ripples, Fullscreen Shatter-Glass Reality Shift FX,
-   Spring-Lag Prismatic Cursor, 3D Tactile Surfaces, and Scroll Choreography */
+/* js/atmosphere.js: Refined Kyoka Suigetsu 3D-tilting Mirror Shards, Mirror-Water Ripples,
+   Clean Glass-Fracture Theme Transition, 60fps Spring-Lerp Cursor & 3D Tactile Surfaces */
 (()=>{
   /* ---------------------------------------------------------------------
-     1. FLOATING KYOKA SUIGETSU MIRROR SHARDS, REIATSU EMBERS & WATER RIPPLES
+     1. QUIET DRIFTING KYOKA SUIGETSU MIRROR SHARDS & WATER RIPPLES
      --------------------------------------------------------------------- */
   const initMotes=canvas=>{
     if(!canvas||reduce)return;
@@ -20,37 +19,22 @@
     };
     resize();addEventListener('resize',resize);
 
-    const N=36;
+    const N=16;
     const pts=Array.from({length:N},(_,i)=>({
-      x:Math.random()*w,
+      x:w*(.38+Math.random()*.60),
       y:Math.random()*h,
-      vy:-(.24+Math.random()*.52),
-      vx:(Math.random()-.5)*.16,
-      sz:2.0+Math.random()*5.2,
-      a:.26+Math.random()*.52,
+      vy:-(.16+Math.random()*.32),
+      vx:(Math.random()-.5)*.10,
+      sz:2.2+Math.random()*4.4,
+      a:.22+Math.random()*.40,
       rot:Math.random()*Math.PI*2,
-      vr:(Math.random()-.5)*.016,
+      vr:(Math.random()-.5)*.010,
       tilt:Math.random()*Math.PI*2,
-      vt:.012+Math.random()*.018,
-      kind:i%5===0?'gold':i%3===0?'shard':'reiatsu',
+      vt:.009+Math.random()*.012,
+      kind:i%2===0?'shard':'mote',
       ph:Math.random()*Math.PI*2
     }));
 
-    /* Volumetric Rising Reiatsu Spiritual-Pressure Flame Plumes */
-    const FN=7;
-    const flames=Array.from({length:FN},(_,i)=>({
-      xr:.48+(i/(FN-1))*.48+(Math.random()-.5)*.06,
-      y:h*(.35+Math.random()*.75),
-      vy:-(.28+Math.random()*.32),
-      rw:44+Math.random()*54,
-      rh:130+Math.random()*140,
-      ph:Math.random()*Math.PI*2,
-      sp:.55+Math.random()*.55,
-      gold:i%3===1,
-      a:.085+Math.random()*.075
-    }));
-
-    /* Interactive Kyoka Suigetsu concentric water ripples on backdrop click */
     const ripples=[];
     const parent=canvas.parentElement;
     if(parent){
@@ -71,113 +55,68 @@
         const light=root.dataset.theme==='light';
         const t=now*.001;
 
-        /* Render living volumetric Reiatsu flame plumes drifting along the Kurohitsugi pillars */
-        ctx.save();
-        ctx.globalCompositeOperation=light?'source-over':'lighter';
-        for(let i=0;i<FN;i++){
-          const f=flames[i];
-          f.y+=f.vy;
-          if(f.y<-f.rh){f.y=h+f.rh*.55}
-          const fx=f.xr*w+Math.sin(t*f.sp+f.ph)*24;
-          const life=Math.min(1,Math.max(0,(f.y+f.rh*.4)/(h*.55)))*Math.min(1,Math.max(0,(h-f.y+f.rh*.6)/(h*.45)));
-          const pulse=.84+.16*Math.sin(t*1.6+f.ph);
-          const op=f.a*life*pulse*(light?.35:1);
-          if(op<=.004)continue;
-          ctx.save();
-          ctx.translate(fx,f.y);
-          ctx.rotate(Math.sin(t*.7+f.ph)*.12);
-          ctx.scale(1,f.rh/f.rw);
-          const rg=ctx.createRadialGradient(0,0,f.rw*.06,0,0,f.rw);
-          if(f.gold){
-            rg.addColorStop(0,`rgba(233,196,106,${(op*.75).toFixed(3)})`);
-            rg.addColorStop(.45,`rgba(168,85,247,${(op*.62).toFixed(3)})`);
-            rg.addColorStop(1,'rgba(124,58,237,0)');
-          }else{
-            rg.addColorStop(0,`rgba(192,132,252,${(op*.85).toFixed(3)})`);
-            rg.addColorStop(.5,`rgba(124,58,237,${(op*.48).toFixed(3)})`);
-            rg.addColorStop(1,'rgba(88,28,135,0)');
-          }
-          ctx.fillStyle=rg;
-          ctx.beginPath();
-          ctx.arc(0,0,f.rw,0,Math.PI*2);
-          ctx.fill();
-          ctx.restore();
-        }
-        ctx.restore();
-
-        /* Render expanding Kyoka Suigetsu mirror-water click ripples */
         for(let i=ripples.length-1;i>=0;i--){
-          const rp=ripples[i],age=(now-rp.t0)/1150;
+          const rp=ripples[i],age=(now-rp.t0)/1050;
           if(age>=1){ripples.splice(i,1);continue}
           const ease=1-Math.pow(1-age,2.2);
-          for(let ring=0;ring<3;ring++){
-            const ra=Math.max(0,age-ring*.12);
+          for(let ring=0;ring<2;ring++){
+            const ra=Math.max(0,age-ring*.14);
             if(ra<=0||ra>=1)continue;
-            const rad=12+ease*160-ring*26;
+            const rad=12+ease*140-ring*22;
             if(rad<=0)continue;
-            const op=(1-ra)*(ring===0?.55:.28);
+            const op=(1-ra)*(ring===0?.44:.20);
             ctx.save();
             ctx.beginPath();
             ctx.ellipse(rp.x,rp.y,rad,rad*.44,0,0,Math.PI*2);
-            ctx.strokeStyle=light?`rgba(109,40,217,${op.toFixed(3)})`:`rgba(216,180,254,${op.toFixed(3)})`;
-            ctx.lineWidth=ring===0?1.3:.8;
+            ctx.strokeStyle=light?`rgba(109,40,217,${op.toFixed(3)})`:`rgba(196,181,253,${op.toFixed(3)})`;
+            ctx.lineWidth=ring===0?1.1:.7;
             ctx.stroke();
             ctx.restore();
           }
         }
 
-        /* Render floating mirror shards & ascending Reiatsu embers */
         for(let i=0;i<N;i++){
           const p=pts[i];
           p.y+=p.vy;
-          p.x+=p.vx+Math.sin(t*.75+p.ph)*.18;
+          p.x+=p.vx+Math.sin(t*.6+p.ph)*.12;
           p.rot+=p.vr;
           p.tilt+=p.vt;
-          if(p.y<-28){p.y=h+22;p.x=Math.random()*w}
+          if(p.y<-28){p.y=h+22;p.x=w*(.38+Math.random()*.60)}
           if(p.x<-24)p.x=w+20;
           if(p.x>w+24)p.x=-20;
 
           const edgeFade=Math.min(1,p.y/90,(h-p.y)/90);
-          const alpha=Math.max(0,p.a*edgeFade*(light?.55:1));
+          const alpha=Math.max(0,p.a*edgeFade*(light?.48:1));
           ctx.save();
           ctx.translate(p.x,p.y);
           ctx.rotate(p.rot);
           if(p.kind==='shard'){
-            /* 3D-tilting faceted Kyoka Suigetsu glass shard with moonlight specular flash */
-            const sx=Math.max(.22,Math.abs(Math.cos(p.tilt)));
-            const glint=sx>.86?(sx-.86)/.14:0;
+            const sx=Math.max(.24,Math.abs(Math.cos(p.tilt)));
             ctx.scale(sx,1);
             ctx.beginPath();
-            ctx.moveTo(0,-p.sz*2.2);
-            ctx.lineTo(p.sz*.95,-p.sz*.2);
-            ctx.lineTo(p.sz*.2,p.sz*2.0);
-            ctx.lineTo(-p.sz*.85,p.sz*.3);
+            ctx.moveTo(0,-p.sz*2.1);
+            ctx.lineTo(p.sz*.88,-p.sz*.2);
+            ctx.lineTo(p.sz*.18,p.sz*1.9);
+            ctx.lineTo(-p.sz*.8,p.sz*.25);
             ctx.closePath();
             const g=ctx.createLinearGradient(-p.sz,-p.sz*2,p.sz,p.sz*2);
             if(light){
-              g.addColorStop(0,`rgba(255,255,255,${Math.min(1,alpha*(.82+glint*.25)).toFixed(3)})`);
-              g.addColorStop(1,`rgba(109,40,217,${(alpha*.32).toFixed(3)})`);
+              g.addColorStop(0,`rgba(255,255,255,${(alpha*.85).toFixed(3)})`);
+              g.addColorStop(1,`rgba(109,40,217,${(alpha*.28).toFixed(3)})`);
             }else{
-              g.addColorStop(0,`rgba(243,240,250,${Math.min(1,alpha*(.64+glint*.35)).toFixed(3)})`);
-              g.addColorStop(.5,`rgba(192,132,252,${(alpha*.44).toFixed(3)})`);
-              g.addColorStop(1,`rgba(28,16,56,${(alpha*.45).toFixed(3)})`);
+              g.addColorStop(0,`rgba(245,245,247,${(alpha*.56).toFixed(3)})`);
+              g.addColorStop(.55,`rgba(139,92,246,${(alpha*.30).toFixed(3)})`);
+              g.addColorStop(1,`rgba(5,5,7,${(alpha*.45).toFixed(3)})`);
             }
             ctx.fillStyle=g;
             ctx.fill();
-            ctx.strokeStyle=light?`rgba(109,40,217,${(alpha*.55).toFixed(3)})`:`rgba(243,240,250,${Math.min(1,alpha*(.85+glint*.2)).toFixed(3)})`;
-            ctx.lineWidth=.8;
+            ctx.strokeStyle=light?`rgba(109,40,217,${(alpha*.50).toFixed(3)})`:`rgba(245,245,247,${(alpha*.78).toFixed(3)})`;
+            ctx.lineWidth=.75;
             ctx.stroke();
           }else{
-            /* Luminous ascending Reiatsu / Hogyoku spiritual spark */
-            const isGold=p.kind==='gold';
-            const r=p.sz*.56;
-            ctx.shadowColor=isGold?'rgba(233,196,106,.9)':'rgba(168,85,247,.95)';
-            ctx.shadowBlur=10;
-            ctx.fillStyle=isGold
-              ?(light?`rgba(154,107,22,${alpha.toFixed(3)})`:`rgba(233,196,106,${alpha.toFixed(3)})`)
-              :(light?`rgba(109,40,217,${alpha.toFixed(3)})`:`rgba(216,180,254,${alpha.toFixed(3)})`);
+            ctx.fillStyle=light?`rgba(109,40,217,${(alpha*.7).toFixed(3)})`:`rgba(196,181,253,${(alpha*.85).toFixed(3)})`;
             ctx.beginPath();
-            ctx.arc(0,0,r,0,Math.PI*2);
+            ctx.arc(0,0,p.sz*.42,0,Math.PI*2);
             ctx.fill();
           }
           ctx.restore();
@@ -190,23 +129,15 @@
   $$('.motes-canvas').forEach(initMotes);
 
   /* ---------------------------------------------------------------------
-     2. INTERACTIVE "KUDAKERO, KYOKA SUIGETSU" MIRROR-GLASS FRACTURE FX
+     2. CLEAN KYOKA SUIGETSU MIRROR-GLASS FRACTURE TRANSITION
      --------------------------------------------------------------------- */
   const sCanvas=$('#shatter-fx');
-  const sKanji=$('#shatter-kanji');
-  let shatterRaf=0,kanjiTimer=0,shakeTimer=0;
+  let shatterRaf=0;
   window.triggerKyokaShatter=(ox,oy,onFlip)=>{
     if(!sCanvas||reduce){if(onFlip)onFlip();return}
     const ctx=sCanvas.getContext('2d');
     if(!ctx){if(onFlip)onFlip();return}
     cancelAnimationFrame(shatterRaf);
-    clearTimeout(kanjiTimer);clearTimeout(shakeTimer);
-    if(sKanji)sKanji.classList.add('show');
-    document.body.classList.remove('shattering');
-    void document.body.offsetWidth;
-    document.body.classList.add('shattering');
-    shakeTimer=setTimeout(()=>document.body.classList.remove('shattering'),280);
-    kanjiTimer=setTimeout(()=>{if(sKanji)sKanji.classList.remove('show')},680);
 
     const wasLight=root.dataset.theme==='light';
     const dpr=Math.min(1.5,devicePixelRatio||1);
@@ -217,17 +148,17 @@
     ctx.setTransform(dpr,0,0,dpr,0,0);
 
     const cx=ox??W*.85,cy=oy??44;
-    const maxR=Math.hypot(W,H)*1.08;
-    const rays=14;
-    const angles=Array.from({length:rays},(_,i)=>(i/rays)*Math.PI*2+(Math.random()-.5)*.22).sort((a,b)=>a-b);
+    const maxR=Math.hypot(W,H)*1.06;
+    const rays=12;
+    const angles=Array.from({length:rays},(_,i)=>(i/rays)*Math.PI*2+(Math.random()-.5)*.20).sort((a,b)=>a-b);
 
     const shards=[];
     for(let i=0;i<rays;i++){
       const a1=angles[i],a2=angles[(i+1)%rays];
-      const rings=[0,maxR*.18,maxR*.44,maxR*.76,maxR*1.08];
+      const rings=[0,maxR*.20,maxR*.48,maxR*.80,maxR*1.08];
       for(let k=0;k<rings.length-1;k++){
-        const r0=rings[k]*(.82+Math.random()*.28);
-        const r1=rings[k+1]*(.85+Math.random()*.24);
+        const r0=rings[k]*(.84+Math.random()*.24);
+        const r1=rings[k+1]*(.86+Math.random()*.22);
         const pts=[
           [cx+Math.cos(a1)*r0,cy+Math.sin(a1)*r0],
           [cx+Math.cos(a1)*r1,cy+Math.sin(a1)*r1],
@@ -237,20 +168,19 @@
         const mx0=pts.reduce((s,p)=>s+p[0],0)/pts.length;
         const my0=pts.reduce((s,p)=>s+p[1],0)/pts.length;
         const da=Math.atan2(my0-cy,mx0-cx);
-        const spd=130+Math.random()*270+k*65;
+        const spd=140+Math.random()*240+k*60;
         shards.push({
           pts:pts.map(p=>[p[0]-mx0,p[1]-my0]),
           x:mx0,y:my0,
           vx:Math.cos(da)*spd,
-          vy:Math.sin(da)*spd+115,
-          vr:(Math.random()-.5)*1.6,
-          tint:Math.random()>.78?'gold':'main',
-          op:.44+Math.random()*.32
+          vy:Math.sin(da)*spd+110,
+          vr:(Math.random()-.5)*1.4,
+          op:.46+Math.random()*.28
         });
       }
     }
 
-    const t0=performance.now(),crackMs=185,dur=960;
+    const t0=performance.now(),crackMs=165,dur=840;
     let flipped=false;
     const draw=now=>{
       const dt=Math.max(0,now-t0);
@@ -263,14 +193,14 @@
       }
 
       if(dt<crackMs){
-        const kp=clamp(Math.max(.2,dt/crackMs),0,1);
+        const kp=clamp(Math.max(.22,dt/crackMs),0,1);
         ctx.save();
-        ctx.fillStyle=wasLight?`rgba(242,239,247,${(kp*.20).toFixed(3)})`:`rgba(168,85,247,${(kp*.18).toFixed(3)})`;
+        ctx.fillStyle=wasLight?`rgba(245,244,248,${(kp*.16).toFixed(3)})`:`rgba(139,92,246,${(kp*.14).toFixed(3)})`;
         ctx.fillRect(0,0,W,H);
-        ctx.strokeStyle=wasLight?'rgba(109,40,217,.94)':'rgba(243,240,250,.98)';
-        ctx.shadowColor=wasLight?'rgba(109,40,217,.75)':'rgba(192,132,252,1)';
-        ctx.shadowBlur=18;
-        ctx.lineWidth=1.85;
+        ctx.strokeStyle=wasLight?'rgba(109,40,217,.90)':'rgba(245,245,247,.95)';
+        ctx.shadowColor=wasLight?'rgba(109,40,217,.60)':'rgba(139,92,246,.95)';
+        ctx.shadowBlur=14;
+        ctx.lineWidth=1.6;
         angles.forEach(a=>{
           const len=maxR*kp;
           ctx.beginPath();
@@ -284,8 +214,8 @@
         const ease=sp*sp;
         const fade=1-Math.pow(sp,1.25);
         shards.forEach(s=>{
-          const x=s.x+s.vx*ease*.52;
-          const y=s.y+s.vy*ease*.58+290*ease*ease;
+          const x=s.x+s.vx*ease*.50;
+          const y=s.y+s.vy*ease*.54+260*ease*ease;
           const rot=s.vr*ease;
           ctx.save();
           ctx.translate(x,y);
@@ -293,18 +223,14 @@
           ctx.beginPath();
           s.pts.forEach(([px,py],idx)=>idx?ctx.lineTo(px,py):ctx.moveTo(px,py));
           ctx.closePath();
-          if(s.tint==='gold'){
-            ctx.fillStyle=`rgba(233,196,106,${(s.op*fade*.52).toFixed(3)})`;
-          }else{
-            ctx.fillStyle=wasLight
-              ?`rgba(242,239,247,${(s.op*fade*.82).toFixed(3)})`
-              :`rgba(18,12,34,${(s.op*fade*.86).toFixed(3)})`;
-          }
+          ctx.fillStyle=wasLight
+            ?`rgba(245,244,248,${(s.op*fade*.82).toFixed(3)})`
+            :`rgba(10,9,15,${(s.op*fade*.86).toFixed(3)})`;
           ctx.fill();
           ctx.strokeStyle=wasLight
-            ?`rgba(109,40,217,${(fade*.78).toFixed(3)})`
-            :`rgba(216,180,254,${(fade*.88).toFixed(3)})`;
-          ctx.lineWidth=1.15;
+            ?`rgba(109,40,217,${(fade*.72).toFixed(3)})`
+            :`rgba(196,181,253,${(fade*.82).toFixed(3)})`;
+          ctx.lineWidth=1.0;
           ctx.stroke();
           ctx.restore();
         });
@@ -318,7 +244,7 @@
   };
 
   /* ---------------------------------------------------------------------
-     3. SPRING-LAG INTERACTIVE CURSOR & 60FPS 3D TACTILE SURFACES
+     3. 60FPS SPRING-LAG CURSOR & 3D TACTILE SURFACES
      --------------------------------------------------------------------- */
   const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
   const cur=$('#cur');
@@ -371,8 +297,8 @@
       const wake=()=>{if(!raf)raf=requestAnimationFrame(stepBtn)};
       btn.addEventListener('pointermove',e=>{
         const r=btn.getBoundingClientRect();
-        tbx=((e.clientX-r.left)/r.width-.5)*10;
-        tby=((e.clientY-r.top)/r.height-.5)*8-2;
+        tbx=((e.clientX-r.left)/r.width-.5)*8;
+        tby=((e.clientY-r.top)/r.height-.5)*6-1;
         wake();
       },{passive:true});
       btn.addEventListener('pointerleave',()=>{tbx=0;tby=0;wake()});
@@ -409,7 +335,7 @@
         const r=fr.getBoundingClientRect();
         const nx=(e.clientX-r.left)/r.width-.5;
         const ny=(e.clientY-r.top)/r.height-.5;
-        trx=-ny*7.5;try_=nx*8.5;
+        trx=-ny*6.5;try_=nx*7.5;
         fr.style.setProperty('--sx',(e.clientX-r.left).toFixed(0)+'px');
         fr.style.setProperty('--sy',(e.clientY-r.top).toFixed(0)+'px');
         fr.style.setProperty('--sh','1');
@@ -438,8 +364,8 @@
         const hy=clamp(scrollY,0,vh*.85);
         if(hy>2){
           const p=hy/(vh*.85);
-          heroH1.style.transform=`translate3d(0,${(p*24).toFixed(1)}px,0)`;
-          heroH1.style.opacity=(1-p*.36).toFixed(3);
+          heroH1.style.transform=`translate3d(0,${(p*20).toFixed(1)}px,0)`;
+          heroH1.style.opacity=(1-p*.32).toFixed(3);
         }else{
           heroH1.style.transform='';
           heroH1.style.opacity='';
@@ -448,13 +374,13 @@
       scEls.forEach(el=>{
         const r=el.getBoundingClientRect();
         const p=clamp(1-(r.top/(vh*.9)),0,1);
-        const sc=.94+p*.06;
+        const sc=.95+p*.05;
         el.style.setProperty('--sc',sc.toFixed(4));
       });
       parEls.forEach(el=>{
         const r=el.getBoundingClientRect();
         const mid=(r.top+r.height/2-vh/2)/vh;
-        const spd=parseFloat(el.dataset.par)||24;
+        const spd=parseFloat(el.dataset.par)||20;
         el.style.setProperty('--py',(mid*spd).toFixed(1)+'px');
       });
     };
