@@ -9,10 +9,10 @@
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500%3B700%3B800&family=Plus+Jakarta+Sans:wght@400%3B500%3B600&family=JetBrains+Mono:wght@400%3B500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500%3B600%3B700%3B800&family=Shippori+Mincho:wght@500%3B700&family=Plus+Jakarta+Sans:wght@400%3B500%3B600&family=JetBrains+Mono:wght@400%3B500&display=swap" rel="stylesheet">
 <script>
 document.documentElement.classList.add('js');
-try{if(localStorage.getItem('mong87_domain_mode')==='light')document.documentElement.dataset.theme='light'}catch(e){}
+try{if(localStorage.getItem('mong87_ss_mode')==='light')document.documentElement.dataset.theme='light'}catch(e){}
 </script>
 <link rel="stylesheet" href="css/main.css">
 </head>
@@ -21,7 +21,7 @@ try{if(localStorage.getItem('mong87_domain_mode')==='light')document.documentEle
 <div class="cur" id="cur" aria-hidden="true"><span></span></div>
 <canvas id="shatter-fx" aria-hidden="true"></canvas>
 
-<!-- MINIMAL DARK CINEMA TOP BAR -->
+<!-- MINIMAL SEIREITEI ARCHITECTURAL TOP BAR -->
 <div class="top-wrap">
   <div class="wrap">
     <header class="top">
@@ -44,9 +44,9 @@ try{if(localStorage.getItem('mong87_domain_mode')==='light')document.documentEle
           <span id="htitle">Star<span class="s-art"> &mdash; Gakuen</span></span>
         </button>
 
-        <button class="theme-btn" id="theme-btn" type="button" title="Dismantle — switch Malevolent Shrine dark / Bone Ink light" aria-label="Switch between Malevolent Shrine dark and Bone Ink light theme">
-          <svg class="ic-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="5" y1="19" x2="19" y2="5"/><line x1="11" y1="20" x2="20" y2="11"/></svg>
-          <svg class="ic-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="5" y1="19" x2="19" y2="5"/><line x1="4" y1="13" x2="13" y2="4"/></svg>
+        <button class="theme-btn" id="theme-btn" type="button" title="Kyōka Suigetsu — switch Seireitei Night / Soul Society Daylight" aria-label="Shatter illusion to switch between Seireitei Night and Soul Society Daylight">
+          <svg class="ic-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 12 12 22 2 12"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+          <svg class="ic-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 12 12 22 2 12"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
         </button>
 
         <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="mdrawer" aria-label="Toggle navigation menu">
@@ -68,14 +68,54 @@ try{if(localStorage.getItem('mong87_domain_mode')==='light')document.documentEle
 </div>
 
 <main>
-  <!-- HERO: MALEVOLENT SHRINE (伏魔御廚子) -->
+  <!-- HERO: BLEACH SOUL SOCIETY ARC — SOKYOKU HILL × NEGACION × KYOKA SUIGETSU (100% CODE-CRAFTED, ZERO AI WALLPAPER) -->
   <section class="hero" id="top">
-    <div class="shrine-bg" id="hero-bg" aria-hidden="true">
-      <img src="assets/img/sukuna-hero.jpg" alt="" decoding="async">
+    <div class="ss-grid" aria-hidden="true"></div>
+    <canvas class="motes-canvas" data-scene="hero" aria-hidden="true"></canvas>
+
+    <!-- Razor-Sharp Vector Architectural Silhouette: Seireitei Castle Eaves & Sokyoku Hill -->
+    <svg class="seireitei-skyline" id="seireitei-skyline" viewBox="0 0 860 270" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="ss-rim" x1="0" y1="0" x2="860" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#DFC278" stop-opacity="0"/>
+          <stop offset="55%" stop-color="#F3DFA8" stop-opacity=".46"/>
+          <stop offset="100%" stop-color="#DFC278" stop-opacity=".18"/>
+        </linearGradient>
+      </defs>
+      <!-- Distant Seireitei white-walled compound silhouette ridge -->
+      <path d="M0 270 L0 248 L112 242 L188 236 L274 226 L360 232 L456 216 L552 222 L658 202 L762 208 L860 194 L860 270 Z" fill="currentColor" opacity=".42"/>
+      <!-- Tiered Seireitei Division V Keep (sweeping curved eaves) -->
+      <g fill="currentColor">
+        <path d="M232 252 L232 222 L212 222 C244 214 270 204 294 192 L338 192 C362 204 388 214 420 222 L400 222 L400 252 Z" opacity=".78"/>
+        <path d="M248 194 C276 184 298 174 316 158 C334 174 356 184 384 194 Z" opacity=".88"/>
+        <path d="M276 164 C294 156 306 149 316 138 C326 149 338 156 356 164 Z" opacity=".94"/>
+        <line x1="316" y1="126" x2="316" y2="140" stroke="currentColor" stroke-width="2"/>
+      </g>
+      <!-- Seireitei perimeter wall & gate horizontal architectural linework -->
+      <path d="M232 226 H400 M264 194 H368 M160 246 H452" stroke="url(#ss-rim)" stroke-width=".85"/>
+      <!-- Sokyoku Hill Cliff Plateau & Iconic Execution Scaffold -->
+      <path d="M466 270 L516 206 L558 194 L734 194 L784 214 L860 226 L860 270 Z" fill="currentColor"/>
+      <g>
+        <rect x="596" y="102" width="9" height="96" fill="currentColor"/>
+        <rect x="684" y="102" width="9" height="96" fill="currentColor"/>
+        <path d="M572 114 C612 108 676 108 716 114 L710 122 L578 122 Z" fill="currentColor"/>
+        <rect x="584" y="132" width="120" height="5.5" fill="currentColor"/>
+        <line x1="601" y1="122" x2="688" y2="194" stroke="currentColor" stroke-width="3.6"/>
+        <line x1="688" y1="122" x2="601" y2="194" stroke="currentColor" stroke-width="3.6"/>
+        <rect x="635" y="95" width="19" height="19" fill="currentColor"/>
+        <!-- Fine Negacion light rim along Sokyoku beam & cliff plateau -->
+        <path d="M574 114 C612 108 676 108 714 114 M516 206 L558 194 L734 194" stroke="url(#ss-rim)" stroke-width="1.1"/>
+      </g>
+      <!-- Mirror water horizon reflection hairlines -->
+      <line x1="90" y1="262" x2="860" y2="262" stroke="url(#ss-rim)" stroke-width=".9"/>
+    </svg>
+
+    <div class="ss-epigraph" aria-hidden="true">
+      <b>天に立つ</b>
+      <span>NEGACIÓN &middot; SŌKYOKU HILL</span>
     </div>
 
-    <canvas class="motes-canvas" aria-hidden="true"></canvas>
-    <button class="kanji-seal" id="shrine-seal" type="button" title="伏魔御廚子 — click to invert domain" aria-label="Malevolent Shrine stamp — switch theme" data-cur="Dismantle"><span>伏</span><span>魔</span><span>御</span><span>廚</span><span>子</span></button>
+    <button class="kanji-seal" id="kyoka-seal" type="button" title="Kyōka Suigetsu — click to shatter illusion" aria-label="Kyoka Suigetsu seal — switch theme" data-cur="Shatter"><span>鏡</span><span>花</span><span>水</span><span>月</span></button>
 
     <div class="wrap">
       <div class="hero-top-meta">
@@ -84,9 +124,10 @@ try{if(localStorage.getItem('mong87_domain_mode')==='light')document.documentEle
       </div>
 
       <div class="hero-copy">
-        <div class="shrine-kicker" aria-hidden="true">
+        <div class="ss-kicker" aria-hidden="true">
           <i></i>
-          <span>領域展開 &middot; 伏魔御廚子</span>
+          <span class="jp">五番隊 &middot; 瀞霊廷</span>
+          <span>SOUL SOCIETY</span>
         </div>
 
         <h1>
@@ -98,17 +139,17 @@ try{if(localStorage.getItem('mong87_domain_mode')==='light')document.documentEle
         <p class="hero-lead">Computer Science student building PHP/MySQL platforms, local-first JavaScript tools, and normalized 3NF relational models.</p>
 
         <div class="hero-actions">
-          <a class="btn-domain" href="#work">View projects &darr;</a>
-          <button class="btn-slash" id="hero-slash" type="button">
-            <span class="sl-mark" aria-hidden="true"></span>
-            <span>Dismantle &middot; 解</span>
+          <a class="btn-captain" href="#work">View projects &darr;</a>
+          <button class="btn-shatter" id="hero-shatter" type="button">
+            <span class="sh-gem" aria-hidden="true"></span>
+            <span>Shatter &middot; 砕けろ</span>
           </button>
           <a class="lnk-line" href="#schema" data-cur="Open">Schema Lab &rarr;</a>
           <a class="lnk-line" data-gh target="_blank" rel="noopener" data-cur="GitHub ↗">GitHub &nearr;</a>
         </div>
       </div>
 
-      <!-- Minimal Bottom Cinema Credit Rail (leaves Malevolent Shrine reflection unobstructed) -->
+      <!-- Minimal Bottom Architectural Index Rail -->
       <div class="hero-rail" aria-label="Featured works quick inspect">
         <button class="hshot" type="button" data-hero-inspect="0" data-cur="Inspect">
           <img src="assets/img/real-jomok-home.jpg" alt="JOMOKCINEMA homepage">
@@ -126,7 +167,7 @@ try{if(localStorage.getItem('mong87_domain_mode')==='light')document.documentEle
     </div>
   </section>
 
-  <div class="shrine-rule" aria-hidden="true"></div>
+  <div class="ss-rule" aria-hidden="true"></div>
 
   <!-- 01 / PROJECTS -->
   <section class="sec" id="work">
@@ -151,7 +192,7 @@ try{if(localStorage.getItem('mong87_domain_mode')==='light')document.documentEle
     </div>
   </section>
 
-  <div class="shrine-rule" aria-hidden="true"></div>
+  <div class="ss-rule" aria-hidden="true"></div>
 
   <!-- 02 / SCHEMA LAB -->
   <section class="sec sec-alt" id="schema">
@@ -171,7 +212,7 @@ try{if(localStorage.getItem('mong87_domain_mode')==='light')document.documentEle
     </div>
   </section>
 
-  <div class="shrine-rule" aria-hidden="true"></div>
+  <div class="ss-rule" aria-hidden="true"></div>
 
   <!-- 03 / ABOUT -->
   <section class="sec" id="about">
@@ -236,7 +277,7 @@ try{if(localStorage.getItem('mong87_domain_mode')==='light')document.documentEle
     </div>
   </section>
 
-  <div class="shrine-rule" aria-hidden="true"></div>
+  <div class="ss-rule" aria-hidden="true"></div>
 
   <!-- 04 / ACTIVITY -->
   <section class="sec sec-alt" id="activity">
@@ -303,13 +344,10 @@ try{if(localStorage.getItem('mong87_domain_mode')==='light')document.documentEle
   </section>
 </main>
 
-<!-- 05 / CONTACT — SHIBUYA CRIMSON TORII -->
+<!-- 05 / CONTACT — "STANDING IN HEAVEN" (天に立つ) NEGACION HORIZON -->
 <footer class="closing" id="contact">
-  <div class="shrine-bg closing-bg" aria-hidden="true">
-    <img src="assets/img/sukuna-closing.jpg" alt="" loading="lazy" decoding="async">
-  </div>
-  <canvas class="motes-canvas" aria-hidden="true"></canvas>
-  <span class="closing-kanji" aria-hidden="true"><span>領</span><span>域</span><span>展</span><span>開</span><span>・</span><span>伏</span><span>魔</span><span>御</span><span>廚</span><span>子</span></span>
+  <canvas class="motes-canvas" data-scene="closing" aria-hidden="true"></canvas>
+  <span class="closing-kanji" aria-hidden="true"><span>天</span><span>に</span><span>立</span><span>つ</span></span>
   <div class="wrap rv">
     <p class="closing-eyebrow">05 &middot; CONTACT &middot; OPEN FOR WEB &amp; DATABASE WORK</p>
     <h2>Get in touch.</h2>

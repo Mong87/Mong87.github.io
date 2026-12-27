@@ -1,12 +1,12 @@
-/* js/hero.js: Malevolent Shrine Cleave & Dismantle Theme Switcher, 60fps spring-lerp Shrine parallax,
+/* js/hero.js: Soul Society Kyoka Suigetsu Shatter Switcher, 60fps spring-lerp Seireitei skyline parallax,
    quick-inspect bindings, silky rAF smooth scroll, mobile drawer, Activity/SQL toggle, and email copy */
 (()=>{
   const telProj=(CFG.projects||[]).find(p=>p.artifact==='telemetry')||{};
   const telLight=telProj.imgLight||'assets/img/mong87-light.svg';
   const telDark=telProj.imgDark||'assets/img/mong87-dark.svg';
 
-  /* 1. Malevolent Shrine Dark (Default) <-> Bone Parchment Light Switcher with Cleave & Dismantle Slash FX */
-  const tBtn=$('#theme-btn'),sSeal=$('#shrine-seal'),hSlash=$('#hero-slash');
+  /* 1. Seireitei Night (Default) <-> Soul Society Daylight Switcher with Kyoka Suigetsu Shatter FX */
+  const tBtn=$('#theme-btn'),kSeal=$('#kyoka-seal'),hShatter=$('#hero-shatter');
   const syncThemeAssets=()=>{
     const isLight=root.dataset.theme==='light';
     if(tBtn)tBtn.setAttribute('aria-pressed',String(isLight));
@@ -17,38 +17,38 @@
   };
   const applyTheme=next=>{
     if(next==='light')root.dataset.theme='light';else delete root.dataset.theme;
-    try{localStorage.setItem('mong87_domain_mode',next)}catch(e){}
+    try{localStorage.setItem('mong87_ss_mode',next)}catch(e){}
     syncThemeAssets();
   };
-  const domainSwitch=triggerEl=>{
-    const next=root.dataset.theme==='light'?'shrine':'light';
+  const shatterSwitch=triggerEl=>{
+    const next=root.dataset.theme==='light'?'night':'light';
     const r=triggerEl.getBoundingClientRect();
     const ox=Math.round(r.left+r.width/2),oy=Math.round(r.top+r.height/2);
-    if(window.triggerDomainSlash&&!reduce){
-      window.triggerDomainSlash(ox,oy,()=>applyTheme(next));
+    if(window.triggerKyokaShatter&&!reduce){
+      window.triggerKyokaShatter(ox,oy,()=>applyTheme(next));
     }else{
       applyTheme(next);
     }
   };
-  [tBtn,sSeal,hSlash].forEach(el=>{if(el)el.onclick=()=>domainSwitch(el)});
+  [tBtn,kSeal,hShatter].forEach(el=>{if(el)el.onclick=()=>shatterSwitch(el)});
   syncThemeAssets();
   queueMicrotask(syncThemeAssets);
 
-  /* 2. Calm 60fps Spring-Lerp Parallax across Malevolent Shrine Backdrop */
-  const heroSec=$('.hero'),heroBg=$('#hero-bg');
-  if(heroSec&&heroBg&&!reduce){
+  /* 2. Calm 60fps Spring-Lerp Parallax across Seireitei Skyline Vector */
+  const heroSec=$('.hero'),skyEl=$('#seireitei-skyline');
+  if(heroSec&&skyEl&&!reduce){
     let bx=0,by=0,tbx=0,tby=0,pRaf=0;
     const stepParallax=()=>{
       bx+=(tbx-bx)*.075;
       by+=(tby-by)*.075;
-      heroBg.style.setProperty('--bpx',bx.toFixed(2)+'px');
-      heroBg.style.setProperty('--bpy',by.toFixed(2)+'px');
+      skyEl.style.setProperty('--bpx',bx.toFixed(2)+'px');
+      skyEl.style.setProperty('--bpy',by.toFixed(2)+'px');
       if(Math.abs(tbx-bx)+Math.abs(tby-by)>.05){
         pRaf=requestAnimationFrame(stepParallax);
       }else{
         bx=tbx;by=tby;
-        heroBg.style.setProperty('--bpx',bx.toFixed(2)+'px');
-        heroBg.style.setProperty('--bpy',by.toFixed(2)+'px');
+        skyEl.style.setProperty('--bpx',bx.toFixed(2)+'px');
+        skyEl.style.setProperty('--bpy',by.toFixed(2)+'px');
         pRaf=0;
       }
     };
@@ -57,7 +57,7 @@
       const r=heroSec.getBoundingClientRect();
       const nx=(e.clientX-r.left)/Math.max(1,r.width)-.5;
       const ny=(e.clientY-r.top)/Math.max(1,r.height)-.5;
-      tbx=-nx*18;tby=-ny*12;
+      tbx=-nx*16;tby=-ny*8;
       wake();
     },{passive:true});
     heroSec.addEventListener('pointerleave',()=>{tbx=0;tby=0;wake()});

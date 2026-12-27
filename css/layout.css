@@ -1,5 +1,5 @@
-/* css/layout.css: Ryomen Sukuna — Malevolent Shrine (伏魔御廚子)
-   Scorched Obsidian · Japanese Cinema Editorial Serif · Arterial Crimson */
+/* css/layout.css: Bleach Soul Society Arc — Sosuke Aizen (瀞霊廷 · 反膜 · 鏡花水月)
+   ZERO AI-Generated Wallpapers · 100% Pure Procedural Negacion Light, Vector Seireitei & Kubo Typography */
 
 .top-wrap{
   position:sticky;top:0;z-index:80;
@@ -28,7 +28,7 @@
 }
 .nav a::after{
   content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;
-  background:var(--reiatsu-hi);
+  background:var(--reiatsu);
   transform:scaleX(0);transform-origin:0 50%;
   transition:transform .28s var(--ease);
 }
@@ -53,7 +53,7 @@
 .snd.go .eq i:nth-child(3){animation-delay:-.44s}
 @keyframes eq{0%{height:22%}100%{height:100%}}
 
-/* Clean architectural Dismantle-Slash theme switcher */
+/* Clean architectural Kyoka Suigetsu mirror switcher */
 .theme-btn{
   display:inline-flex;align-items:center;justify-content:center;
   width:34px;height:34px;border-radius:2px;
@@ -62,7 +62,7 @@
   transition:border-color .2s,color .2s,background-color .2s;
 }
 .theme-btn:hover{
-  border-color:var(--reiatsu-hi);color:var(--ink);background:var(--reiatsu-soft);
+  border-color:var(--reiatsu);color:var(--ink);background:var(--reiatsu-soft);
 }
 .theme-btn .ic-moon{display:none}
 :root[data-theme="light"] .theme-btn .ic-sun{display:none}
@@ -85,72 +85,87 @@
 .mdrawer nav{display:flex;flex-direction:column}
 .mdrawer a{
   padding:14px 0;border-bottom:1px solid var(--line);
-  font:700 1.28rem var(--disp);letter-spacing:-.02em;
+  font:700 1.25rem var(--disp);letter-spacing:-.02em;
   display:flex;justify-content:space-between;align-items:center;
 }
 .mdrawer a:last-child{border-bottom:0}
 .mdrawer a span{font:400 .78rem var(--mono);color:var(--mute)}
 
 /* =====================================================================
-   HERO — MALEVOLENT SHRINE (伏魔御廚子) CINEMA MATTE POSTER
+   HERO — SOUL SOCIETY ARC: SOKYOKU HILL × NEGACION × KYOKA SUIGETSU
+   100% Pure Procedural Canvas + Razor Vector Architecture (Zero AI JPG!)
    ===================================================================== */
 .hero{
   position:relative;overflow:hidden;
   min-height:calc(100svh - 66px);
   display:flex;flex-direction:column;justify-content:space-between;
   padding:clamp(24px,3.8vh,44px) 0 clamp(22px,3.2vh,34px);
-  background:#070506;
-}
-:root[data-theme="light"] .hero{background:#F4EFE8}
-
-/* Full-bleed Malevolent Shrine matte painting driven by 60fps spring-lerp */
-.shrine-bg{
-  position:absolute;inset:-24px;z-index:0;pointer-events:none;
-  transform:translate3d(var(--bpx,0px),var(--bpy,0px),0) scale(1.03);
-  will-change:transform;
-}
-.shrine-bg img{
-  width:100%;height:100%;object-fit:cover;object-position:80% 48%;
-  opacity:.96;
-}
-/* Seamless scorched-black fade on left & bottom so Malevolent Shrine looms cleanly on the right */
-.shrine-bg::after{
-  content:"";position:absolute;inset:0;
   background:
-    linear-gradient(90deg,#070506 0%,#070506 28%,rgba(7,5,6,.82) 45%,rgba(7,5,6,.14) 63%,rgba(7,5,6,.03) 86%,rgba(7,5,6,.30) 100%),
-    linear-gradient(180deg,rgba(7,5,6,.42) 0%,transparent 16%,transparent 76%,#070506 100%);
+    radial-gradient(62% 72% at 76% 18%,rgba(223,194,120,.11) 0%,rgba(148,163,184,.04) 44%,transparent 74%),
+    linear-gradient(180deg,#06070A 0%,#080A0F 68%,#07080B 100%);
 }
-/* Sumi-ink watermark treatment in Light Bone-Paper mode */
-:root[data-theme="light"] .shrine-bg img{
-  filter:grayscale(1) invert(1) contrast(1.28) brightness(1.16);
-  opacity:.20;
-}
-:root[data-theme="light"] .shrine-bg::after{
+:root[data-theme="light"] .hero{
   background:
-    linear-gradient(90deg,#F4EFE8 0%,#F4EFE8 30%,rgba(244,239,232,.86) 50%,rgba(244,239,232,.20) 78%,rgba(244,239,232,.35) 100%),
-    linear-gradient(180deg,rgba(244,239,232,.55) 0%,transparent 18%,transparent 80%,#F4EFE8 100%);
+    radial-gradient(60% 70% at 76% 18%,rgba(181,137,39,.12) 0%,transparent 70%),
+    linear-gradient(180deg,#F5F4F0 0%,#EFECE4 100%);
 }
 
+/* Crisp Architectural Manga Panel Hairline Grid Overlay (Subtle Tite Kubo Framing) */
+.ss-grid{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(90deg,transparent 0%,transparent calc(64% - .5px),var(--line) 64%,transparent calc(64% + .5px),transparent 100%),
+    linear-gradient(180deg,transparent 0%,transparent calc(78% - .5px),var(--line) 78%,transparent calc(78% + .5px),transparent 100%);
+  opacity:.72;
+}
+
+/* Procedural Negacion Light Shaft + Garganta Rift + 3D Kyoka Suigetsu Mirror Shards Canvas */
 .motes-canvas{
   position:absolute;inset:0;width:100%;height:100%;
   z-index:1;pointer-events:none;
 }
+
+/* Ultra-Crisp Vector Seireitei & Sokyoku Hill Architectural Skyline Silhouette (60fps spring-lerp) */
+.seireitei-skyline{
+  position:absolute;right:0;bottom:0;z-index:2;pointer-events:none;
+  width:min(760px,62vw);height:auto;
+  color:#040508;
+  opacity:.95;
+  transform:translate3d(var(--bpx,0px),var(--bpy,0px),0);
+  will-change:transform;
+}
+:root[data-theme="light"] .seireitei-skyline{color:#151821;opacity:.18}
+
 .hero>.wrap{
-  position:relative;z-index:2;width:100%;
-  flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:28px;
+  position:relative;z-index:3;width:100%;
+  flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:26px;
 }
 
-/* Quiet vertical Japanese shrine stamp on far-right edge (clickable to trigger Domain Shift) */
+/* Quiet vertical Soul Society Division V Kubo stamp on far-right edge (click to shatter!) */
 .kanji-seal{
-  position:absolute;right:clamp(14px,1.8vw,28px);top:clamp(108px,15vh,148px);z-index:3;
+  position:absolute;right:clamp(14px,1.8vw,28px);top:clamp(108px,15vh,148px);z-index:4;
   display:flex;flex-direction:column;align-items:center;gap:.24em;
   font:700 clamp(1.45rem,2.1vw,1.95rem)/1 var(--serif);
-  color:var(--ink);opacity:.22;
+  color:var(--ink);opacity:.26;
   background:none;border:0;padding:6px;cursor:pointer;
   transition:opacity .28s var(--ease),color .28s,transform .32s var(--ease);
 }
 .kanji-seal span{display:block;line-height:1}
-.kanji-seal:hover{opacity:.92;color:var(--reiatsu-hi);transform:translateY(-3px)}
+.kanji-seal:hover{opacity:.95;color:var(--reiatsu-hi);transform:translateY(-3px)}
+
+/* Authentic Bleach Volume Cover Spine Caption (cleanly elevated above Sokyoku Hill silhouette) */
+.ss-epigraph{
+  position:absolute;right:clamp(54px,5.2vw,86px);bottom:clamp(192px,25vh,242px);z-index:3;
+  display:flex;flex-direction:column;align-items:flex-end;gap:6px;
+  pointer-events:none;text-align:right;
+}
+.ss-epigraph b{
+  font:700 clamp(1.05rem,1.5vw,1.35rem)/1.2 var(--serif);
+  letter-spacing:.26em;color:var(--ink);opacity:.68;
+}
+.ss-epigraph span{
+  font:400 .68rem/1 var(--mono);letter-spacing:.18em;color:var(--reiatsu);opacity:.82;
+}
 
 .hero-top-meta{
   display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;
@@ -159,24 +174,25 @@
 .hero-top-meta strong{font-weight:500;color:var(--ink-2)}
 
 .hero-copy{
-  max-width:680px;
+  max-width:690px;
   display:flex;flex-direction:column;align-items:flex-start;
   margin:auto 0;
   padding:clamp(14px,2.5vh,28px) 0;
 }
 
-.shrine-kicker{
+.ss-kicker{
   display:inline-flex;align-items:center;gap:12px;
-  font:500 .73rem/1 var(--mono);letter-spacing:.14em;color:var(--reiatsu-hi);
+  font:500 .73rem/1 var(--mono);letter-spacing:.14em;color:var(--reiatsu);
   margin-bottom:20px;
 }
-.shrine-kicker i{display:block;width:28px;height:1px;background:var(--reiatsu)}
+.ss-kicker i{display:block;width:28px;height:1px;background:var(--reiatsu)}
+.ss-kicker .jp{font-family:var(--serif);letter-spacing:.18em;color:var(--ink-2)}
 
 @keyframes maskUp{from{transform:translateY(108%);opacity:.01}to{transform:none;opacity:1}}
 .hero h1{
   margin:0;
-  font:700 clamp(2.65rem,4.7vw,4.55rem)/1.03 var(--disp);
-  letter-spacing:-.028em;color:var(--ink);
+  font:700 clamp(2.55rem,4.55vw,4.45rem)/.98 var(--disp);
+  letter-spacing:-.045em;color:var(--ink);
   will-change:transform,opacity;
 }
 .hero h1 .ln-mask{display:block;overflow:hidden;padding-bottom:.07em;margin-bottom:-.07em}
@@ -193,9 +209,9 @@
   font-size:1.0rem;line-height:1.72;color:var(--ink-2);
 }
 
-/* Stark cinema action bar */
+/* Stark Haori-White & Negacion-Gold Action Bar */
 .hero-actions{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap}
-.btn-domain{
+.btn-captain{
   display:inline-flex;align-items:center;gap:8px;
   padding:12px 24px;border-radius:2px;
   background:var(--ink);color:var(--bg);
@@ -203,33 +219,34 @@
   transition:background-color .2s,color .2s;
   will-change:transform;
 }
-.btn-domain:hover{background:var(--reiatsu);color:#FFFFFF}
+.btn-captain:hover{background:var(--reiatsu);color:#07080B}
+:root[data-theme="light"] .btn-captain:hover{color:#FFFFFF}
 
-.btn-slash{
+.btn-shatter{
   display:inline-flex;align-items:center;gap:9px;
   padding:11px 18px;border-radius:2px;
-  border:1px solid var(--reiatsu-bd);background:rgba(20,12,14,.74);
+  border:1px solid var(--reiatsu-bd);background:rgba(13,15,21,.76);
   color:var(--ink);cursor:pointer;
   font:500 .84rem var(--sans);
   backdrop-filter:blur(8px);
   transition:border-color .2s,background-color .2s,color .2s;
 }
-:root[data-theme="light"] .btn-slash{background:rgba(251,248,244,.82)}
-.btn-slash .sl-mark{
-  display:inline-block;width:12px;height:1.5px;background:var(--reiatsu-hi);
-  transform:rotate(-38deg);transition:transform .3s var(--ease);
+:root[data-theme="light"] .btn-shatter{background:rgba(255,255,255,.82)}
+.btn-shatter .sh-gem{
+  width:7px;height:7px;background:var(--reiatsu);transform:rotate(45deg);
+  transition:transform .32s var(--ease);
 }
-.btn-slash:hover{border-color:var(--reiatsu-hi);background:var(--reiatsu-soft)}
-.btn-slash:hover .sl-mark{transform:rotate(-38deg) scaleX(1.35)}
+.btn-shatter:hover{border-color:var(--reiatsu-hi);background:var(--reiatsu-soft)}
+.btn-shatter:hover .sh-gem{transform:rotate(225deg)}
 
 .lnk-line{
   font:500 .89rem var(--sans);color:var(--ink-2);
   padding-bottom:3px;border-bottom:1px solid var(--line-2);
   transition:border-color .2s,color .2s;
 }
-.lnk-line:hover{border-bottom-color:var(--reiatsu-hi);color:var(--ink)}
+.lnk-line:hover{border-bottom-color:var(--reiatsu);color:var(--ink)}
 
-/* Full-width Minimal Japanese Film-Credit Quick-Index Rail pinned at Hero bottom */
+/* Clean Full-Width Architectural Quick-Index Rail pinned at Hero bottom */
 .hero-rail{
   padding-top:16px;border-top:1px solid var(--line);
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
@@ -244,14 +261,14 @@
 }
 .hshot::after{
   content:"";position:absolute;left:0;bottom:-1px;right:0;height:1.5px;
-  background:var(--reiatsu-hi);transform:scaleX(0);transform-origin:0 50%;
+  background:var(--reiatsu);transform:scaleX(0);transform-origin:0 50%;
   transition:transform .32s var(--ease);
 }
 .hshot:hover{transform:translateX(3px)}
 .hshot:hover::after{transform:scaleX(1)}
 .hshot img{
   width:56px;height:36px;flex:none;object-fit:cover;object-position:top center;
-  border-radius:2px;border:1px solid var(--line-2);opacity:.85;
+  border-radius:2px;border:1px solid var(--line-2);opacity:.88;
   transition:opacity .22s,border-color .22s;
 }
 .hshot:hover img{opacity:1;border-color:var(--reiatsu-bd)}
@@ -261,20 +278,20 @@
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .hshot span b{
-  font:500 .66rem/1 var(--mono);color:var(--reiatsu-hi);letter-spacing:.1em;
+  font:500 .66rem/1 var(--mono);color:var(--reiatsu);letter-spacing:.1em;
 }
 
 /* =====================================================================
-   RAZOR-CLEAN SHRINE SLASH DIVIDERS & CHAPTER HEADERS
+   RAZOR-CLEAN SOUL SOCIETY PANEL DIVIDERS & CHAPTER HEADERS
    ===================================================================== */
-.shrine-rule{
+.ss-rule{
   position:relative;height:1px;
   background:linear-gradient(90deg,transparent 0%,var(--line) 16%,var(--reiatsu-bd) 50%,var(--line) 84%,transparent 100%);
 }
-.shrine-rule::after{
+.ss-rule::after{
   content:"";position:absolute;left:50%;top:50%;
-  width:14px;height:1.5px;transform:translate(-50%,-50%) rotate(-38deg);
-  background:var(--reiatsu-hi);
+  width:6px;height:6px;transform:translate(-50%,-50%) rotate(45deg);
+  background:var(--bg);border:1px solid var(--reiatsu);
 }
 
 .sec{
@@ -290,20 +307,20 @@
 }
 .sec-code{
   display:inline-flex;align-items:center;gap:10px;margin-bottom:10px;
-  font:500 .72rem/1 var(--mono);letter-spacing:.14em;color:var(--reiatsu-hi);
+  font:500 .72rem/1 var(--mono);letter-spacing:.14em;color:var(--reiatsu);
 }
 .sec-code::before{content:"";width:18px;height:1px;background:var(--reiatsu)}
 .sec-hd h2{
   margin:0;
-  font:700 clamp(2.15rem,4.3vw,3.85rem)/1.0 var(--disp);
-  letter-spacing:-.03em;color:var(--ink);
+  font:700 clamp(2.15rem,4.3vw,3.85rem)/.97 var(--disp);
+  letter-spacing:-.042em;color:var(--ink);
 }
 .sec-sub{
   margin:0;max-width:44ch;
   font-size:.98rem;line-height:1.66;color:var(--ink-2);
 }
 
-/* Unified Scorched Obsidian About Grid */
+/* Unified Dark Seireitei About Grid */
 .about-grid{
   display:grid;
   grid-template-columns:minmax(270px,340px) minmax(0,1fr);
@@ -313,8 +330,8 @@
 .about-sticky{position:sticky;top:92px}
 .ab-head{
   margin:0 0 18px;
-  font:700 clamp(1.9rem,3.3vw,2.95rem)/1.12 var(--disp);
-  letter-spacing:-.028em;color:var(--ink);
+  font:700 clamp(1.9rem,3.3vw,2.95rem)/1.07 var(--disp);
+  letter-spacing:-.038em;color:var(--ink);
   max-width:19ch;
 }
 .ab-body{
@@ -326,63 +343,58 @@
   padding-bottom:12px;border-bottom:1px solid var(--line-2);
   margin:44px 0 14px;
 }
-.ed-h h3{margin:0;font:700 1.08rem var(--disp);letter-spacing:-.015em;color:var(--ink)}
+.ed-h h3{margin:0;font:600 1.05rem var(--disp);letter-spacing:-.02em;color:var(--ink)}
 .ed-h span{font:400 .78rem var(--mono);color:var(--mute)}
 
 /* =====================================================================
-   CLOSING FINALE — SHIBUYA CRIMSON TORII & DISMANTLE FISSURES
+   CLOSING FINALE — "STANDING IN HEAVEN" (天に立つ) NEGACION HORIZON
    ===================================================================== */
 .closing{
   position:relative;overflow:hidden;
-  min-height:min(76svh,640px);
+  min-height:min(72svh,600px);
   display:flex;flex-direction:column;justify-content:flex-end;
-  padding:clamp(90px,13vh,144px) 0 clamp(34px,4vh,46px);
+  padding:clamp(90px,13vh,140px) 0 clamp(34px,4vh,46px);
   border-top:1px solid var(--line);
-  background:#070506;
-}
-:root[data-theme="light"] .closing{background:#F4EFE8}
-.closing-bg img{object-position:76% 48%;opacity:.94}
-.closing-bg::after{
   background:
-    linear-gradient(90deg,#070506 0%,#070506 32%,rgba(7,5,6,.78) 52%,rgba(7,5,6,.16) 76%,rgba(7,5,6,.24) 100%),
-    linear-gradient(180deg,#0D080A 0%,rgba(7,5,6,.18) 24%,rgba(7,5,6,.48) 100%);
+    radial-gradient(50% 80% at 78% 15%,rgba(223,194,120,.11) 0%,transparent 68%),
+    linear-gradient(180deg,#0A0C12 0%,#06070A 100%);
 }
-:root[data-theme="light"] .closing-bg::after{
+:root[data-theme="light"] .closing{
   background:
-    linear-gradient(90deg,#F4EFE8 0%,#F4EFE8 36%,rgba(244,239,232,.86) 56%,rgba(244,239,232,.34) 100%),
-    linear-gradient(180deg,#EAE3DA 0%,rgba(244,239,232,.3) 28%,rgba(244,239,232,.76) 100%);
+    radial-gradient(50% 80% at 78% 15%,rgba(181,137,39,.12) 0%,transparent 68%),
+    linear-gradient(180deg,#EFECE4 0%,#F5F4F0 100%);
 }
 .closing>.wrap{position:relative;z-index:2;width:100%}
 .closing-kanji{
-  position:absolute;right:clamp(14px,2vw,32px);top:clamp(36px,6vh,64px);z-index:2;
-  display:flex;flex-direction:column;align-items:center;gap:.2em;
-  font:700 clamp(1.3rem,2.0vw,1.85rem)/1 var(--serif);
-  color:var(--ink);opacity:.18;pointer-events:none;
+  position:absolute;right:clamp(18px,2.4vw,42px);top:clamp(40px,7vh,74px);z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:.26em;
+  font:700 clamp(1.5rem,2.3vw,2.2rem)/1 var(--serif);
+  color:var(--ink);opacity:.20;pointer-events:none;
 }
 .closing-kanji span{display:block;line-height:1}
 .closing-eyebrow{
   display:inline-flex;align-items:center;gap:10px;
-  font:500 .75rem var(--mono);letter-spacing:.1em;color:var(--reiatsu-hi);margin:0 0 18px;
+  font:500 .75rem var(--mono);letter-spacing:.1em;color:var(--reiatsu);margin:0 0 18px;
 }
 .closing-eyebrow::before{content:"";width:18px;height:1px;background:var(--reiatsu)}
 .closing h2{
   margin:0 0 28px;
-  font:700 clamp(2.45rem,5.4vw,4.95rem)/1.0 var(--disp);
-  letter-spacing:-.035em;color:var(--ink);
+  font:700 clamp(2.45rem,5.4vw,4.95rem)/.97 var(--disp);
+  letter-spacing:-.045em;color:var(--ink);
   max-width:14ch;
 }
 .mail-line{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .mail-mega{
   display:inline-block;
-  font:600 clamp(1.18rem,2.9vw,2.5rem)/1.15 var(--sans);
-  letter-spacing:-.03em;color:var(--ink);
+  font:600 clamp(1.18rem,2.9vw,2.5rem)/1.15 var(--disp);
+  letter-spacing:-.032em;color:var(--ink);
   padding-bottom:6px;border-bottom:2px solid var(--line-2);
   background:none;border-top:0;border-left:0;border-right:0;
   cursor:pointer;text-align:left;
   transition:border-color .22s,color .22s,transform .28s var(--ease);
   word-break:break-all;
 }
-.mail-mega:hover{border-bottom-color:var(--reiatsu-hi)}
+.mail-mega:hover{border-bottom-color:var(--reiatsu)}
 @keyframes mailPing{
   0%{border-bottom-color:var(--line-2);transform:none}
   38%{border-bottom-color:var(--reiatsu-hi);transform:translateY(-2px)}
@@ -394,7 +406,7 @@
   padding:5px 12px;border:1px solid var(--line-2);border-radius:2px;
   transition:color .2s,border-color .2s,background-color .2s;
 }
-.mail-cue.ok{background:var(--reiatsu);border-color:var(--reiatsu);color:#FFFFFF}
+.mail-cue.ok{background:var(--reiatsu);border-color:var(--reiatsu);color:#07080B}
 
 .closing-links{
   margin-top:34px;display:flex;align-items:center;gap:28px;flex-wrap:wrap;
@@ -404,7 +416,7 @@
   padding-bottom:2px;border-bottom:1px solid transparent;
   transition:color .18s,border-color .18s;
 }
-.closing-links a:hover{color:var(--ink);border-bottom-color:var(--reiatsu-hi)}
+.closing-links a:hover{color:var(--ink);border-bottom-color:var(--reiatsu)}
 
 .foot{
   margin-top:clamp(54px,7.5vh,84px);
@@ -415,15 +427,14 @@
 }
 
 @media(max-height:780px) and (min-width:1021px){
-  .hero{padding:22px 0 30px}
-  .hero-top-meta{margin-bottom:20px}
-  .hero h1{font-size:clamp(2.5rem,4.9vw,4.35rem)}
+  .hero{padding:20px 0 26px}
+  .hero h1{font-size:clamp(2.45rem,4.7vw,4.25rem)}
   .hero-lead{margin:16px 0 22px}
-  .hero-rail{margin-top:24px}
 }
 @media(max-width:1020px){
   .about-grid{grid-template-columns:1fr}
   .about-sticky{position:static;max-width:380px}
+  .ss-epigraph{display:none}
 }
 @media(max-width:780px){
   .nav{display:none}
@@ -431,11 +442,7 @@
   .top{gap:10px}
   .top-r{gap:10px}
   .kanji-seal,.closing-kanji{display:none}
-  .shrine-bg img{object-position:76% 32%;opacity:.76}
-  .shrine-bg::after{
-    background:
-      linear-gradient(180deg,rgba(7,5,6,.42) 0%,rgba(7,5,6,.64) 44%,rgba(7,5,6,.92) 78%,#070506 100%);
-  }
+  .seireitei-skyline{width:100%;opacity:.55}
 }
 @media(max-width:640px){
   .hero-rail{grid-template-columns:1fr;gap:8px}
