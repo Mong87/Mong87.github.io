@@ -225,12 +225,39 @@ const SP='cubic-bezier(.19,1,.22,1)';
   }
 
   function attachStage(a){
-    const stage=$('.stage',a),world=$('.world',a),zval=$('.zval',a),b3d=$('.b3d',a);
+    const stage=$('.stage',a),tilt=$('.tilt',a),world=$('.world',a),zval=$('.zval',a),b3d=$('.b3d',a);
     const cam={x:0,y:0,z:1,is3d:false,dirty:false};
     a._cam=cam;
 
+    /* Frame-rate independent damped spring physics for 3D tilt (zero CSS transition restarts, zero jitter!) */
+    let rx=0,ry=0,sc=1,trx=0,try_=0,tsc=1,tiltRaf=0,lastT=0;
+    const stepTilt=now=>{
+      const dt=lastT?Math.min(.05,(now-lastT)/1000):.016;
+      lastT=now;
+      const k=1-Math.exp(-dt*12);
+      rx+=(trx-rx)*k;
+      ry+=(try_-ry)*k;
+      sc+=(tsc-sc)*k;
+      const done=Math.abs(trx-rx)<.03&&Math.abs(try_-ry)<.03&&Math.abs(tsc-sc)<.001;
+      if(done){rx=trx;ry=try_;sc=tsc;tiltRaf=0;lastT=0}
+      if(!cam.is3d&&done){
+        tilt.style.transform='';
+      }else{
+        tilt.style.transform=`rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+      }
+      if(!done)tiltRaf=requestAnimationFrame(stepTilt);
+    };
+    const wakeTilt=()=>{
+      if(reduce){
+        rx=trx;ry=try_;sc=tsc;
+        tilt.style.transform=cam.is3d?`rotateX(${rx}deg) rotateY(${ry}deg) scale(${sc})`:'';
+        return;
+      }
+      if(!tiltRaf){lastT=0;tiltRaf=requestAnimationFrame(stepTilt)}
+    };
+
     const applyCam=()=>{
-      world.style.transform=`translate3d(${r1(cam.x)}px,${r1(cam.y)}px,0) scale(${cam.z.toFixed(3)})`;
+      world.style.transform=`translate(${r1(cam.x)}px,${r1(cam.y)}px) scale(${cam.z.toFixed(3)})`;
       stage.style.setProperty('--px',r1(cam.x)+'px');
       stage.style.setProperty('--py',r1(cam.y)+'px');
       stage.style.setProperty('--gs',Math.max(14,r1(24*cam.z))+'px');
@@ -239,9 +266,9 @@ const SP='cubic-bezier(.19,1,.22,1)';
 
     const fitCam=()=>{
       const L=a._L;if(!L)return;
-      const sw=stage.clientWidth||960,sh=stage.clientHeight||520,pad=48;
-      const z=clamp(Math.min((sw-pad*2)/Math.max(L.W,1),(sh-pad*2)/Math.max(L.H,1)),.44,1.1);
-      cam.z=z;cam.x=L.W*z>sw-28?22:(sw-L.W*z)/2;cam.y=(sh-L.H*z)/2;applyCam();
+      const sw=stage.clientWidth||960,sh=stage.clientHeight||520,pad=56;
+      const z=clamp(Math.min((sw-pad*2)/Math.max(L.W,1),(sh-pad*2)/Math.max(L.H,1)),.44,1.08);
+      cam.z=z;cam.x=L.W*z>sw-28?28:(sw-L.W*z)/2;cam.y=(sh-L.H*z)/2;applyCam();
     };
     a._fitCam=fitCam;
 
@@ -252,15 +279,29 @@ const SP='cubic-bezier(.19,1,.22,1)';
     };
 
     stage.addEventListener('pointermove',e=>{
-      const r=stage.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height;
-      if(cam.is3d&&!reduce&&!stage.classList.contains('panning')&&!stage.classList.contains('dragging')){
-        stage.style.setProperty('--rx',(9-(ny-.5)*8).toFixed(2)+'deg');
-        stage.style.setProperty('--ry',((nx-.5)*9-3).toFixed(2)+'deg');
-      }
+      if(!cam.is3d||reduce||mode||e.target.closest('.hud-br'))return;
+      const r=stage.getBoundingClientRect();
+      const nx=clamp((e.clientX-r.left)/Math.max(1,r.width),0,1);
+      const ny=clamp((e.clientY-r.top)/Math.max(1,r.height),0,1);
+      trx=15.5-(ny-.5)*7;
+      try_=-5.5+(nx-.5)*9;
+      wakeTilt();
+    },{passive:true});
+    stage.addEventListener('pointerleave',()=>{
+      if(cam.is3d){trx=15.5;try_=-5.5;wakeTilt()}
     });
-    stage.addEventListener('pointerleave',()=>{if(cam.is3d){stage.style.setProperty('--rx','8deg');stage.style.setProperty('--ry','-3deg')}});
 
-    let mode=null,sx=0,sy=0,ox=0,oy=0,dragNode=null,dragT=null;
+    let mode=null,sx=0,sy=0,ox=0,oy=0,dragNode=null,dragT=null,wireRaf=0,curHL=null;
+    const flushWires=()=>{
+      wireRaf=0;
+      if(!a._L)return;
+      const svg=$('svg.wires',a);
+      svg.innerHTML=a._L.mode==='erd'?renderERDWires(a._L,true):renderLRSWires(a._L,true);
+      if(curHL){
+        $$('[data-a]',svg).forEach(l=>{if(l.dataset.a===curHL||l.dataset.b===curHL)l.classList.add('on')});
+      }
+    };
+
     stage.addEventListener('pointerdown',e=>{
       if(e.target.closest('.hud-br')||e.button!==0)return;
       const nd=e.target.closest('[data-n]');
@@ -275,29 +316,56 @@ const SP='cubic-bezier(.19,1,.22,1)';
     });
     stage.addEventListener('pointermove',e=>{
       if(!mode)return;
-      if(mode==='pan'){cam.x=ox+(e.clientX-sx);cam.y=oy+(e.clientY-sy);applyCam()}
-      else if(mode==='node'&&dragT){
-        dragT.x=ox+(e.clientX-sx)/cam.z;dragT.y=oy+(e.clientY-sy)/cam.z;
-        dragNode.style.setProperty('--x',r1(dragT.x)+'px');dragNode.style.setProperty('--y',r1(dragT.y)+'px');
+      const yComp=cam.is3d?Math.max(.75,Math.cos(rx*Math.PI/180))*sc:1;
+      const xComp=cam.is3d?Math.max(.75,Math.cos(ry*Math.PI/180))*sc:1;
+      if(mode==='pan'){
+        cam.x=ox+(e.clientX-sx)/xComp;
+        cam.y=oy+(e.clientY-sy)/yComp;
+        applyCam();
+      }else if(mode==='node'&&dragT){
+        dragT.x=ox+(e.clientX-sx)/(cam.z*xComp);
+        dragT.y=oy+(e.clientY-sy)/(cam.z*yComp);
+        dragNode.style.setProperty('--x',r1(dragT.x)+'px');
+        dragNode.style.setProperty('--y',r1(dragT.y)+'px');
         cam.dirty=true;
-        $('svg.wires',a).innerHTML=a._L.mode==='erd'?renderERDWires(a._L,true):renderLRSWires(a._L,true);
+        if(!wireRaf)wireRaf=requestAnimationFrame(flushWires);
       }
     });
-    const endDrag=()=>{if(dragNode)dragNode.classList.remove('drag');stage.classList.remove('panning','dragging');mode=null;dragNode=null;dragT=null};
+    const endDrag=()=>{
+      if(wireRaf){cancelAnimationFrame(wireRaf);flushWires()}
+      if(dragNode)dragNode.classList.remove('drag');
+      stage.classList.remove('panning','dragging');
+      mode=null;dragNode=null;dragT=null;
+    };
     stage.addEventListener('pointerup',endDrag);stage.addEventListener('pointercancel',endDrag);
 
     stage.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const r=stage.getBoundingClientRect();zoomBy(e.deltaY<0?1.12:.89,e.clientX-r.left,e.clientY-r.top)},{passive:false});
     stage.addEventListener('dblclick',e=>{if(e.target.closest('.hud-br')||e.target.closest('[data-n]'))return;const r=stage.getBoundingClientRect();zoomBy(1.22,e.clientX-r.left,e.clientY-r.top)});
 
     const setHL=n=>{
-      $$('.on',stage).forEach(x=>x.classList.remove('on'));stage.classList.toggle('hl',!!n);if(!n)return;
+      if(n===curHL)return;
+      curHL=n;
+      $$('.on',stage).forEach(x=>x.classList.remove('on'));
+      stage.classList.toggle('hl',!!n);
+      if(!n)return;
       const nd=$(`[data-n="${n}"]`,stage);if(nd)nd.classList.add('on');
       $$('[data-a]',stage).forEach(l=>{if(l.dataset.a===n||l.dataset.b===n){l.classList.add('on');$$(`[data-n="${l.dataset.a}"],[data-n="${l.dataset.b}"]`,stage).forEach(x=>x.classList.add('on'))}});
     };
-    stage.addEventListener('pointerover',e=>{if(mode)return;const nd=e.target.closest('[data-n]');setHL(nd?nd.dataset.n:null)});
+    a._clearHL=()=>setHL(null);
+    stage.addEventListener('pointerover',e=>{
+      if(mode||e.target.closest('.hud-br'))return;
+      const nd=e.target.closest('[data-n]');
+      setHL(nd?nd.dataset.n:null);
+    });
     stage.addEventListener('pointerleave',()=>setHL(null));
 
-    const sync3D=()=>{stage.classList.toggle('is3d',cam.is3d);if(b3d)b3d.setAttribute('aria-pressed',cam.is3d);if(!cam.is3d){stage.style.setProperty('--rx','0deg');stage.style.setProperty('--ry','0deg')}else{stage.style.setProperty('--rx','8deg');stage.style.setProperty('--ry','-3deg')}};
+    const sync3D=()=>{
+      stage.classList.toggle('is3d',cam.is3d);
+      if(b3d)b3d.setAttribute('aria-pressed',String(cam.is3d));
+      if(cam.is3d){trx=15.5;try_=-5.5;tsc=.91}
+      else{trx=0;try_=0;tsc=1}
+      wakeTilt();
+    };
     sync3D();
     $('.b3d',a).onclick=()=>{cam.is3d=!cam.is3d;sync3D()};
     $('.bzi',a).onclick=()=>zoomBy(1.18);$('.bzo',a).onclick=()=>zoomBy(.85);$('.bfit',a).onclick=fitCam;
@@ -317,6 +385,7 @@ const SP='cubic-bezier(.19,1,.22,1)';
     sql:'Ready-to-run MySQL InnoDB DDL statements generated from the current stage.'};
 
   function paint(a,p,j){
+    if(a._clearHL)a._clearHL();
     const v=a._v,stage=$('.stage',a),T=parse(p.s[j][1]),pv=j?parse(p.s[j-1][1]).map(key):null,g=v==='erd'||v==='lrs',LS=p.s.length-1,old=a._pv===v&&a._pos?a._pos:null;a._j=j;
     stage.hidden=!g;$('.dc',a).hidden=v!=='kamus';$('.ddl-wrap',a).hidden=v!=='sql';$('.sm',a).hidden=v!=='data';
     if(v==='kamus')$('.dc',a).innerHTML=dict(T);if(v==='sql')$('.ddl',a).innerHTML=ddl(T);if(v==='data')$('.sm',a).innerHTML=smp(T);
@@ -336,7 +405,7 @@ const SP='cubic-bezier(.19,1,.22,1)';
     a._L=L;a._cam.dirty=false;
 
     const floor=$('.floor',a),svg=$('svg.wires',a),nodes=$('.nodes',a);
-    floor.style.width=(L.W+64)+'px';floor.style.height=(L.H+56)+'px';
+    floor.style.width=(L.W+88)+'px';floor.style.height=(L.H+72)+'px';
     svg.setAttribute('width',L.W);svg.setAttribute('height',L.H);svg.setAttribute('viewBox',`0 0 ${L.W} ${L.H}`);
     svg.innerHTML=v==='erd'?renderERDWires(L,false):renderLRSWires(L,false);
     nodes.innerHTML=v==='erd'?renderERDNodes(L):renderLRSNodes(L);
@@ -371,7 +440,7 @@ const SP='cubic-bezier(.19,1,.22,1)';
       $$('[data-n]',nodes).forEach(el=>{
         const n=el.dataset.n,t=L.T.find(x=>x.n===n),c=el.dataset.cols.split(',');let o=old[n];
         if(!o){let m=0;for(const k in old){const q=old[k].c.filter(z=>c.includes(z)).length;if(q>m){m=q;o=old[k]}}}
-        if(o){const z=a._cam.is3d?36:0;el.animate([{transform:`translate3d(${r1(o.x)}px,${r1(o.y)}px,${z}px) scale(.92)`,opacity:old[n]?1:.2},{transform:`translate3d(${r1(t.x)}px,${r1(t.y)}px,${z}px) scale(1)`,opacity:1}],{duration:540,easing:SP})}
+        if(o){const z=a._cam.is3d?26:0;el.animate([{transform:`translate3d(${r1(o.x)}px,${r1(o.y)}px,${z}px) scale(.92)`,opacity:old[n]?1:.2},{transform:`translate3d(${r1(t.x)}px,${r1(t.y)}px,${z}px) scale(1)`,opacity:1}],{duration:540,easing:SP})}
       });
       $$('.ln,.mk',svg).forEach((pEl,k)=>{try{const l=Math.ceil(pEl.getTotalLength());if(l>0){pEl.style.setProperty('--len',l);pEl.style.setProperty('--d',(0.08+k*.024).toFixed(2)+'s');pEl.classList.add('dr')}}catch(e){}});
     }else if(!reduce){
@@ -436,7 +505,7 @@ const SP='cubic-bezier(.19,1,.22,1)';
           <div class="vw" role="group" aria-label="Diagram view"><button type="button" data-v="erd" aria-pressed="true">ERD</button><button type="button" data-v="lrs" aria-pressed="false">LRS</button><button type="button" data-v="data" aria-pressed="false">Sample Data</button><button type="button" data-v="kamus" aria-pressed="false">Data Dictionary</button><button type="button" data-v="sql" aria-pressed="false">SQL DDL</button></div>
         </div>
         <p class="lab-nfo"></p>
-        <div class="stage" data-cur="Drag">
+        <div class="stage">
           <div class="scene3d"><div class="tilt"><div class="world"><div class="floor"></div><svg class="wires" aria-hidden="true"></svg><div class="nodes"></div></div></div></div>
           <div class="hud-bl">Drag canvas &middot; Drag tables &middot; Ctrl+Scroll to zoom</div>
           <div class="hud-br" role="toolbar" aria-label="Canvas controls">

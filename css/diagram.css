@@ -58,9 +58,9 @@
 }
 .lab-nfo b{font-family:var(--mono);color:var(--ink);font-weight:600}
 
-/* Dot-matrix drafting floor (Figma/Excalidraw feel, zero heavy grids) */
+/* Dot-matrix drafting floor (Figma/Excalidraw feel; tilts cleanly in true 3D mode!) */
 .stage{
-  --px:0px;--py:0px;--gs:24px;--rx:0deg;--ry:0deg;
+  --px:0px;--py:0px;--gs:24px;--nz:0px;
   position:relative;height:clamp(460px,60vh,620px);
   overflow:hidden;user-select:none;touch-action:none;
   cursor:grab;
@@ -68,19 +68,54 @@
   background-image:radial-gradient(var(--draft-dot) 1.15px,transparent 1.15px);
   background-size:var(--gs) var(--gs);
   background-position:var(--px) var(--py);
+  transition:background-color .35s var(--ease);
+}
+.stage.is3d{
+  --nz:26px;
+  background-color:var(--bg-alt);
+  background-image:radial-gradient(circle at 50% 42%,var(--accent-soft),transparent 68%);
+  background-size:100% 100%;
+  background-position:0 0;
 }
 .stage.panning,.stage.dragging{cursor:grabbing}
-.scene3d{position:absolute;inset:0;perspective:1300px}
-.tilt{
-  position:absolute;inset:0;transform-style:preserve-3d;
-  transition:transform .48s var(--ease);
-  transform:rotateX(var(--rx)) rotateY(var(--ry));
+.scene3d{
+  position:absolute;inset:0;z-index:1;
+  perspective:1500px;perspective-origin:50% 48%;
+  isolation:isolate;
 }
-.stage.is3d .tilt{transform:rotateX(var(--rx)) rotateY(var(--ry)) scale(.96)}
-.world{position:absolute;top:0;left:0;transform-origin:0 0;will-change:transform}
-.floor{position:absolute;top:-24px;left:-32px;pointer-events:none}
-.wires{position:absolute;top:0;left:0;overflow:visible;pointer-events:none;max-width:none}
-.nodes{position:absolute;top:0;left:0}
+.tilt{
+  position:absolute;inset:0;
+  transform-style:preserve-3d;
+  transform-origin:50% 50%;
+}
+.world{
+  position:absolute;top:0;left:0;
+  transform-origin:0 0;
+  transform-style:preserve-3d;
+}
+.floor{
+  position:absolute;top:-36px;left:-44px;pointer-events:none;
+  border-radius:18px;
+  opacity:0;
+  background-color:var(--draft-bg);
+  background-image:radial-gradient(var(--draft-dot) 1.15px,transparent 1.15px);
+  background-size:24px 24px;
+  border:1px solid var(--line-2);
+  box-shadow:0 34px 70px -24px rgba(20,20,19,.24),0 10px 24px -10px rgba(20,20,19,.12);
+  transform:translateZ(0px);
+  transition:opacity .32s var(--ease);
+}
+.stage.is3d .floor{opacity:1}
+.wires{
+  position:absolute;top:0;left:0;overflow:visible;pointer-events:none;max-width:none;
+  transform:translateZ(0px);
+  transition:transform .38s var(--spring);
+}
+.stage.is3d .wires{transform:translateZ(10px)}
+.nodes{
+  position:absolute;top:0;left:0;
+  transform-style:preserve-3d;
+}
 
 /* Crisp drafting wires, pulses, labels & Chen diamonds */
 .ln{
@@ -113,8 +148,8 @@
 @keyframes flow{from{stroke-dashoffset:218}to{stroke-dashoffset:0}}
 
 @keyframes nodePop{
-  from{opacity:0;transform:translate3d(var(--x,0px),calc(var(--y,0px) + 14px),0) scale(.92)}
-  to{opacity:1;transform:translate3d(var(--x,0px),var(--y,0px),0) scale(1)}
+  from{opacity:0;transform:translate3d(var(--x,0px),calc(var(--y,0px) + 14px),var(--nz,0px)) scale(.92)}
+  to{opacity:1;transform:translate3d(var(--x,0px),var(--y,0px),var(--nz,0px)) scale(1)}
 }
 .en-node.pop,.tb.pop{
   animation:nodePop .56s var(--spring) var(--nd,0s) backwards;
@@ -132,7 +167,7 @@
 }
 
 .stage.hl .ln,.stage.hl .mk,.stage.hl .lt,.stage.hl .dm{opacity:.2}
-.stage.hl .en-node,.stage.hl .tb{opacity:.32}
+.stage.hl .en-node,.stage.hl .tb{opacity:.38}
 .stage.hl .en-node.on,.stage.hl .tb.on,.stage.hl .dm.on,.stage.hl .lt.on{opacity:1}
 .stage.hl .ln.on,.stage.hl .mk.on{opacity:1;stroke:var(--accent);stroke-width:2}
 .stage.hl .dm.on polygon{stroke:var(--accent);fill:var(--accent-soft)}
@@ -141,10 +176,14 @@
 /* Crisp Chen ERD Entity & Attributes */
 .en-node{
   position:absolute;top:0;left:0;
-  transform:translate3d(var(--x,0px),var(--y,0px),0);
-  cursor:grab;transition:opacity .18s;
+  transform:translate3d(var(--x,0px),var(--y,0px),var(--nz,0px));
+  cursor:grab;
+  backface-visibility:hidden;
+  transition:opacity .18s,transform .36s var(--spring);
 }
-.en-node.drag{cursor:grabbing;z-index:20}
+.stage.is3d .en-node.on{transform:translate3d(var(--x,0px),var(--y,0px),40px)}
+.en-node.drag{cursor:grabbing;z-index:20;transition:opacity .18s}
+.stage.is3d .en-node.drag{transform:translate3d(var(--x,0px),var(--y,0px),46px)}
 .at-svg{position:absolute;top:0;left:0;overflow:visible;pointer-events:none;max-width:none}
 .al{stroke:var(--line-2);stroke-width:1.1}
 .at ellipse{fill:var(--draft-node);stroke:var(--line-2);stroke-width:1.1}
@@ -155,8 +194,9 @@
   position:absolute;display:grid;place-items:center;
   background:var(--draft-node);border:1.5px solid var(--ink);border-radius:8px;
   box-shadow:0 8px 20px -10px rgba(20,20,19,.18);
-  transition:border-color .18s,background-color .18s,box-shadow .18s;
+  transition:border-color .18s,background-color .18s,box-shadow .24s var(--ease);
 }
+.stage.is3d .en-box{box-shadow:0 20px 30px -12px rgba(20,20,19,.24),0 6px 12px -6px rgba(20,20,19,.14)}
 .en-box::after{
   content:"";position:absolute;inset:3px;border:1px solid var(--line);
   border-radius:5px;pointer-events:none;
@@ -164,18 +204,22 @@
 .en-box b{font:600 12.5px var(--sans);letter-spacing:-.01em;color:var(--ink)}
 .en-node.new .en-box{border-color:var(--accent);background:var(--accent-soft)}
 .en-node.new .en-box::after{border-color:var(--accent-bd)}
-.en-node.on .en-box{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),0 14px 28px -10px rgba(37,99,235,.22)}
+.en-node.on .en-box{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),0 18px 34px -10px rgba(37,99,235,.26)}
 
 /* Crisp Crow's Foot LRS Table Card */
 .tb{
   position:absolute;top:0;left:0;
-  transform:translate3d(var(--x,0px),var(--y,0px),0);
+  transform:translate3d(var(--x,0px),var(--y,0px),var(--nz,0px));
   background:var(--draft-node);border:1px solid var(--line-2);border-radius:10px;
   overflow:hidden;cursor:grab;
+  backface-visibility:hidden;
   box-shadow:0 12px 26px -14px rgba(20,20,19,.18);
-  transition:border-color .18s,box-shadow .18s,opacity .18s;
+  transition:border-color .18s,box-shadow .24s var(--ease),opacity .18s,transform .36s var(--spring);
 }
-.tb.drag{cursor:grabbing;z-index:20;box-shadow:0 18px 36px -12px rgba(20,20,19,.28)}
+.stage.is3d .tb{box-shadow:0 22px 34px -12px rgba(20,20,19,.24),0 6px 14px -6px rgba(20,20,19,.12)}
+.stage.is3d .tb.on{transform:translate3d(var(--x,0px),var(--y,0px),40px)}
+.tb.drag{cursor:grabbing;z-index:20;box-shadow:0 24px 44px -12px rgba(20,20,19,.32);transition:border-color .18s,opacity .18s}
+.stage.is3d .tb.drag{transform:translate3d(var(--x,0px),var(--y,0px),46px)}
 .tb b{
   display:flex;align-items:center;height:30px;padding:0 10px;
   background:var(--draft-head);color:var(--draft-head-ink);
@@ -184,7 +228,7 @@
 .tb.new{border-color:var(--accent)}
 .tb.new b{background:var(--accent);color:#FFFFFF}
 :root[data-theme="dark"] .tb.new b{color:#111110}
-.tb.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),0 14px 30px -10px rgba(37,99,235,.22)}
+.tb.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),0 20px 36px -10px rgba(37,99,235,.26)}
 
 .tb span{
   display:grid;grid-template-columns:minmax(0,1fr) auto 24px;
@@ -200,16 +244,16 @@
 .tb span.fk{background:var(--fk-bg)}
 .tb span.fk i{color:var(--fk);background:var(--fk-bd)}
 
-/* Floating glass pill HUD controls */
+/* Floating glass pill HUD controls (isolated above 3D scene) */
 .hud-bl{
-  position:absolute;left:16px;bottom:16px;z-index:5;
+  position:absolute;left:16px;bottom:16px;z-index:20;transform:translateZ(0);
   padding:6px 12px;border-radius:999px;
   background:var(--nav-bg);backdrop-filter:blur(10px);
   border:1px solid var(--line);
   font:400 .71rem var(--mono);color:var(--mute);pointer-events:none;
 }
 .hud-br{
-  position:absolute;right:16px;bottom:16px;z-index:5;
+  position:absolute;right:16px;bottom:16px;z-index:20;transform:translateZ(0);
   display:inline-flex;align-items:center;gap:2px;
   padding:4px 6px;border-radius:999px;
   background:var(--nav-bg);backdrop-filter:blur(10px);

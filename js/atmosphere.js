@@ -26,7 +26,8 @@
       };
 
       const syncCur=target=>{
-        const el=target&&target.closest?target.closest('[data-cur]'):null;
+        const blocked=target&&target.closest&&target.closest('.hud-br, .stage [data-n]');
+        const el=!blocked&&target&&target.closest?target.closest('[data-cur]'):null;
         if(el){
           if(!active){x=tx;y=ty;cur.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`}
           active=true;
